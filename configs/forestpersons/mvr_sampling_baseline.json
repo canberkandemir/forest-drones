@@ -1,0 +1,6 @@
+{
+  "strategy": "uniform",
+  "draws_per_epoch": 5000,
+  "replacement": false,
+  "selection_source": "existing train5000 baseline protocol"
+}

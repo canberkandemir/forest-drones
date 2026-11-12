@@ -1,0 +1,32 @@
+{
+  "status": "completed_until_fusion_coordinate_gate",
+  "thermal_validation_seed": 20261105,
+  "thermal_protocol": {
+    "train_images": 400,
+    "calibration_images": 100,
+    "evaluation_images": 1172,
+    "evaluation_note": "near-duplicate-filtered official validation; not verified scene-disjoint",
+    "epochs": 2,
+    "arms": ["cnn_only_stride8", "cnn_mvr_stride8"]
+  },
+  "end_to_end_latency": {
+    "images": 50,
+    "warmup": 5,
+    "source": "train-derived calibration subset",
+    "feature_cache_used": false
+  },
+  "rgb_modality_pilot": {
+    "annotation_source": "sub_train_visible.json",
+    "coordinate_frame": "RGB/visible",
+    "total_labeled_images": 1013,
+    "train_images": 400,
+    "calibration_images": 100,
+    "evaluation_images": 513,
+    "split_rule": "paired RGB+thermal pHash connected groups at combined Hamming <=8 never cross roles",
+    "scene_disjoint": false,
+    "seed": 20261105,
+    "epochs": 2
+  },
+  "fusion_status": "blocked_before_training",
+  "fusion_blocker": "No full-validation RGB-coordinate labels or verified GT-independent RGB-to-thermal transformation"
+}

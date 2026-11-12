@@ -1,0 +1,8 @@
+{
+  "strategy": "hard",
+  "draws_per_epoch": 5000,
+  "replacement": true,
+  "hard_scores": "outputs/dinov3_mvr/hard_sampling/train5000_baseline_hard_scores.json",
+  "maximum_sampling_weight": 3.0,
+  "selection_source": "training-manifest predictions only; capped missed-positive/localization/difficult-negative score"
+}

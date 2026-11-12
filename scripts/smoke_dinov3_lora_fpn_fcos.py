@@ -35,6 +35,11 @@ from forestpersons.dinov3_lora import (
     load_lora_fcos_checkpoint,
     trainable_parameter_summary,
 )
+from forestpersons.experiment_tracking import (
+    ExperimentTracker,
+    add_wandb_arguments,
+    wandb_config_from_args,
+)
 
 
 class SmokeDataset(Dataset):
@@ -119,6 +124,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--short-side", type=int, default=672)
     parser.add_argument("--seed", type=int, default=20261013)
     parser.add_argument("--device", default="mps")
+    add_wandb_arguments(parser)
     return parser.parse_args()
 
 
@@ -127,6 +133,20 @@ def main() -> None:
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    tracker = ExperimentTracker.start(
+        wandb_config_from_args(args),
+        config={
+            "experiment": "dinov3_lora_fpn_fcos_smoke",
+            "dataset_split": "train",
+            "manifest": str(args.manifest.resolve()),
+            "checkpoint": str(args.checkpoint.resolve()),
+            "samples": args.max_images,
+            "seed": args.seed,
+            "short_side": args.short_side,
+            "device": args.device,
+        },
+        job_type="smoke",
+    )
 
     device = choose_device(args.device)
     processor, backbone, single_head, metadata = load_lora_fcos_checkpoint(args.checkpoint, device)
@@ -235,6 +255,11 @@ def main() -> None:
         "seconds_total": time.perf_counter() - start,
     }
     (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    for step, row in enumerate(rows):
+        tracker.log({"smoke": row}, step=step)
+    tracker.log({"smoke/summary": summary}, step=len(rows))
+    tracker.update_summary({"smoke": summary})
+    tracker.finish()
     print(json.dumps(summary, indent=2))
 
 

@@ -28,6 +28,11 @@ from forestpersons.evaluation import (
     evaluate_pycocotools,
     predictions_to_coco_results,
 )
+from forestpersons.experiment_tracking import (
+    ExperimentTracker,
+    add_wandb_arguments,
+    wandb_config_from_args,
+)
 
 
 def parse_float_list(values: str) -> list[float]:
@@ -62,6 +67,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-images", type=int)
     parser.add_argument("--max-visualizations", type=int, default=8)
     parser.add_argument("--output-dir", type=Path, required=True)
+    add_wandb_arguments(parser)
     return parser.parse_args()
 
 
@@ -439,6 +445,21 @@ def save_visualizations(
 def main() -> None:
     args = parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    tracker = ExperimentTracker.start(
+        wandb_config_from_args(args),
+        config={
+            "experiment": "forestpersons_detector_evaluation",
+            "detector": args.detector,
+            "dataset_split": args.split,
+            "manifest": str(args.manifest.resolve()),
+            "model": str(args.model.resolve()) if args.model else None,
+            "checkpoint": str(args.checkpoint.resolve()) if args.checkpoint else None,
+            "matching_iou": args.custom_iou,
+            "fp_budgets": parse_float_list(args.fp_budgets),
+            "device": args.device,
+        },
+        job_type="evaluation",
+    )
     samples = collect_samples(args)
     image_ids = [sample.image_id for sample in samples]
     ground_truth_by_image = {
@@ -566,6 +587,10 @@ def main() -> None:
                     "false_positives_per_image": row["false_positives_per_image"],
                 }
             )
+
+    tracker.log({"evaluation": result}, step=0)
+    tracker.update_summary({"evaluation": result})
+    tracker.finish()
 
     print(json.dumps(result, indent=2))
     print(f"Saved summary: {args.output_dir / 'summary.json'}")

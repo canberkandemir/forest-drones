@@ -123,6 +123,31 @@ Start with [CODE_REVIEW_GUIDE.md](docs/CODE_REVIEW_GUIDE.md) to study the
 pipeline in implementation order. `PROGRESS.md` is the chronological research
 log; the experiment registry is the authoritative concise index.
 
+### Research-area navigation
+
+The repository keeps its historically stable flat `scripts/` and
+`src/forestpersons/` paths because reports, commands, and external artifacts
+refer to them. Use the following map instead of moving completed work:
+
+| Research area | Primary locations |
+|---|---|
+| Core DINOv3, MVR, and FCOS | `src/forestpersons/dinov3_detector.py`, `scripts/train_dinov3_mvr_fcos.py` |
+| YOLO11 baselines | `scripts/prepare_yolo_forestpersons.py`, `scripts/evaluate_yolo11_forestpersons.py` |
+| RGB and thermal IR experiments | `src/forestpersons/forestpersons_ir.py`, `src/forestpersons/thermal_*.py`, matching scripts and reports |
+| Decoder experiments | DINOv3 detector variants, `tests/test_dinov3_unet_decoder.py`, and decoder reports |
+| Benchmark/evaluation utilities | `src/forestpersons/evaluation.py`, `src/forestpersons/benchmarking.py`, `docs/benchmarks/` |
+| Pose/visibility analysis | paired-error analysis scripts and subgroup reports |
+| ForestBelongings analysis | feasibility and false-positive reports; execution remains license-gated |
+| Cross-dataset, multimodal, and multi-view work | dedicated modules/scripts plus the experiment registry |
+| Historical and negative experiments | `docs/reports/`, preserved implementation, and registry rows marked NO-GO/BLOCKED |
+
+Phase 2 has not started. When approved, new segmentation work should use
+`src/forestpersons/segmentation/`, `scripts/segmentation/`,
+`configs/segmentation/`, and `tests/segmentation/`. Original U-Net, Dino U-Net,
+nnU-Net, pose/visibility figures, and ForestBelongings visualizations should be
+added there or under `docs/results/` without changing historical detection
+paths or protocols.
+
 ## ForestPersons Data
 
 The official annotation totals are 67,686/18,243/10,553 images for
@@ -178,6 +203,37 @@ packages are in `requirements.txt`; test dependencies are in
 `requirements-dev.txt`. CUDA-only published-baseline preparation is isolated
 under `experiments/published_baselines_cuda/` and is not required for the main
 Mac workflow.
+
+### Required W&B tracking
+
+All active LogXY training and evaluation entry points require a W&B run and
+default to online mode. Configure credentials without writing them into project
+files:
+
+```bash
+export WANDB_API_KEY="<your-personal-api-key>"
+export WANDB_PROJECT="logxy"
+# Optional when the account belongs to a team:
+export WANDB_ENTITY="<team-or-user>"
+```
+
+`wandb login` may be used instead of exporting the key; it stores credentials
+outside the repository. When internet access is unavailable, select offline
+tracking explicitly:
+
+```bash
+export WANDB_MODE=offline
+# Run the normal training/evaluation command.
+# Synchronize later only when explicitly desired:
+wandb sync /path/to/offline-run
+```
+
+The equivalent CLI flags are `--wandb-mode online|offline`,
+`--wandb-project`, `--wandb-entity`, `--wandb-run-name`, `--wandb-group`,
+`--wandb-tag`, and `--wandb-dir`. Initialization failure aborts before model
+work rather than silently running untracked. LogXY records scalar metrics and
+configuration only; it does not call W&B artifact, dataset, image, source-code,
+or checkpoint upload APIs.
 
 Run the maintained test suite:
 
@@ -284,6 +340,9 @@ commands are documented in
 - EfficientAD lacks verified normal-only ForestPersons training imagery.
 - ANN2SNN spike activity is not a hardware-energy measurement.
 - No project-wide code license has yet been approved.
+- Several historical run configurations record the original absolute artifact
+  paths. They are provenance records, not portable defaults; new commands
+  should use `LOGXY_ARTIFACT_ROOT` and explicit CLI arguments.
 
 ## Reproducibility Rules
 

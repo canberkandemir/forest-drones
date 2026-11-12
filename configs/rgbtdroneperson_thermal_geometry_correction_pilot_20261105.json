@@ -1,0 +1,45 @@
+{
+  "experiment": "RGBTDronePerson thermal global box geometry correction pilot",
+  "seed": 20261105,
+  "detector": {
+    "checkpoint": "/Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_highres_stride8_full_train_20261105/training/head.pt",
+    "checkpoint_sha256": "5954ed65f1d292f6e11bf065651454c1b5e3636c4c90a608f23f3b422192cc1b",
+    "frozen": true
+  },
+  "quality_predictor": {
+    "checkpoint": "/Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_quality_ranking_pilot_20261105/quality_predictor.pt",
+    "checkpoint_sha256": "dd307dbf171c7ca11953af79c5e74e50cee2a18c3da52c0e8c9480b003e63ecc",
+    "frozen": true,
+    "compatibility_note": "Quality is estimated from original proposal geometry and is stale after coordinate correction."
+  },
+  "fit": {
+    "images": 400,
+    "source": "training-only groups disjoint from quality fit, quality monitor and calibration100",
+    "matching": "maximum-cardinality then maximum-IoU Hungarian at IoU>=0.50",
+    "estimator": "median log(GT dimension / predicted dimension)",
+    "matched_boxes": 3856,
+    "width_scale": 0.9678845575720795,
+    "height_scale": 0.9238008819915289,
+    "width_scale_95ci": [0.9618099400476164, 0.9756944301721029],
+    "height_scale_95ci": [0.9181170076168347, 0.9290725568016324],
+    "reasonable_range_is_fail_fast_not_clamp": [0.75, 1.25]
+  },
+  "postprocessing": {
+    "candidate_floor": 0.001,
+    "topk": 300,
+    "nms_iou": 0.5,
+    "max_detections": 100,
+    "centers_preserved_except_boundary_shift_required_for_clipping": true,
+    "fp_per_image_budget": 0.425,
+    "threshold_source": "training-derived calibration100 only"
+  },
+  "evaluation": {
+    "images": 1172,
+    "gt": 11641,
+    "split": "near-duplicate-filtered validation; not verified scene-disjoint"
+  },
+  "commands": [
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python -m pytest -q tests/test_thermal_box_correction.py tests/test_thermal_quality.py",
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python scripts/run_rgbtdroneperson_thermal_geometry_pilot.py --output-dir /Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_geometry_correction_pilot_20261105 --device mps --fit-images 400 --seed 20261105 --fp-budget 0.425"
+  ]
+}

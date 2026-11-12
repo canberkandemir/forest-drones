@@ -1,8 +1,9 @@
 # GitHub Release Checklist
 
-This repository snapshot was reviewed on 2026-10-24. It is technically
-organized for review, but it must not be published until the following human
-approvals are complete.
+This repository snapshot was revalidated on 2026-11-12. The configured GitHub
+repository is already public. The finalization task explicitly authorized a
+verified commit and push to that existing remote; it did not resolve the
+remaining project-wide licensing questions below.
 
 ## Required Before Public Push
 
@@ -12,8 +13,8 @@ approvals are complete.
 - [ ] Confirm redistribution permission for the two small sample images.
 - [ ] Decide whether to retain the permitted non-commercial DEIMv2 source
   snapshot or replace it with pinned clone instructions.
-- [ ] Review the staged file list before the first commit.
-- [ ] Confirm that the existing `origin` remote is the intended destination.
+- [x] Review the staged file list before the finalization commit.
+- [x] Confirm that the existing `origin` remote is the intended destination.
 - [ ] Decide whether historical `PROGRESS.md` detail is appropriate for a
   public repository or should remain in a supervisor-only branch/archive.
 
@@ -25,18 +26,20 @@ approvals are complete.
   excluded by `.gitignore`.
 - Lightweight subset manifests under `outputs/subsets/` may be published after
   a human confirms that they contain no restricted metadata or local paths.
-- The tracked tree contains no checkpoint/archive binary and no file larger
-  than 1 MiB. The largest tracked file is an upstream DEIMv2 notebook.
+- The tracked and intended tree contains no checkpoint/archive binary and no
+  file larger than 1 MiB. The largest file is an upstream DEIMv2 notebook.
 - Secret-pattern scanning found no likely API key, token, or password.
 - Personal absolute macOS paths were replaced in public project documentation;
   `/content/drive/...` remains only in the intentional Colab workflow.
-- The experiment-registry CSV parses with 64 unique experiment keys.
-- The current publishable candidate is approximately 3.95 MiB across 428
-  tracked or non-ignored files; 89 Markdown files have no missing relative
-  links.
-- Python source files parse statically. No training, inference, or model
-  evaluation was run during release preparation.
-- No `git add`, commit, push, remote creation, or artifact deletion occurred.
+- The experiment-registry CSV parses with 142 unique rows; its generated
+  benchmark inventory contains the same 142 rows.
+- The final publishable candidate is approximately 6 MiB across about 650
+  tracked or intended files; all checked Markdown relative links resolve.
+- Python source files parse statically. The maintained suite passed with 387
+  tests and 3 skips. No training, inference, or model evaluation was run during
+  release preparation.
+- Only generated Python/pytest caches were removed. Datasets, checkpoints,
+  outputs, experiment evidence, and configurations were preserved.
 
 ## Suggested First-Commit Review
 
@@ -48,8 +51,8 @@ git diff -- README.md .gitignore docs/GITHUB_RELEASE_CHECKLIST.md
 git ls-files -ci --exclude-standard
 ```
 
-After approval, stage intentionally and inspect `git diff --cached --stat` plus
-`git diff --cached` before committing.
+Stage intentionally and inspect `git diff --cached --stat` plus the staged
+paths before every commit.
 
 ## Preserve Without Publishing
 

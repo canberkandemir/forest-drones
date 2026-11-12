@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import math
 from dataclasses import dataclass
 from pathlib import Path
@@ -133,6 +134,46 @@ def extract_intermediate_patch_features(
         patches = tokens[-num_patches:].reshape(info.grid_height, info.grid_width, -1)
         grids.append(F.normalize(patches.float(), dim=-1))
     return torch.stack(grids), info
+
+
+@torch.inference_mode()
+def extract_mvr_and_final_patch_features(
+    image: Image.Image,
+    processor: Any,
+    model: nn.Module,
+    device: torch.device,
+    short_side: int = 672,
+    layer_indices: tuple[int, ...] = (3, 6, 9),
+) -> tuple[torch.Tensor, torch.Tensor, PreprocessInfo]:
+    """Extract intermediate MVR grids and the canonical normalized final grid.
+
+    This uses one backbone forward while deliberately taking the final tokens
+    from ``last_hidden_state``. Some transformer implementations apply a final
+    normalization after the last encoder hidden state, so hidden_states[-1]
+    must not silently replace the canonical final-layer cache representation.
+    """
+
+    if not layer_indices or any(index <= 0 for index in layer_indices):
+        raise ValueError("layer_indices must contain positive one-based block indices")
+    resized, info = resize_to_patch_grid(image, short_side=short_side)
+    pixel_values = image_to_tensor(resized, processor, device)
+    outputs = model(pixel_values=pixel_values, output_hidden_states=True)
+    hidden_states = outputs.hidden_states
+    if hidden_states is None or max(layer_indices) >= len(hidden_states):
+        raise ValueError(
+            f"Requested layers {layer_indices}, but model returned {len(hidden_states or ())} hidden states"
+        )
+    num_patches = info.grid_height * info.grid_width
+    intermediate = []
+    for index in layer_indices:
+        patches = hidden_states[index][0, -num_patches:].reshape(
+            info.grid_height, info.grid_width, -1
+        )
+        intermediate.append(F.normalize(patches.float(), dim=-1))
+    final = outputs.last_hidden_state[0, -num_patches:].reshape(
+        info.grid_height, info.grid_width, -1
+    )
+    return torch.stack(intermediate), F.normalize(final.float(), dim=-1), info
 
 
 def cache_path_for_file(cache_root: Path, file_name: str) -> Path:
@@ -394,10 +435,25 @@ class DINOv3GridDetectionHead(nn.Module):
 
 
 class DINOv3FCOSHead(nn.Module):
-    """Anchor-free FCOS-style grid head over DINO patch tokens."""
+    """Anchor-free FCOS-style grid head over DINO patch tokens.
 
-    def __init__(self, input_dim: int = 384, hidden_dim: int = 160) -> None:
+    ``tower_mode="shared"`` is the historical implementation and retains the
+    exact module names and state dict.  ``tower_mode="decoupled"`` adds an
+    independent regression tower; classification uses ``shared`` while box and
+    centerness use ``regression``.  The latter can therefore be initialized by
+    cloning the trained ``shared`` tower without changing predictor weights.
+    """
+
+    def __init__(
+        self,
+        input_dim: int = 384,
+        hidden_dim: int = 160,
+        tower_mode: str = "shared",
+    ) -> None:
         super().__init__()
+        if tower_mode not in {"shared", "decoupled"}:
+            raise ValueError(f"Unsupported FCOS tower mode: {tower_mode}")
+        self.tower_mode = tower_mode
         self.proj = nn.Conv2d(input_dim, hidden_dim, kernel_size=1)
         self.shared = nn.Sequential(
             nn.GroupNorm(16, hidden_dim),
@@ -409,16 +465,21 @@ class DINOv3FCOSHead(nn.Module):
             nn.GroupNorm(16, hidden_dim),
             nn.GELU(),
         )
+        self.regression = copy.deepcopy(self.shared) if tower_mode == "decoupled" else None
         self.classification = nn.Conv2d(hidden_dim, 1, kernel_size=1)
         self.box = nn.Conv2d(hidden_dim, 4, kernel_size=1)
         self.centerness = nn.Conv2d(hidden_dim, 1, kernel_size=1)
 
     def forward(self, features: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         x = features.permute(2, 0, 1).unsqueeze(0)
-        hidden = self.shared(self.proj(x))
-        class_logits = self.classification(hidden).squeeze(0).squeeze(0)
-        box_raw = self.box(hidden).squeeze(0).permute(1, 2, 0)
-        centerness_logits = self.centerness(hidden).squeeze(0).squeeze(0)
+        projected = self.proj(x)
+        classification_hidden = self.shared(projected)
+        regression_hidden = (
+            self.regression(projected) if self.regression is not None else classification_hidden
+        )
+        class_logits = self.classification(classification_hidden).squeeze(0).squeeze(0)
+        box_raw = self.box(regression_hidden).squeeze(0).permute(1, 2, 0)
+        centerness_logits = self.centerness(regression_hidden).squeeze(0).squeeze(0)
         return class_logits, box_raw, centerness_logits
 
 
@@ -431,13 +492,112 @@ class DINOv3MVRFCOSHead(nn.Module):
         layer_count: int = 4,
         branch_dim: int = 64,
         hidden_dim: int = 160,
+        tower_mode: str = "shared",
     ) -> None:
         super().__init__()
         self.readout = DINOv3MVRReadout(input_dim, layer_count, branch_dim)
-        self.fcos = DINOv3FCOSHead(input_dim=input_dim, hidden_dim=hidden_dim)
+        self.fcos = DINOv3FCOSHead(
+            input_dim=input_dim,
+            hidden_dim=hidden_dim,
+            tower_mode=tower_mode,
+        )
 
     def forward(self, layer_features: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         return self.fcos(self.readout(layer_features))
+
+
+class DINOv3UNetFeatureDecoder(nn.Module):
+    """Lightweight learned stride-8 decoder over frozen DINOv3 feature grids.
+
+    The trained Full-MVR output is the semantic bottleneck. Blocks 3/6/9 are
+    independent skip inputs, each with its own learned projection and 2x
+    transposed-convolution upsampling. This is intentionally a small detection
+    adaptation, not the segmentation decoder or CUDA-only adapter from Dino
+    U-Net.
+    """
+
+    def __init__(
+        self,
+        input_dim: int = 384,
+        bottleneck_dim: int = 128,
+        skip_dim: int = 32,
+        skip_count: int = 3,
+    ) -> None:
+        super().__init__()
+        self.input_dim = input_dim
+        self.skip_count = skip_count
+        self.bottleneck = nn.Sequential(
+            nn.Conv2d(input_dim, bottleneck_dim, kernel_size=1),
+            nn.GroupNorm(16, bottleneck_dim),
+            nn.GELU(),
+        )
+        self.bottleneck_up = nn.ConvTranspose2d(
+            bottleneck_dim, bottleneck_dim, kernel_size=2, stride=2
+        )
+        self.skip_projections = nn.ModuleList(
+            [
+                nn.Sequential(
+                    nn.Conv2d(input_dim, skip_dim, kernel_size=1),
+                    nn.GroupNorm(8, skip_dim),
+                    nn.GELU(),
+                    nn.ConvTranspose2d(skip_dim, skip_dim, kernel_size=2, stride=2),
+                )
+                for _ in range(skip_count)
+            ]
+        )
+        fused_dim = bottleneck_dim + skip_count * skip_dim
+        self.fusion = nn.Sequential(
+            nn.Conv2d(fused_dim, input_dim, kernel_size=3, padding=1),
+            nn.GroupNorm(32, input_dim),
+            nn.GELU(),
+            nn.Conv2d(input_dim, input_dim, kernel_size=3, padding=1, groups=input_dim),
+            nn.GELU(),
+        )
+
+    def forward(
+        self, layer_features: torch.Tensor, bottleneck_features: torch.Tensor
+    ) -> torch.Tensor:
+        if layer_features.ndim != 4:
+            raise ValueError("layer_features must have shape [layers, height, width, channels]")
+        layers, height, width, channels = layer_features.shape
+        if layers < self.skip_count + 1 or channels != self.input_dim:
+            raise ValueError(
+                f"Expected at least {self.skip_count + 1} layers with {self.input_dim} channels, "
+                f"got {tuple(layer_features.shape)}"
+            )
+        if bottleneck_features.shape != (height, width, channels):
+            raise ValueError("Full-MVR bottleneck and skip-grid shapes do not match")
+        bottleneck = bottleneck_features.permute(2, 0, 1).unsqueeze(0)
+        decoded = [self.bottleneck_up(self.bottleneck(bottleneck))]
+        for projection, features in zip(self.skip_projections, layer_features[: self.skip_count]):
+            decoded.append(projection(features.permute(2, 0, 1).unsqueeze(0)))
+        spatial_shapes = {tuple(item.shape[-2:]) for item in decoded}
+        if len(spatial_shapes) != 1:
+            raise RuntimeError(f"Decoder skip shapes do not align: {sorted(spatial_shapes)}")
+        output = self.fusion(torch.cat(decoded, dim=1)).squeeze(0)
+        return F.normalize(output, dim=0).permute(1, 2, 0)
+
+
+class DINOv3UNetMVRFCOSHead(nn.Module):
+    """Frozen-feature Full-MVR + learned skip decoder + canonical FCOS."""
+
+    feature_stride = 8
+
+    def __init__(
+        self,
+        input_dim: int = 384,
+        layer_count: int = 4,
+        branch_dim: int = 64,
+        hidden_dim: int = 160,
+    ) -> None:
+        super().__init__()
+        self.readout = DINOv3MVRReadout(input_dim, layer_count, branch_dim)
+        self.decoder = DINOv3UNetFeatureDecoder(input_dim=input_dim)
+        self.fcos = DINOv3FCOSHead(input_dim=input_dim, hidden_dim=hidden_dim)
+
+    def forward(self, layer_features: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        context = self.readout(layer_features)
+        return self.fcos(self.decoder(layer_features, context))
 
 
 class DINOv3MVRNativeFCOSHead(nn.Module):
@@ -826,6 +986,94 @@ def build_fcos_targets(
 
     stats["positive_cells"] = int(positive_mask.sum().item())
     return classification, box_targets, centerness, positive_mask, stats
+
+
+def build_fcos_targets_with_regression_mask(
+    ground_truth: list[dict[str, Any]],
+    info: PreprocessInfo,
+    *,
+    regression_topk_per_gt: int,
+    center_sampling_radius: float = 1.5,
+    stride: int = PATCH_SIZE,
+    grid_height: int | None = None,
+    grid_width: int | None = None,
+) -> tuple[
+    torch.Tensor,
+    torch.Tensor,
+    torch.Tensor,
+    torch.Tensor,
+    torch.Tensor,
+    dict[str, int],
+]:
+    """Build standard FCOS targets plus a central regression-only mask.
+
+    Classification keeps the production positive mask. Box and centerness
+    supervision retain at most ``regression_topk_per_gt`` final-owned cells
+    nearest each GT center. Ownership exactly follows production's
+    smallest-area rule, so contested cells cannot supervise two GTs.
+    """
+
+    if regression_topk_per_gt <= 0:
+        raise ValueError("regression_topk_per_gt must be positive")
+    classification, boxes, centerness, positive, stats = build_fcos_targets(
+        ground_truth,
+        info,
+        center_sampling_radius=center_sampling_radius,
+        stride=stride,
+        grid_height=grid_height,
+        grid_width=grid_width,
+    )
+    height, width = positive.shape
+    grid_x = (torch.arange(width, dtype=torch.float32) + 0.5) * stride
+    grid_y = (torch.arange(height, dtype=torch.float32) + 0.5) * stride
+    yy, xx = torch.meshgrid(grid_y, grid_x, indexing="ij")
+    assigned_area = torch.full((height, width), float("inf"), dtype=torch.float32)
+    owner = torch.full((height, width), -1, dtype=torch.long)
+    centers: dict[int, tuple[float, float]] = {}
+
+    for gt_index, gt in enumerate(ground_truth):
+        x1 = max(0.0, min(gt["box"][0] * info.scale_x, info.resized_width - 1.0))
+        y1 = max(0.0, min(gt["box"][1] * info.scale_y, info.resized_height - 1.0))
+        x2 = max(0.0, min(gt["box"][2] * info.scale_x, info.resized_width - 1.0))
+        y2 = max(0.0, min(gt["box"][3] * info.scale_y, info.resized_height - 1.0))
+        if x2 <= x1 or y2 <= y1:
+            continue
+        area = (x2 - x1) * (y2 - y1)
+        cx, cy = 0.5 * (x1 + x2), 0.5 * (y1 + y2)
+        centers[gt_index] = (cx, cy)
+        inside_box = (xx > x1) & (yy > y1) & (xx < x2) & (yy < y2)
+        radius = center_sampling_radius * stride
+        inside_center = (
+            (xx >= max(x1, cx - radius))
+            & (xx <= min(x2, cx + radius))
+            & (yy >= max(y1, cy - radius))
+            & (yy <= min(y2, cy + radius))
+        )
+        candidates = inside_box & inside_center
+        if not candidates.any():
+            gx = min(width - 1, max(0, int(cx // stride)))
+            gy = min(height - 1, max(0, int(cy // stride)))
+            candidates[gy, gx] = True
+        assign = candidates & (area < assigned_area)
+        assigned_area[assign] = area
+        owner[assign] = gt_index
+
+    regression = torch.zeros_like(positive)
+    for gt_index, (cx, cy) in centers.items():
+        locations = torch.nonzero((owner == gt_index) & positive, as_tuple=False)
+        if locations.numel() == 0:
+            continue
+        distances = (
+            (xx[locations[:, 0], locations[:, 1]] - cx).square()
+            + (yy[locations[:, 0], locations[:, 1]] - cy).square()
+        )
+        order = torch.argsort(distances, stable=True)[:regression_topk_per_gt]
+        selected = locations[order]
+        regression[selected[:, 0], selected[:, 1]] = True
+
+    result_stats = dict(stats)
+    result_stats["regression_positive_cells"] = int(regression.sum().item())
+    return classification, boxes, centerness, positive, regression, result_stats
 
 
 def analyze_fcos_positive_locations(

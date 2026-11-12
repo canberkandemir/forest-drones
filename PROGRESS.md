@@ -5156,3 +5156,1673 @@ Sanitized personal absolute paths in public project documentation by using
 review commands. No training, inference, full test run, or artifact mutation
 was performed.
 
+## 2026-10-25 — Frozen versus LoRA Full MVR Final Paired Analysis
+
+Verified the completed matched train5000 continuation and val600 evaluation
+without retraining or rerunning inference. Both checkpoints use DINOv3 ViT-S,
+Full MVR layers 3/6/9/12, the same initial head, manifest, image order, and
+2,500 optimizer steps. A split-qualified filename audit found zero train5000/
+val600 overlap.
+
+At the exploratory FP/image <= 0.425 operating points, Frozen produced 637 TP,
+250 FP, and 112 FN (recall 0.8505, R20 0.6264), while LoRA produced 639 TP,
+240 FP, and 110 FN (recall 0.8531, R20 0.6552). Paired matching found 11
+LoRA-only and 9 Frozen-only GT detections; the LoRA net gain was +5 at
+visibility 20, -2 at visibility 40, -2 at visibility 70, and +1 at visibility
+100. LoRA improved AP/AP75 to 0.3652/0.2722 from 0.3533/0.2362, but one seed,
+a continuation protocol, and val600-selected thresholds make the final decision
+**INCONCLUSIVE**, not a validated superiority claim.
+
+Added the offline-only paired analyzer and focused tests. Machine-readable
+per-GT, per-image, false-positive, and visualization outputs are under
+`$LOGXY_ARTIFACT_ROOT/outputs/dinov3_mvr/frozen_vs_lora/error_analysis_val600_seed20261012_20261025_final/`.
+The complete report is
+`docs/reports/dinov3_mvr_frozen_vs_lora_final_comparison_2026-10-25.md`.
+
+## 2026-10-26 — Full-MVR Confidence Calibration and Reranking
+
+Completed a no-training post-processing study for Frozen and LoRA Full-MVR
+FCOS. A new raw-candidate exporter reproduced historical val600 predictions
+exactly on ten images for both checkpoints before exporting calibration200 and
+the image-disjoint holdout1200. The experiment tested unchanged scoring,
+class-only and weaker-centerness ranking, top-k 600, NMS 0.60, linear Soft-NMS,
+and a lightweight local-overlap consensus score.
+
+Calibration selected the unchanged baseline for Frozen and local consensus for
+LoRA. On the locked holdout, LoRA consensus rescued four GT and lost one, but
+added 28 false positives and exceeded the 0.425 FP/image constraint (0.4867
+versus baseline 0.4633). Recall changed from 0.8535 to 0.8556 and R20 from
+0.6804 to 0.6833; the paired 95% recall-difference interval was
+[-0.0007, +0.0054]. A post-hoc matched-budget diagnostic showed a small gain,
+but it is test-set tuned and not independent. Decision: **NO-GO** for further
+post-processing tuning.
+
+New code and tests are `src/forestpersons/mvr_postprocessing.py`,
+`scripts/export_dinov3_mvr_raw_candidates.py`,
+`scripts/analyze_dinov3_mvr_postprocessing.py`, and
+`tests/test_mvr_postprocessing.py`. Canonical outputs are under
+`$LOGXY_ARTIFACT_ROOT/outputs/dinov3_mvr/postprocessing_20261025/calibration200_holdout1200_analysis_canonical/`.
+The report is `docs/reports/dinov3_mvr_postprocessing_2026-10-26.md`.
+
+## 2026-10-26 — Full-MVR Tiled Inference
+
+Completed an inference-only overlapping-tile study for the Frozen and LoRA
+Full-MVR FCOS checkpoints. Added reusable 2x2/3x3 grid generation, tile-local
+to full-image box mapping, clipping, global NMS/merging, focused tests, a tiled
+prediction exporter, and a calibration/locked-holdout analyzer. Twenty-one
+focused compatibility and evaluation tests passed.
+
+Calibration200 selected 2x2 over 3x3 for both arms, but both tiled methods were
+already much weaker than full-image inference. At the locked calibration
+thresholds on holdout1200, Frozen full/2x2/full+2x2 recall was
+0.8480/0.5086/0.6899 and R20 was 0.6569/0.3255/0.4223. LoRA values were
+0.8535/0.5065/0.7098 and 0.6804/0.3372/0.4780. Full-image FP/image drifted
+above 0.425 (0.4458 Frozen; 0.4633 LoRA), while tiled/combined modes met the
+budget only at the much higher calibration-selected threshold 0.77.
+
+LoRA full+2x2 recovered 27 GT but lost 237 relative to full image; its paired
+recall difference was -0.1436 with 95% CI [-0.1639, -0.1234]. It was 4.85x
+slower than full-image MPS inference. Decision: **NO-GO**. Tiling reduces AP,
+AR, overall recall, and heavy-occlusion recall while adding substantial latency.
+The full report is
+`docs/reports/dinov3_mvr_tiled_inference_2026-10-26.md`; canonical outputs are
+under `$LOGXY_ARTIFACT_ROOT/outputs/dinov3_mvr/tiled_inference_20261026/calibration200_holdout1200_locked_analysis_rerun1/`.
+
+## 2026-10-26 — Satellite versus Web DINOv3 Compatibility Audit
+
+Verified the official Meta checkpoint matrix before implementing another
+ForestPersons experiment. SAT-493M provides ViT-L/16 and ViT-7B/16 only; there
+is no official satellite ViT-S/16 checkpoint compatible with the current
+21M-parameter web ViT-S/16 MVR-FCOS detector. A direct weight swap would be
+invalid because ViT-L has 24 blocks and 1024-dimensional tokens, versus 12
+blocks and width 384 for ViT-S.
+
+The smallest fair alternative is a fresh frozen ViT-L/16 comparison using
+`facebook/dinov3-vitl16-pretrain-lvd1689m` and
+`facebook/dinov3-vitl16-pretrain-sat493m`, with matched new 1024-input MVR-FCOS
+heads and official domain-specific normalization. Existing ViT-S checkpoints
+and caches cannot initialize this comparison. Short-side-672 four-layer ViT-L
+caches are estimated at about 165 GB per backbone for train5000,
+calibration200, and holdout1200; short-side 336 is about 41 GB per backbone but
+does not match the established 672 protocol.
+
+No weights were downloaded and no code, tests, training, or evaluation were
+run. The requested ViT-S experiment is **blocked**; the matched ViT-L design is
+prepared pending explicit approval, gated-weight access, license review, and a
+storage/resolution decision. See
+`docs/reports/dinov3_satellite_vs_web_mvr_feasibility_2026-10-26.md`.
+
+## 2026-10-26 — ANN2SNN V2 Completed (NO-GO)
+
+Completed the calibration200/locked-holdout1200 hybrid conversion benchmark.
+Only six Full-MVR ReLU sites were converted; DINOv3, FCOS normalization/GELU,
+classification, centerness, analog box regression/decoding, and NMS remained
+analog. Calibration-selected thresholds were applied unchanged to holdout1200.
+
+At the nominal 0.425 operating target, ANN achieved AP 0.3571, AP75 0.2524,
+AR@100 0.4782, recall 0.8248, R20 0.6012, and 0.4358 actual FP/image. T=1,
+T=2, and T=4 achieved AP 0.0035/0.0579/0.2847, recall
+0.0253/0.2341/0.7262, R20 0.0088/0.0821/0.4751, and actual FP/image
+0.3817/0.3925/0.3792. The ANN operating point exceeded the holdout budget;
+its next conservative locked point produced recall 0.8084 and R20 0.5660 at
+0.3525 FP/image, still above T=4 accuracy.
+
+ANN/T1/T2/T4 head latency was 7.68/15.95/18.36/22.25 ms/image; end-to-end
+latency was 445.49/453.76/456.17/460.06 ms/image. Peak run-level MPS driver
+memory was 2.31 GiB. Overall weighted spike activity was 0.000227/0.004205/
+0.013915 for T=1/2/4, but dense MPS executes every timestep, so this is not an
+energy measurement. Decision: **NO-GO**. See
+`docs/reports/dinov3_mvr_ann2snn_v2_preparation_2026-10-26.md`.
+
+## 2026-10-27 — Full-MVR Hard/Visibility Sampling Completed (NO-GO)
+
+Completed both matched 20-epoch train5000 sampling arms and the
+calibration200-locked holdout1200 comparison. The focused suite passed 25/25
+tests. Both runs completed 100,000 optimizer steps with finite losses; the
+visibility and hard arms took 8,368.0 and 8,441.4 seconds, respectively, with
+1.09 GiB peak reported MPS driver memory.
+
+At calibration-selected thresholds, the uniform baseline achieved AP 0.3727,
+AR@100 0.4897, recall 0.8446, R20 0.6334, and 0.4550 actual FP/image. The
+visibility arm achieved 0.3474/0.4700/0.8207/0.6334 at 0.3450 FP/image; the
+hard arm achieved 0.3612/0.4831/0.8303/0.5894 at 0.3892 FP/image. The baseline
+lock exceeded the nominal 0.425 holdout budget, but neither new arm improved
+recall or R20 despite satisfying it. Visibility sampling recovered/lost 61/96
+baseline GT (33/33 at visibility 20); hard sampling recovered/lost 59/80
+(27/42 at visibility 20).
+
+Visibility exposure increased as designed, but weighted replacement reduced
+mean unique images per epoch to 3,068.1. Hard-example scores were generated
+strictly from complete train5000 predictions, yet difficult-negative terms
+were present for 4,994/5,000 images, limiting discrimination. Decisions:
+**visibility NO-GO** and **hard mining NO-GO**. See
+`docs/reports/dinov3_mvr_hard_visibility_sampling_preparation_2026-10-26.md`
+and canonical outputs under
+`$LOGXY_ARTIFACT_ROOT/outputs/dinov3_mvr/sampling/evaluation_calibration200_holdout1200_20261026/`.
+
+## 2026-10-27 — Full-MVR Occlusion Augmentation Train1000 Pilot
+
+Implemented deterministic train-only RGB occlusion before frozen DINOv3
+feature extraction. The two independent arms share target selection and box
+geometry: controlled median-color masking versus irregular train-forest donor
+patches filtered by a fixed green-content heuristic. Only visibility-70/100
+people are augmented, preserving the limited real evidence in visibility-20/40
+examples. Focused augmentation/MVR/evaluation tests passed 25/25, and both
+eight-image optimizer smokes produced finite losses and valid checkpoints.
+
+The full train5000 plan was bounded by storage: one cache is about 43 GiB and
+only 57 GiB was free. The incomplete current-task cache was stopped at 600
+images and moved to Trash. The completed matched pilot instead used the
+existing nested train1000 baseline and trained each augmented arm for 20
+epochs. Both arms augmented the same 501 annotations in 384 images.
+
+At calibration200-locked operating points on holdout1200, baseline achieved AP
+0.2716, AP75 0.1123, AR@100 0.4012, recall 0.7290, R20 0.3812, R40 0.6576,
+and 0.3558 FP/image. Controlled masking achieved 0.2657/0.1387/0.4060/0.7221/
+0.4692/0.6212 at 0.3283 FP/image: **NO-GO** because R40/R70/AP and net recall
+declined. Vegetation achieved 0.2805/0.1342/0.4025/0.7399/0.4399/0.6727 at
+0.3750 FP/image: **GO for confirmation**, with +20 visibility-20 and +5
+visibility-40 net detections but small losses at visibility 70/100.
+
+See `docs/reports/dinov3_mvr_occlusion_augmentation_pilot_2026-10-27.md` and
+`$LOGXY_ARTIFACT_ROOT/outputs/dinov3_mvr/occlusion_augmentation/`.
+
+## 2026-10-28 — Vegetation Occlusion Confirmation Completed (NO-GO)
+
+Completed the matched three-seed train1000 confirmation and evaluated every
+checkpoint with calibration200-selected thresholds on a new 216-image,
+586-GT test containing the only two validation scenes disjoint from train1000,
+val600, calibration200, and holdout1200. The new set has visibility counts
+20/40/70/100 = 186/38/167/195. The old, repeatedly inspected holdout1200 was
+retained only as a secondary benchmark.
+
+On the fresh test, mean vegetation-minus-control deltas across seeds were AP
++0.0094, AP75 +0.0057, AR@100 -0.0001, recall +0.0097, R20 +0.0717, R40
+-0.0263, R70 -0.0100, and R100 -0.0256. Recall's paired image-bootstrap 95%
+interval was [-0.0046, +0.0245]. Although the pooled R20 interval was positive,
+seed 20261014 regressed in recall (-0.0375) and R20 (-0.0215), and only two
+test scenes were available. On secondary holdout1200, mean AP/AR/recall deltas
+were -0.0072/-0.0145/-0.0084 and R20 was only +0.0098 with a confidence
+interval crossing zero.
+
+The augmentation is therefore **NO-GO for train5000 scaling**: its low-
+visibility gain is seed- and scene-dependent, R40 and clearer-person recall
+decline, and overall quality does not improve reproducibly. See
+`docs/reports/dinov3_mvr_vegetation_augmentation_confirmation_2026-10-28.md`.
+
+## 2026-10-28 — ForestPersons Paper Alignment and MVR Localization Audit
+
+Completed an analysis-only audit using identical val600 GT and saved YOLO11s,
+Frozen Full-MVR, and LoRA Full-MVR predictions. The ForestPersons paper uses the
+full official train/val/test splits and COCO AP/AR over IoU 0.50:0.95; its DINO
+entry is the DETR-family DINO detector, not the DINOv3 backbone. The selected
+train5000/val600 project results are therefore pilot results, not a paper
+benchmark reproduction.
+
+Localization is the dominant measured MVR limitation. Frozen/LoRA MVR have
+704/702 of 749 GT with a saved candidate at IoU>=0.50, close to YOLO's 713,
+but only 323/340 reach IoU>=0.75 versus YOLO's 501. Median center error is
+0.056/0.057 GT diagonals versus 0.034, while score/IoU Spearman correlation is
+0.205/0.209 versus 0.667. No coordinate, anisotropic-scaling, assignment, or
+matching bug was confirmed; 26 focused tests passed.
+
+The single recommended next experiment is a matched two-epoch train5000
+cached-feature continuation comparing the existing shared FCOS tower with
+separate classification and regression/centerness towers initialized by cloning
+the trained shared weights. See
+`docs/reports/dinov3_mvr_paper_alignment_localization_audit_2026-10-28.md` and
+canonical outputs under
+`$LOGXY_ARTIFACT_ROOT/outputs/error_analysis/dinov3_mvr_paper_alignment_localization_20261028_rerun1/`.
+
+## 2026-10-28 — Full-MVR Decoupled FCOS Two-Epoch Pilot (NO-GO)
+
+Implemented an optional decoupled FCOS mode while preserving the historical
+shared-head state dict and behavior. Classification retains the existing tower;
+box regression and centerness use a separately trainable tower initialized as
+an exact clone. The shared and decoupled heads have 923,622 and 1,385,702
+trainable parameters, respectively.
+
+Both matched train5000 continuations started from the same existing 20-epoch
+Frozen Full-MVR checkpoint and completed two epochs/10,000 optimizer steps with
+identical data exposure and finite losses. Shared/decoupled runtime was
+822.7/892.2 seconds and peak MPS driver memory was 1.099 GiB for both. Focused
+architecture, gradient, checkpoint, decoding, and evaluation tests passed 27/27.
+
+On val600, shared versus decoupled AP/AP50/AP75/AR@100 was
+0.3427/0.7842/0.2254/0.4810 versus 0.3535/0.8085/0.2356/0.4776. IoU>=0.75
+candidate coverage changed only 316 to 319, while score/IoU correlation improved
+0.196 to 0.229. At calibration200's nominal 0.425 target, recall/R20/R40 was
+0.8251/0.6034/0.7941 for shared and 0.8558/0.6494/0.8471 for decoupled, but
+actual FP/image was 0.4233 versus 0.4900. Compared with the original source
+checkpoint, decoupled AP/AP75 was effectively flat and AR@100 decreased.
+
+Decision: **NO-GO for a 20-epoch decoupled comparison**. The pilot improved
+ranking and recall relative to the continued control but did not provide the
+required localization/AR gain or preserve the transferred FP budget. See
+`docs/reports/dinov3_mvr_decoupled_fcos_pilot_2026-10-28.md` and outputs under
+`$LOGXY_ARTIFACT_ROOT/outputs/dinov3_mvr/decoupled_fcos_pilot/`.
+
+## 2026-10-28 — Full-MVR FCOS Regression-Loss Audit
+
+Verified that the active Full-MVR box objective is mean Smooth L1 on
+`log1p(softplus(raw_ltrb))` versus `log1p(target_ltrb)`, weighted by 2.0, with no
+IoU term, centerness weighting, or per-GT balancing. All train5000 GT receive
+positive supervision, but visibility-20 GT have fewer positive cells on average.
+
+Saved val600 diagnostics show only 323/749 GT have a post-NMS candidate at
+IoU>=0.75. Of 45 IoU<0.50 localization failures, 43 involve scale mismatch under
+fixed diagnostic rules, and 37 are visibility 20/40. Synthetic autograd checks
+confirmed that the current log-distance objective substantially attenuates raw
+box gradients for large and very short target distances. The loss is therefore a
+credible contributor to AP75 weakness, though not a proven sole cause.
+
+The single recommended next experiment is a matched two-epoch train5000 control
+versus gradient-scale-matched **pure GIoU replacement**. This avoids repeating
+the previous ineffective additive-GIoU lambda=1 pilot. No training was run.
+Focused tests passed 25/25. See
+`docs/reports/dinov3_mvr_fcos_regression_loss_audit_2026-10-28.md` and outputs
+under `$LOGXY_ARTIFACT_ROOT/outputs/error_analysis/mvr_fcos_regression_loss_audit_20261028/`.
+
+## 2026-10-28 — Full-MVR Pure-GIoU Two-Epoch Pilot (NO-GO)
+
+Added an optional pure-GIoU regression objective while preserving historical
+SmoothL1 behavior. The GIoU coefficient was fixed before training by matching
+the final box predictor's initial gradient norm on 64 deterministic train5000
+samples (resolved weight 0.419115). Reused the verified identical shared
+SmoothL1 continuation and trained only the matched GIoU arm for two epochs.
+
+On val600, SmoothL1/GIoU AP, AP75, and AR@100 were 0.3427/0.3487,
+0.2254/0.2386, and 0.4810/0.4822. IoU>=0.75 candidate coverage increased only
+316 to 322; score-IoU correlation fell 0.1960 to 0.1923 and scale-outlier boxes
+increased 162 to 164. The calibration200-locked 0.425 operating point yielded
+GIoU recall/R20/R40 0.8398/0.6494/0.8000 but overshot to 0.4633 FP/image.
+An explicitly exploratory val600-matched diagnostic at <=0.425 FP/image gave
+0.8331/0.6494/0.7824 versus control 0.8251/0.6034/0.7941.
+
+Decision: **NO-GO for 20 epochs**. AP75 and high-IoU coverage gains missed the
+predeclared thresholds, calibration did not preserve the FP budget, R40 declined
+at matched FP, and measured scale errors did not improve. Training took 878.9 s
+with 1.107 GiB peak MPS memory; 35 focused tests passed. See
+`docs/reports/dinov3_mvr_fcos_giou_loss_pilot_2026-10-28.md`.
+
+## 2026-10-28 — Full-MVR FCOS Positive-Assignment Audit
+
+Completed a geometry-only audit of production stride-16 assignment using
+corrected image-ID lookup, train5000 annotations, cached preprocessing geometry,
+and existing val600 localization diagnostics. The corrected current counts are
+6,415 GT and 50,525 positives; the older 6,431 figure came from pre-fix filename
+resolution. The assignment uses inside-box 1.5-stride center sampling,
+smallest-area overlap ownership, and nearest-center fallback.
+
+No dominant assignment bug was found. Only 7/6,415 train GT use geometrically
+imperfect fallback targets, 204/50,525 cells are contested, and one GT loses all
+final ownership. Val600 has no fallback, contested, or zero-positive GT. However,
+visibility-20 GT receive 7.08 positives on average versus 8.26 for visibility
+100, while 1-2-stride objects receive only 2.34. On val600, positive count has
+Spearman 0.216 with best candidate IoU; IoU>=0.75 rates rise from 19.5% at 2-4
+positives to 47.0% at >=9, though size and visibility confound this relationship.
+
+Assignment is therefore a secondary supervision imbalance, not the dominant
+localization cause. The one bounded follow-up is regression-only top-4
+center-nearest positive selection while preserving classification assignment.
+A geometry projection halves regression locations and largely equalizes
+visibility exposure; no training was run. Predeclared GO criteria require
++0.015 AP75, +0.02 IoU75 coverage, preserved AR/R20/R40, actual FP/image
+<=0.425, and no new zero-supervision GT. Thirty focused tests passed. See
+`docs/reports/dinov3_mvr_fcos_positive_assignment_audit_2026-10-28.md`.
+
+## 2026-10-29 — Full-MVR FCOS CIoU Loss Ablation Completed (NO-GO)
+
+Reconciled the regression-loss request with the completed pure-GIoU and
+decoupled-tower NO-GO pilots. GIoU is already implemented and tested; DIoU is
+less aligned with the measured failures because only 2/45 strict localization
+failures are center-dominant, while 43/45 involve scale error. Prepared pure
+CIoU as the single new candidate because it adds both normalized center and
+aspect-ratio penalties.
+
+Added an optional `ciou` regression mode with deterministic training-only
+gradient-scale matching. Historical `smooth_l1_log` remains the unchanged
+default. Tests cover geometry, aspect and center penalties, degenerate boxes,
+finite gradients, zero positives, backward compatibility, and deterministic
+gradient measurement; 23 focused tests passed.
+
+Executed the one approved two-epoch CIoU train5000 arm and the
+calibration200-locked val600 comparison. Smooth L1 versus CIoU: AP
+0.3427/0.3365, AP75 0.2254/0.2186, AR@100 0.4810/0.4738, IoU>=0.75 coverage
+316/311, and score-IoU Spearman 0.1960/0.2028. At calibration-selected
+thresholds, recall was 0.8251/0.8318, R20 0.6034/0.6264, R40 0.7941/0.8000,
+but actual FP/image was 0.4233/0.4967. CIoU therefore regressed all primary
+localization metrics and exceeded the FP budget: **NO-GO for 20 epochs**. See
+`docs/reports/dinov3_mvr_fcos_ciou_loss_preparation_2026-10-29.md`.
+
+## 2026-10-29 — Regression-Only Central-Top4 Assignment Pilot Completed (NO-GO)
+
+Implemented the single minimal experiment supported by the completed FCOS
+assignment audit. Classification assignment, smallest-area ownership, fallback
+targets, Smooth L1, centerness targets, architecture, and inference remain
+unchanged. An opt-in `central_topk` mode restricts only box and centerness loss
+to at most four final-owned cells nearest each GT center; historical `all`
+assignment remains the default.
+
+Focused correctness, ownership, fallback, gradient, compatibility, and CLI
+tests pass (**23 passed**). The matched two-epoch train5000 arm completed with
+50,525 classification positives and 25,010 regression/centerness positives per
+epoch. All-cell versus central-top4 val600 results were AP75 0.2254/0.2012,
+AR@100 0.4810/0.4650, IoU>=0.75 coverage 316/298, recall 0.8251/0.7837, R20
+0.6034/0.5690, R40 0.7941/0.7235, and calibration-locked FP/image
+0.4233/0.4567. Central top-4 is **NO-GO**; retain production all-cell
+assignment. See
+`docs/reports/dinov3_mvr_fcos_central_top4_preparation_2026-10-29.md`.
+
+## 2026-10-29 — Full-MVR Quality-Aware Centerness Pilot Completed (NO-GO)
+
+Audited saved Full-MVR raw candidates and prior scoring experiments. Score-IoU
+alignment is weak (~0.20) and ranking/NMS removes valid boxes, but fixed-box
+rescoring, Soft-NMS, and the prior multiplicative train400 IoU-quality branch
+did not improve controlled-budget recall. Ranking is therefore a secondary,
+not dominant, limitation.
+
+Executed the one distinct minimal test: optionally supervise the existing
+centerness output with detached predicted-box IoU while retaining canonical
+`sqrt(class*centerness)` inference. This adds no parameters; historical
+geometric centerness remains the default. Evaluation now separates raw-box
+IoU coverage before filtering from pre-NMS top-300 score-IoU correlation and
+postprocessing metrics. The matched arm improved AP/AP75 0.3427/0.2254 to
+0.3613/0.2691, AR@100 0.4810 to 0.4874, raw IoU75 coverage 527/749 to
+533/749, score-IoU Spearman 0.4095 to 0.4676, recall 0.8251 to 0.8465, R20
+0.6034 to 0.6724, and R40 0.7941 to 0.8176. However, calibration-locked
+FP/image rose from 0.4233 to 0.4550, violating the 0.425 ceiling. The result
+is **NO-GO for further training under the current budget**, despite genuine
+ranking gains. See
+`docs/reports/dinov3_mvr_fcos_quality_scoring_preparation_2026-10-29.md`.
+
+## 2026-10-29 — Full-MVR Size/Stride/Visibility Localization Audit Completed
+
+Reused the existing val600 per-GT diagnostics and completed stride-8/FPN pilot
+reports. Frozen Full-MVR best-candidate IoU is 0.7132, with IoU>=0.75 coverage
+323/749; visibility-20 coverage is 41/174 versus 126/212 at visibility 100.
+Among 45 strict IoU<0.50 failures, 43 involve scale error and 37 are visibility
+20/40. The matched control's raw coverage is 734/749 at IoU>=0.50 and 527/749
+at IoU>=0.75, falling post-top-k/NMS to 704/749 and 323/749. Ranking and box
+localization both matter.
+
+Existing stride-8 and FPN pilots are NO-GO: stride-8 AP75/AR100/R20 were
+0.0576/0.3943/0.4598, while FPN produced 0.1622/0.4579/0.6149. Another
+multiscale experiment is not justified. The only recommended follow-up is a
+resolution-only short-side-1008 train400 feasibility pilot with the unchanged
+stride-16 head. See
+`docs/reports/dinov3_mvr_localization_size_stride_visibility_audit_2026-10-29.md`.
+
+## 2026-10-30 — Short-Side 1008 Resolution Pilot Completed (NO-GO)
+
+Ran matched two-epoch train400 Frozen Full-MVR FCOS pilots at short sides 672
+and 1008 using the same source checkpoint, seed, optimizer, Smooth L1 loss,
+all-cell assignment and calibration200/val600 protocol. The 1008 arm reduced
+AP/AP75 0.3631/0.2656 to 0.2761/0.1346, AR@100 0.4834 to 0.4308, raw IoU75
+coverage 534/749 to 503/749, post-NMS IoU75 coverage 334/749 to 240/749, and
+valid-budget R20 0.6207 to 0.4655. Both arms were finite; peak cached-head
+MPS memory was approximately 1.10 GiB. 1008 feature extraction required about
+95 minutes across train/calibration/val caches. Resolution-only scaling is
+**NO-GO** for train5000; see
+`docs/reports/dinov3_mvr_resolution1008_train400_pilot_2026-10-30.md`.
+
+## 2026-10-30 — Detector Consolidation and Data-Scaling Audit
+
+Consolidated the strongest verified YOLO11s, Frozen Full-MVR and LoRA-MVR
+artifacts and audited scaling beyond train5000. On the selected val600 pilot,
+YOLO11s remains strongest (AP 0.5541, AP75 0.5687, AR@100 0.6339, recall
+0.9039, R20 0.7701); Frozen Full-MVR reports AP 0.3623/AP75 0.2675/AR@100
+0.4900 and LoRA-MVR AP 0.3652/AP75 0.2722/AR@100 0.4873 under different
+continuation protocols. Published full-split ForestPersons numbers are not
+directly comparable to these train5000/val600 pilots. The four-nearest-cell
+central-top4 pilot was already completed NO-GO, so data scaling is the one
+remaining justified direction.
+
+The post-cleanup local inventory has 7,216 images: all train5000 and retained
+validation subsets, but 89,076 images from the official all-image manifest are
+absent. Current free disk is about 82 GiB. Estimated Full-MVR storage is about
+86 GiB for 10k and 172 GiB for 20k, before safety margin; fixed-20-epoch head
+training is roughly 4.5 h and 9 h respectively. A scene/sequence-audited
+train10k, short-side-672 experiment is recommended only after obtaining 5,000
+additional official train images and storage. GO requires AP75 +0.03, AR@100
++0.02, R20 +0.03, R40 loss <=0.02, FP/image <=0.425 and independent
+confirmation. See
+`docs/reports/dinov3_data_scaling_vs_assignment_audit_2026-10-30.md`.
+
+## 2026-10-30 — Cross-Dataset and Above-Canopy Audit
+
+Consolidated the completed Weitefeld, SARD and AOS studies without rerunning
+inference or downloading data. SARD is the strongest usable above-canopy RGB
+transfer benchmark: DINOv3 LoRA FCOS reached recall 0.1311 and AR@100 0.1000
+on mountain200, versus YOLO recall 0.0787 and AR@100 0.0482. Weitefeld labels
+remain unsuitable for confirmed-person recall. AOS raw-view geometry is
+blocked by missing DEM/virtual-camera/3D-contour files; only integral-image
+evaluation is currently valid. DINO-WM is deferred because local datasets lack
+verified tracks and temporal/action supervision. See
+`docs/reports/cross_dataset_above_canopy_audit_2026-10-30.md`.
+
+## 2026-10-31 — AOS Geometry Feasibility Recheck
+
+Rechecked the downloaded AOS Stage 1 files, inventories and F8 geometry
+artifacts. Poses, COLMAP reconstructions, calibration, rectification and KML
+tracks are present, but no DEM/terrain surface, exact virtual-camera
+configuration, focal-surface parameters or original 3D person contours were
+found. Raw-view reprojection remains **BLOCKED**. Official RGB/thermal
+integral-image evaluation remains **READY** within its own coordinate frame.
+The next experiment is geometry-only reprojection after obtaining the missing
+author metadata; no detector training precedes it. See
+`docs/reports/aos_geometry_feasibility_recheck_2026-10-31.md`.
+
+## 2026-10-31 — AOS Canonical Integral-Image Pilot Completed
+
+Ran a bounded frozen zero-shot comparison on all 18 unique canonical AOS
+integral products (7 TRAIN, 1 VALID, 10 TEST; 99 people). YOLO11s achieved
+recall 0.0606, AP 0.0128, AP50 0.0380, AP75 0.0014 and AR@100 0.0616 at
+FP/image 1.6111. DINOv3 LoRA FCOS achieved recall 0.0303, AP 0.0063, AP50
+0.0334, AP75 0.0002 and AR@100 0.0444 at FP/image 1.5000. The DINO TEST-only
+subset exactly reproduces the prior 10-image result. Augmented focal-plane
+variants were excluded because they are overlapping renderings, not
+independent samples. See
+`docs/reports/aos_integral_canonical18_pilot_2026-10-31.md`.
+
+## 2026-10-31 — Anomaly-Detection Complementarity Reassessment
+
+Audited the completed DINOv3 patch-kNN and RX artifacts and the blocked
+EfficientAD feasibility result. Patch-kNN remains a patch-level diagnostic
+(AUROC 0.8037, AP 0.1338); RX is weaker (AUROC 0.5787, AP 0.0314). Neither
+saved output contains machine-readable anomaly boxes or per-patch score arrays,
+so valid complementarity at FP/image 0.425 or visibility 20/40 cannot be
+computed without a new proposalization step. EfficientAD remains blocked by
+the lack of reliable normal-only training images. See
+`docs/reports/anomaly_detection_complementarity_reassessment_2026-10-31.md`.
+
+## 2026-10-31 — Offline Patch-kNN Proposalization Pilot
+
+Reconstructed patch-kNN anomaly maps from existing cached DINOv3 features and the
+5,000-patch background bank, without backbone inference. An 8-connected component
+proposalizer with calibration200-only threshold selection produced 6/1461
+holdout1200 matches at 0.2342 FP/image. Adding these proposals to the locked
+LoRA-MVR detector at its 0.59 operating point recovered no additional people and
+increased FP/image from 0.3933 to 0.6233. This is **NO-GO** for offline anomaly
+proposalization. See
+`docs/reports/dinov3_patch_knn_proposalization_pilot_2026-10-31.md`.
+
+## 2026-10-31 — RX/EfficientAD Workplan Review
+
+Reviewed Davide's local internship brief and all anomaly artifacts. RX is the
+only completed classical anomaly baseline: RGB patch mean/std, AUROC 0.5787 and
+patch AP 0.0314 on val600, with saved model/background/heatmap artifacts. The
+DINOv3 patch-kNN result remains a stronger patch diagnostic (AUROC 0.8037/AP
+0.1338), while its offline proposalization was separately NO-GO. EfficientAD
+has not been trained: train5000 has zero annotation-free images and the official
+train split has only 13, which is not a defensible normal-only corpus. A
+masked-background EfficientAD adaptation is **PREPARED** as the single possible
+next anomaly experiment, not a standard EfficientAD baseline. See
+`docs/reports/anomaly_detection_workplan_review_2026-10-31.md`.
+
+## 2026-10-31 — Masked-background EfficientAD Pilot Preparation
+
+Prepared, but did not execute, a bounded EfficientAD-style masked-background
+adaptation. The protocol uses 300 train5000 images, excludes annotated persons
+with a 32px resized safety margin, and reserves a train-derived calibration
+split; val600 remains locked. This is not standard normal-image EfficientAD and
+retains contamination risk from unlabeled or heavily occluded people. Anomalib,
+Lightning and EfficientAD weights are unavailable locally, so supervisor
+approval and a separate environment are required. See
+`docs/reports/efficientad_masked_background_preparation_2026-10-31.md`.
+
+Final readiness audit verified that all local environments use torch 2.9.0 and
+lack Anomalib, Lightning and EfficientAD teacher weights. Current Anomalib's
+CPU extra requires torch >=2.10/torchvision >=0.25, so the pilot must use a new
+isolated environment. The official EfficientAD-S defaults and teacher archive
+requirements were recorded; no installation or download was performed. The
+next authorized action is only a 10-step FP32 MPS/CPU smoke test after approval.
+
+## 2026-11-02 — Full-MVR Box-Scale Calibration Pilot
+
+The existing predicted-IoU-centerness checkpoint did not beat its control on
+calibration200, so no new holdout inference was justified for that checkpoint.
+Instead, a calibration-only center-preserving global box correction was tested:
+width x1.0424 and height x0.9981, estimated from 235 calibration matches. On
+holdout1200 it improved AP 0.3628→0.3695, AP75 0.2741→0.2767 and AR@100
+0.4823→0.4880. At the valid calibration-0.35 operating point, recall stayed
+0.8371 and FP/image stayed 0.3750; R40 improved 0.7758→0.7909 while R20 fell
+0.6305→0.6158. Decision: **narrow GO** as optional localization calibration,
+not a default low-visibility improvement. See
+`docs/reports/dinov3_mvr_box_scale_calibration_pilot_2026-11-02.md`.
+
+## 2026-11-02 — Independent Box-Scale Validation
+
+Evaluated the already-fixed width/height correction (1.0424/0.9981) without
+retuning on the 216-image, two-scene split that has zero image/filename/scene
+overlap with train5000, calibration200, holdout1200 and val600. On the original
+Frozen Full-MVR train5000 checkpoint, baseline/corrected AP was 0.4360/0.4299,
+AP75 0.3354/0.3272, AR@100 0.5391/0.5326 and post-NMS IoU>=0.75 coverage
+311/307 of 586. At the fixed 0.59 threshold, recall was 0.8823/0.8840, R20 and
+R40 were unchanged, and FP/image was 0.4861/0.4815; both exceeded the 0.425
+ceiling. Only two scene clusters prevent a defensible scene-bootstrap CI.
+Decision: **NO-GO** for adoption; retain the correction as optional historical
+code only. See
+`docs/reports/dinov3_mvr_box_scale_independent_validation_2026-11-02.md`.
+
+## 2026-11-02 — Final ForestPersons Detector Benchmark Consolidation
+
+Consolidated existing YOLO11s, Frozen Full-MVR and LoRA Full-MVR predictions
+without inference on the common 1,200-image/1,461-GT exact-image-disjoint
+holdout. The split is not scene-disjoint and has been inspected previously.
+At existing calibration-only compliant operating points, YOLO/Frozen/LoRA
+recall was 0.9062/0.8371/0.8392, R20 0.7859/0.6305/0.6452 and FP/image
+0.3367/0.3750/0.3933. AP75 was 0.6247/0.2741/0.2657 and saved-candidate
+IoU>=0.75 coverage 1012/657/648 of 1,461, confirming high-IoU localization as
+the largest DINOv3 gap. LoRA had 52 GT detections missed by YOLO, but YOLO had
+150 missed by LoRA. The next recommended direction is a predeclared multi-seed
+longer LoRA-MVR adaptation study with scene-grouped evaluation, not another
+completed localization variant. See
+`docs/reports/forestpersons_final_detector_benchmark_2026-11-02.md`.
+
+## 2026-11-02 — Longer LoRA Full-MVR Adaptation Audit
+
+Audited every relevant Frozen/LoRA run, checkpoint and training history. No
+Full-MVR LoRA experiment exceeds the completed two-epoch, one-seed continuation;
+the 20-epoch MVR runs trained frozen-backbone heads. The existing adapters did
+genuinely update all 48 q/v LoRA tensors, but their val600 AP75 gain did not
+transfer to holdout1200: Frozen/LoRA AP75 was 0.2741/0.2657 and IoU>=0.75
+coverage 657/648, while LoRA's AP and recall gains were only +0.0032/+0.0021.
+Long 20-epoch LoRA training is therefore not justified. A bounded four-epoch,
+three-seed matched replication is **PREPARED** as a hypothesis-closing study,
+with calibration200-only threshold locking, scene-grouped val600 analysis and
+one-time scene216 secondary evaluation. Estimated sequential cost is about
+35 hours and 11.9-12.5 GiB peak MPS memory. See
+`docs/reports/dinov3_mvr_longer_lora_adaptation_audit_2026-11-02.md`.
+
+## 2026-11-02 — Full-MVR FCOS DFL Feasibility Audit
+
+Verified that DFL has only been executed in the separate YOLO-style head, not
+in canonical shared MVR-FCOS. Reproducing the active train5000 stride-16 target
+assignment yielded 50,525 positive cells and 202,100 L/T/R/B side targets.
+Distances have median 2.648, P99 12.233 and maximum 30.461 stride units. A
+16-point `0..15` distribution would clip at least one side in 423 positive cells
+(0.84%), concentrated at visibility 40 (1.98%); no target exceeds 32. The
+recommended minimal design is therefore pure DFL with support `0..32`, no IoU
+term, unchanged classification/centerness/assignment, and matched deterministic
+regression-predictor reset in both arms. One cached-feature two-epoch pilot is
+**GO for implementation but remains unexecuted**; estimated cost is 28-32
+minutes total and below 1.3 GiB peak MPS memory. See
+`docs/reports/dinov3_mvr_fcos_dfl_feasibility_2026-11-02.md`.
+
+## 2026-11-02 — Full-MVR FCOS Pure-DFL Pilot
+
+Implemented and completed the matched cached-feature two-epoch train5000
+comparison with reset regression predictors. Pure DFL (`reg_max=32`) was
+**NO-GO**: val600 AP/AP75/AR@100 changed from 0.3527/0.2724/0.4830 to
+0.3386/0.2269/0.4790, and post-NMS IoU>=0.75 coverage fell from 341/749 to
+315/749. The calibration-0.425 thresholds transferred to 0.440/0.505 FP/image,
+so neither met the strict ceiling; DFL was worse. It also clipped gradients on
+3,565 and 2,970 steps per epoch versus 35 and 12 for control, despite finite
+losses, zero out-of-range targets and no MPS OOM. Do not scale or combine this
+DFL configuration. See
+`docs/reports/dinov3_mvr_fcos_dfl_pilot_2026-11-02.md`.
+
+## 2026-11-02 — Deformable FCOS Regression Feasibility
+
+Verified that no deformable-convolution regression head has been tested in the
+DINOv3 Full-MVR FCOS pipeline; the historical Deformable Faster R-CNN workflow
+is CUDA/MMDetection preparation only. A synthetic torchvision deformable
+convolution forward/backward succeeded on CPU but failed on Apple MPS because
+`torchvision::_deform_conv2d_backward` is not implemented in PyTorch 2.9.0 /
+torchvision 0.24.0. CPU fallback was not accepted as a substitute. The minimal
+box-only adaptive-sampling pilot is therefore **BLOCKED** and no model code or
+training output was created. See
+`docs/reports/dinov3_mvr_fcos_deformable_regression_feasibility_2026-11-02.md`.
+
+## 2026-11-02 — Frozen Full-MVR DETR-Head Feasibility
+
+Verified that the cancelled custom DINOv3-DETR work never produced a checkpoint
+or result; MMDetection DETR/Deformable R-CNN remain CUDA setup-only, while the
+completed DEIMv2-S result uses a distilled ViT-Tiny and is not a matched head
+comparison. A minimal non-deformable three-layer, 100-query PyTorch decoder was
+tested synthetically at the largest cached grid (3,738 tokens): native MPS
+forward/backward and AdamW succeeded with finite nonzero gradients and no
+custom CUDA or CPU-fallback operator. The proposed controlled study freezes the
+existing trained Full-MVR readout, trains fresh matched FCOS and DETR heads for
+20 epochs on train5000, selects thresholds on calibration200 and evaluates on
+val600. Status is **GO FOR IMPLEMENTATION, NOT EXECUTED**; estimated sequential
+cost is 5-8 hours. See
+`docs/reports/dinov3_mvr_detr_head_feasibility_2026-11-02.md`.
+
+## 2026-11-03 — Frozen Full-MVR DETR-Head Bounded Pilot
+
+Implemented the native-PyTorch three-layer, 100-query DETR head and completed
+matched four-epoch train5000 runs against a freshly initialized canonical FCOS
+head. Both arms froze the identical trained Full-MVR readout and reused cached
+blocks 3/6/9/12. Seven focused tests and real MPS smokes passed. On the
+calibration200-locked val600 evaluation, FCOS/DETR AP was 0.3311/0.0019, AP75
+0.2146/0.0002, AR@100 0.4561/0.1332, recall 0.8224/0.0093, R20
+0.6092/0.0057, R40 0.7765/0.0000 and candidate IoU>=0.75 coverage
+0.3912/0.0668. Actual FP/image was 0.4300/0.3867; FCOS therefore narrowly
+overshot the locked 0.425 val600 budget. DETR losses decreased throughout, but
+all 20,000 steps were gradient-clipped. Status is **NO-GO for automatic
+20-epoch scaling**; slow DETR convergence is acknowledged, but the bounded run
+missed every predeclared continuation criterion. See
+`docs/reports/dinov3_mvr_detr_head_pilot_2026-11-03.md`.
+
+## 2026-11-03 — Web-versus-Satellite DINOv3 Checkpoint Audit
+
+Reconciled Davide's web-versus-satellite workplan item with all completed
+ViT-L experiments and the current local model cache. Meta still provides no
+SAT-493M ViT-S/16, so swapping satellite weights into the existing ViT-S
+Full-MVR detector remains **BLOCKED**. Both official architecture-matched
+ViT-L/16 weights are already local and complete: web/satellite safetensors are
+each 1,212,559,808 bytes with verified SHA-256 hashes, width 1024, 24 blocks,
+16 heads, patch 16 and four register tokens. Their official normalization
+differs and must be preserved. The matched short-336 train400 LoRA+FCOS pilot
+is already complete and must not be repeated; web AP/AP75/AR@100 was
+0.1409/0.0332/0.2987 versus satellite 0.0656/0.0085/0.2435. If stronger
+evidence is required, the recommended single next experiment is a frozen
+final-layer ViT-L/16 + fresh FCOS train5000 comparison at short336, using
+calibration200-only threshold selection. It is **READY IN PRINCIPLE, NOT
+EXECUTED**; estimated cost is 5-7 hours and 20-25 GB, while four-layer ViT-L
+MVR caching is not storage-efficient on the current 84 GiB free disk. See
+`docs/reports/dinov3_web_satellite_checkpoint_audit_2026-11-03.md`.
+
+## 2026-11-03 — Detector-Baseline Phase Closure Audit
+
+Consolidated every detector baseline requested in Davide's workplan. The local
+YOLO11s train5000 benchmark is complete and remains strongest. Official
+DEIMv2-S zero-shot is the only working local DETR-family reference; its val600
+AP/AP75/AR@100 is 0.3408/0.3544/0.6016, but recall/R20 is only
+0.5033/0.1782 because it has no ForestPersons training. The bounded custom
+Full-MVR DETR head is a completed negative experiment, not a reproduction of
+published DETR. Published DETR R50, detrex-DINO and Deformable R-CNN remain
+literature/CUDA preparations only: no local ForestPersons checkpoint exists,
+and DCN/MMCV operators are not faithfully supported on MPS. DEIMv2-S train400
+is technically prepared but remains gated by its non-commercial license and
+supervisor authorization. No additional executable baseline is important
+enough to delay Fusion. Status: **LOCAL DETECTOR-BASELINE PHASE CLOSED;
+CUDA-FAITHFUL REPRODUCTIONS DEFERRED**. See
+`docs/reports/detector_baseline_closure_audit_2026-11-03.md`.
+
+## 2026-11-03 — Fusion Dataset Readiness Audit
+
+Verified that neither WiSARD nor RGBTDronePerson is locally available: no
+images, annotations, pair manifests, metadata, archives, or dataset-specific
+reports were found under the project and data roots. Their pairing,
+co-registration, annotation coordinates, independent splits, and licenses
+therefore remain **BLOCKED**, not assumed. AOS remains the only verified local
+paired RGB--thermal source: its 9,612 RGB/9,612 thermal integral products have
+exact pairing, shared 512x512 coordinates, byte-identical labels, and official
+scene-disjoint splits, but the completed experiments favored thermal-only and
+should not be repeated. AOS raw views remain blocked by missing terrain,
+virtual-camera, and 3D-contour metadata; Weitefeld lacks confirmed-person truth;
+SARD is RGB-only. The prioritized next action is supervisor-approved official
+WiSARD acquisition followed by a read-only pairing/license/split audit before
+any Fusion implementation. See
+`docs/reports/fusion_dataset_readiness_audit_2026-11-03.md`.
+
+## 2026-11-03 — Phases 1-3 Handoff to Fusion
+
+Consolidated the completed dataset, detector, DINOv3 head/MVR/LoRA,
+localization, anomaly, efficiency, and web-versus-satellite work without new
+training or inference. On the matched holdout1200, YOLO11s remains strongest
+(AP/AP75/recall 0.5710/0.6247/0.9062). LoRA Full MVR is the strongest DINOv3
+arm by AP/recall (0.3660/0.8392), while Frozen Full MVR retains slightly better
+AP75 (0.2741 versus 0.2657), confirming that longer localization research has
+not closed the YOLO gap. AOS contains 9,612 paired renderings per modality but
+only 18 canonical independent scene products (7 TRAIN/1 VALID/10 TEST, 99
+people); completed fusion variants did not beat thermal-only. Meaningful new
+Fusion evidence therefore requires approved WiSARD/RGBTDronePerson access or
+the missing AOS raw-view geometry. The prioritized experiment is a simple
+scene-disjoint WiSARD RGB/thermal/mean-fusion comparison after an ingestion and
+license gate. See
+`docs/reports/phase1_phase3_handoff_to_fusion_2026-11-03.md`.
+
+## 2026-11-03 — Masked-Background EfficientAD Execution Authorized
+
+The user reported that supervisor Davide approved the masked-background
+EfficientAD adaptation, creation of a separate dependency environment, and
+download of the official EfficientAD teacher weights. Written approval was not
+independently inspected or verified; this entry records user-reported
+authorization only. Controlled execution must still pass teacher provenance,
+dependency compatibility, and a maximum 10-step FP32 smoke test before the
+300-image bounded pilot may run.
+
+Stage 1 subsequently completed in a new isolated Python 3.11 environment with
+Anomalib 2.7.0, PyTorch 2.10.0 and torchvision 0.25.0. The official teacher
+archive matched Anomalib's published SHA-256, the small teacher loaded strictly,
+and a teacher-only MPS forward was finite. Execution stopped before the
+training smoke because the official loss unconditionally requires the separate
+1,557,161,267-byte ImageNette archive; downloading that auxiliary training
+dataset was not included in the recorded approval. No ImageNette data were
+downloaded and no official loss was removed or substituted. Status remains
+**PREPARED/BLOCKED PENDING EXPLICIT IMAGENETTE AUTHORIZATION**. See the
+preparation report and
+`outputs/efficientad_masked_background/stage1_environment_20261103/stage1_provenance.json`.
+
+## 2026-11-03 — Masked-Background EfficientAD-S Completed
+
+After explicit user authorization for ImageNette, the official 1,557,161,267
+byte archive matched its published SHA-256 and extracted to 9,469 train plus
+3,925 validation images. The deterministic ForestPersons protocol produced 240
+training and 60 train-derived calibration crops from 300 unique train5000
+images; every crop avoided 32px-dilated annotations and all source filenames
+were disjoint from calibration200, val600 and holdout1200. These remain
+annotation-excluded backgrounds, not verified person-free images.
+
+The 10-step FP32 MPS smoke passed. Official EfficientAD-S teacher/student/AE
+losses, including the ImageNette penalty, then completed 4,800 steps (20
+epochs) in 1,186.1 s with finite losses/gradients and 1.22 GiB peak observed
+MPS driver allocation. On locked val600 using the canonical 16x16 patch labels,
+the adaptation reached AUROC **0.6018** and AP **0.0339**. This exceeds RX
+(0.5787/0.0314) but remains far below DINOv3 patch-kNN (0.8037/0.1338).
+Visibility-20 improved over RX (AUROC/AP 0.5915/0.0057 versus
+0.5499/0.0047); visibility-40 was slightly lower (0.5824/0.0069 versus
+0.5871/0.0073). Inference was 0.530 s/image with 5.12 GiB peak observed MPS
+driver allocation. **GO as completion of the anomaly baseline; NO-GO for
+detector integration or scaling.** See
+`docs/reports/efficientad_masked_background_results_2026-11-03.md`.
+
+## 2026-11-03 — Phase 4 WiSARD Benchmark Preparation
+
+A fresh local inventory confirms that WiSARD and RGBTDronePerson remain absent.
+The official University of Washington WiSARD page provides a 40.54 GB full
+Google Drive archive and a 971.6 MB one-flight sample; both currently redirect
+to Google sign-in. The full release is required for a scene/flight-disjoint
+benchmark. Current 79 GiB free disk is insufficient to safely preserve the
+archive, extracted data, and feature caches; at least 100 GiB or external
+archive storage is required. The site displays broad MIT-style wording, but it
+does not unambiguously state that human-subject imagery/annotations are covered,
+so company-internship use must be confirmed with `afsl@uw.edu`.
+
+WiSARD supplies temporally synchronized pairs, normalized one-class person
+labels, and folder-level condition YAML, but temporal pairing is not spatial
+registration. Its paper explicitly reports poor cross-spectral ORB alignment.
+Same-cell mean feature fusion is therefore blocked unless release geometry or a
+predeclared registration audit verifies alignment. A concrete acquisition,
+integrity, scene-grouped 60/20/20 split, matched RGB/thermal/mean-FCOS protocol,
+FP/image <=0.425 evaluation, and GO/NO-GO criteria are documented in
+`docs/reports/wisard_phase4_benchmark_preparation_2026-11-03.md`. The official
+RGBTDronePerson fallback is publicly linked and explicitly CC BY 4.0, but is
+less wilderness-specific. Status: **PREPARED/BLOCKED ON WISARD ACCESS, TERMS,
+DISK HEADROOM, AND ALIGNMENT**. No data were downloaded and no model ran.
+
+## 2026-11-03 — Phase 4 RGBTDronePerson Acquisition Gate
+
+The official RGBTDronePerson source, release, and license were verified without
+downloading data. The public Google Drive release contains
+`RGBTDronePerson.zip` (file ID `18zm2CaJS73a6eUHXUQ6_cjjbrurSkm9C`) at exactly
+1,573,829,771 bytes (1.466 GiB). The official page reports 6,125 paired
+RGB/thermal images and 70,880 instances and licenses the dataset under CC BY
+4.0 with attribution/citation; the separate official code is Apache-2.0.
+
+Current free space is 79 GiB, sufficient for a conservatively estimated 33 GiB
+archive/extraction/cache experiment while retaining a 20 GiB reserve. Official
+code verifies same-filename `visible/`/`thermal/` pairing, COCO `xywh`
+annotations, classes person/rider/crowd, and train/validation JSONs, but does
+not establish scene or flight independence. The dataset explicitly contains
+cross-modal position shifts, so same-cell feature mean remains conditional on
+a measured alignment gate. No download was started because explicit
+RGBTDronePerson acquisition authorization is not recorded. Status:
+**PREPARED/BLOCKED ON DOWNLOAD AUTHORIZATION**. See
+`docs/reports/rgbtdroneperson_phase4_acquisition_gate_2026-11-03.md`.
+
+## 2026-11-04 — Approved SAFE Storage Cleanup Completed
+
+Executed only the finalized, protection-verified SAFE manifest
+`outputs/storage_cleanup/storage_audit_20261104/safe_deletion_manifest.jsonl`
+(SHA-256
+`68cff4445ca348af57e22d8c08119a40b1c94f08816eb827a03e96354bb8d931`).
+All 17,674 exact regular-file entries passed hash/count/size/path/symlink checks
+and were deleted successfully: 95,579,025,889 logical bytes, with zero skips or
+failures. APFS free space increased by 94,082,662,400 bytes (87.62 GiB), and
+the Desktop LogXY tree fell from about 121.6 GiB to 34.02 GiB allocated; free
+disk is now about 164.83 GiB.
+
+Post-cleanup integrity verification found zero manifest entries remaining,
+all REVIEW paths retained, all protected best/reference checkpoints present,
+all required annotations and five ForestPersons manifests parseable, 7,216
+ForestPersons images present, 13,394 extracted ImageNette images present, and
+17 feature-cache summary JSON files retained. No datasets, checkpoints,
+predictions, metrics, reports, code, configurations, or Phase 4 dependencies
+were removed. See
+`docs/reports/logxy_storage_cleanup_audit_2026-11-04.md` and the execution,
+deletion, and integrity JSON records under the storage-cleanup output folder.
+
+## 2026-11-04 — RGBTDronePerson Extracted and Validated for Phase 4
+
+The manually downloaded official archive was integrity-tested and extracted
+without overwrite into `data/rgbt_dronesperson/extracted_20261104`; the ZIP was
+preserved. Its 1,573,829,771-byte size matches the official release and its
+local SHA-256 is
+`8a52fcfa7d87bbdf70a0c9d1001f8868bf7f6ba73e0ca8b64d80c3cbae470972`.
+All **6,125** RGB/thermal pairs decode (4,900 train, 1,225 validation), and the
+full thermal-reference COCO files contain the expected **70,880** annotations.
+
+The release has three 630x500 annotation canvases over 640x512 images and one
+zero-width train box; these must be handled without changing source labels. No
+exact train/validation image duplicates were found, but 53 validation pairs
+have a highly correlated train near-neighbor in both modalities, and no
+authoritative scene/video IDs exist. The split is image-disjoint but not
+verified scene-disjoint.
+
+The 1,013-image modality-specific subset confirms severe spatial shift: human
+center displacement is 12.04 px median and 23.31 px p95 natively
+(15.80/30.59 px at short-side 672), with median same-coordinate IoU 0.033.
+Direct same-cell mean feature fusion is therefore **NO-GO**. A
+thermal-reference local-window alignment-tolerant Fusion pilot is **PREPARED,
+NOT RUN**; visibility metrics are unavailable. See
+`docs/reports/rgbtdroneperson_dataset_validation_2026-11-04.md` and
+`outputs/rgbtdroneperson/validation_20261104_rerun1`.
+
+## 2026-11-04 — RGBTDronePerson Full-MVR Fusion Pilot NO-GO
+
+A bounded matched pilot used 400 official-train pairs, 100 disjoint
+train-derived calibration pairs, and the 1,172-image validation subset left
+after removing the 53 predeclared strong train-near-duplicates. This primary
+set remains **not verified scene-disjoint**. Thermal, RGB-to-thermal-reference,
+and 5x5 local-window Fusion FCOS heads started from the same ForestPersons
+Full-MVR FCOS state and received two identical epochs; the DINOv3 encoder and
+trained Full-MVR readout were frozen.
+
+At calibration-selected operating points, thermal achieved AP 0.00053,
+AR@100 0.02018, recall 0.00301, and 0.3695 FP/image. Fusion achieved AP
+0.00110, AR@100 0.02892, recall 0.00558, and 0.4070 FP/image, recovering 40
+GT regions and losing 10. RGB-to-thermal exceeded the locked FP budget at
+0.5051. Fusion's +0.00258 recall and +0.00874 AR@100 gains are far below the
+predeclared +0.02 recall or +0.015 AP/AR criterion; AP75 was effectively
+unchanged. **NO-GO for full 4,900-image scaling.** The stride-16 representation
+is poorly matched to validation boxes with approximately 9x14-pixel medians.
+
+Feature preparation took 898.4 s and 8.1 GiB; matched training took 72.6 s
+total. See
+`docs/reports/rgbtdroneperson_full_mvr_fusion_pilot_2026-11-04.md` and
+`outputs/rgbtdroneperson/full_mvr_fusion_pilot_20261104`.
+
+## 2026-11-04 — Frozen Full-MVR RoI Box Refiner Pilot NO-GO
+
+Reused the October 14 lightweight RoIAlign head with the trained Frozen
+Full-MVR FCOS detector. DINOv3, Full-MVR and FCOS were frozen; only 99,269 RoI
+parameters were trained for two epochs on a deterministic 400-image subset of
+train5000. Seven focused RoI tests and a real two-image MPS forward/backward
+smoke test passed. Training completed in 765.9 s with 2.44 GB peak MPS driver
+memory and no non-finite losses.
+
+Calibration200 selected thresholds 0.575/0.545 for baseline/refined at
+0.425/0.420 FP/image. With those thresholds locked, val600 AP improved
+0.3327->0.3567, AP75 0.2058->0.2408, AR@100 0.4648->0.4726, recall
+0.8371->0.8558 and R20 0.6264->0.6724. However, actual val600 FP/image was
+0.490/0.505, above the required 0.425 budget. Post-NMS IoU>=0.75 coverage rose
+only 303/749 to 315/749 (+1.60 pp), center error worsened, visibility-20 mean
+IoU decreased, and medium-object IoU75 coverage fell. **NO-GO** under the
+predeclared joint criteria. Holdout1200 and scene-disjoint216 were not run
+because the development gate failed. See
+`docs/reports/dinov3_mvr_roi_refiner_pilot_2026-11-04.md`.
+
+## 2026-11-04 — Frozen Full-MVR TOOD-Inspired Head Pilot NO-GO
+
+Implemented a bounded MPS-safe T-Head ablation using shared intermediate FCOS
+features, image-conditioned task-specific layer mixing, zero-initialized task
+adapters and a regression-feature-to-classification residual. It deliberately
+omits deformable sampling and TAL assignment, which are unsupported or overlap
+completed NO-GO experiments. Initialization exactly reproduces the source
+FCOS outputs. Thirteen focused/new-plus-MVR tests passed, as did matched real
+two-image MPS optimizer smoke tests.
+
+A newly run FCOS control and TOOD head each trained for two epochs/800 steps on
+the same deterministic 400-image train5000 subset. Control/TOOD used
+524,646/576,971 trainable parameters, 398.4/399.8 s and approximately 2.45 GB
+peak MPS driver memory. On val600, using calibration200-only thresholds, TOOD
+reduced AP 0.3548->0.3297, AP75 0.2345->0.1958, AR@100 0.4824->0.4530,
+recall 0.8478->0.8331, R40 0.8176->0.7882, raw IoU75 coverage 524->507 and
+post-NMS IoU75 coverage 320->289. R20 rose 0.6437->0.6782, but actual FP/image
+worsened 0.435->0.460 and both exceeded 0.425. Score-IoU Spearman fell
+0.434->0.389. **NO-GO**; holdout1200 and scene216 remained untouched. See
+`docs/reports/dinov3_mvr_tood_inspired_pilot_2026-11-04.md`.
+
+## 2026-11-04 — RTMDet-Inspired Head Pilot SKIPPED as Redundant
+
+Reviewed RTMDet against the completed Full-MVR localization program. RTMDet's
+distinct 5x5 depthwise blocks belong to its backbone/neck, which are frozen in
+the requested head-only pilot; Full-MVR already performs depthwise fine/coarse
+context aggregation. Its shared multi-scale head is inapplicable to the active
+single-scale map, while FPN/stride-8, decoupled/task-specific heads, task-
+aligned and central assignment, GIoU/CIoU and long-schedule/augmentation
+directions have already been tested or are explicitly excluded. Transplanting
+a 5x5 convolution into the head would not isolate RTMDet's mechanism.
+
+**SKIP:** no sufficiently distinct, evidence-backed head-only variable remained,
+so no implementation, smoke test, training or inference was performed. A
+faithful future RTMDet study would require an authorized multi-scale
+backbone/neck and dynamic-soft-label experiment rather than another FCOS head
+variant. See
+`docs/reports/dinov3_mvr_rtmdet_inspired_head_skip_2026-11-04.md`.
+
+## 2026-11-04 — RGBTDronePerson Thermal Tiny-Object Tiling Pilot NO-GO
+
+Diagnosed the Phase 4 resolution bottleneck and ran one bounded thermal-only
+2x2 tiled-inference pilot using the existing frozen DINOv3/Full-MVR and trained
+thermal FCOS head. Eight focused/new-plus-existing tiling tests and a real MPS
+smoke test passed. No weights changed. Calibration100 selected threshold 0.47;
+the primary evaluation remained the near-duplicate-filtered val1172 (11,641
+GT, not verified scene-disjoint).
+
+Full/tiled AP was 0.000527/0.000284, AP75 0.000089/0.000009, AR@100
+0.02018/0.01338, recall 0.00301/0.00163 and FP/image 0.3695/0.3541. Tiling
+raised native `<16 px` recall from 9/6819 to 16/6819, but reduced 16-32 px
+recall from 26/4784 to 3/4784; it recovered 19 different GT and lost all 35
+full-image TPs. Pre-NMS IoU50/75 coverage changed 11.78/0.56% to 11.55/0.50%.
+At 0.926 s/image and 1.27 GB peak MPS memory, the added resolution did not
+produce a usable aggregate detector. **NO-GO** for tiled scaling and for
+resuming Fusion with the current stride-16 representation. See
+`docs/reports/rgbtdroneperson_tiny_object_resolution_pilot_2026-11-04.md`.
+
+## 2026-11-04 — RGBTDronePerson Genuine Stride-8 Thermal Branch Pilot GO
+
+Implemented a 616,614-parameter MPS-safe detector that extracts genuine
+stride-8 detail directly from thermal pixels and optionally fuses aligned,
+frozen Full-MVR stride-16 context. It does not upsample stride-16 features as a
+substitute for detail. Thirteen focused/new-plus-existing tests and a real
+two-image MPS optimizer smoke passed. CNN-only and CNN+MVR used matched
+train400 records, initialization, seed, image order, two epochs and 200 steps;
+the exactly matched historical stride-16 thermal control was reused.
+
+On calibration-locked, near-duplicate-filtered val1172, stride-16/CNN-only/
+CNN+MVR AP was 0.00053/0.02969/0.04774, AR@100 0.02018/0.14990/0.16948,
+recall 0.00301/0.02216/0.03479 and FP/image 0.3695/0.2474/0.2551. CNN+MVR
+raised `<16 px` recall from 9/6819 to 149/6819 and `16-32 px` recall from
+26/4784 to 256/4784. Pre-NMS IoU50/75 coverage rose from 11.78/0.56% to
+68.72/14.66%; post-NMS coverage reached 53.84/5.80%. It recovered 399 baseline
+misses and lost 29 baseline matches. Context also clearly beat CNN-only.
+
+Training took 70.7/57.3 s and cached-context evaluation 0.0358/0.0362 s/image;
+observed MPS allocation was about 1.15 GB. **GO for the architecture
+hypothesis**, not automatic full4900 scaling or RGB Fusion. The result is a
+one-seed train400 development pilot on a non-scene-disjoint, repeatedly
+examined set. See
+`docs/reports/rgbtdroneperson_thermal_highres_stride8_pilot_2026-11-04.md`.
+
+## 2026-11-05 — Stride-8 Thermal Validation GO; Fusion Blocked at Coordinate Gate
+
+Ran a second matched train400/two-epoch seed for the genuine stride-8 thermal
+CNN and CNN+MVR arms. CNN+MVR consistently beat CNN-only: seed 20261104 AP/
+recall was 0.04774/0.03479 versus 0.02969/0.02216; seed 20261105 was
+0.05024/0.03969 versus 0.03223/0.02620. Both CNN+MVR seeds met the FP budget
+(0.255/0.270 FP/image), improved both native size groups, and retained about
+68% pre-NMS IoU50 coverage. **Thermal architecture validated across two
+seeds.**
+
+Uncached end-to-end MPS timing over 50 calibration images was 0.266 s/image
+(3.75 FPS), including 9.5 ms preprocessing, 229.5 ms DINOv3, 5.4 ms MVR,
+8.2 ms detail CNN, 8.5 ms fusion+FCOS and 5.2 ms decode/NMS. Observed MPS
+allocation was 1.50 GB.
+
+Completed a separate RGB-coordinate pilot using the only available visible
+labels: 1,013 official-training images split 400/100/513 without crossing
+paired pHash near-duplicate groups. RGB AP/AP75/AR100/recall was
+0.07322/0.00999/0.18431/0.07975 at 0.3567 FP/image. This result is
+modality-specific and not scene-disjoint.
+
+**Fusion stopped before training.** Full validation labels are thermal-only;
+RGB-coordinate labels exist only for the 1,013 training subset, and no
+GT-independent RGB-to-thermal transformation/calibration is available.
+Same-coordinate evaluation is invalid given the audited 12.04/23.31 px
+median/p95 shift. Status: **INCONCLUSIVE/BLOCKED at the common-coordinate
+gate**, not a Fusion performance NO-GO. See
+`docs/reports/rgbtdroneperson_stride8_validation_to_fusion_2026-11-05.md`.
+
+## 2026-11-05 — ForestPersons Genuine Stride-8 RGB Detail Pilot NO-GO
+
+Transferred the RGBTDronePerson high-resolution design to ForestPersons: a
+genuine RGB-pixel stride-8 CNN branch plus frozen Full-MVR stride-16 context
+and FCOS. This is distinct from the historical stride-16 feature-upsample
+adapter. Seven focused tests and a two-image MPS optimizer smoke passed. The
+exact existing shared-FCOS control was reused because source checkpoint,
+train400 records, seed, two epochs/800 steps, optimizer, losses and evaluation
+protocol match.
+
+On calibration200-locked val600, control/high-resolution AP was
+0.35484/0.22750, AP75 0.23447/0.08263, AR@100 0.48238/0.39573 and recall
+0.84780/0.68625. R20/R40 fell 0.64368/0.81765 to 0.49425/0.61176. Raw
+IoU75 coverage fell 524 to 487 GT and post-NMS IoU75 coverage 320 to 203.
+Center and box-scale errors worsened. High-resolution recovered 14 control
+misses but lost 135 control detections. Calibration-locked FP/image was
+0.435/0.468, so neither arm met 0.425 on val600.
+
+The new arm used 616,614 trainable parameters, 452.4 s training time and
+3.56 GB observed training MPS allocation. Matched uncached latency was
+0.438/0.470 s per image (+7.2%). **NO-GO:** ForestPersons already has strong
+stride-16 raw coverage and val600 contains only one COCO-small GT; the RGBT
+tiny-target benefit did not transfer. Holdout1200 and scene216 were not run.
+See `docs/reports/forestpersons_mvr_highres_stride8_pilot_2026-11-05.md`.
+
+## 2026-11-05 — RGBTDronePerson Image-Only Registration Pilot NO-GO
+
+Implemented and ran a bounded RGB-to-thermal registration pilot on 24
+deterministically, filename-only selected official-training pairs (12
+development, 12 held-out diagnostic). Transform fitting used pixels only;
+person boxes were loaded only after the development method-lock decision.
+Four synthetic coordinate/warp tests passed.
+
+No candidate reached the predeclared 80% development success gate. Phase
+translation succeeded on 7/12 pairs, mutual-information translation 8/12,
+patch translation 1/12, local patch alignment 6/12, and patch-RANSAC
+affine/homography 0/12. Therefore no method was locked. On held-out successful
+subsets, phase translation changed median center error 11.31 to 9.85 px but
+p95 worsened to 23.54 px; mutual information worsened 11.40 to 15.62 px and
+local alignment 12.06 to 17.94 px. Content similarity improvement did not
+establish geometric correctness.
+
+**NO-GO for registration-dependent Fusion.** Residuals are not reliably
+stride-8 compatible, affine/homography lacks stable cross-modal support, and
+the release has no independent landmarks or calibration. Continue thermal
+detection independently; require author-supplied calibration/rectification,
+verified landmarks, or a demonstrably registered dataset before RGB feature
+warping. See
+`docs/reports/rgbtdroneperson_registration_pilot_2026-11-05.md` and canonical
+outputs under `outputs/rgbtdroneperson/registration_pilot_20261105_rerun2`.
+
+## 2026-11-05 — RGBTDronePerson Full-Scale Thermal Stride-8 Training GO
+
+Scaled the validated thermal stride-8 CNN + frozen DINOv3 Full-MVR + FCOS
+architecture without model changes. The preserved calibration100 and a paired
+pHash exclusion removed 115 calibration-near-duplicate images, yielding 4,685
+training images with zero train/calibration overlap. Reused 1,725 caches and
+generated only 4,285 missing thermal context caches (7.19 GB); no RGB/Fusion
+cache was generated. Focused tests passed and the MPS smoke had finite losses
+and gradients.
+
+Two resumable epochs completed in 603.2 s (2,344 optimizer steps), with loss
+falling 1.25779 to 1.04989. On calibration100, threshold 0.655 gave 0.400
+FP/image. On locked near-duplicate-filtered val1172, train4685 achieved AP
+0.12730, AP50 0.45482, AP75 0.02214, AR@100 0.27932, recall 0.12508,
+`<16 px` recall 0.09488, `16–32 px` recall 0.16911 and 0.3490 FP/image.
+Pre-NMS IoU50/75 coverage reached 83.73/30.55%, and post-NMS coverage
+73.90/14.60%.
+
+The official-val1225 diagnostic was consistent: AP 0.12240, recall 0.11314,
+tiny recall 0.08496 and 0.3886 FP/image. End-to-end MPS latency was 0.255
+s/image (3.92 FPS) and 1.50 GB. Compared with the stronger train400 seed,
+AP improved +0.0771, recall +0.0854 and tiny recall +0.0700 while retaining
+the FP budget. **GO for data scaling and retain as the strongest thermal-only
+Phase 4 baseline.** Absolute AP75 remains low and evaluation is not verified
+scene-disjoint. RGB-thermal Fusion remains registration-blocked. See
+`docs/reports/rgbtdroneperson_thermal_highres_full_train_2026-11-05.md`.
+
+## 2026-11-05 — Full-Scale Thermal Detector Error Analysis
+
+Reused the fixed train4685 checkpoint, saved post-NMS predictions and locked
+0.655 calibration threshold. One minimal cached-context val1172 pass recovered
+raw-grid/top-300/NMS stage diagnostics without persisting a new feature or raw
+candidate cache. Two focused one-to-one oracle/coordinate tests passed.
+
+The dominant operating bottleneck is confidence/quality ranking. Of 11,641
+GT, 7,147 (61.40%) have an IoU50 top-100 candidate that falls below the locked
+threshold; only 1,456 survive. Raw-grid independent IoU50 coverage is 88.25%,
+top-300 one-to-one oracle recall 83.72%, post-NMS 74.58%, top-100 73.90%, and
+operating recall 12.51%. NMS costs 1,064 oracle matches/9.14 recall points;
+max-100 costs only 79/0.68 points. IoU75 oracle coverage falls 30.55% to
+14.69% through NMS and 2.89% at the operating threshold.
+
+Score-IoU Spearman correlation is 0.387. Valid top-100 matches have median
+score 0.544, below threshold; operating TP/FP median scores overlap at
+0.697/0.685. Of 409 FP, 308 overlap GT at IoU 0.10–0.50 (localization) and
+101 are background-like; no operating duplicates remain after NMS. Median
+center error is already ~1.3 px, but tiny boxes are over-sized (median area
+ratio 1.239) and 16–32 px boxes slightly under-sized (0.886).
+
+Recommendation: **A — one training-only quality-aware candidate-ranking
+experiment**, preserving boxes and the 0.425 FP budget. Do not merely lower
+the threshold, and report ranking gains separately from NMS/localization.
+Resolution is not the first priority because raw IoU50 coverage is already
+high. See
+`docs/reports/rgbtdroneperson_thermal_full_error_analysis_2026-11-05.md`.
+
+## 2026-11-05 — Thermal Quality-Aware Ranking Pilot
+
+Completed one bounded 10,817-parameter proposal-quality MLP while freezing the
+full thermal detector and every box coordinate. Fit/monitor/calibration data
+were separated by training-derived ten-frame groups; thresholds came only from
+calibration100. Six focused tests and a real MPS optimizer smoke test passed.
+
+On locked near-duplicate-filtered val1172, original / quality-rerank /
+quality-NMS recall was 0.12508 / 0.13710 / **0.14183**, with FP/image 0.34898 /
+0.36860 / **0.38652**. Quality NMS improved AP 0.12730 -> 0.13090, AP50
+0.45483 -> 0.46254, AP75 0.02214 -> 0.02272, tiny `<16 px` recall 0.09488 ->
+0.11087, and 16–32 px recall 0.16911 -> 0.18708. It recovered 500 GT and lost
+305 versus control (net +195). Score–IoU Spearman rose 0.3864 -> 0.5513.
+
+Decision: **narrow GO as an optional ranking mode**, not a localization fix.
+Post-NMS IoU75 coverage fell 0.1460 -> 0.1426 and AR@100 was flat/slightly
+lower, so no further NMS/ranking search is authorized. Independent
+sequence-disjoint confirmation is required before operational use. See
+`docs/reports/rgbtdroneperson_thermal_quality_ranking_pilot_2026-11-05.md`.
+
+## 2026-11-05 — Thermal Bounding-Box Geometry Correction
+
+Completed a fixed four-arm global geometry experiment without detector or
+quality-head retraining. Width/height multipliers 0.96788/0.92380 were fit from
+3,856 one-to-one IoU50 matches on 400 training-only images whose ten-frame
+groups excluded quality-fit, quality-monitor and calibration100 groups. No
+factor sweep or validation tuning was performed. Eleven focused tests passed.
+
+On locked val1172, correction normalized median top-300 area ratio 1.073 ->
+0.997 and improved raw IoU50 coverage 0.8825 -> 0.8918, but raw IoU75 fell
+0.3413 -> 0.3324 and post-NMS IoU75 0.1460 -> 0.1218. Original-score AP/AP75 /
+recall changed 0.12730/0.02214/0.12508 -> 0.10835/0.01500/0.10910. Geometry +
+Quality NMS reached AP/AP75/recall 0.11337/0.01545/0.12404 at 0.42406 FP/image,
+worse than Quality NMS alone at 0.13090/0.02272/0.14183 and 0.38652 FP/image.
+
+Decision: **NO-GO and close global thermal geometry modifications**. A better
+aggregate median area does not improve per-instance high-IoU localization;
+the mixed tiny/small/crowd population has heterogeneous scale errors. Do not
+retune on val1172 or train another corrected-box quality variant. See
+`docs/reports/rgbtdroneperson_thermal_geometry_correction_pilot_2026-11-05.md`.
+
+## 2026-11-05 — Phase 5 End-to-End Inference Profiling
+
+Profiled the established ForestPersons Frozen Full-MVR FCOS and full-scale
+RGBTDronePerson thermal stride-8 pipelines in separate MPS processes. Each used
+three warm-ups and 36 measured inferences (12 fixed images x three repeats),
+with synchronized per-stage timing and a separate minimally synchronized
+end-to-end pass. Four focused instrumentation/token-semantic tests passed.
+
+Forest median/p90/p95 latency was 436.87/439.08/440.20 ms (2.29 FPS), with
+2.265 GiB peak MPS driver allocation. Thermal was 241.56/245.29/248.66 ms
+(4.14 FPS), with 1.399 GiB. Optional Quality NMS was 241.31 ms median, an
+effectively zero difference within measurement noise. DINOv3 alone took
+403.21 ms (91.7% of synchronized total) on Forest and 211.34 ms (86.5%) on
+thermal. MVR+FCOS is not the primary compute bottleneck.
+
+Current-run instrumented/direct outputs were exact. Forest matched saved
+predictions within 6.1e-5 px. Thermal matched historical prediction sets
+order-invariantly within 0.00235 px and 8.4e-5 score; index ordering varied for
+near-tied candidates. No unsupported MPS operation or fallback was observed.
+
+Recommendation: **one controlled FP16 mixed-precision inference pilot** before
+INT8 or distillation. It directly targets the dominant backbone and activation
+memory. Do not optimize the head first. See
+`docs/reports/phase5_end_to_end_inference_profiling_2026-11-05.md`.
+
+## 2026-11-05 — Phase 5 FP16 Mixed-Precision Inference Pilot
+
+Completed the bounded correctness gate for ForestPersons and the shared
+DINOv3 backbone before any full benchmark. MPS autocast left DINOv3 and
+Full-MVR in FP32 but produced non-finite FP16 FCOS outputs: the smoke image
+returned 0 candidates versus 61 from the matched FP32 reference. Explicit
+FP16 DINOv3 was also invalid: the embedding state was finite, while the first
+transformer block output was entirely non-finite. Restoring all LayerNorm
+modules to FP32 did not resolve it.
+
+Decision: **NO-GO for current PyTorch/MPS FP16 inference**. Thermal profiling
+and val600/val1172 accuracy runs were stopped because both pipelines share the
+failed backbone gate; no invalid speedup or accuracy metrics are reported.
+Prediction validation now rejects empty smoke outputs and three focused tests
+pass. See
+`docs/reports/phase5_fp16_mixed_precision_pilot_2026-11-05.md`.
+
+## 2026-11-05 — Phase 5 Lightweight Backbone Feasibility
+
+Completed a no-training FP32 MPS study of DINOv3 ViT-S early exit and locally
+available lightweight backbones. Truncated depths 3/6/9/12 all produced finite
+384-channel stride-16 features. On the fixed Forest input, depth-9 reduced
+backbone median latency from 395.53 to 297.36 ms (24.8%); on thermal it reduced
+208.23 to 158.57 ms (23.9%). Parameter count fell 21.60M -> 16.27M, but peak
+MPS driver allocation improved only 0.5% Forest and 2.8% thermal because large
+token-grid activations/workspace dominate.
+
+No smaller pretrained DINOv3 is available locally. The local YOLO11n backbone
+is MPS-compatible and very small (1.365M backbone parameters; 7.16 ms smoke),
+but its stride-8/16/32 channels and semantics are not compatible with trained
+Full-MVR/FCOS weights and require a new adapter or distillation. Existing
+CNN-only evidence does not support dropping DINO context directly.
+
+Recommendation: **one matched depth-9 MVR-3 pilot**, not distillation yet.
+Depth 9 preserves the feature grid and offers a measured ~24% backbone speed
+reduction; it requires a new three-level MVR readout and retrained head, so no
+detection accuracy claim is made here. See
+`docs/reports/phase5_lightweight_backbone_feasibility_2026-11-05.md`.
+
+## 2026-11-05 — Phase 5 Depth-12 vs Depth-9 MVR-3 Pilot
+
+Completed matched two-epoch FP32 pilots with frozen DINOv3 and relative-third
+MVR-3 layers (4/8/12 versus 3/6/9). Initialization, data order, optimizer,
+losses and exposure matched within each dataset; four focused tests passed.
+
+On Forest holdout1200, depth 9 reduced median end-to-end latency 437.81 ->
+377.81 ms and improved AP/AP75/AR100 0.24295/0.09827/0.40144 ->
+0.25427/0.11194/0.41170. Recall fell 0.71116 -> 0.70157 and R20 fell
+0.45748 -> 0.40762; FP/image was 0.39583. **Forest NO-GO** due to the material
+R20 loss and only 13.7% median speedup.
+
+On thermal val1172, depth 9 reduced latency 247.74 -> 201.45 ms and improved
+AP75/AR100/recall 0.01584/0.27236/0.03728 -> 0.02037/0.28218/0.04716;
+FP/image was 0.22952. This is a bounded matched-ablation GO signal, but both
+MVR-3 arms remain much weaker than the established Full-MVR thermal detector.
+
+Overall decision: **NO-GO as an established-detector replacement**. Preserve
+depth-9 as a research checkpoint; do not automatically extend training. See
+`docs/reports/phase5_depth12_vs_depth9_mvr3_pilot_2026-11-05.md`.
+
+## 2026-11-05 — ForestPersons Heavy-Occlusion Overlap Study
+
+Completed a saved-prediction-only YOLO11s versus Frozen Full-MVR analysis on
+the matched holdout1200 at calibration-established thresholds 0.04/0.59. No
+inference, retraining or holdout tuning was performed. Two focused tests pass.
+
+At IoU 0.50 one-to-one matching, 1,168 GT were detected by both models, 156 by
+YOLO only, 55 by Frozen MVR only and 82 by neither. Frozen MVR's unique set is
+strongly relevant to occlusion: 29 visibility-20 and 13 visibility-40 GT. The
+non-deployable oracle union reaches recall 0.9439, R20 0.8710 and R40 0.9212,
+versus YOLO 0.9062/0.7859/0.8818. Seventy visibility-20/40 people remain missed
+by both.
+
+Saved-candidate diagnostics show that Frozen MVR rarely has no spatial overlap
+(2/238 misses below IoU 0.10); its misses are split between 133 IoU>=0.50
+candidates that fail the operating match and 103 IoU 0.10-0.50 localization
+cases. These are post-NMS candidate diagnostics, not raw-proposal absence.
+
+Decision: **GO only for a separately approved targeted complementary-candidate
+verification pilot** trained/tuned without holdout1200. Naive union, WBF and
+another threshold/score fusion remain NO-GO; historical Selective B is retained
+as an optional recall mode but lowered AP/AR. See
+`docs/reports/forestpersons_heavy_occlusion_overlap_2026-11-05.md`.
+
+## 2026-11-05 — Standalone DINOv3 Occlusion-Aware Improvement Recommendation
+
+Completed a no-training review of the remaining standalone Full-MVR FCOS
+directions. True visible-part supervision is unavailable: all 145,816 official
+train annotations provide boxes plus pose/visibility metadata, but none provide
+segmentation masks or keypoints. Native intermediate layers, multiscale/
+resolution paths, regression/assignment changes, RoI refinement, ranking,
+augmentation and ForestPersons multi-view alternatives are already completed
+or blocked and should not be repeated.
+
+The one recommended bounded experiment is **Visibility-Conditioned Patch-
+Contrastive LoRA (VCPC-LoRA)**. It would add a training-only MIL contrastive
+loss that aligns real low-visibility box tokens with train-derived visibility-
+100 same-pose DINOv3 prototypes and separates them from annotated-background
+annuli. FCOS, Full-MVR and deployable inference remain unchanged; no YOLO or
+external supervision is used. This is weak box-supervised foreground learning,
+not true part supervision.
+
+Proposed comparison: existing matched two-epoch q/v LoRA control versus one
+same-seed train5000 VCPC-LoRA arm, calibration200-only threshold selection and
+val600 development, with scene216 used only after a GO. Estimated candidate
+cost is 4–5 hours training plus evaluation and about 11.9 GiB peak MPS memory.
+No implementation or training was performed. See
+`docs/reports/dinov3_visibility_conditioned_patch_contrastive_recommendation_2026-11-05.md`.
+
+## 2026-11-06 — Visibility-Conditioned Patch-Contrastive LoRA Pilot
+
+Completed the bounded train5000 two-epoch VCPC-LoRA experiment against the
+verified historical standard q/v LoRA control. Patch mapping, conservative
+outside-box negatives, pose prototypes, finite loss and gradients passed nine
+focused tests plus a real two-step MPS smoke. Training manifest, initialization,
+settings, 2,500 optimizer steps and sample order matched exactly. VCPC used
+2,863 low-visibility bags per epoch; training took 3.55 h and peaked at 11.89
+GiB MPS with no non-finite values or gradient clipping.
+
+Calibration200 selected threshold 0.57 for both arms at 0.405/0.410 FP/image.
+On locked val600, standard LoRA versus VCPC produced AP 0.3652/0.3623, AP75
+0.2722/0.2635, AR@100 0.4873/0.4854, recall 0.8718/0.8705, R20
+0.6954/0.7069, R40 0.8471/0.8471, and FP/image 0.4800/0.4733. VCPC recovered
+4 GT and lost 5. Pre/post-NMS IoU75 coverage changed 540/340 to 539/331.
+
+Decision: **NO-GO**. The +0.0115 R20 signal did not compensate for lower AP,
+AP75, AR, overall recall and accurate-box coverage, and both arms exceeded the
+locked 0.425 FP budget on val600. Do not extend seeds or epochs automatically.
+See `docs/reports/dinov3_vcpc_lora_pilot_2026-11-05.md`.
+
+## 2026-11-06 — Multi-View Detection Feasibility Study
+
+Completed a bounded correspondence-focused review of ForestPersons, AOS, SARD,
+Weitefeld, RGBTDronePerson and the deferred DINO-WM direction. No training,
+inference, download or pseudo-track construction was performed.
+
+Decision: **CONDITIONAL GO for AOS only**. AOS is the sole local dataset with
+genuine calibrated overlapping flights (18 scenes, 6,271 synchronized raw
+RGB/thermal pairs, poses, calibration, COLMAP and KML). Raw-view person
+evaluation remains blocked by absent terrain/focal-surface geometry, exact
+virtual-camera/integral configuration, source-view ordering and original 3D
+person contours or raw-frame labels. Official integral images remain valid only
+within their released coordinate system and represent 18 independent scenes,
+not 9,612 independent observations.
+
+ForestPersons image-only grouping has already been exhausted: equal averaging
+failed on benchmark49, selective fusion added no V20/V40 value, and learnable
+fusion matched single-view with zero rescued GT. No person IDs, poses,
+timestamps or calibration exist. After storage cleanup, all 435 protected
+train-group images remain, but 85/147 benchmark49 views and all 24 pilot8 views
+are absent; historical results remain preserved but cannot be rerun locally.
+SARD lacks tracks/geometry, Weitefeld has zero confirmed people, and
+RGBTDronePerson is misaligned multimodal pairing rather than true multi-view.
+
+Next action: request the four exact AOS metadata packages, then pass a
+geometry-only reprojection/annotation-linkage gate before any detector pilot.
+See `docs/reports/multiview_detection_feasibility_2026-11-06.md`.
+
+## 2026-11-10 — Supervisor Directions: Tracking, ETRI Data and Decoder Feasibility
+
+Promoted W&B to a required workflow dependency for all active local training,
+evaluation and optimizer-smoke entry points. Online mode is the default;
+offline mode must be selected explicitly. Initialization failures abort before
+model work, and no dataset/image/checkpoint/artifact upload API is used.
+Training losses/configuration and canonical AP/AR, recall, visibility recall
+and FP/image metrics are supported. W&B 0.31.0 was installed in the isolated
+DINOv3 environment; dependency checks pass. Metrics-only offline and online
+smokes completed, with the online run synced to project `logxy` as `tfb832gu`
+and zero media/artifact uploads. Six focused tests pass. See
+`docs/reports/wandb_integration_2026-11-10.md`.
+
+Completed bounded official-source audits for ETRI ForestPersonsIR and
+ForestBelongings without downloading gated data. ForestPersonsIR publicly
+declares thermal COCO person boxes, poses standing/sitting/lying and visibility
+20/40/70/100, but its card and unauthenticated file inventory are inconsistent;
+actual JSON/schema, resolution and RGB pairing remain unverified. ForestBelongings
+declares 31,897 RGB images, sequence-level splits and seven categories, making
+it suitable for a person false-positive attribution audit after access. Both
+are gated CC BY-NC-SA 4.0 non-commercial datasets; no local files were found.
+
+Prepared, but did not execute, a sequence-safe ForestPersonsIR thermal baseline
+and a YOLO11s versus Frozen-MVR belongings-confusion audit. Current RGB
+ForestPersons metadata was verified to use poses standing/sitting/lying (not
+walking), visibility 20/40/70/100, seasons summer/winter/fall, weather
+clear/rain and places forest/valley/road.
+
+Also completed a saved-prediction-only val600 subgroup analysis at fixed
+historical thresholds. YOLO versus LoRA Full-MVR recall was 0.7701/0.6667 at
+visibility 20 and 0.8765/0.8059 at visibility 40. DINO recall by pose was
+0.8294 lying, 0.8504 sitting and 0.8571 standing; season results were 0.7903
+fall, 0.8485 summer and 0.8710 winter. These are exploratory val600 results,
+not scene-independent conclusions. See
+`docs/reports/forestpersons_pose_environment_visibility_analysis_2026-11-10.md`.
+
+Reviewed Dino U-Net (arXiv:2508.20909). Its frozen DINOv3, adapter, FAPM and
+U-Net decoder target segmentation. The official adapter requires compiled
+MultiScaleDeformableAttention/CUDA and is not a direct MPS-compatible component.
+A standard-PyTorch FAPM-inspired detection decoder is feasible but would be an
+adaptation and overlaps prior negative stride-8/FPN work; status remains
+PROPOSED, with no implementation or training. The prioritized next step is
+gated ForestPersonsIR access/schema validation followed by the bounded thermal
+baseline.
+
+## 2026-11-10 — Authenticated ETRI Dataset Access and Schema Validation
+
+Verified the existing Hugging Face login can read both gated ETRI repositories
+without exposing or changing credentials. Only metadata, README/license,
+annotation files and three tiny ForestPersonsIR modality samples were fetched;
+no full dataset was downloaded. Technical access does not clear the licensing
+gate: both datasets are CC BY-NC-SA 4.0 with additional non-commercial trained-
+system restrictions, so company/internship training and inference remain
+blocked until the intended use is confirmed as permitted or separately licensed.
+
+ForestPersonsIR revision `19ae63e` declares 64,142 COCO images, but the current
+repository contains only 16,255 JPEGs, leaving 47,887 declared files absent.
+The present release is mixed: 9,347 verified grayscale thermal renderings and
+6,908 RGB-camera frames. The usable thermal portion has 6,583/1,388/1,376
+train/val/test images in 13/3/3 exact sequence directories. Pose and visibility
+are encoded in category names, not separate fields; the present thermal subset
+contains standing/lying and visibility 20/40/70/100, but no sitting. The JSON
+also contains 38 undeclared string `face` annotations and 20 zero-area train
+boxes. No paired IDs, timestamps, calibration or transforms establish RGB–IR
+alignment, so only thermal-only detection is valid.
+
+ForestBelongings revision `380f4c8` matches the declared 31,897 RGB images,
+250 exact sequence IDs and seven COCO categories. It has no structured pose,
+visibility, season or environment fields. Exact sequence IDs do not cross
+splits, but one same date/team/Valley Spot1 descriptor occurs in both train and
+validation, so physical scene independence is not proven without image-level
+duplicate analysis. The minimum unbiased belongings-confusion payload is the
+complete validation slice: 4,486 images plus the 1.84 MB val JSON (~1.38 GB).
+See the updated ForestPersonsIR and ForestBelongings feasibility reports.
+
+## 2026-11-10 — DINOv3 Full-MVR Lightweight U-Net Decoder Pilot
+
+Completed the authorized matched two-epoch train5000 pilot. The new
+MPS-compatible variant keeps DINOv3 frozen, preserves the trained Full-MVR
+readout and shared FCOS losses, and adds a learned stride-8 decoder: a
+384→128 Full-MVR bottleneck plus independent 384→32 blocks 3/6/9 skip paths,
+2× transposed-convolution upsampling and 224→384 convolutional fusion. It is a
+detection adaptation only; no segmentation, FAPM, adapter or deformable
+attention was introduced.
+
+Nineteen focused tests and a real two-image MPS/W&B optimizer smoke passed.
+The one-pass frozen-feature cache regenerated 5,000 train, 200 calibration and
+600 val entries (53 GB). The main run completed 10,000 steps with loss
+0.6483→0.6158 in 1,082.3 s and 1.111 GiB peak MPS driver memory. Online W&B
+training/evaluation runs are `kdfgvcab` and `aagbhasq`; both uploaded metrics
+and metadata only, with zero media/artifacts.
+
+On val600, matched shared control versus decoder produced AP 0.3427/0.2768,
+AP75 0.2254/0.1546, AR@100 0.4810/0.4372, recall 0.8251/0.6929, R20
+0.6034/0.4713 and R40 0.7941/0.6353. Calibration-locked FP/image was
+0.4233/0.3300. Raw all-cell IoU75 coverage rose slightly 527→533, but post-NMS
+coverage fell 316→262; 16 GT were gained and 115 lost. Parameters increased
+923,622→1,867,494 and cached head latency 10.56→29.43 ms/image.
+
+Decision: **NO-GO**. The decoder met the FP budget but materially degraded
+localization, ranking, overall and low-visibility recall while doubling
+parameters and nearly tripling head latency. Do not extend epochs, seeds,
+holdout evaluation or the full Dino U-Net architecture automatically. See
+`docs/reports/dinov3_unet_decoder_pilot_2026-11-10.md`.
+
+Post-pilot saved-artifact analysis confirmed that tensor shapes and skip-grid
+alignment were correct and raw dense geometry was almost unchanged (IoU75 GT
+coverage 527->533). The failure occurred mainly after candidate scoring,
+top-300 selection and NMS: saved IoU75 coverage fell 316->262, and operating
+false negatives with a valid but below-threshold candidate rose 84->163.
+Visibility-20 saved IoU50/75 coverage changed 148/46->145/42; visibility-40
+changed 158/57->149/44. The artifacts cannot isolate NMS from top-k/filtering,
+so no NMS-only claim is made.
+
+The official Dino U-Net differs materially: its frozen DINOv3 is coupled to a
+raw-image spatial-prior module, multi-scale deformable interactions, FAPM and a
+multi-stage segmentation decoder with real stride-4/8/16/32 features. The
+official deformable operator is CUDA-only; mask/deep supervision is unavailable
+for ForestPersons. A non-deformable RGB stride-8 analogue was already NO-GO on
+ForestPersons. Final decision remains **NO-GO: close decoder development**;
+there is no justified follow-up training experiment. W&B remains mandatory for
+future approved experiments.
+
+## 2026-11-10 — DINOv3 Detection-Decoder Family Feasibility Audit
+
+Completed a bounded paper, implementation and local-environment audit of
+DEIMv2, Meta's official DINOv3 detector, Plain-DETR, RF-DETR adaptations,
+Mask2Former and Dino U-Net. No training, inference, downloads, checkpoint
+changes or holdout1200 access occurred.
+
+Only DEIMv2-S is locally executable: official code, environment and COCO
+weights are present, and its earlier MPS/CPU-fallback smoke succeeded. It is a
+192-d ViT-Tiny distilled from DINOv3-S, not the current DINOv3 ViT-S/16, so a
+future run is a system-level pretrained-detector comparison rather than a
+decoder-only ablation. Execution remains conditional on the non-commercial
+license gate and mandatory fail-closed online W&B integration; the local DEIM
+entry points are not yet W&B-covered.
+
+Meta's official DINOv3 detector is a heavily modified Plain-DETR released only
+with ViT-L+/16 and ViT-7B/16 detector constructors. Compatible detector weights
+are absent locally; ViT-7B is impossible in 16 GB and ViT-L+ train5000 training
+is not credible on the M4. Official RF-DETR uses DINOv2 or PE-Core, not DINOv3;
+a DINOv3 version would be a custom, uninitialized adaptation. DINOv3 +
+Mask2Former is blocked by box-only supervision, large backbones and CUDA/custom
+deformable operators. Dino U-Net remains closed NO-GO.
+
+Ranked recommendation: after licensing and W&B gates, one bounded two-epoch
+DEIMv2-S train5000 run using official 640 preprocessing, calibration200-only
+threshold selection and val600 evaluation. Do not present pretrained-model
+differences as decoder effects. See
+`docs/reports/dinov3_detection_decoder_family_feasibility_2026-11-10.md`.
+
+## 2026-11-10 — U-Net Decoder Saved-Prediction Postprocessing Audit
+
+Completed a val600-only audit from the preserved matched control/decoder COCO
+prediction JSONs and existing aggregate raw-grid diagnostics. No inference,
+training, checkpoint change, download or holdout1200 access occurred.
+
+Raw IoU50/75 GT coverage was 734/527 for the shared control and 730/533 for the
+decoder. After the common 0.001 floor, top-300 and NMS path, coverage was
+702/316 versus 682/262: the combined high-IoU loss increased from 211 to 271
+GTs. Exact NMS-only attribution is impossible because per-candidate pre/post-NMS
+identities were not retained.
+
+Among saved boxes, correct-score medians were similar (0.762 control, 0.746
+decoder), but incorrect-score medians shifted from 0.166 to 0.316. At the
+calibration-locked <=0.425 FP/image operating points, recall/R20/R40 was
+0.8251/0.6034/0.7941 for the control versus 0.6929/0.4713/0.6353 for the
+decoder. Even a non-deployable val600-selected decoder threshold at the cap
+reached only 0.7196/0.5057/0.6647. Visibility-20 saved IoU50/75 coverage fell
+148/46 to 145/42; visibility-40 fell 158/57 to 149/44.
+
+Decision: **NO-GO for postprocessing-only decoder rescue.** Threshold changes
+cannot recover recall or AP75 within the FP budget, and retained artifacts do
+not support a defensible NMS-policy search. See the saved-prediction audit
+section in `docs/reports/dinov3_unet_decoder_pilot_2026-11-10.md`.
+
+## 2026-11-10 — ForestPersonsIR Bounded Thermal-Only Baseline
+
+The user reported intended-use authorization for the LogXY research; written
+authorization was not independently verified. Prepared a deterministic,
+sequence-disjoint thermal subset from the accessible official revision:
+train400 sequence 060, calibration100 sequence 056, and val600 sequences
+052/073/077. All 1,100 selected 640×480 images were readable 8-bit intensity
+images with equal stored channels; no selected face/non-positive/out-of-bounds
+boxes or exact duplicate images were found. Physical scene independence beyond
+the sequence IDs is not proven.
+
+Completed matched RGB-trained zero-shot evaluations with online, fail-closed
+W&B tracking. On val600, YOLO11s achieved AP/AP75/recall
+0.6265/0.7775/0.9750, but its calibration-selected threshold transferred to
+0.755 FP/image and failed the 0.425 budget. Frozen DINOv3 Full-MVR achieved
+0.2438/0.0952/0.7883 at 0.340 FP/image.
+
+Because DINO met the budget and supported bounded cached-feature adaptation,
+ran the single authorized fine-tuning arm: the RGB-initialized Full-MVR/FCOS
+readout only, with DINOv3 frozen, train400 for two epochs. The adapted model
+achieved AP 0.4783, AP75 0.3799, AR@100 0.5813, recall 0.9817, R20 0.9953,
+R40 0.9967, and 0.395 FP/image. Lying/standing recall was 0.9913/0.9756.
+Training and evaluation W&B runs were `p0fpllcy` and `3urzywz6`; zero-shot
+runs were `2dht7aqo` and `8vsq2str`, with no media/artifact uploads.
+
+Decision: **CONDITIONAL GO**. The large in-domain gain meets the operating
+budget, but it is one seed across five sequence IDs. Next use the existing
+fixed checkpoint and threshold once on untouched official thermal test
+sequences, without retuning; do not scale training or fine-tune YOLO yet. See
+`docs/reports/forestpersons_ir_thermal_baseline_2026-11-10.md`.
+
+## 2026-11-11 — ForestPersonsIR Locked Official Thermal Test
+
+Completed the single predeclared independent evaluation of the adapted DINOv3
+Full-MVR/FCOS readout. Before inference, checkpoint SHA-256 was reverified as
+`2d96582c6cdb8876b3985d1e75b3e4a0d2de24c4b6b48a4c9d9a8ce8f0267d34`
+and the calibration100 threshold remained fixed at 0.60. No training, test
+tuning or checkpoint change occurred.
+
+The official test data comprises 1,376 images and 1,577 GT people from
+previously untouched sequences 055/076/084. Sequence IDs, repository paths,
+image IDs and exact image hashes have zero overlap with train400,
+calibration100 or val600. All test images and annotations passed integrity
+checks.
+
+Locked test AP/AP50/AP75/AR@100 was 0.2460/0.6203/0.1404/0.3677. At threshold
+0.60, TP/FP/FN was 1,148/1,040/429, recall 0.7280 (95% Wilson CI
+[0.7055, 0.7494]) and FP/image 0.7558. R20/R40 was 0.7886/0.8917; lying and
+standing recall was 0.7788/0.7150. Sequence 076 was the dominant failure
+(AP 0.0873, recall 0.4795, 1.3053 FP/image), confirming strong unseen-sequence
+domain sensitivity rather than a deployable validation gain.
+
+Decision: **NO-GO for the current train400 adaptation as a general thermal
+model**. It fails the locked FP/image ≤0.425 criterion and does not reproduce
+val600 AP/localization. W&B run `8qszdcz9` logged metrics/configuration online
+with zero media or artifact uploads. The test set is now observed and must not
+be used for threshold selection or model development. See the locked-test
+section in `docs/reports/forestpersons_ir_thermal_baseline_2026-11-10.md`.
+
+## 2026-11-12 — ForestPersonsIR Thermal Lightweight U-Net Detection
+
+Completed the requested matched train400/calibration100/val600 pilot without
+accessing the previously observed official test sequences. The experimental
+arm reused the frozen DINOv3 blocks 3/6/9/12, trained Full-MVR readout,
+lightweight semantic-skip stride-8 decoder and unchanged shared FCOS losses.
+It was initialized from the same RGB Full-MVR checkpoint and trained for the
+same two epochs/800 image exposures as the existing thermal baseline.
+
+Focused validation passed (24 tests; 14 repeated after adding pre-NMS coverage
+diagnostics), and the real two-image MPS/W&B smoke was finite. Training loss
+fell 0.7359→0.6702 in 64.24 s. W&B smoke/training/evaluation/end-to-end runs
+were `476xn1qd`, `5pjmlqus`, `t836p8e9` and `us0wzjg1`; all logged only
+metrics/configuration with zero media/artifacts. One superseded evaluation run
+`3tg4ufrp` stopped on a report-only calibration-name key and changed no model.
+
+On matched val600, baseline versus decoder AP was 0.4783/0.3732, AP75
+0.3799/0.2122, AR@100 0.5813/0.4928, recall 0.9817/0.8950, R20
+0.9953/0.9906, R40 0.9967/0.9241 and FP/image 0.3950/1.0767. Lying/standing
+recall changed 0.9913/0.9756→0.9740/0.8455. Raw IoU50/75 GT coverage fell
+600/530→584/429; post-NMS coverage fell 596/358→573/246. The decoder gained
+only 4 operating-point GTs and lost 56.
+
+Decision: **NO-GO**. The decoder worsens localization before postprocessing,
+NMS compounds the loss, and the calibration-selected operating point violates
+the FP budget. Do not extend this candidate or evaluate it on the observed
+official test. Next perform only a segmentation-supervision feasibility gate:
+the official ForestPersonsIR JSONs currently contain zero segmentation fields
+or masks. See
+`docs/reports/forestpersons_ir_thermal_unet_detection_pilot_2026-11-12.md`.
+
+## 2026-11-12 — Phase 1 Benchmark Consolidation and Research Foundation
+
+Completed an offline, additive consolidation without training, inference,
+checkpoint loading, dataset changes or W&B activity. The experiment registry
+remains authoritative. A generated inventory now preserves all 140 prior rows
+plus the consolidation entry,
+their actual statuses, paths, datasets and original metric notes. A separate
+26-row normalized result index includes only metrics with explicit protocol
+provenance and uses `unavailable` rather than inferred zeros.
+
+The unified framework keeps COCO AP/AR, thresholded IoU50 operating metrics,
+patch anomaly metrics, efficiency measurements and future segmentation metrics
+separate. It rejects controlled comparisons when dataset, split, image set,
+metric family, matching, candidate budget, threshold-selection protocol or
+postprocessing provenance differs. RGB holdout1200, thermal development
+val600, locked thermal test1376, cross-dataset, multiview and RGBTDronePerson
+results remain separate result families.
+
+Added reusable pose/visibility and pose×visibility aggregation with GT counts
+and Wilson confidence intervals, ForestBelongings overlap-candidate validation
+that requires human person/ambiguity review, and future Dice, mask IoU, mIoU
+and HD95 interfaces. No U-Net, Dino U-Net or nnU-Net architecture was
+implemented. Focused tests cover parsing, missing values, split detection,
+comparison compatibility, duplicate IDs, subgroup intervals, belongings input
+validation and segmentation metrics.
+
+Outputs are under `docs/benchmarks/`; the technical report is
+`docs/reports/logxy_phase1_benchmark_consolidation_2026-11-12.md`. W&B remains
+mandatory and online by default for new experiments, but no run was created for
+this offline reporting step. The original DINOv3/FCOS architecture, all
+checkpoints, dataset splits and locked-test results are unchanged. Phase 2 has
+not started.
+
+## 2026-11-12 — Phase 1 Repository Finalization
+
+Completed a safe repository cleanup and release validation without training,
+inference, dataset changes, checkpoint changes, benchmark changes, or Phase 2
+implementation. Removed only generated pytest/Python caches (about 4 MiB).
+Preserved all source, configs, reports, metrics, W&B references, successful and
+NO-GO experiments, datasets, checkpoints, predictions, and ignored local
+artifacts. No research file was moved or renamed because existing registry,
+report, and artifact references depend on stable paths.
+
+Improved README/script navigation, documented the future segmentation layout,
+and added the cleanup report at
+`docs/reports/phase1_repository_cleanup_2026-11-12.md`. Release checks found no
+secrets, forbidden binaries, model weights, datasets, archives, symlinks,
+malformed JSON/CSV, or broken relative Markdown links in the publishable
+candidate. Historical absolute artifact paths remain intentionally preserved
+as provenance and are not portable defaults.
+
+The maintained test suite passed with 387 tests and 3 skips. Static compilation,
+core entry-point help checks, and Git whitespace checks passed. Repository-wide
+pytest discovery additionally reaches three optional root/vendor tests whose
+separate environments require Ultralytics or TensorBoard; this pre-existing
+dependency boundary does not affect `tests/`. The main DINOv3 + Full-MVR +
+FCOS architecture, dataset splits, thresholds, locked tests, and benchmark
+values remain unchanged.
+

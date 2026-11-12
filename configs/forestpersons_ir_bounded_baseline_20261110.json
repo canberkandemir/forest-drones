@@ -1,0 +1,84 @@
+{
+  "status": "completed_no_go_locked_independent_test",
+  "authorization": "user-reported intended-use authorization on 2026-11-10; not independently verified",
+  "dataset": {
+    "repository": "etri/ForestPersonsIR",
+    "modality": "thermal_ir",
+    "preserve_official_splits": true,
+    "required_preflight": [
+      "confirmed non-commercial use or separate ETRI license",
+      "repository-present image selection only",
+      "camera-null thermal-row filtering",
+      "grayscale-channel equality validation",
+      "sequence-disjoint manifest validation",
+      "face-category and non-positive-box filtering"
+    ]
+  },
+  "pilot": {
+    "seed": 20261110,
+    "training_images": 400,
+    "calibration_images": 100,
+    "maximum_validation_images": 600,
+    "selection_unit": "verified sequence-directory split: train=060, calibration=056, validation=052/073/077",
+    "epochs": 2,
+    "batch_size": 1,
+    "full_training_authorized": false
+  },
+  "preprocessing": {
+    "decode": "single_intensity_channel",
+    "model_input": "repeat_intensity_to_three_channels",
+    "short_side": 672,
+    "augmentation": "existing_geometric_training_recipe_only",
+    "contrast_enhancement": false
+  },
+  "arms": [
+    {
+      "name": "yolo11s_rgb_pretrained_zero_shot",
+      "label": "rgb_pretrained_cross_domain_zero_shot"
+    },
+    {
+      "name": "frozen_dinov3_vits16_full_mvr_fcos_zero_shot",
+      "label": "rgb_pretrained_cross_domain_zero_shot"
+    },
+    {
+      "name": "frozen_dinov3_vits16_full_mvr_fcos_thermal_head_adaptation",
+      "label": "rgb_initialized_frozen_backbone_train400_two_epoch_readout_adaptation"
+    }
+  ],
+  "evaluation": {
+    "matching_iou": 0.5,
+    "confidence_selection": "training_derived_calibration_only",
+    "target_false_positives_per_image": 0.425,
+    "metrics": [
+      "AP",
+      "AP50",
+      "AP75",
+      "AR@100",
+      "recall",
+      "precision",
+      "R20",
+      "R40",
+      "R70",
+      "R100",
+      "recall_by_pose",
+      "FP_per_image",
+      "latency"
+    ]
+  },
+  "execution": {
+    "dataset_root": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/pilot_400_100_600_20261110",
+    "outputs_root": "/Users/canberk/Desktop/LogXY/outputs/forestpersons_ir",
+    "dino_adaptation": "train400, 2 epochs, frozen DINOv3, trainable Full-MVR/FCOS readout",
+    "report": "docs/reports/forestpersons_ir_thermal_baseline_2026-11-10.md",
+    "decision": "NO-GO: locked official test AP 0.2460, recall 0.7280, FP/image 0.7558; no test retuning",
+    "locked_test": {
+      "dataset_root": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/official_test_1376_20261110",
+      "sequences": ["055", "076", "084"],
+      "images": 1376,
+      "ground_truth": 1577,
+      "checkpoint_sha256": "2d96582c6cdb8876b3985d1e75b3e4a0d2de24c4b6b48a4c9d9a8ce8f0267d34",
+      "fixed_confidence_threshold": 0.60,
+      "wandb_run": "8qszdcz9"
+    }
+  }
+}

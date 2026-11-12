@@ -1,0 +1,10 @@
+{
+  "strategy": "controlled",
+  "probability": 0.7,
+  "min_fraction": 0.2,
+  "max_fraction": 0.4,
+  "minimum_visible_fraction": 0.55,
+  "donor_alpha": 0.92,
+  "seed": 20261012,
+  "eligible_visibilities": [70, 100]
+}

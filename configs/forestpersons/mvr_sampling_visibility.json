@@ -1,0 +1,14 @@
+{
+  "strategy": "visibility",
+  "draws_per_epoch": 5000,
+  "replacement": true,
+  "visibility_weights": {
+    "20": 2.0,
+    "40": 1.5,
+    "70": 1.0,
+    "100": 1.0
+  },
+  "missing_visibility_weight": 1.0,
+  "multi_person_aggregation": "maximum",
+  "selection_source": "predeclared training-only weights; do not tune on holdout1200"
+}

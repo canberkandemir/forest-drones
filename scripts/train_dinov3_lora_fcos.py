@@ -44,6 +44,11 @@ from forestpersons.dinov3_lora import (
     load_dinov3_with_lora,
     trainable_parameter_summary,
 )
+from forestpersons.experiment_tracking import (
+    ExperimentTracker,
+    add_wandb_arguments,
+    wandb_config_from_args,
+)
 
 
 class OnlineForestPersonsDataset(Dataset):
@@ -320,6 +325,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=20261012)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--save-every-epoch", action="store_true")
+    add_wandb_arguments(parser)
     return parser.parse_args()
 
 
@@ -568,6 +574,24 @@ def main() -> None:
     head.train()
 
     dataset = OnlineForestPersonsDataset(args.root, args.split, args.manifest, max_images=args.max_images)
+    tracker = ExperimentTracker.start(
+        wandb_config_from_args(args),
+        config={
+            "experiment": "dinov3_lora_fcos",
+            "model_id": args.model_id,
+            "head_type": args.head_type,
+            "dataset_split": args.split,
+            "manifest": str(args.manifest.resolve()),
+            "samples": len(dataset),
+            "seed": args.seed,
+            "epochs": args.epochs,
+            "short_side": args.short_side,
+            "lora_rank": lora_config.rank,
+            "lora_alpha": lora_config.alpha,
+            "device": str(device),
+        },
+        job_type="train",
+    )
     shuffle_generator = torch.Generator()
     shuffle_generator.manual_seed(args.seed)
     loader = DataLoader(
@@ -787,6 +811,16 @@ def main() -> None:
             "mps_memory_bytes": mps_memory(),
         }
         history.append(row)
+        tracker.log(
+            {
+                "train": row,
+                "optimizer": {
+                    "lora_learning_rate": args.lr_lora,
+                    "head_learning_rate": args.lr_head,
+                },
+            },
+            step=epoch,
+        )
         print(json.dumps(row))
         (args.output_dir / "train_history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
         save_lora_fcos_checkpoint(
@@ -835,6 +869,8 @@ def main() -> None:
         model_id=args.model_id,
         head_kind=args.head_type,
     )
+    tracker.update_summary({"train/final": history[-1]})
+    tracker.finish()
     print(json.dumps(summary, indent=2))
     print(f"Saved LoRA FCOS checkpoint: {args.output_dir / 'dinov3_lora_fcos.pt'}")
 

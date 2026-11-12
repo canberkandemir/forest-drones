@@ -1,0 +1,49 @@
+{
+  "experiment": "RGBTDronePerson thermal-only stride-8 CNN + frozen Full-MVR full-scale training",
+  "seed": 20261104,
+  "dataset": {
+    "official_train_pairs": 4900,
+    "training_images": 4685,
+    "calibration_images": 100,
+    "train_images_rejected_as_calibration_near_duplicates": 115,
+    "evaluation_filtered_images": 1172,
+    "official_validation_diagnostic_images": 1225,
+    "scene_disjoint": false
+  },
+  "model": {
+    "backbone": "frozen facebook/dinov3-vits16-pretrain-lvd1689m",
+    "context": "frozen trained Full-MVR layers 3/6/9/12",
+    "trainable": "stride-8 thermal CNN, context projection/fusion, shared FCOS",
+    "short_side": 672,
+    "stride": 8,
+    "parameters": 616614
+  },
+  "training": {
+    "epochs": 2,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 5.0,
+    "optimizer_steps": 2344,
+    "precision": "FP32"
+  },
+  "evaluation": {
+    "confidence_selection": "calibration100 only",
+    "confidence_threshold": 0.655,
+    "nms_iou": 0.5,
+    "topk": 300,
+    "fp_per_image_budget": 0.425
+  },
+  "checkpoint": "/Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_highres_stride8_full_train_20261105/training/head.pt",
+  "checkpoint_sha256": "5954ed65f1d292f6e11bf065651454c1b5e3636c4c90a608f23f3b422192cc1b",
+  "commands": [
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python scripts/run_rgbtdroneperson_thermal_highres_full.py prepare",
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python scripts/run_rgbtdroneperson_thermal_highres_full.py smoke",
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python scripts/run_rgbtdroneperson_thermal_highres_full.py train --target-epochs 1",
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python scripts/run_rgbtdroneperson_thermal_highres_full.py evaluate --checkpoint /Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_highres_stride8_full_train_20261105/training/checkpoints/epoch_001.pt --output-dir /Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_highres_stride8_full_train_20261105/evaluation_epoch1",
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python scripts/run_rgbtdroneperson_thermal_highres_full.py train --target-epochs 2 --resume",
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python scripts/run_rgbtdroneperson_thermal_highres_full.py evaluate --output-dir /Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_highres_stride8_full_train_20261105/evaluation_epoch2"
+  ]
+}

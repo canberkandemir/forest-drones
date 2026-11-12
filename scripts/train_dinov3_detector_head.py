@@ -25,6 +25,11 @@ from forestpersons.dinov3_detector import (
     cache_path_for_file,
     load_feature_cache,
 )
+from forestpersons.experiment_tracking import (
+    ExperimentTracker,
+    add_wandb_arguments,
+    wandb_config_from_args,
+)
 
 
 class CachedFeatureDataset(Dataset):
@@ -86,6 +91,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--focal-gamma", type=float, default=2.0)
     parser.add_argument("--seed", type=int, default=20261011)
     parser.add_argument("--device", default="cpu")
+    add_wandb_arguments(parser)
     return parser.parse_args()
 
 
@@ -122,12 +128,178 @@ def sigmoid_focal_loss(
     return (alpha_t * (1.0 - p_t).pow(gamma) * bce).mean()
 
 
-def fcos_box_loss(raw_box: torch.Tensor, targets: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+def _ltrb_to_centered_xyxy(distances: torch.Tensor) -> torch.Tensor:
+    """Decode aligned L/T/R/B distances around a shared origin."""
+
+    return torch.stack(
+        (-distances[..., 0], -distances[..., 1], distances[..., 2], distances[..., 3]),
+        dim=-1,
+    )
+
+
+def aligned_iou_from_ltrb(
+    pred_distances: torch.Tensor,
+    target_distances: torch.Tensor,
+    eps: float = 1e-7,
+) -> torch.Tensor:
+    """Aligned IoU for L/T/R/B boxes sharing a feature-cell origin."""
+
+    pred_boxes = _ltrb_to_centered_xyxy(pred_distances.clamp(min=0.0))
+    target_boxes = _ltrb_to_centered_xyxy(target_distances.clamp(min=0.0))
+    intersection_left_top = torch.maximum(pred_boxes[..., :2], target_boxes[..., :2])
+    intersection_right_bottom = torch.minimum(pred_boxes[..., 2:], target_boxes[..., 2:])
+    intersection_size = (intersection_right_bottom - intersection_left_top).clamp(min=0.0)
+    intersection = intersection_size[..., 0] * intersection_size[..., 1]
+    pred_size = (pred_boxes[..., 2:] - pred_boxes[..., :2]).clamp(min=0.0)
+    target_size = (target_boxes[..., 2:] - target_boxes[..., :2]).clamp(min=0.0)
+    pred_area = pred_size[..., 0] * pred_size[..., 1]
+    target_area = target_size[..., 0] * target_size[..., 1]
+    union = (pred_area + target_area - intersection).clamp(min=eps)
+    return (intersection / union).clamp(min=0.0, max=1.0)
+
+
+def fcos_centerness_loss(
+    center_logits: torch.Tensor,
+    geometric_targets: torch.Tensor,
+    raw_box: torch.Tensor,
+    box_targets: torch.Tensor,
+    mask: torch.Tensor,
+    target_type: str = "geometry",
+) -> tuple[torch.Tensor, dict[str, float | int]]:
+    """FCOS centerness BCE with optional detached predicted-IoU targets.
+
+    ``geometry`` exactly preserves the historical target and loss. The
+    ``predicted_iou`` option changes only the target learned by the existing
+    centerness output; box gradients cannot flow through target construction.
+    """
+
     if not mask.any():
-        return torch.zeros((), device=raw_box.device)
+        return center_logits.sum() * 0.0, {
+            "mean": 0.0, "min": 0.0, "max": 0.0, "count": 0,
+        }
+    if target_type == "geometry":
+        targets = geometric_targets[mask]
+    elif target_type == "predicted_iou":
+        pred_distances = F.softplus(raw_box[mask]).clamp(max=128.0)
+        targets = aligned_iou_from_ltrb(pred_distances, box_targets[mask]).detach()
+    else:
+        raise ValueError(f"Unsupported centerness target: {target_type}")
+    loss = F.binary_cross_entropy_with_logits(center_logits[mask], targets)
+    return loss, {
+        "mean": float(targets.mean().detach().cpu()),
+        "min": float(targets.min().detach().cpu()),
+        "max": float(targets.max().detach().cpu()),
+        "count": int(targets.numel()),
+    }
+
+
+def generalized_iou_loss_from_ltrb(
+    pred_distances: torch.Tensor,
+    target_distances: torch.Tensor,
+    eps: float = 1e-7,
+) -> torch.Tensor:
+    """Mean GIoU loss for aligned positive FCOS locations.
+
+    Distances are in the same feature-stride units and share the feature-cell
+    origin, so no image-coordinate conversion is needed. Degenerate distances
+    are clamped only for area calculations while gradients remain connected to
+    the predictions.
+    """
+
+    if pred_distances.numel() == 0:
+        return pred_distances.sum() * 0.0
+    pred_boxes = _ltrb_to_centered_xyxy(pred_distances.clamp(min=eps))
+    target_boxes = _ltrb_to_centered_xyxy(target_distances.clamp(min=eps))
+    intersection_left_top = torch.maximum(pred_boxes[..., :2], target_boxes[..., :2])
+    intersection_right_bottom = torch.minimum(pred_boxes[..., 2:], target_boxes[..., 2:])
+    intersection_size = (intersection_right_bottom - intersection_left_top).clamp(min=0.0)
+    intersection = intersection_size[..., 0] * intersection_size[..., 1]
+    pred_size = (pred_boxes[..., 2:] - pred_boxes[..., :2]).clamp(min=eps)
+    target_size = (target_boxes[..., 2:] - target_boxes[..., :2]).clamp(min=eps)
+    pred_area = pred_size[..., 0] * pred_size[..., 1]
+    target_area = target_size[..., 0] * target_size[..., 1]
+    union = (pred_area + target_area - intersection).clamp(min=eps)
+    iou = intersection / union
+    enclosing_left_top = torch.minimum(pred_boxes[..., :2], target_boxes[..., :2])
+    enclosing_right_bottom = torch.maximum(pred_boxes[..., 2:], target_boxes[..., 2:])
+    enclosing_size = (enclosing_right_bottom - enclosing_left_top).clamp(min=eps)
+    enclosing_area = (enclosing_size[..., 0] * enclosing_size[..., 1]).clamp(min=eps)
+    giou = iou - (enclosing_area - union) / enclosing_area
+    return (1.0 - giou).mean()
+
+
+def complete_iou_loss_from_ltrb(
+    pred_distances: torch.Tensor,
+    target_distances: torch.Tensor,
+    eps: float = 1e-7,
+) -> torch.Tensor:
+    """Mean CIoU loss for aligned positive FCOS locations.
+
+    The decoded boxes share the feature-cell origin but may have different
+    centers when their left/right or top/bottom distances are asymmetric.
+    CIoU therefore adds normalized center-distance and aspect-ratio penalties
+    to IoU. The standard adaptive aspect coefficient is treated as a detached
+    weight, while gradients still flow through IoU, center distance, and the
+    aspect-ratio term itself.
+    """
+
+    if pred_distances.numel() == 0:
+        return pred_distances.sum() * 0.0
+    pred_boxes = _ltrb_to_centered_xyxy(pred_distances.clamp(min=eps))
+    target_boxes = _ltrb_to_centered_xyxy(target_distances.clamp(min=eps))
+
+    intersection_left_top = torch.maximum(pred_boxes[..., :2], target_boxes[..., :2])
+    intersection_right_bottom = torch.minimum(pred_boxes[..., 2:], target_boxes[..., 2:])
+    intersection_size = (intersection_right_bottom - intersection_left_top).clamp(min=0.0)
+    intersection = intersection_size[..., 0] * intersection_size[..., 1]
+
+    pred_size = (pred_boxes[..., 2:] - pred_boxes[..., :2]).clamp(min=eps)
+    target_size = (target_boxes[..., 2:] - target_boxes[..., :2]).clamp(min=eps)
+    pred_area = pred_size[..., 0] * pred_size[..., 1]
+    target_area = target_size[..., 0] * target_size[..., 1]
+    union = (pred_area + target_area - intersection).clamp(min=eps)
+    iou = intersection / union
+
+    pred_center = (pred_boxes[..., :2] + pred_boxes[..., 2:]) * 0.5
+    target_center = (target_boxes[..., :2] + target_boxes[..., 2:]) * 0.5
+    center_distance_squared = (pred_center - target_center).pow(2).sum(dim=-1)
+    enclosing_left_top = torch.minimum(pred_boxes[..., :2], target_boxes[..., :2])
+    enclosing_right_bottom = torch.maximum(pred_boxes[..., 2:], target_boxes[..., 2:])
+    enclosing_size = (enclosing_right_bottom - enclosing_left_top).clamp(min=eps)
+    enclosing_diagonal_squared = enclosing_size.pow(2).sum(dim=-1).clamp(min=eps)
+
+    pred_angle = torch.atan(pred_size[..., 0] / pred_size[..., 1])
+    target_angle = torch.atan(target_size[..., 0] / target_size[..., 1])
+    aspect_penalty = (4.0 / torch.pi**2) * (target_angle - pred_angle).pow(2)
+    with torch.no_grad():
+        aspect_weight = aspect_penalty / (1.0 - iou + aspect_penalty + eps)
+    ciou = (
+        iou
+        - center_distance_squared / enclosing_diagonal_squared
+        - aspect_weight * aspect_penalty
+    )
+    return (1.0 - ciou).mean()
+
+
+def fcos_box_loss(
+    raw_box: torch.Tensor,
+    targets: torch.Tensor,
+    mask: torch.Tensor,
+    loss_type: str = "smooth_l1_log",
+) -> torch.Tensor:
+    """FCOS box loss with the historical behavior as the default."""
+
+    if not mask.any():
+        return raw_box.sum() * 0.0
     pred = torch.nn.functional.softplus(raw_box[mask])
     target = targets[mask]
-    return F.smooth_l1_loss(torch.log1p(pred), torch.log1p(target), beta=0.25)
+    if loss_type == "smooth_l1_log":
+        return F.smooth_l1_loss(torch.log1p(pred), torch.log1p(target), beta=0.25)
+    if loss_type == "giou":
+        return generalized_iou_loss_from_ltrb(pred, target)
+    if loss_type == "ciou":
+        return complete_iou_loss_from_ltrb(pred, target)
+    raise ValueError(f"Unsupported FCOS box loss: {loss_type}")
 
 
 def main() -> None:
@@ -137,6 +309,22 @@ def main() -> None:
     device = torch.device(args.device)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     dataset = CachedFeatureDataset(args.root, args.split, args.manifest, args.cache_root)
+    tracker = ExperimentTracker.start(
+        wandb_config_from_args(args),
+        config={
+            "experiment": "dinov3_cached_detection_head",
+            "head": args.head,
+            "loss": args.loss,
+            "dataset_split": args.split,
+            "manifest": str(args.manifest.resolve()),
+            "samples": len(dataset),
+            "seed": args.seed,
+            "epochs": args.epochs,
+            "learning_rate": args.lr,
+            "device": str(device),
+        },
+        job_type="train",
+    )
     indices = list(range(len(dataset)))
     random.shuffle(indices)
     loader = DataLoader(
@@ -237,6 +425,10 @@ def main() -> None:
             "multi_gt_overwrites": totals["multi_gt_overwrites"],
         }
         history.append(row)
+        tracker.log(
+            {"train": row, "optimizer": {"learning_rate": optimizer.param_groups[0]["lr"]}},
+            step=epoch,
+        )
         print(json.dumps(row))
         checkpoint = {
             "model_state": head.state_dict(),
@@ -259,6 +451,8 @@ def main() -> None:
     checkpoint_path = args.output_dir / "dinov3_head.pt"
     torch.save(checkpoint, checkpoint_path)
     (args.output_dir / "train_history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
+    tracker.update_summary({"train/final": history[-1]})
+    tracker.finish()
     print(f"Saved checkpoint: {checkpoint_path}")
 
 

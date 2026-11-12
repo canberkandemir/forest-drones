@@ -1,0 +1,261 @@
+[
+  {
+    "record_id": "forest_holdout1200_yolo11s",
+    "experiment": "Final ForestPersons standalone detector benchmark",
+    "status": "completed",
+    "model": "YOLO11s train5000",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "holdout1200 image-disjoint", "metric_family": "COCO bbox AP/AR plus thresholded one-to-one IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration200 per-model fixed; FP target <=0.425", "nms": "model-native saved predictions", "image_set_id": "9278dc1f0f873fb3bc3392513831cc0d038b72eeb8445604705d9598ff9dd615"},
+    "metrics": {"AP": 0.5710, "AP50": 0.9027, "AP75": 0.6247, "AR100": 0.6373, "recall": 0.9062, "R20": 0.7859, "R40": 0.8818, "R70": 0.9475, "R100": 0.9843, "FP_per_image": 0.3367, "operating_threshold": 0.04, "IoU75_coverage": "1012/1461"},
+    "checkpoint": "outputs/yolo11_finetune/.../weights/best.pt (SHA cf30fae2...cf896)",
+    "report_path": "docs/reports/forestpersons_final_detector_benchmark_2026-11-02.md",
+    "notes": "Matched retrospective holdout; image-disjoint, not scene-disjoint; previously examined."
+  },
+  {
+    "record_id": "forest_holdout1200_frozen_mvr",
+    "experiment": "Final ForestPersons standalone detector benchmark",
+    "status": "completed",
+    "model": "Frozen DINOv3 ViT-S/16 Full-MVR FCOS",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "holdout1200 image-disjoint", "metric_family": "COCO bbox AP/AR plus thresholded one-to-one IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration200 per-model fixed; FP target <=0.425", "nms": "model-native saved predictions", "image_set_id": "9278dc1f0f873fb3bc3392513831cc0d038b72eeb8445604705d9598ff9dd615"},
+    "metrics": {"AP": 0.3628, "AP50": 0.8133, "AP75": 0.2741, "AR100": 0.4823, "recall": 0.8371, "R20": 0.6305, "R40": 0.7758, "R70": 0.9067, "R100": 0.9866, "FP_per_image": 0.3750, "operating_threshold": 0.59, "IoU75_coverage": "657/1461"},
+    "checkpoint": "outputs/dinov3_mvr/frozen_vs_lora/train5000_frozen_mvr_cont_e2_seed20261012/final.pt (SHA 6843d1d5...6796)",
+    "report_path": "docs/reports/forestpersons_final_detector_benchmark_2026-11-02.md",
+    "notes": "Matched retrospective holdout; image-disjoint, not scene-disjoint; previously examined."
+  },
+  {
+    "record_id": "forest_holdout1200_lora_mvr",
+    "experiment": "Final ForestPersons standalone detector benchmark",
+    "status": "completed",
+    "model": "LoRA DINOv3 ViT-S/16 Full-MVR FCOS",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "holdout1200 image-disjoint", "metric_family": "COCO bbox AP/AR plus thresholded one-to-one IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration200 per-model fixed; FP target <=0.425", "nms": "model-native saved predictions", "image_set_id": "9278dc1f0f873fb3bc3392513831cc0d038b72eeb8445604705d9598ff9dd615"},
+    "metrics": {"AP": 0.3660, "AP50": 0.8199, "AP75": 0.2657, "AR100": 0.4838, "recall": 0.8392, "R20": 0.6452, "R40": 0.7818, "R70": 0.9038, "R100": 0.9799, "FP_per_image": 0.3933, "operating_threshold": 0.59, "IoU75_coverage": "648/1461"},
+    "checkpoint": "outputs/dinov3_mvr/frozen_vs_lora/train5000_lora_r4_qv_mvr_cont_e2_seed20261012/final.pt (SHA 67cca34f...7400)",
+    "report_path": "docs/reports/forestpersons_final_detector_benchmark_2026-11-02.md",
+    "notes": "Matched retrospective holdout; image-disjoint, not scene-disjoint; previously examined."
+  },
+  {
+    "record_id": "forest_val600_shared_control_2ep",
+    "experiment": "RGB lightweight U-Net decoder matched pilot",
+    "status": "completed",
+    "model": "Frozen DINOv3 Full-MVR shared FCOS control",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "val600 development", "metric_family": "COCO bbox AP/AR plus thresholded one-to-one IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration200 per-model fixed; nominal FP target <=0.425", "nms": "IoU 0.50, top300", "image_set_id": "ForestPersons val600 manifest"},
+    "metrics": {"AP": 0.3427, "AP50": 0.7842, "AP75": 0.2254, "AR100": 0.4810, "recall": 0.8251, "R20": 0.6034, "R40": 0.7941, "R70": 0.9067, "R100": 0.9575, "FP_per_image": 0.4233, "operating_threshold": 0.59, "IoU75_coverage": "316/749", "latency_ms": 10.56, "training_time_s": 822.7, "trainable_parameters": 923622, "peak_memory_GiB": 1.099},
+    "checkpoint": "preserved October 28 shared continuation",
+    "report_path": "docs/reports/dinov3_unet_decoder_pilot_2026-11-10.md"
+  },
+  {
+    "record_id": "forest_val600_unet_decoder_2ep",
+    "experiment": "RGB lightweight U-Net decoder matched pilot",
+    "status": "completed_no_go",
+    "model": "Frozen DINOv3 lightweight U-Net decoder FCOS",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "val600 development", "metric_family": "COCO bbox AP/AR plus thresholded one-to-one IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration200 per-model fixed; nominal FP target <=0.425", "nms": "IoU 0.50, top300", "image_set_id": "ForestPersons val600 manifest"},
+    "metrics": {"AP": 0.2768, "AP50": 0.6919, "AP75": 0.1546, "AR100": 0.4372, "recall": 0.6929, "R20": 0.4713, "R40": 0.6353, "R70": 0.7772, "R100": 0.8443, "FP_per_image": 0.3300, "operating_threshold": 0.68, "IoU75_coverage": "262/749", "latency_ms": 29.43, "training_time_s": 1082.3, "trainable_parameters": 1867494, "peak_memory_GiB": 1.111},
+    "checkpoint": "outputs/dinov3_mvr/unet_decoder_pilot_20261110/train5000_unet_fcos_e2_seed20261012/dinov3_head.pt",
+    "wandb_run_id": "kdfgvcab; aagbhasq",
+    "report_path": "docs/reports/dinov3_unet_decoder_pilot_2026-11-10.md"
+  },
+  {
+    "record_id": "thermal_val600_yolo_zero_shot",
+    "experiment": "ForestPersonsIR bounded thermal baseline",
+    "status": "completed_conditional_go",
+    "model": "YOLO11s RGB-trained zero-shot",
+    "protocol": {"dataset": "ForestPersonsIR thermal", "split": "val600 sequences052/073/077", "metric_family": "COCO bbox AP/AR plus thresholded one-to-one IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration100 per-model fixed; nominal FP target <=0.425", "nms": "model-native", "image_set_id": "thermal val600 sequence-disjoint development"},
+    "metrics": {"AP": 0.6265, "AP50": 0.9571, "AP75": 0.7775, "AR100": 0.6935, "recall": 0.9750, "precision": 0.5636, "R20": 0.9812, "R40": 0.9901, "R70": 0.8286, "R100": 0.9592, "FP_per_image": 0.7550, "operating_threshold": 0.01, "latency_ms": 20.39, "peak_memory_GiB": 0.188},
+    "checkpoint": "RGB YOLO11s best.pt",
+    "wandb_run_id": "2dht7aqo",
+    "report_path": "docs/reports/forestpersons_ir_thermal_baseline_2026-11-10.md"
+  },
+  {
+    "record_id": "thermal_val600_dino_zero_shot",
+    "experiment": "ForestPersonsIR bounded thermal baseline",
+    "status": "completed_conditional_go",
+    "model": "Frozen DINOv3 Full-MVR RGB-trained zero-shot",
+    "protocol": {"dataset": "ForestPersonsIR thermal", "split": "val600 sequences052/073/077", "metric_family": "COCO bbox AP/AR plus thresholded one-to-one IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration100 per-model fixed; nominal FP target <=0.425", "nms": "IoU 0.50, top300", "image_set_id": "thermal val600 sequence-disjoint development"},
+    "metrics": {"AP": 0.2438, "AP50": 0.6634, "AP75": 0.0952, "AR100": 0.4038, "recall": 0.7883, "precision": 0.6987, "R20": 0.8216, "R40": 0.7987, "R70": 0.5429, "R100": 0.7551, "FP_per_image": 0.3400, "operating_threshold": 0.63, "latency_ms": 267.87, "peak_memory_GiB": 1.433},
+    "checkpoint": "RGB Frozen Full-MVR dinov3_head.pt",
+    "wandb_run_id": "8vsq2str",
+    "report_path": "docs/reports/forestpersons_ir_thermal_baseline_2026-11-10.md"
+  },
+  {
+    "record_id": "thermal_val600_dino_adapted",
+    "experiment": "ForestPersonsIR bounded thermal baseline",
+    "status": "completed_conditional_go",
+    "model": "Frozen DINOv3 thermal-adapted Full-MVR head",
+    "protocol": {"dataset": "ForestPersonsIR thermal", "split": "val600 sequences052/073/077", "metric_family": "COCO bbox AP/AR plus thresholded one-to-one IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration100 per-model fixed; nominal FP target <=0.425", "nms": "IoU 0.50, top300", "image_set_id": "thermal val600 sequence-disjoint development"},
+    "metrics": {"AP": 0.4783, "AP50": 0.9406, "AP75": 0.3799, "AR100": 0.5813, "recall": 0.9817, "precision": 0.7131, "R20": 0.9953, "R40": 0.9967, "R70": 0.8571, "R100": 0.9184, "FP_per_image": 0.3950, "operating_threshold": 0.60, "latency_ms": 264.10, "training_time_s": 29.22, "trainable_parameters": 923622, "peak_memory_GiB": 1.433},
+    "checkpoint": "adapted DINO head SHA 2d96582c6cdb8876b3985d1e75b3e4a0d2de24c4b6b48a4c9d9a8ce8f0267d34",
+    "wandb_run_id": "p0fpllcy; 3urzywz6",
+    "report_path": "docs/reports/forestpersons_ir_thermal_baseline_2026-11-10.md"
+  },
+  {
+    "record_id": "thermal_val600_unet_decoder",
+    "experiment": "ForestPersonsIR thermal lightweight U-Net detection pilot",
+    "status": "completed_no_go",
+    "model": "Frozen DINOv3 thermal U-Net decoder FCOS",
+    "protocol": {"dataset": "ForestPersonsIR thermal", "split": "val600 sequences052/073/077", "metric_family": "COCO bbox AP/AR plus thresholded one-to-one IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration100 per-model fixed; nominal FP target <=0.425", "nms": "IoU 0.50, top300", "image_set_id": "thermal val600 sequence-disjoint development"},
+    "metrics": {"AP": 0.3732, "AP50": 0.8366, "AP75": 0.2122, "AR100": 0.4928, "recall": 0.8950, "R20": 0.9906, "R40": 0.9241, "FP_per_image": 1.0767, "operating_threshold": 0.67, "IoU75_coverage": "246/600", "latency_ms": 268.10, "training_time_s": 64.24, "trainable_parameters": 1867494, "peak_memory_GiB": 1.434},
+    "checkpoint": "SHA 0c3bf8be0d0514fde7d86aaf73a74676c606f03c02dc2d4b76f5ff43de959a22",
+    "wandb_run_id": "476xn1qd; 5pjmlqus; t836p8e9; us0wzjg1",
+    "report_path": "docs/reports/forestpersons_ir_thermal_unet_detection_pilot_2026-11-12.md"
+  },
+  {
+    "record_id": "thermal_test1376_dino_adapted",
+    "experiment": "ForestPersonsIR adapted DINO locked official thermal test",
+    "status": "completed_no_go",
+    "model": "Frozen DINOv3 thermal-adapted Full-MVR head",
+    "protocol": {"dataset": "ForestPersonsIR thermal", "split": "locked official test1376 sequences055/076/084", "metric_family": "COCO bbox AP/AR plus thresholded one-to-one IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration100 fixed 0.60, no retuning", "nms": "IoU 0.50, top300", "image_set_id": "thermal official test1376"},
+    "metrics": {"AP": 0.2460, "AP50": 0.6203, "AP75": 0.1404, "AR100": 0.3677, "recall": 0.7280, "R20": 0.7886, "R40": 0.8917, "R70": 0.5781, "R100": 0.5521, "FP_per_image": 0.7558},
+    "checkpoint": "SHA 2d96582c6cdb8876b3985d1e75b3e4a0d2de24c4b6b48a4c9d9a8ce8f0267d34",
+    "wandb_run_id": "8qszdcz9",
+    "report_path": "docs/reports/forestpersons_ir_thermal_baseline_2026-11-10.md",
+    "notes": "Locked test has already been observed and must not be used for tuning or model selection."
+  },
+  {
+    "record_id": "anomaly_val600_rx",
+    "experiment": "ForestPersons anomaly discrimination",
+    "status": "completed",
+    "model": "RX RGB6",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "val600", "metric_family": "intersecting 16x16 patch anomaly labels", "image_set_id": "41639 positive and 1875997 negative patches"},
+    "metrics": {"patch_AUROC": 0.5787, "patch_AP": 0.0314, "latency_ms": 92.0},
+    "report_path": "docs/reports/efficientad_masked_background_results_2026-11-03.md",
+    "notes": "Patch anomaly metric, not bounding-box AP."
+  },
+  {
+    "record_id": "anomaly_val600_efficientad",
+    "experiment": "Masked-background EfficientAD-S adaptation",
+    "status": "completed",
+    "model": "EfficientAD-S masked-background adaptation",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "val600", "metric_family": "intersecting 16x16 patch anomaly labels", "image_set_id": "41639 positive and 1875997 negative patches"},
+    "metrics": {"patch_AUROC": 0.6018, "patch_AP": 0.0339, "latency_ms": 530.0, "training_time_s": 1186.1, "peak_memory_GiB": 5.12},
+    "checkpoint": "SHA 2813414b77bde59b65f8e23fb6079806cb79142ceb6c8ab676fc42472ceea6a6",
+    "report_path": "docs/reports/efficientad_masked_background_results_2026-11-03.md",
+    "notes": "Adapted EfficientAD; training crops are not guaranteed person-free; not a box detector."
+  },
+  {
+    "record_id": "anomaly_val600_patch_knn",
+    "experiment": "ForestPersons anomaly discrimination",
+    "status": "completed",
+    "model": "DINOv3 patch-kNN",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "val600", "metric_family": "intersecting 16x16 patch anomaly labels", "image_set_id": "41639 positive and 1875997 negative patches"},
+    "metrics": {"patch_AUROC": 0.8037, "patch_AP": 0.1338, "latency_ms": 45.0},
+    "report_path": "docs/reports/efficientad_masked_background_results_2026-11-03.md",
+    "notes": "Latency is cached-feature scoring only; proposalization later recovered 0 GT and added 276 FP."
+  },
+  {
+    "record_id": "sard_pilot200_yolo",
+    "experiment": "SARD frozen ForestPersons detector pilot",
+    "status": "completed",
+    "model": "YOLO11s train5000 zero-shot",
+    "protocol": {"dataset": "SARD mountain RGB", "split": "pilot200", "metric_family": "cross-dataset bbox evaluation", "iou_matching": "0.50", "max_detections": "100", "threshold_source": "fixed source-domain threshold", "image_set_id": "SARD pilot200"},
+    "metrics": {"AP": 0.0052, "AR100": 0.0482, "recall": 0.0787, "FP_per_image": 8.575},
+    "report_path": "docs/reports/cross_dataset_above_canopy_audit_2026-10-30.md"
+  },
+  {
+    "record_id": "sard_pilot200_dino",
+    "experiment": "SARD frozen ForestPersons detector pilot",
+    "status": "completed",
+    "model": "DINOv3 LoRA FCOS zero-shot",
+    "protocol": {"dataset": "SARD mountain RGB", "split": "pilot200", "metric_family": "cross-dataset bbox evaluation", "iou_matching": "0.50", "max_detections": "100", "threshold_source": "fixed source-domain threshold", "image_set_id": "SARD pilot200"},
+    "metrics": {"AP": 0.0160, "AR100": 0.1000, "recall": 0.1311, "FP_per_image": 0.800},
+    "report_path": "docs/reports/cross_dataset_above_canopy_audit_2026-10-30.md"
+  },
+  {
+    "record_id": "multiview_benchmark49_single",
+    "experiment": "ForestPersons multiview benchmark49",
+    "status": "completed",
+    "model": "DINOv3 single reference view",
+    "protocol": {"dataset": "ForestPersons RGB verified multiview groups", "split": "development benchmark49", "metric_family": "bbox AP/AR plus fixed-threshold IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "fixed 0.55", "image_set_id": "benchmark49"},
+    "metrics": {"AP": 0.4142, "AR100": 0.5094, "recall": 0.8706},
+    "report_path": "docs/reports/dinov3_multiview_feature_fusion_benchmark49_2026-10-17.md"
+  },
+  {
+    "record_id": "multiview_benchmark49_mean",
+    "experiment": "ForestPersons multiview benchmark49",
+    "status": "completed",
+    "model": "DINOv3 registration-only feature mean",
+    "protocol": {"dataset": "ForestPersons RGB verified multiview groups", "split": "development benchmark49", "metric_family": "bbox AP/AR plus fixed-threshold IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "fixed 0.55", "image_set_id": "benchmark49"},
+    "metrics": {"AP": 0.2291, "AR100": 0.3600, "recall": 0.5882},
+    "report_path": "docs/reports/dinov3_multiview_feature_fusion_benchmark49_2026-10-17.md"
+  },
+  {
+    "record_id": "multiview_benchmark49_selective",
+    "experiment": "ForestPersons multiview benchmark49",
+    "status": "completed",
+    "model": "DINOv3 alignment-aware selective fusion",
+    "protocol": {"dataset": "ForestPersons RGB verified multiview groups", "split": "development benchmark49", "metric_family": "bbox AP/AR plus fixed-threshold IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "fixed 0.55", "image_set_id": "benchmark49"},
+    "metrics": {"AP": 0.4183, "AP75": 0.2758, "AR100": 0.5235, "recall": 0.8824, "R20": 0.6667, "FP_per_image": 0.2245},
+    "report_path": "docs/reports/dinov3_alignment_aware_selective_multiview_benchmark49_2026-10-17.md"
+  },
+  {
+    "record_id": "ann2snn_v2_ann",
+    "experiment": "Full-MVR ANN2SNN V2",
+    "status": "completed",
+    "model": "ANN reference",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "holdout1200", "metric_family": "COCO bbox AP/AR plus locked IoU50 operating point", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration200 fixed 0.59", "image_set_id": "ANN2SNN V2 holdout1200"},
+    "metrics": {"AP": 0.3571, "AP50": 0.7997, "AP75": 0.2524, "AR100": 0.4782, "recall": 0.8248, "precision": 0.6973, "R20": 0.6012, "R40": 0.7758, "FP_per_image": 0.4358, "latency_ms": 445.49},
+    "report_path": "docs/reports/dinov3_mvr_ann2snn_v2_preparation_2026-10-26.md"
+  },
+  {
+    "record_id": "ann2snn_v2_t1",
+    "experiment": "Full-MVR ANN2SNN V2",
+    "status": "completed_no_go",
+    "model": "Hybrid SNN T=1",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "holdout1200", "metric_family": "COCO bbox AP/AR plus locked IoU50 operating point", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration200 fixed 0.48", "image_set_id": "ANN2SNN V2 holdout1200"},
+    "metrics": {"AP": 0.0035, "AP50": 0.0164, "AP75": 0.0005, "AR100": 0.1574, "recall": 0.0253, "precision": 0.0747, "R20": 0.0088, "R40": 0.0121, "FP_per_image": 0.3817, "latency_ms": 453.76, "spike_activity": 0.000227},
+    "report_path": "docs/reports/dinov3_mvr_ann2snn_v2_preparation_2026-10-26.md"
+  },
+  {
+    "record_id": "ann2snn_v2_t2",
+    "experiment": "Full-MVR ANN2SNN V2",
+    "status": "completed_no_go",
+    "model": "Hybrid SNN T=2",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "holdout1200", "metric_family": "COCO bbox AP/AR plus locked IoU50 operating point", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration200 fixed 0.55", "image_set_id": "ANN2SNN V2 holdout1200"},
+    "metrics": {"AP": 0.0579, "AP50": 0.2058, "AP75": 0.0170, "AR100": 0.2305, "recall": 0.2341, "precision": 0.4207, "R20": 0.0821, "R40": 0.1667, "FP_per_image": 0.3925, "latency_ms": 456.17, "spike_activity": 0.004205},
+    "report_path": "docs/reports/dinov3_mvr_ann2snn_v2_preparation_2026-10-26.md"
+  },
+  {
+    "record_id": "ann2snn_v2_t4",
+    "experiment": "Full-MVR ANN2SNN V2",
+    "status": "completed_no_go",
+    "model": "Hybrid SNN T=4",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "holdout1200", "metric_family": "COCO bbox AP/AR plus locked IoU50 operating point", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "calibration200 fixed 0.55", "image_set_id": "ANN2SNN V2 holdout1200"},
+    "metrics": {"AP": 0.2847, "AP50": 0.7051, "AP75": 0.1600, "AR100": 0.4110, "recall": 0.7262, "precision": 0.6999, "R20": 0.4751, "R40": 0.6212, "FP_per_image": 0.3792, "latency_ms": 460.06, "spike_activity": 0.013915},
+    "report_path": "docs/reports/dinov3_mvr_ann2snn_v2_preparation_2026-10-26.md"
+  },
+  {
+    "record_id": "efficiency_forest_fp32",
+    "experiment": "Phase 5 end-to-end inference profiling",
+    "status": "completed_profile",
+    "model": "Frozen DINOv3 Full-MVR FCOS FP32",
+    "protocol": {"dataset": "ForestPersons RGB", "split": "profiling sample", "metric_family": "end-to-end MPS timing", "image_set_id": "fixed profiler images"},
+    "metrics": {"latency_ms": 436.87, "total_parameters": 22520166, "model_size_MiB": 85.9, "peak_memory_GiB": 2.265},
+    "report_path": "docs/reports/phase5_end_to_end_inference_profiling_2026-11-05.md"
+  },
+  {
+    "record_id": "efficiency_thermal_fp32",
+    "experiment": "Phase 5 end-to-end inference profiling",
+    "status": "completed_profile",
+    "model": "Thermal stride-8 CNN Full-MVR FCOS FP32",
+    "protocol": {"dataset": "RGBTDronePerson thermal", "split": "profiling sample", "metric_family": "end-to-end MPS timing", "image_set_id": "fixed profiler images"},
+    "metrics": {"latency_ms": 241.56, "total_parameters": 22612134, "model_size_MiB": 86.3, "peak_memory_GiB": 1.399},
+    "report_path": "docs/reports/phase5_end_to_end_inference_profiling_2026-11-05.md"
+  },
+  {
+    "record_id": "rgbtdrone_val1172_thermal_full",
+    "experiment": "RGBTDronePerson full-scale thermal stride-8 detector",
+    "status": "completed_go",
+    "model": "Thermal stride-8 CNN plus Frozen Full-MVR FCOS",
+    "protocol": {"dataset": "RGBTDronePerson thermal", "split": "val1172 near-duplicate-filtered, not scene-disjoint", "metric_family": "COCO bbox AP/AR plus thresholded IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "training-derived calibration", "image_set_id": "near-duplicate-filtered val1172"},
+    "metrics": {"AP": 0.12730, "AP50": 0.45482, "AP75": 0.02214, "AR100": 0.27932, "recall": 0.12508, "FP_per_image": 0.3490},
+    "checkpoint": "outputs/rgbtdroneperson/thermal_highres_stride8_full_train_20261105/training/head.pt",
+    "report_path": "docs/reports/rgbtdroneperson_thermal_highres_full_train_2026-11-05.md"
+  },
+  {
+    "record_id": "rgbtdrone_val1172_quality_nms",
+    "experiment": "RGBTDronePerson thermal quality-aware ranking",
+    "status": "completed_go_optional",
+    "model": "Fixed thermal detector plus Quality NMS",
+    "protocol": {"dataset": "RGBTDronePerson thermal", "split": "val1172 near-duplicate-filtered, not scene-disjoint", "metric_family": "COCO bbox AP/AR plus thresholded IoU50", "iou_matching": "0.50 one-to-one", "max_detections": "100", "threshold_source": "training-derived calibration", "image_set_id": "near-duplicate-filtered val1172"},
+    "metrics": {"AP": 0.13090, "AP75": 0.02272, "AR100": 0.27892, "recall": 0.14183, "FP_per_image": 0.38652, "total_parameters": 22622951, "latency_ms": 241.31},
+    "report_path": "docs/reports/rgbtdroneperson_thermal_quality_ranking_pilot_2026-11-05.md"
+  }
+]

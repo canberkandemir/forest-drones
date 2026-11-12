@@ -1,0 +1,27 @@
+# LogXY benchmark index
+
+The benchmark index is an additive reporting layer over the experiment
+registry. The registry remains the source of truth for execution status and
+artifact paths.
+
+- `phase1_experiment_inventory_20261112.csv` contains every registry row and
+  preserves the original status, paths, dataset description and metric notes.
+- `phase1_verified_results_20261112.csv` contains only results whose metrics
+  and evaluation provenance can be represented in normalized columns without
+  interpretation.
+- `phase1_benchmark_summary_20261112.json` records row counts, status counts,
+  supported metrics and source files.
+
+The literal value `unavailable` means the source did not report a metric or the
+metric was not applicable. It must not be interpreted as zero.
+
+Rebuild the index without model inference or W&B activity:
+
+```bash
+PYTHONPATH=src python scripts/build_phase1_benchmark_index.py
+```
+
+Records are directly comparable only when dataset, split, image-set identity,
+metric family, matching, candidate budget, threshold-selection protocol and
+postprocessing provenance are compatible. Cross-dataset and cross-split rows
+remain useful evidence but are not ranked together.

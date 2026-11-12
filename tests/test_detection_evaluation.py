@@ -8,6 +8,7 @@ from forestpersons.evaluation import (
     evaluate_pycocotools,
     predictions_to_coco_results,
 )
+from scripts.evaluate_mvr_sampling_experiment import recall_by_pose
 
 
 def test_box_iou_exact_partial_and_empty_overlap() -> None:
@@ -71,6 +72,26 @@ def test_custom_metrics_support_multiple_people_per_image() -> None:
     assert metrics["overall"]["recall"] == 1.0
     assert metrics["by_visibility"]["20"]["recall"] == 1.0
     assert metrics["by_visibility"]["100"]["recall"] == 1.0
+
+
+def test_pose_recall_uses_one_to_one_matching() -> None:
+    ground_truth = {
+        7: [
+            EvaluationGroundTruth(7, 1, [0, 0, 10, 10], 20, "lying"),
+            EvaluationGroundTruth(7, 2, [20, 20, 40, 40], 40, "standing"),
+        ]
+    }
+    predictions = {
+        7: [
+            EvaluationPrediction(7, [0, 0, 10, 10], 0.9),
+            EvaluationPrediction(7, [0, 0, 10, 10], 0.8),
+        ]
+    }
+    metrics = recall_by_pose(ground_truth, predictions, threshold=0.5)
+    assert metrics["lying"]["true_positives"] == 1
+    assert metrics["lying"]["recall"] == 1.0
+    assert metrics["standing"]["true_positives"] == 0
+    assert metrics["standing"]["recall"] == 0.0
 
 
 def test_coco_result_format_uses_xywh_and_person_category() -> None:

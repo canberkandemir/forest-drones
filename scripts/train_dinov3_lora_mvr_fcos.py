@@ -34,6 +34,12 @@ from forestpersons.dinov3_lora import (
 from scripts.train_dinov3_detector_head import fcos_box_loss, sigmoid_focal_loss
 from scripts.train_dinov3_lora_fcos import OnlineForestPersonsDataset
 from scripts.train_dinov3_mvr_fcos import epoch_order, file_digest, state_digest
+from forestpersons.vcpc import VCPCLossConfig, vcpc_loss
+from forestpersons.experiment_tracking import (
+    ExperimentTracker,
+    add_wandb_arguments,
+    wandb_config_from_args,
+)
 
 
 MVR_LAYERS = (3, 6, 9, 12)
@@ -84,6 +90,9 @@ def parse_args() -> argparse.Namespace:
         help="Stop after this many real optimizer steps and write smoke-only artifacts.",
     )
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--vcpc-prototypes", type=Path)
+    parser.add_argument("--vcpc-weight", type=float, default=0.0)
+    add_wandb_arguments(parser)
     return parser.parse_args()
 
 
@@ -167,6 +176,12 @@ def main() -> None:
         raise ValueError("smoke_optimizer_steps must be positive")
     if args.resume and args.smoke_optimizer_steps is not None:
         raise ValueError("Smoke runs are intentionally non-resumable")
+    if (args.vcpc_prototypes is None) != (args.vcpc_weight == 0.0):
+        raise ValueError("VCPC requires both --vcpc-prototypes and a positive --vcpc-weight")
+    if args.vcpc_weight < 0:
+        raise ValueError("vcpc-weight cannot be negative")
+    if args.vcpc_weight > 0 and args.arm != "lora":
+        raise ValueError("VCPC is defined only for the LoRA arm")
     config = OnlineMVRConfig(
         epochs=args.epochs,
         gradient_accumulation=args.gradient_accumulation,
@@ -205,6 +220,17 @@ def main() -> None:
     head, init_checkpoint = load_initial_mvr_head(args.init_mvr_checkpoint, device)
     head.train()
     initial_head_sha = state_digest(head.state_dict())
+    vcpc_config = VCPCLossConfig()
+    prototypes: dict[str, torch.Tensor] = {}
+    prototype_sha: str | None = None
+    if args.vcpc_prototypes is not None:
+        prototype_payload = torch.load(args.vcpc_prototypes, map_location="cpu", weights_only=False)
+        prototypes = dict(prototype_payload["prototypes"])
+        if set(prototypes) != {"lying", "sitting", "standing"}:
+            raise ValueError("VCPC prototype file must contain all three canonical poses")
+        if any(vector.ndim != 1 or vector.shape[0] != 384 for vector in prototypes.values()):
+            raise ValueError("VCPC prototypes must be 384-dimensional vectors")
+        prototype_sha = file_digest(args.vcpc_prototypes)
 
     dataset = OnlineForestPersonsDataset(args.root, "train", args.manifest)
     if len(dataset) != args.expected_samples:
@@ -234,6 +260,10 @@ def main() -> None:
             raise ValueError("Resume training configuration differs")
         if saved["backbone_model_id"] != args.model_id:
             raise ValueError("Resume backbone model differs")
+        if saved.get("vcpc_weight", 0.0) != args.vcpc_weight:
+            raise ValueError("Resume VCPC weight differs")
+        if saved.get("vcpc_prototype_sha256") != prototype_sha:
+            raise ValueError("Resume VCPC prototypes differ")
         expected_lora = asdict(lora_config) if args.arm == "lora" else None
         if saved["lora_config"] != expected_lora:
             raise ValueError("Resume LoRA configuration differs")
@@ -275,13 +305,36 @@ def main() -> None:
             "losses": "unchanged mean focal + 2*SmoothL1(log LTRB) + positive-only BCE centerness",
             "scheduler": None,
             "smoke_optimizer_steps": args.smoke_optimizer_steps,
+            "vcpc_weight": args.vcpc_weight,
+            "vcpc_config": asdict(vcpc_config) if args.vcpc_weight > 0 else None,
+            "vcpc_prototypes": str(args.vcpc_prototypes.resolve()) if args.vcpc_prototypes else None,
+            "vcpc_prototype_sha256": prototype_sha,
         }
         (output / "run_config.json").write_text(json.dumps(run_config, indent=2) + "\n")
 
+    tracker = ExperimentTracker.start(
+        wandb_config_from_args(args),
+        config={
+            "experiment": "frozen_vs_lora_full_mvr",
+            "arm": args.arm,
+            "model_id": args.model_id,
+            "mvr_layers": list(MVR_LAYERS),
+            "training": asdict(config),
+            "dataset_split": "train",
+            "manifest": str(args.manifest.resolve()),
+            "manifest_sha256": manifest_sha,
+            "training_samples": len(dataset),
+            "seed": config.seed,
+            "lora": asdict(lora_config) if args.arm == "lora" else None,
+            "device": str(device),
+        },
+        job_type="train",
+    )
     optimizer.zero_grad(set_to_none=True)
     for epoch in range(completed_epoch + 1, config.epochs + 1):
-        totals = {"loss": 0.0, "classification": 0.0, "box": 0.0, "centerness": 0.0}
+        totals = {"loss": 0.0, "detection": 0.0, "classification": 0.0, "box": 0.0, "centerness": 0.0, "vcpc": 0.0}
         positives = fallbacks = overwrites = 0
+        vcpc_eligible_bags = vcpc_usable_bags = vcpc_positive_patches = vcpc_negative_patches = 0
         sample_keys: list[str] = []
         gradient_snapshots: list[dict[str, Any]] = []
         processed_images = 0
@@ -317,14 +370,31 @@ def main() -> None:
                 F.binary_cross_entropy_with_logits(center_logits[positive], centerness[positive])
                 if positive.any() else center_logits.sum() * 0.0
             )
-            loss = classification_loss + config.box_loss_weight * box_loss + center_loss
+            detection_loss = classification_loss + config.box_loss_weight * box_loss + center_loss
+            if args.vcpc_weight > 0:
+                contrastive_loss, contrastive_stats = vcpc_loss(
+                    features[-1], item["ground_truth"], info, prototypes, vcpc_config
+                )
+            else:
+                contrastive_loss = features.sum() * 0.0
+                contrastive_stats = {
+                    "eligible_bags": 0, "usable_bags": 0,
+                    "positive_patches": 0, "negative_patches": 0,
+                }
+            loss = detection_loss + args.vcpc_weight * contrastive_loss
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"Non-finite loss at epoch {epoch}, item {position}")
             (loss / config.gradient_accumulation).backward()
             totals["loss"] += float(loss.detach().cpu())
+            totals["detection"] += float(detection_loss.detach().cpu())
             totals["classification"] += float(classification_loss.detach().cpu())
             totals["box"] += float(box_loss.detach().cpu())
             totals["centerness"] += float(center_loss.detach().cpu())
+            totals["vcpc"] += float(contrastive_loss.detach().cpu())
+            vcpc_eligible_bags += int(contrastive_stats["eligible_bags"])
+            vcpc_usable_bags += int(contrastive_stats["usable_bags"])
+            vcpc_positive_patches += int(contrastive_stats["positive_patches"])
+            vcpc_negative_patches += int(contrastive_stats["negative_patches"])
             positives += int(positive.sum())
             fallbacks += int(stats["center_fallbacks"])
             overwrites += int(stats["multi_gt_overwrites"])
@@ -360,9 +430,16 @@ def main() -> None:
         row = {
             "epoch": epoch,
             "loss": totals["loss"] / count,
+            "detection_loss": totals["detection"] / count,
             "classification_loss": totals["classification"] / count,
             "box_loss": totals["box"] / count,
             "centerness_loss": totals["centerness"] / count,
+            "vcpc_loss": totals["vcpc"] / count,
+            "weighted_vcpc_loss": args.vcpc_weight * totals["vcpc"] / count,
+            "vcpc_eligible_bags": vcpc_eligible_bags,
+            "vcpc_usable_bags": vcpc_usable_bags,
+            "vcpc_positive_patches": vcpc_positive_patches,
+            "vcpc_negative_patches": vcpc_negative_patches,
             "positive_cells": positives,
             "center_fallbacks": fallbacks,
             "multi_gt_overwrites": overwrites,
@@ -376,8 +453,22 @@ def main() -> None:
             "runtime_seconds": elapsed,
             "peak_mps_driver_bytes": peak_mps,
             "gradient_snapshots": gradient_snapshots,
+            "vcpc_weight": args.vcpc_weight,
+            "vcpc_config": asdict(vcpc_config) if args.vcpc_weight > 0 else None,
+            "vcpc_prototype_sha256": prototype_sha,
         }
         history.append(row)
+        tracker.log(
+            {
+                "train": row,
+                "optimizer": {
+                    group.get("name", f"group_{index}"): group["lr"]
+                    for index, group in enumerate(optimizer.param_groups)
+                },
+                "system": {"peak_mps_driver_bytes": peak_mps},
+            },
+            step=epoch,
+        )
         payload = {
             "format_version": 1,
             "experiment": "frozen_vs_lora_full_mvr",
@@ -401,6 +492,9 @@ def main() -> None:
             "smoke_test": args.smoke_optimizer_steps is not None,
             "processed_images": processed_images,
             "gradient_snapshots": gradient_snapshots,
+            "vcpc_weight": args.vcpc_weight,
+            "vcpc_config": asdict(vcpc_config) if args.vcpc_weight > 0 else None,
+            "vcpc_prototype_sha256": prototype_sha,
         }
         if args.smoke_optimizer_steps is not None:
             atomic_torch_save(payload, output / "smoke.pt")
@@ -416,6 +510,8 @@ def main() -> None:
             (output / "smoke_summary.json").write_text(
                 json.dumps(summary, indent=2) + "\n"
             )
+            tracker.update_summary({"train/final": row})
+            tracker.finish()
             print(json.dumps(summary, indent=2), flush=True)
             return
         atomic_torch_save(payload, latest)
@@ -423,8 +519,11 @@ def main() -> None:
         (output / "train_history.json").write_text(json.dumps(history, indent=2) + "\n")
         print(json.dumps(row), flush=True)
     if not history:
+        tracker.finish()
         raise RuntimeError("No epoch was executed; increase --epochs or use the existing final checkpoint")
     atomic_torch_save(torch.load(latest, map_location="cpu", weights_only=False), output / "final.pt")
+    tracker.update_summary({"train/final": history[-1]})
+    tracker.finish()
     print(f"Saved completed {args.arm} checkpoint to {output / 'final.pt'}")
 
 

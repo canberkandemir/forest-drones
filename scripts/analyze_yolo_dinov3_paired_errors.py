@@ -65,6 +65,15 @@ def read_json(path: Path) -> Any:
         return json.load(handle)
 
 
+def recorded_path(path: Path) -> str:
+    """Prefer repository-relative paths, while supporting external artifact roots."""
+
+    try:
+        return str(path.resolve().relative_to(ROOT.resolve()))
+    except ValueError:
+        return str(path.resolve())
+
+
 def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
@@ -293,7 +302,16 @@ def build_per_gt_rows(
 
 def summarize_groups(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     output: list[dict[str, Any]] = []
-    group_fields = ("overall", "visibility", "size_bin", "pose", "camera", "weather", "place")
+    group_fields = (
+        "overall",
+        "visibility",
+        "size_bin",
+        "pose",
+        "camera",
+        "weather",
+        "season",
+        "place",
+    )
     for field in group_fields:
         groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for row in rows:
@@ -679,7 +697,7 @@ def save_paired_examples(
                     "outcome": outcome,
                     "visibility": gt["visibility"],
                     "file_name": gt["file_name"],
-                    "crop_path": str(path.relative_to(ROOT)),
+                    "crop_path": recorded_path(path),
                 }
             )
         make_contact_sheet(paths, output_dir / f"{outcome}_contact_sheet.jpg")
@@ -805,7 +823,7 @@ def main() -> None:
             output_path = args.output_dir / "false_positive_review" / model / f"{row['false_positive_id']}.jpg"
             render_fp_crop(row, args.root, output_path, gt_by_image[int(row["image_id"])])
             paths.append(output_path)
-            review_rows.append({**row, "crop_path": str(output_path.relative_to(ROOT))})
+            review_rows.append({**row, "crop_path": recorded_path(output_path)})
         make_contact_sheet(paths, args.output_dir / "false_positive_review" / f"{model}_contact_sheet.jpg")
     write_csv(args.output_dir / "false_positive_review_manifest.csv", review_rows)
     paired_examples = save_paired_examples(

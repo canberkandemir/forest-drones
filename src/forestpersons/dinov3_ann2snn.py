@@ -200,13 +200,29 @@ class SpikingMVRReadout(nn.Module):
         delta = self.readout.residual(torch.cat((native, fine, coarse), dim=1)).squeeze(0)
         reference = layer_features[-1].permute(2, 0, 1)
         fused = F.normalize(reference + delta, dim=0)
+        # Overall activity is a neuron-time-weighted rate, not an arithmetic
+        # mean of the six site rates. Sites have different spatial sizes
+        # (especially fine/coarse context), so each available neuron-timestep
+        # opportunity must contribute equally to the aggregate denominator.
+        site_stats = [stats[name] for name in MVR_SPIKE_SITES]
+        stats["overall"] = SpikeSiteStats(
+            spikes=torch.stack([item.spikes for item in site_stats]).sum(),
+            neuron_steps=sum(item.neuron_steps for item in site_stats),
+        )
         return fused.permute(1, 2, 0), stats
 
 
 def aggregate_spike_activity(stats: Iterable[dict[str, SpikeSiteStats]]) -> dict[str, float]:
     totals = {name: [0, 0] for name in MVR_SPIKE_SITES}
     for image_stats in stats:
-        for name, item in image_stats.items():
+        missing = set(MVR_SPIKE_SITES).difference(image_stats)
+        if missing:
+            raise ValueError(f"Missing spike-site statistics: {sorted(missing)}")
+        # Recompute from the six sites so callers receive the same weighted
+        # definition whether or not an input mapping already contains the
+        # convenience ``overall`` entry.
+        for name in MVR_SPIKE_SITES:
+            item = image_stats[name]
             totals[name][0] += int(item.spikes.detach().cpu().item())
             totals[name][1] += item.neuron_steps
     result = {

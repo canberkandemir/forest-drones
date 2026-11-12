@@ -1,0 +1,37 @@
+{
+  "status": "completed_no_go",
+  "experiment": "ForestPersonsIR thermal lightweight U-Net detection",
+  "dataset": {
+    "root": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/pilot_400_100_600_20261110",
+    "train": {"images": 400, "sequence": "060"},
+    "calibration": {"images": 100, "sequence": "056"},
+    "validation": {"images": 600, "sequences": ["052", "073", "077"]},
+    "excluded_test_sequences": ["055", "076", "084"]
+  },
+  "model": {
+    "backbone": "frozen DINOv3 ViT-S/16",
+    "layers": [3, 6, 9, 12],
+    "decoder": "lightweight semantic-skip stride-8 U-Net adaptation",
+    "head": "shared FCOS MVR",
+    "initial_checkpoint_sha256": "6c12d9b4d19eb42808ba2550065d5605f96901ad38b88abbf9e429b013e3b6d9",
+    "output_checkpoint_sha256": "0c3bf8be0d0514fde7d86aaf73a74676c606f03c02dc2d4b76f5ff43de959a22"
+  },
+  "training": {
+    "epochs": 2,
+    "seed": 20261110,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "box_loss": "SmoothL1 log-LTRB",
+    "assignment": "all-cell",
+    "centerness": "geometry",
+    "device": "mps"
+  },
+  "evaluation": {
+    "threshold_selection": "calibration100 only",
+    "target_fp_per_image": 0.425,
+    "validation_split": "val600",
+    "authoritative_output": "/Users/canberk/Desktop/LogXY/outputs/forestpersons_ir/thermal_unet_pilot_20261112/evaluation_cached_calibration100_val600_v3",
+    "wandb_run": "t836p8e9"
+  },
+  "decision": "NO-GO: AP75 0.3799 to 0.2122; recall 0.9817 to 0.8950; FP/image 0.3950 to 1.0767"
+}

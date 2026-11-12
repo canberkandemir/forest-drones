@@ -1,0 +1,50 @@
+{
+  "experiment": "RGBTDronePerson thermal quality-aware ranking pilot",
+  "seed": 20261105,
+  "detector": {
+    "checkpoint": "/Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_highres_stride8_full_train_20261105/training/head.pt",
+    "checkpoint_sha256": "5954ed65f1d292f6e11bf065651454c1b5e3636c4c90a608f23f3b422192cc1b",
+    "frozen": true,
+    "box_coordinates_frozen": true,
+    "candidate_floor": 0.001,
+    "pre_nms_topk": 300,
+    "nms_iou": 0.5,
+    "max_detections": 100
+  },
+  "quality_predictor": {
+    "input": "160-channel fused stride-8 cell feature plus class, centerness, original score and normalized cx/cy/w/h",
+    "architecture": "167 -> 64 GELU -> 1",
+    "parameters": 10817,
+    "target": "maximum IoU with training GT; proposals overlapping ignore boxes at IoU>=0.5 excluded",
+    "loss": "soft-target binary cross entropy",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 3,
+    "fit_images": 1000,
+    "monitor_images": 200,
+    "negative_sampling": "all IoU>=0.10 plus deterministic up-to-3x IoU<0.10 proposals, minimum 30 per image",
+    "final_score": "sqrt(original_score * predicted_iou)"
+  },
+  "separation": {
+    "fit_monitor_group": "integer filename stem // 10",
+    "calibration_images": 100,
+    "evaluation_images": 1172,
+    "fit_monitor_calibration_group_overlap": 0,
+    "evaluation": "locked near-duplicate-filtered validation; not verified scene-disjoint"
+  },
+  "arms": {
+    "original": "original score for NMS and final ranking",
+    "quality_rerank": "original NMS selection; quality-aware final reranking",
+    "quality_nms": "quality-aware NMS ordering and final ranking"
+  },
+  "operating_point": {
+    "source": "training-derived calibration100 only",
+    "fp_per_image_budget": 0.425
+  },
+  "commands": [
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python -m pytest -q tests/test_thermal_quality.py",
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python scripts/run_rgbtdroneperson_thermal_quality_pilot.py smoke --output-dir /Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_quality_ranking_smoke_20261105 --device mps",
+    "PYTHONPATH=src:. /Users/canberk/Desktop/LogXY/.venv-dinov3/bin/python scripts/run_rgbtdroneperson_thermal_quality_pilot.py run --output-dir /Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_quality_ranking_pilot_20261105 --device mps --fit-images 1000 --monitor-images 200 --epochs 3 --seed 20261105 --fp-budget 0.425"
+  ]
+}

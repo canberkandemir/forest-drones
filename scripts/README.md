@@ -1,7 +1,7 @@
 # Scripts Directory
 
 This directory contains reproducible command-line entry points for the LogXY
-ForestPersons project.
+RGB, thermal, multimodal, anomaly, and efficiency research project.
 
 Scripts are currently stored flat for backward compatibility. The official work
 plan should be used as the organizing principle when choosing what to run.
@@ -59,8 +59,11 @@ Anomaly baselines:
 - `analyze_dinov3_errors.py`
 - `run_dinov3_patch_knn_anomaly.py`
 
-Current research priority after cleanup is ForestPersons DINOv3 development:
-LoRA adaptation, lightweight detection heads, and recall under heavy occlusion.
+Later scripts extend this stable interface for MVR ablations, LoRA, ANN2SNN,
+localization diagnostics, decoder pilots, thermal adaptation, and saved-output
+analysis. Consult the registry rather than inferring execution status from a
+script's presence: prepared and NO-GO implementations remain intentionally
+available for reproducibility.
 
 ## Phase 4 — Multi-View Fusion
 
@@ -73,12 +76,22 @@ Canonical source: `src/forestpersons/multiview.py`.
 - `audit_aos_stage1.py`
 - `validate_aos_f8_geometry.py`
 
-ForestPersons fusion experiments are complete. Current work is AOS geometry
-feasibility; exact official virtual-camera reprojection is not yet available.
+ForestPersons fusion experiments are complete. AOS raw-view reprojection
+remains geometry-blocked. RGBTDronePerson thermal and fusion pilots are indexed
+in the registry and retain their original coordinate-validity limitations.
 
-## Phase 5 — Edge Deployment
+## Phase 5 — Efficiency and Deployment Feasibility
 
-Not started.
+Profiling, FP16 correctness, reduced-depth DINOv3, and ANN2SNN scripts are
+preserved. These are feasibility experiments, not evidence of deployed energy
+savings. See the corresponding Phase 5 reports before rerunning them.
+
+## Future Segmentation Work
+
+Phase 2 segmentation research has not started. Once approved, add new entry
+points under `scripts/segmentation/` and reusable implementation under
+`src/forestpersons/segmentation/`; do not repurpose the completed detection
+scripts or silently change their protocols.
 
 ## Preservation Rules
 

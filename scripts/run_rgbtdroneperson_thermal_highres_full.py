@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Scale the validated thermal stride-8 CNN + frozen Full-MVR detector.
+
+This runner is intentionally thermal-only.  It reuses validated train400 and
+validation caches where available and generates only missing thermal Full-MVR
+context tensors.  Training checkpoints are resumable at epoch boundaries.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import random
+import sys
+import time
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import torch
+from PIL import Image
+from transformers import AutoImageProcessor
+
+ROOT = Path(__file__).resolve().parents[1]
+for path in (ROOT / "src", ROOT):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
+
+from forestpersons.dinov3_detector import (  # noqa: E402
+    DINOv3MVRFCOSHead,
+    MODEL_ID,
+    extract_mvr_and_final_patch_features,
+    load_dinov3,
+)
+from forestpersons.evaluation import evaluate_confidence_sweep  # noqa: E402
+from scripts.run_rgbtdroneperson_fusion_pilot import (  # noqa: E402
+    DEFAULT_THRESHOLDS,
+    _combined_hamming,
+    _ground_truth,
+    _group,
+    _info_dict,
+    _load_coco,
+    _pair_hash,
+    _records_for_role,
+    _strong_val_near_duplicates,
+    sha256_file,
+    state_digest,
+)
+from scripts.run_rgbtdroneperson_thermal_highres_pilot import (  # noqa: E402
+    _forward_loss,
+    _initial_models,
+    _metrics,
+    _post_nms_coverage,
+    _predict,
+)
+
+DATA_ROOT = Path("/Users/canberk/Desktop/LogXY/data/rgbt_dronesperson")
+DATASET_ROOT = DATA_ROOT / "extracted_20261104"
+VALIDATION_ROOT = Path("/Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/validation_20261104_rerun1")
+SOURCE_PREPARED = Path("/Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/full_mvr_fusion_pilot_20261104/prepared")
+MVR_CHECKPOINT = Path("/Users/canberk/Desktop/LogXY/outputs/dinov3_mvr/train5000_mvr_fcos_e20_20261021_213321/dinov3_head.pt")
+DEFAULT_OUTPUT = Path("/Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/thermal_highres_stride8_full_train_20261105")
+
+
+def atomic_torch_save(payload: dict[str, Any], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    torch.save(payload, temporary)
+    temporary.replace(path)
+
+
+def build_manifest(args: argparse.Namespace) -> dict[str, Any]:
+    source = json.loads((args.source_prepared / "manifest.json").read_text())
+    source_by_uid = {row["uid"]: row for row in source["records"]}
+    train = _load_coco(args.annotation_root / "train_thermal.json", args.dataset_root, "train")
+    validation = _load_coco(args.annotation_root / "val_thermal.json", args.dataset_root, "val")
+    calibration_uids = set(source["roles"]["calibration"])
+    calibration = [row for row in train if row["uid"] in calibration_uids]
+    if len(calibration) != 100:
+        raise ValueError(f"Expected preserved calibration100, got {len(calibration)}")
+
+    started = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=args.hash_workers) as executor:
+        hashes = list(executor.map(_pair_hash, train))
+    hash_by_uid = {row["uid"]: value for row, value in zip(train, hashes)}
+    calibration_hashes = [hash_by_uid[row["uid"]] for row in calibration]
+    accepted, rejected = [], []
+    for row in train:
+        if row["uid"] in calibration_uids:
+            continue
+        if min(_combined_hamming(hash_by_uid[row["uid"]], value) for value in calibration_hashes) <= 8:
+            rejected.append(row)
+        else:
+            accepted.append(row)
+    accepted = sorted(accepted, key=lambda row: row["uid"])
+    if args.train_count is not None:
+        if args.train_count > len(accepted):
+            raise ValueError(f"Requested {args.train_count}; only {len(accepted)} leakage-reduced records exist")
+        accepted = accepted[: args.train_count]
+
+    excluded = _strong_val_near_duplicates(args.validation_root / "near_duplicate_diagnostic.csv")
+    filtered = [row for row in validation if row["filename"] not in excluded]
+    all_selected = {row["uid"]: row for row in accepted + calibration + validation}
+    new_cache_root = args.output_dir / "prepared" / "features" / "thermal"
+    reused = 0
+    for index, row in enumerate(sorted(all_selected.values(), key=lambda item: item["uid"]), start=1):
+        row["image_id"] = index
+        source_row = source_by_uid.get(row["uid"])
+        if source_row is not None and Path(source_row["cache_path"]).is_file():
+            row["cache_path"] = source_row["cache_path"]
+            row["cache_provenance"] = "reused validated multimodal cache; thermal tensor only"
+            reused += 1
+        else:
+            row["cache_path"] = str((new_cache_root / row["split"] / f"{Path(row['filename']).stem}.pt").resolve())
+            row["cache_provenance"] = "thermal-only cache generated by full-scale runner"
+    roles = {
+        "full_train": [row["uid"] for row in accepted],
+        "calibration": [row["uid"] for row in calibration],
+        "evaluation_filtered": [row["uid"] for row in filtered],
+        "official_validation_diagnostic": [row["uid"] for row in validation],
+    }
+    return {
+        "protocol": "RGBTDronePerson thermal-only stride-8 full-scale training",
+        "seed": args.seed,
+        "roles": roles,
+        "records": sorted(all_selected.values(), key=lambda row: row["uid"]),
+        "train_count": len(accepted),
+        "calibration_count": len(calibration),
+        "evaluation_filtered_count": len(filtered),
+        "official_validation_count": len(validation),
+        "excluded_validation_near_duplicates": sorted(excluded),
+        "rejected_train_near_calibration": [row["filename"] for row in rejected],
+        "train_calibration_overlap": sorted(set(roles["full_train"]) & set(roles["calibration"])),
+        "source_prepared_manifest": str((args.source_prepared / "manifest.json").resolve()),
+        "reused_cache_count": reused,
+        "new_cache_count": len(all_selected) - reused,
+        "hash_seconds": time.perf_counter() - started,
+        "dataset_root": str(args.dataset_root.resolve()),
+        "annotation_root": str(args.annotation_root.resolve()),
+        "mvr_checkpoint": str(args.mvr_checkpoint.resolve()),
+        "mvr_checkpoint_sha256": sha256_file(args.mvr_checkpoint),
+        "model_id": MODEL_ID,
+        "layers": [3, 6, 9, 12],
+        "short_side": 672,
+        "coordinate_frame": "thermal 640x512 annotations; resized consistently to short-side 672",
+        "annotation_policy": source["annotation_policy"],
+    }
+
+
+def prepare(args: argparse.Namespace) -> None:
+    prepared = args.output_dir / "prepared"
+    manifest_path = prepared / "manifest.json"
+    if manifest_path.exists():
+        if not args.resume:
+            raise FileExistsError(manifest_path)
+        manifest = json.loads(manifest_path.read_text())
+    else:
+        prepared.mkdir(parents=True, exist_ok=True)
+        manifest = build_manifest(args)
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+
+    missing = [row for row in manifest["records"] if not Path(row["cache_path"]).is_file()]
+    projected = len(missing) * 42 * 52 * 384 * 2
+    free = __import__("shutil").disk_usage(args.output_dir.parent).free
+    if free - projected < 30 * 1024**3:
+        raise RuntimeError("Thermal cache projection would leave less than 30 GiB free")
+    if not missing:
+        print(json.dumps({"status": "complete", "records": len(manifest["records"]), "missing": 0}, indent=2))
+        return
+
+    device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
+    processor, backbone = load_dinov3(device)
+    checkpoint = torch.load(args.mvr_checkpoint, map_location="cpu", weights_only=False)
+    full = DINOv3MVRFCOSHead(); full.load_state_dict(checkpoint["model_state"], strict=True)
+    readout = full.readout.to(device).eval()
+    for parameter in readout.parameters():
+        parameter.requires_grad_(False)
+    started = time.perf_counter()
+    for position, row in enumerate(missing, start=1):
+        path = Path(row["cache_path"]); path.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(row["thermal_path"]) as opened:
+            thermal = opened.convert("L").convert("RGB")
+        with torch.inference_mode():
+            intermediate, final, info = extract_mvr_and_final_patch_features(thermal, processor, backbone, device, 672, (3, 6, 9))
+            layers = torch.cat((intermediate, final.unsqueeze(0)), dim=0)
+            context = readout(layers).half().cpu()
+        atomic_torch_save({"thermal": context, "preprocess": _info_dict(info)}, path)
+        if position % 100 == 0 or position == len(missing):
+            print(f"thermal cache {position}/{len(missing)}", flush=True)
+    manifest["prepare_seconds"] = time.perf_counter() - started
+    manifest["new_cache_bytes"] = sum(Path(row["cache_path"]).stat().st_size for row in missing)
+    manifest["peak_mps_driver_bytes"] = int(torch.mps.driver_allocated_memory()) if device.type == "mps" else None
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    print(json.dumps({key: manifest[key] for key in ("train_count", "calibration_count", "reused_cache_count", "new_cache_count", "prepare_seconds", "new_cache_bytes")}, indent=2))
+
+
+def smoke(args: argparse.Namespace) -> None:
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    manifest = json.loads((args.prepared_dir / "manifest.json").read_text())
+    records = _records_for_role(manifest, "full_train")[:2]
+    device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
+    processor = AutoImageProcessor.from_pretrained(MODEL_ID)
+    model = _initial_models(manifest)[0]["cnn_mvr"].to(device).train()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=1e-4)
+    optimizer.zero_grad(set_to_none=True)
+    losses, positives = [], 0
+    for row in records:
+        loss, _, stats = _forward_loss(model, row, processor, device)
+        if not torch.isfinite(loss):
+            raise FloatingPointError("Nonfinite smoke loss")
+        (loss / len(records)).backward(); losses.append(float(loss.detach().cpu())); positives += stats["positive_cells"]
+    gradient_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+    if not torch.isfinite(gradient_norm):
+        raise FloatingPointError("Nonfinite smoke gradients")
+    optimizer.step()
+    payload = {"records": [row["uid"] for row in records], "losses": losses, "positive_cells": positives, "gradient_norm": float(gradient_norm.detach().cpu()), "device": str(device), "mps_driver_bytes": int(torch.mps.driver_allocated_memory()) if device.type == "mps" else None}
+    args.output.parent.mkdir(parents=True, exist_ok=True); args.output.write_text(json.dumps(payload, indent=2) + "\n")
+    print(json.dumps(payload, indent=2))
+
+
+def train(args: argparse.Namespace) -> None:
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads((args.prepared_dir / "manifest.json").read_text())
+    records = _records_for_role(manifest, "full_train")
+    calibration = _records_for_role(manifest, "calibration")
+    device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
+    processor = AutoImageProcessor.from_pretrained(MODEL_ID)
+    model = _initial_models(manifest)[0]["cnn_mvr"].to(device).train()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=1e-4)
+    history: list[dict[str, Any]] = []
+    completed, optimizer_steps, train_seconds = 0, 0, 0.0
+    latest = args.output_dir / "latest.pt"
+    if args.resume:
+        if not latest.is_file():
+            raise FileNotFoundError(latest)
+        payload = torch.load(latest, map_location="cpu", weights_only=False)
+        model.load_state_dict(payload["model_state"], strict=True)
+        optimizer.load_state_dict(payload["optimizer_state"])
+        completed, optimizer_steps = int(payload["completed_epochs"]), int(payload["optimizer_steps"])
+        history, train_seconds = payload["history"], float(payload["train_seconds"])
+    elif latest.exists():
+        raise FileExistsError(f"Use --resume or a new output directory: {latest}")
+    if args.target_epochs <= completed:
+        raise ValueError(f"Already completed {completed} epochs")
+    for epoch in range(completed, args.target_epochs):
+        order = list(range(len(records))); random.Random(args.seed + epoch).shuffle(order)
+        digest = hashlib.sha256(",".join(records[index]["uid"] for index in order).encode()).hexdigest()
+        optimizer.zero_grad(set_to_none=True); totals: dict[str, float] = defaultdict(float); positives = fallbacks = 0
+        started = time.perf_counter()
+        for position, index in enumerate(order, start=1):
+            loss, parts, stats = _forward_loss(model, records[index], processor, device)
+            if not torch.isfinite(loss):
+                raise FloatingPointError(f"Nonfinite loss epoch {epoch + 1} position {position}")
+            (loss / args.gradient_accumulation).backward()
+            for name, value in parts.items(): totals[name] += float(value.detach().cpu())
+            positives += stats["positive_cells"]; fallbacks += stats["center_fallbacks"]
+            if position % args.gradient_accumulation == 0 or position == len(order):
+                norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+                if not torch.isfinite(norm): raise FloatingPointError("Nonfinite gradients")
+                optimizer.step(); optimizer.zero_grad(set_to_none=True); optimizer_steps += 1
+            if position % 500 == 0:
+                print(f"epoch {epoch + 1}/{args.target_epochs} images {position}/{len(order)}", flush=True)
+        elapsed = time.perf_counter() - started; train_seconds += elapsed
+        row = {"epoch": epoch + 1, "order_sha256": digest, "optimizer_steps": optimizer_steps, "positive_cells": positives, "center_fallbacks": fallbacks, "seconds": elapsed, **{name: value / len(order) for name, value in totals.items()}}
+        history.append(row)
+        checkpoint = {"arm": "cnn_mvr", "model_state": model.state_dict(), "optimizer_state": optimizer.state_dict(), "completed_epochs": epoch + 1, "optimizer_steps": optimizer_steps, "history": history, "train_seconds": train_seconds, "seed": args.seed, "stride": 8, "architecture": "ThermalHighResolutionFCOS", "use_mvr_context": True, "train_count": len(records)}
+        atomic_torch_save(checkpoint, args.output_dir / "checkpoints" / f"epoch_{epoch + 1:03d}.pt")
+        atomic_torch_save(checkpoint, latest)
+        print(f"epoch {epoch + 1} loss={row['total']:.6f} seconds={elapsed:.1f}", flush=True)
+
+    model.eval()
+    predictions, calibration_seconds, _ = _predict(model, calibration, processor, device, collect_diagnostics=False)
+    sweep = evaluate_confidence_sweep(_group(_ground_truth(calibration)), _group(predictions), [row["image_id"] for row in calibration], confidence_thresholds=DEFAULT_THRESHOLDS, iou_threshold=0.5, fp_budgets=(args.fp_budget,))
+    operating = sweep["matched_false_positive_budgets"].get(str(args.fp_budget)) or min(sweep["rows"], key=lambda row: row["false_positives_per_image"])
+    final = {"arm": "cnn_mvr", "model_state": model.state_dict(), "history": history, "seed": args.seed, "epochs": args.target_epochs, "stride": 8, "architecture": "ThermalHighResolutionFCOS", "use_mvr_context": True, "train_count": len(records)}
+    atomic_torch_save(final, args.output_dir / "head.pt")
+    summary = {"protocol": "thermal-only full-scale; frozen DINOv3/Full-MVR; trainable stride-8 CNN/fusion/FCOS", "manifest": str((args.prepared_dir / "manifest.json").resolve()), "checkpoint": str((args.output_dir / "head.pt").resolve()), "train_count": len(records), "calibration_count": len(calibration), "epochs": args.target_epochs, "history": history, "optimizer_steps": optimizer_steps, "train_seconds": train_seconds, "calibration_seconds": calibration_seconds, "calibration_threshold": operating["confidence_threshold"], "calibration_metrics": operating, "parameters": sum(parameter.numel() for parameter in model.parameters()), "mps_driver_bytes": int(torch.mps.driver_allocated_memory()) if device.type == "mps" else None}
+    (args.output_dir / "training_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (args.output_dir / f"calibration_epoch_{args.target_epochs:03d}.json").write_text(json.dumps(sweep, indent=2) + "\n")
+    print(json.dumps({key: summary[key] for key in ("train_count", "epochs", "optimizer_steps", "train_seconds", "calibration_threshold", "calibration_metrics", "mps_driver_bytes")}, indent=2))
+
+
+def evaluate(args: argparse.Namespace) -> None:
+    if args.output_dir.exists():
+        raise FileExistsError(args.output_dir)
+    args.output_dir.mkdir(parents=True)
+    manifest = json.loads((args.prepared_dir / "manifest.json").read_text())
+    training = json.loads((args.training_dir / "training_summary.json").read_text())
+    device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
+    processor = AutoImageProcessor.from_pretrained(MODEL_ID)
+    payload = torch.load(args.checkpoint or args.training_dir / "head.pt", map_location="cpu", weights_only=False)
+    model = _initial_models(manifest)[0]["cnn_mvr"].to(device).eval(); model.load_state_dict(payload["model_state"], strict=True)
+    official = _records_for_role(manifest, "official_validation_diagnostic")
+    predictions, elapsed, diagnostics = _predict(model, official, processor, device, collect_diagnostics=True)
+    prediction_by_id: dict[int, list[Any]] = defaultdict(list)
+    for row in predictions: prediction_by_id[row.image_id].append(row)
+    diagnostics_by_id: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for row in diagnostics: diagnostics_by_id[row["image_id"]].append(row)
+    threshold = float(training["calibration_threshold"])
+    results = {}
+    for role in ("evaluation_filtered", "official_validation_diagnostic"):
+        records = _records_for_role(manifest, role); ids = {row["image_id"] for row in records}
+        role_predictions = [item for image_id in ids for item in prediction_by_id.get(image_id, [])]
+        role_diagnostics = [item for image_id in ids for item in diagnostics_by_id.get(image_id, [])]
+        metrics = _metrics(records, role_predictions, threshold)
+        metrics.update({"pre_nms_iou50": sum(row["pre_nms_best_iou"] >= 0.5 for row in role_diagnostics) / len(role_diagnostics), "pre_nms_iou75": sum(row["pre_nms_best_iou"] >= 0.75 for row in role_diagnostics) / len(role_diagnostics), "post_nms_coverage": _post_nms_coverage(records, role_predictions), "fp_budget_satisfied": metrics["fp_per_image"] <= args.fp_budget})
+        results[role] = metrics
+    (args.output_dir / "predictions.json").write_text(json.dumps([{"image_id": row.image_id, "bbox_xyxy": row.box, "score": row.confidence} for row in predictions]) + "\n")
+    with (args.output_dir / "pre_nms.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(diagnostics[0])); writer.writeheader(); writer.writerows(diagnostics)
+    result = {"protocol": {"threshold_source": "training-derived calibration100 only", "evaluation_filtered": "1172 images after fixed 53 near-duplicate exclusions; not scene-disjoint", "official_validation": "1225 images; diagnostic only"}, "checkpoint": str((args.checkpoint or args.training_dir / "head.pt").resolve()), "threshold": threshold, "metrics": results, "cached_context_evaluation_seconds": elapsed, "seconds_per_official_image": elapsed / len(official), "peak_mps_driver_bytes": int(torch.mps.driver_allocated_memory()) if device.type == "mps" else None}
+    (args.output_dir / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+
+
+def parser() -> argparse.ArgumentParser:
+    root = argparse.ArgumentParser(description=__doc__); sub = root.add_subparsers(dest="command", required=True)
+    common = argparse.ArgumentParser(add_help=False); common.add_argument("--device", choices=("mps", "cpu"), default="mps")
+    prepare_parser = sub.add_parser("prepare", parents=[common]); prepare_parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT); prepare_parser.add_argument("--source-prepared", type=Path, default=SOURCE_PREPARED); prepare_parser.add_argument("--dataset-root", type=Path, default=DATASET_ROOT); prepare_parser.add_argument("--annotation-root", type=Path, default=DATA_ROOT); prepare_parser.add_argument("--validation-root", type=Path, default=VALIDATION_ROOT); prepare_parser.add_argument("--mvr-checkpoint", type=Path, default=MVR_CHECKPOINT); prepare_parser.add_argument("--train-count", type=int); prepare_parser.add_argument("--seed", type=int, default=20261104); prepare_parser.add_argument("--hash-workers", type=int, default=16); prepare_parser.add_argument("--resume", action="store_true"); prepare_parser.set_defaults(func=prepare)
+    smoke_parser = sub.add_parser("smoke", parents=[common]); smoke_parser.add_argument("--prepared-dir", type=Path, default=DEFAULT_OUTPUT / "prepared"); smoke_parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT / "smoke.json"); smoke_parser.set_defaults(func=smoke)
+    train_parser = sub.add_parser("train", parents=[common]); train_parser.add_argument("--prepared-dir", type=Path, default=DEFAULT_OUTPUT / "prepared"); train_parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT / "training"); train_parser.add_argument("--target-epochs", type=int, required=True); train_parser.add_argument("--gradient-accumulation", type=int, default=4); train_parser.add_argument("--seed", type=int, default=20261104); train_parser.add_argument("--fp-budget", type=float, default=0.425); train_parser.add_argument("--resume", action="store_true"); train_parser.set_defaults(func=train)
+    eval_parser = sub.add_parser("evaluate", parents=[common]); eval_parser.add_argument("--prepared-dir", type=Path, default=DEFAULT_OUTPUT / "prepared"); eval_parser.add_argument("--training-dir", type=Path, default=DEFAULT_OUTPUT / "training"); eval_parser.add_argument("--checkpoint", type=Path); eval_parser.add_argument("--output-dir", type=Path, required=True); eval_parser.add_argument("--fp-budget", type=float, default=0.425); eval_parser.set_defaults(func=evaluate)
+    return root
+
+
+if __name__ == "__main__":
+    arguments = parser().parse_args(); arguments.func(arguments)

@@ -33,6 +33,11 @@ from forestpersons.evaluation import (
     evaluate_custom_metrics,
     predictions_to_coco_results,
 )
+from forestpersons.experiment_tracking import (
+    ExperimentTracker,
+    add_wandb_arguments,
+    wandb_config_from_args,
+)
 
 
 def collect_samples(
@@ -289,11 +294,26 @@ def main() -> None:
     )
     parser.add_argument("--confidence-threshold", type=float, default=0.63)
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
+    add_wandb_arguments(parser)
     args = parser.parse_args()
 
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
     args.output_dir.mkdir(parents=True)
+    tracker = ExperimentTracker.start(
+        wandb_config_from_args(args),
+        config={
+            "experiment": "dinov3_mvr_ann2snn_evaluation",
+            "checkpoint": str(args.checkpoint.resolve()),
+            "dataset_split": "val",
+            "manifest": str(args.val_manifest.resolve()),
+            "evaluation_images": args.eval_images,
+            "timesteps": args.timesteps,
+            "confidence_threshold": args.confidence_threshold,
+            "device": args.device,
+        },
+        job_type="evaluation",
+    )
     timesteps = tuple(int(value) for value in args.timesteps.split(","))
     if not timesteps or any(value <= 0 for value in timesteps):
         raise ValueError("--timesteps must contain positive integers")
@@ -453,6 +473,10 @@ def main() -> None:
                 }
             )
     write_report(args.output_dir / "report.md", payload)
+    tracked_results = {str(result["mode"]): result for result in results}
+    tracker.log({"evaluation": tracked_results}, step=0)
+    tracker.update_summary({"evaluation": tracked_results})
+    tracker.finish()
     print(json.dumps(results, indent=2))
 
 

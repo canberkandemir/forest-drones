@@ -83,4 +83,8 @@ def test_spiking_mvr_readout_mps() -> None:
     output, stats = SpikingMVRReadout(readout, thresholds, timesteps=4).to(device)(features)
     assert output.device.type == "mps"
     assert torch.isfinite(output).all()
-    assert len(stats) == len(MVR_SPIKE_SITES)
+    assert set(stats) == set(MVR_SPIKE_SITES) | {"overall"}
+    assert stats["overall"].neuron_steps == sum(
+        stats[name].neuron_steps for name in MVR_SPIKE_SITES
+    )
+    assert 0.0 <= stats["overall"].activity <= 1.0

@@ -1,0 +1,4 @@
+# Minimal tracking-only install; W&B is also part of the primary requirements.
+wandb>=0.22,<1
+# The inherited project environment also contains Streamlit, which requires <7.
+protobuf>=5,<7
