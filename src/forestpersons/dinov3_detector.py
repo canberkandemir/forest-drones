@@ -600,6 +600,129 @@ class DINOv3UNetMVRFCOSHead(nn.Module):
         return self.fcos(self.decoder(layer_features, context))
 
 
+class NNUNetConvBlock(nn.Module):
+    """Two-convolution nnU-Net-style refinement block for 2D feature grids."""
+
+    def __init__(self, input_dim: int, output_dim: int) -> None:
+        super().__init__()
+        self.block = nn.Sequential(
+            nn.Conv2d(input_dim, output_dim, kernel_size=3, padding=1, bias=False),
+            nn.InstanceNorm2d(output_dim, affine=True),
+            nn.LeakyReLU(negative_slope=0.01, inplace=False),
+            nn.Conv2d(output_dim, output_dim, kernel_size=3, padding=1, bias=False),
+            nn.InstanceNorm2d(output_dim, affine=True),
+            nn.LeakyReLU(negative_slope=0.01, inplace=False),
+        )
+
+    def forward(self, features: torch.Tensor) -> torch.Tensor:
+        return self.block(features)
+
+
+class DINOv3NNUNetFeatureDecoder(nn.Module):
+    """Bounded nnU-Net-inspired decoder over Full-MVR and DINOv3 grids.
+
+    This is not the self-configuring nnU-Net framework. It transfers only the
+    relevant 2D architectural principles: a progressive contracting/expanding
+    path, two-convolution InstanceNorm/LeakyReLU blocks, concatenative skips,
+    and configurable channel widths. Box supervision replaces segmentation
+    deep supervision. All DINOv3 inputs still originate on the stride-16 patch
+    lattice; the stride-8 output is learned refinement, not new image detail.
+    """
+
+    def __init__(
+        self,
+        input_dim: int = 384,
+        widths: tuple[int, int, int] = (96, 160, 256),
+        semantic_skip_dim: int = 32,
+    ) -> None:
+        super().__init__()
+        width16, width32, width64 = widths
+        self.input_dim = input_dim
+        self.widths = widths
+        self.encoder16 = NNUNetConvBlock(input_dim, width16)
+        self.down32 = nn.Conv2d(width16, width32, kernel_size=2, stride=2, bias=False)
+        self.encoder32 = NNUNetConvBlock(width32, width32)
+        self.down64 = nn.Conv2d(width32, width64, kernel_size=2, stride=2, bias=False)
+        self.bottleneck = NNUNetConvBlock(width64, width64)
+        self.up32 = nn.ConvTranspose2d(width64, width32, kernel_size=2, stride=2)
+        self.decoder32 = NNUNetConvBlock(width32 * 2, width32)
+        self.up16 = nn.ConvTranspose2d(width32, width16, kernel_size=2, stride=2)
+        self.layer9_skip = nn.Conv2d(input_dim, semantic_skip_dim, kernel_size=1)
+        self.decoder16 = NNUNetConvBlock(width16 * 2 + semantic_skip_dim, width16)
+        self.up8 = nn.ConvTranspose2d(width16, width16, kernel_size=2, stride=2)
+        self.shallow_skips = nn.ModuleList(
+            [nn.Conv2d(input_dim, semantic_skip_dim, kernel_size=1) for _ in range(2)]
+        )
+        self.decoder8 = NNUNetConvBlock(width16 + semantic_skip_dim * 2, width16)
+        self.output = nn.Conv2d(width16, input_dim, kernel_size=1)
+
+    @staticmethod
+    def _resize_like(features: torch.Tensor, reference: torch.Tensor) -> torch.Tensor:
+        if features.shape[-2:] == reference.shape[-2:]:
+            return features
+        return F.interpolate(
+            features, size=reference.shape[-2:], mode="bilinear", align_corners=False
+        )
+
+    def forward(
+        self, layer_features: torch.Tensor, bottleneck_features: torch.Tensor
+    ) -> torch.Tensor:
+        if layer_features.ndim != 4:
+            raise ValueError("layer_features must have shape [layers, height, width, channels]")
+        layers, height, width, channels = layer_features.shape
+        if layers != 4 or channels != self.input_dim:
+            raise ValueError(
+                f"Expected [4, H, W, {self.input_dim}], got {tuple(layer_features.shape)}"
+            )
+        if bottleneck_features.shape != (height, width, channels):
+            raise ValueError("Full-MVR bottleneck and DINOv3 grids do not match")
+        if height < 4 or width < 4:
+            raise ValueError("nnU-Net-inspired decoder requires a patch grid of at least 4x4")
+
+        context = bottleneck_features.permute(2, 0, 1).unsqueeze(0)
+        encoder16 = self.encoder16(context)
+        encoder32 = self.encoder32(self.down32(encoder16))
+        encoded64 = self.bottleneck(self.down64(encoder32))
+        decoded32 = self._resize_like(self.up32(encoded64), encoder32)
+        decoded32 = self.decoder32(torch.cat((decoded32, encoder32), dim=1))
+        decoded16 = self._resize_like(self.up16(decoded32), encoder16)
+        layer9 = self.layer9_skip(layer_features[2].permute(2, 0, 1).unsqueeze(0))
+        decoded16 = self.decoder16(torch.cat((decoded16, encoder16, layer9), dim=1))
+        decoded8 = self.up8(decoded16)
+        shallow = []
+        for projection, features in zip(self.shallow_skips, layer_features[:2]):
+            projected = projection(features.permute(2, 0, 1).unsqueeze(0))
+            shallow.append(self._resize_like(projected, decoded8))
+        decoded8 = self.decoder8(torch.cat((decoded8, *shallow), dim=1))
+        output = self.output(decoded8).squeeze(0)
+        return F.normalize(output, dim=0).permute(1, 2, 0)
+
+
+class DINOv3NNUNetMVRFCOSHead(nn.Module):
+    """Full-MVR + bounded nnU-Net-inspired feature decoder + canonical FCOS."""
+
+    feature_stride = 8
+
+    def __init__(
+        self,
+        input_dim: int = 384,
+        layer_count: int = 4,
+        branch_dim: int = 64,
+        hidden_dim: int = 160,
+        decoder_widths: tuple[int, int, int] = (96, 160, 256),
+    ) -> None:
+        super().__init__()
+        self.readout = DINOv3MVRReadout(input_dim, layer_count, branch_dim)
+        self.decoder = DINOv3NNUNetFeatureDecoder(
+            input_dim=input_dim, widths=decoder_widths
+        )
+        self.fcos = DINOv3FCOSHead(input_dim=input_dim, hidden_dim=hidden_dim)
+
+    def forward(self, layer_features: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        context = self.readout(layer_features)
+        return self.fcos(self.decoder(layer_features, context))
+
+
 class DINOv3MVRNativeFCOSHead(nn.Module):
     """Native-grid multi-layer MVR ablation followed by canonical FCOS."""
 

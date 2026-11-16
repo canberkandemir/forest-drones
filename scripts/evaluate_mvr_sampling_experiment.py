@@ -16,6 +16,7 @@ import torch
 from forestpersons import ForestPersonsDataset
 from forestpersons.dinov3_detector import (
     DINOv3MVRFCOSHead,
+    DINOv3NNUNetMVRFCOSHead,
     DINOv3UNetMVRFCOSHead,
     cache_path_for_file,
     decode_fcos_predictions,
@@ -86,13 +87,17 @@ def run_model(
 ]:
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
     arm = checkpoint.get("arm")
-    if arm not in {"mvr", "unet"}:
+    if arm not in {"mvr", "unet", "nnunet"}:
         raise ValueError(f"Not a Full-MVR/decoder checkpoint: {checkpoint_path}")
     tower_mode = checkpoint.get("tower_mode", "shared")
     regression_mode = checkpoint.get("regression_mode", "smooth_l1_log")
     if arm == "unet":
         reg_max = None
         model = DINOv3UNetMVRFCOSHead().to(device)
+        stride = 8
+    elif arm == "nnunet":
+        reg_max = None
+        model = DINOv3NNUNetMVRFCOSHead().to(device)
         stride = 8
     elif regression_mode == "dfl":
         reg_max = int(checkpoint.get("reg_max", 32))

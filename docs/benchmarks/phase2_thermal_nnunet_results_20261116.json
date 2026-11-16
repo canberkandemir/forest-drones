@@ -1,0 +1,27 @@
+{
+  "experiment": "ForestPersonsIR thermal nnU-Net-inspired Full-MVR FCOS",
+  "status": "completed_no_go",
+  "dataset": "ForestPersonsIR bounded thermal development subset",
+  "train_split": "train400 sequence 060",
+  "calibration_split": "calibration100 sequence 056",
+  "evaluation_split": "val600 sequences 052/073/077",
+  "locked_test_accessed": false,
+  "supervision": "person bounding boxes with existing FCOS losses",
+  "faithful_nnunet_framework": false,
+  "metrics": {
+    "AP": 0.3627326243,
+    "AP50": 0.8193626279,
+    "AP75": 0.2076800217,
+    "AR100": 0.502,
+    "recall": 0.8516666667,
+    "R20": 0.8450704225,
+    "R40": 0.9636963696,
+    "precision": 0.6239316239,
+    "FP_per_image": 0.5133333333,
+    "false_negatives": 89,
+    "confidence_threshold": 0.63
+  },
+  "checkpoint_sha256": "5707caef48961a2918f890877a0614974814cc4b04a0da852bf41105318e037b",
+  "wandb_runs": ["32tw4wyw", "pdaeb3a6", "lln402si", "l7bebiy3"],
+  "report": "docs/reports/thermal_nnunet_decoder_supervisor_experiment_2026-11-16.md"
+}

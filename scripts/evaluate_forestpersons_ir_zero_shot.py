@@ -169,22 +169,24 @@ def main() -> None:
         predictor = None
     else:
         from forestpersons.dinov3_detector import (
-            DINOv3MVRFCOSHead, DINOv3UNetMVRFCOSHead, decode_fcos_predictions,
+            DINOv3MVRFCOSHead, DINOv3NNUNetMVRFCOSHead, DINOv3UNetMVRFCOSHead,
+            decode_fcos_predictions,
             extract_mvr_and_final_patch_features, load_dinov3,
         )
         processor, backbone = load_dinov3(device)
         checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
         arm = checkpoint.get("arm")
-        if arm not in {"mvr", "unet"}:
+        if arm not in {"mvr", "unet", "nnunet"}:
             raise ValueError("Expected a Full-MVR or U-Net decoder checkpoint")
-        head = (
-            DINOv3UNetMVRFCOSHead().to(device)
-            if arm == "unet" else DINOv3MVRFCOSHead().to(device)
-        )
+        head = {
+            "mvr": DINOv3MVRFCOSHead,
+            "unet": DINOv3UNetMVRFCOSHead,
+            "nnunet": DINOv3NNUNetMVRFCOSHead,
+        }[arm]().to(device)
         head.load_state_dict(checkpoint["model_state"], strict=True); head.eval(); backbone.eval()
         predictor = (
             processor, backbone, head, decode_fcos_predictions,
-            extract_mvr_and_final_patch_features, 8 if arm == "unet" else 16,
+            extract_mvr_and_final_patch_features, 8 if arm in {"unet", "nnunet"} else 16,
         )
         model = None
 

@@ -4,6 +4,8 @@ import torch
 
 from forestpersons.dinov3_detector import (
     DINOv3MVRFCOSHead,
+    DINOv3NNUNetFeatureDecoder,
+    DINOv3NNUNetMVRFCOSHead,
     DINOv3UNetFeatureDecoder,
     DINOv3UNetMVRFCOSHead,
     PreprocessInfo,
@@ -92,4 +94,53 @@ def test_unet_decoder_runs_on_available_accelerator() -> None:
     model = DINOv3UNetMVRFCOSHead().to(device)
     layers = _layers(3, 4).to(device)
     outputs = model(layers)
+    assert all(torch.isfinite(output).all() for output in outputs)
+
+
+def test_nnunet_decoder_progressive_shapes_and_skips() -> None:
+    layers = _layers(8, 10)
+    decoder = DINOv3NNUNetFeatureDecoder(widths=(32, 48, 64), semantic_skip_dim=8)
+    output = decoder(layers, layers[-1])
+    assert output.shape == (16, 20, 384)
+    assert decoder.widths == (32, 48, 64)
+    assert len(decoder.shallow_skips) == 2
+    assert sum(isinstance(module, torch.nn.ConvTranspose2d) for module in decoder.modules()) == 3
+    assert sum(isinstance(module, torch.nn.InstanceNorm2d) for module in decoder.modules()) == 12
+
+
+def test_nnunet_fcos_forward_backward_and_mvr_initialization(tmp_path) -> None:
+    torch.manual_seed(47)
+    source = DINOv3MVRFCOSHead()
+    checkpoint = tmp_path / "source.pt"
+    torch.save(
+        {"arm": "mvr", "tower_mode": "shared", "model_state": source.state_dict()},
+        checkpoint,
+    )
+    model = DINOv3NNUNetMVRFCOSHead(decoder_widths=(32, 48, 64))
+    initialize_from_mvr_checkpoint(model, checkpoint, "shared")
+    for name, tensor in source.readout.state_dict().items():
+        assert torch.equal(model.readout.state_dict()[name], tensor)
+    for name, tensor in source.fcos.state_dict().items():
+        assert torch.equal(model.fcos.state_dict()[name], tensor)
+
+    logits, boxes, centerness = model(_layers(8, 10))
+    assert logits.shape == centerness.shape == (16, 20)
+    assert boxes.shape == (16, 20, 4)
+    loss = logits.square().mean() + boxes.square().mean() + centerness.square().mean()
+    loss.backward()
+    for parameter in (
+        model.decoder.encoder16.block[0].weight,
+        model.decoder.bottleneck.block[0].weight,
+        model.decoder.decoder8.block[0].weight,
+        model.fcos.classification.weight,
+    ):
+        assert parameter.grad is not None
+        assert torch.isfinite(parameter.grad).all()
+        assert torch.count_nonzero(parameter.grad) > 0
+
+
+def test_nnunet_decoder_is_finite_on_available_accelerator() -> None:
+    device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    model = DINOv3NNUNetMVRFCOSHead(decoder_widths=(32, 48, 64)).to(device)
+    outputs = model(_layers(8, 10).to(device))
     assert all(torch.isfinite(output).all() for output in outputs)

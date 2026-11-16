@@ -134,7 +134,7 @@ refer to them. Use the following map instead of moving completed work:
 | Core DINOv3, MVR, and FCOS | `src/forestpersons/dinov3_detector.py`, `scripts/train_dinov3_mvr_fcos.py` |
 | YOLO11 baselines | `scripts/prepare_yolo_forestpersons.py`, `scripts/evaluate_yolo11_forestpersons.py` |
 | RGB and thermal IR experiments | `src/forestpersons/forestpersons_ir.py`, `src/forestpersons/thermal_*.py`, matching scripts and reports |
-| Decoder experiments | DINOv3 detector variants, `tests/test_dinov3_unet_decoder.py`, and decoder reports |
+| Decoder experiments | DINOv3 detector variants, `tests/test_dinov3_unet_decoder.py`, and RGB/thermal U-Net and nnU-Net-inspired decoder reports |
 | Benchmark/evaluation utilities | `src/forestpersons/evaluation.py`, `src/forestpersons/benchmarking.py`, `docs/benchmarks/` |
 | Pose/visibility analysis | paired-error analysis scripts and subgroup reports |
 | ForestBelongings analysis | feasibility and false-positive reports; execution remains license-gated |
@@ -146,9 +146,11 @@ Phase 2 started with an independent original U-Net baseline under
 `configs/segmentation/`, and `tests/segmentation/`. ForestPersonsIR provides
 boxes but no genuine masks, so the first experiment is explicitly
 box-supervised and reports derived detection metrics rather than true
-segmentation accuracy. Dino U-Net and nnU-Net have not started and require a
-valid mask-supervision gate. New work must not change historical detection
-paths or protocols.
+segmentation accuracy. A separate box-supervised nnU-Net-inspired feature
+decoder was completed and was NO-GO; it is not a faithful nnU-Net segmentation
+run. Dino U-Net and genuine nnU-Net segmentation remain blocked by the valid
+mask-supervision gate. New work must not change historical detection paths or
+protocols.
 
 ## ForestPersons Data
 

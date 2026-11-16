@@ -21,6 +21,7 @@ from forestpersons.dinov3_detector import (
     DINOv3FCOSHead,
     DINOv3MVRFCOSHead,
     DINOv3MVRNativeFCOSHead,
+    DINOv3NNUNetMVRFCOSHead,
     DINOv3UNetMVRFCOSHead,
     annotations_to_ground_truth,
     build_fcos_targets,
@@ -112,7 +113,7 @@ class CachedReadoutDataset:
             features = torch.cat((intermediate, final.unsqueeze(0)), dim=0)
         ground_truth = annotations_to_ground_truth(sample.annotations)
         if self.regression_assignment == "all":
-            target_stride = 8 if self.arm == "unet" else 16
+            target_stride = 8 if self.arm in {"unet", "nnunet"} else 16
             classification, boxes, centerness, positive, stats = build_fcos_targets(
                 ground_truth, info, stride=target_stride
             )
@@ -241,6 +242,10 @@ def make_model(
         if tower_mode != "shared":
             raise ValueError("The U-Net pilot preserves the canonical shared FCOS tower")
         model = DINOv3UNetMVRFCOSHead()
+    elif arm == "nnunet":
+        if tower_mode != "shared":
+            raise ValueError("The nnU-Net pilot preserves the canonical shared FCOS tower")
+        model = DINOv3NNUNetMVRFCOSHead()
     else:
         raise ValueError(f"Unsupported arm: {arm}")
     if tower_mode == "shared":
@@ -269,7 +274,7 @@ def initialize_from_mvr_checkpoint(
     if source_mode != "shared":
         raise ValueError("Pilot initialization must come from a shared-tower checkpoint")
     state = checkpoint["model_state"]
-    if isinstance(model, DINOv3UNetMVRFCOSHead):
+    if isinstance(model, (DINOv3UNetMVRFCOSHead, DINOv3NNUNetMVRFCOSHead)):
         source_model = DINOv3MVRFCOSHead()
         source_model.load_state_dict(state, strict=True)
         model.readout.load_state_dict(source_model.readout.state_dict(), strict=True)
@@ -290,7 +295,9 @@ def initialize_from_mvr_checkpoint(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arm", choices=("baseline", "mvr_native", "mvr", "unet"), required=True)
+    parser.add_argument(
+        "--arm", choices=("baseline", "mvr_native", "mvr", "unet", "nnunet"), required=True
+    )
     parser.add_argument(
         "--tower-mode",
         choices=("shared", "decoupled"),
@@ -371,7 +378,7 @@ def main() -> None:
 
     if args.arm != "baseline" and args.mvr_cache_root is None:
         raise ValueError(f"--mvr-cache-root is required for --arm {args.arm}")
-    if args.tower_mode == "decoupled" and args.arm in {"mvr_native", "unet"}:
+    if args.tower_mode == "decoupled" and args.arm in {"mvr_native", "unet", "nnunet"}:
         raise ValueError("Decoupled towers are not implemented for mvr_native")
     device = torch.device(
         "mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu"
@@ -568,6 +575,7 @@ def main() -> None:
                         "mvr_native": "selected_layers_native_only",
                     "mvr": "selected_layers_native_fine_coarse",
                     "unet": "full_mvr_bottleneck_with_blocks_3_6_9_stride8_skips",
+                    "nnunet": "progressive_full_mvr_nnunet_inspired_stride8_decoder",
                     }[args.arm],
                 },
                 indent=2,
@@ -591,7 +599,7 @@ def main() -> None:
             "regression_assignment": args.regression_assignment,
             "centerness_target": args.centerness_target,
                 "mvr_layers": [3, 6, 9, 12] if args.arm != "baseline" else [12],
-                "feature_stride": 8 if args.arm == "unet" else 16,
+                "feature_stride": 8 if args.arm in {"unet", "nnunet"} else 16,
             "device": str(device),
         },
         job_type="train",
@@ -706,6 +714,7 @@ def main() -> None:
                 "mvr_native": "mvr_native_fcos",
                 "mvr": "mvr_fcos",
                 "unet": "unet_mvr_fcos",
+                "nnunet": "nnunet_mvr_fcos",
             }[args.arm],
             "model_state": model.state_dict(),
             "optimizer_state": optimizer.state_dict(),

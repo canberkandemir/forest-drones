@@ -1,0 +1,37 @@
+{
+  "status": "completed_no_go",
+  "experiment": "ForestPersonsIR thermal nnU-Net-inspired decoder supervisor pilot",
+  "dataset": {
+    "root": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/pilot_400_100_600_20261110",
+    "train": {"images": 400, "sequence": "060"},
+    "calibration": {"images": 100, "sequence": "056"},
+    "validation": {"images": 600, "sequences": ["052", "073", "077"]},
+    "excluded_test_sequences": ["055", "076", "084"]
+  },
+  "model": {
+    "backbone": "frozen DINOv3 ViT-S/16",
+    "layers": [3, 6, 9, 12],
+    "decoder": "bounded progressive nnU-Net-inspired stride-8 feature decoder",
+    "head": "shared FCOS MVR",
+    "initial_checkpoint_sha256": "6c12d9b4d19eb42808ba2550065d5605f96901ad38b88abbf9e429b013e3b6d9",
+    "output_checkpoint_sha256": "5707caef48961a2918f890877a0614974814cc4b04a0da852bf41105318e037b"
+  },
+  "training": {
+    "epochs": 2,
+    "seed": 20261110,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "box_loss": "SmoothL1 log-LTRB",
+    "assignment": "all-cell",
+    "centerness": "geometry",
+    "device": "mps"
+  },
+  "evaluation": {
+    "threshold_selection": "calibration100 only",
+    "target_fp_per_image": 0.425,
+    "validation_split": "val600",
+    "authoritative_output": "/Users/canberk/Desktop/LogXY/outputs/forestpersons_ir/thermal_nnunet_supervisor_20261116/evaluation_cal100_val600",
+    "wandb_runs": ["32tw4wyw", "pdaeb3a6", "lln402si", "l7bebiy3"]
+  },
+  "decision": "NO-GO: recall 0.9817 to 0.8517; FN 11 to 89; AP75 0.3799 to 0.2077; FP/image 0.3950 to 0.5133"
+}

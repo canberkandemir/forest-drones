@@ -6857,3 +6857,39 @@ Dino U-Net without genuine masks or an independently governed mask-annotation
 subset. See
 `docs/reports/forestpersons_ir_original_unet_segmentation_2026-11-16.md`.
 
+## 2026-11-16 — Supervisor Priority: Thermal nnU-Net-Inspired Decoder
+
+Completed one bounded nnU-Net-inspired thermal detection decoder using the
+existing ForestPersonsIR development protocol. The implementation is explicitly
+not the self-configuring nnU-Net segmentation framework: it transfers a
+progressive contracting/expanding path, two-convolution InstanceNorm/LeakyReLU
+blocks, concatenative skips and configurable widths to the box-supervised
+Full-MVR + FCOS pipeline. DINOv3 remains frozen, historical checkpoints are
+unchanged, and locked test sequences055/076/084 were not accessed.
+
+Seventeen focused decoder/thermal/tracking tests passed. Online W&B smoke,
+training, matched cached evaluation and end-to-end evaluation runs were
+`32tw4wyw`, `pdaeb3a6`, `lln402si` and `l7bebiy3`, all with zero media/artifact
+uploads. Training was finite for two epochs in 63.37 s; the checkpoint SHA-256
+is `5707caef48961a2918f890877a0614974814cc4b04a0da852bf41105318e037b`.
+
+On matched val600, baseline versus nnU-Net-inspired results were AP
+0.4783/0.3627, AP75 0.3799/0.2077, AR100 0.5813/0.5020, recall
+0.9817/0.8517, R20 0.9953/0.8451, R40 0.9967/0.9637 and FP/image
+0.3950/0.5133. False negatives increased from 11 to 89. Raw IoU50/75 GT
+coverage fell from 600/530 to 577/424, showing that localization regressed
+before ranking and NMS. The model has 4.733M trainable parameters and measured
+266.75 ms end-to-end median latency.
+
+Decision: **NO-GO**. Do not extend training, add ablations or evaluate the
+locked test. See
+`docs/reports/thermal_nnunet_decoder_supervisor_experiment_2026-11-16.md`.
+
+The paired ForestBelongings supervisor task remains **BLOCKED**. Only 12 MiB
+of authenticated metadata/four COCO JSONs are local; no images are present.
+The complete unbiased validation payload is approximately 1.38 GB, and no
+ForestBelongings intended-use permission equivalent to the recorded
+ForestPersonsIR approval exists. No download, inference, W&B run or
+hard-negative training was performed. See
+`docs/reports/forestbelongings_false_positive_supervisor_experiment_2026-11-16.md`.
+
