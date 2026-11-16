@@ -1,0 +1,68 @@
+{
+  "format": "logxy_isic2016_dino_unet_inspired_experiment_v1",
+  "status": "completed",
+  "dataset": {
+    "name": "ISIC 2016 Task 1 lesion segmentation",
+    "license": "CC0",
+    "prepared_train": 716,
+    "prepared_calibration": 180,
+    "prepared_test": 379,
+    "manifest_sha256": "f394598d4ad47c79ce82dffd05e27e6bec35989c2ce127dbddaa3ef625ff7a66"
+  },
+  "model": {
+    "architecture": "DinoUNetInspired",
+    "faithful_official_reproduction": false,
+    "backbone": "facebook/dinov3-vits16-pretrain-lvd1689m",
+    "backbone_frozen": true,
+    "intermediate_layers": [3, 6, 9, 12],
+    "spatial_prior_strides": [4, 8, 16, 32],
+    "adapter_dim": 128,
+    "fapm_rank": 64,
+    "decoder_channels": [32, 64, 128, 256],
+    "official_difference": "CUDA-only deformable interaction replaced by convolutional alignment fusion",
+    "total_parameters": 24520825,
+    "trainable_parameters": 2924281,
+    "input_size": [256, 256]
+  },
+  "training": {
+    "seed": 20261116,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "loss": "BCE + soft Dice",
+    "batch_size": 2,
+    "maximum_epochs": 20,
+    "early_stopping_patience": 5,
+    "gradient_clip_norm": 5.0,
+    "epochs_completed": 12,
+    "best_epoch": 7,
+    "training_seconds": 651.5240886249958,
+    "peak_mps_driver_bytes": 1456226304,
+    "checkpoint_sha256": "4de96d693558e03b03997994fa42f114ce2f10ccbf03ae992fcf17375a57c342"
+  },
+  "evaluation": {
+    "threshold_selected_on_calibration": 0.5,
+    "test_images": 379,
+    "dataset_level_Dice": 0.9195821706987836,
+    "dataset_level_pixel_IoU": 0.8511356863608436,
+    "dataset_level_mIoU": 0.9082186699061721,
+    "dataset_level_precision": 0.9204855313193595,
+    "dataset_level_recall": 0.9186805814484031,
+    "mean_per_image_Dice": 0.9090708472065141,
+    "mean_per_image_pixel_IoU": 0.8437587472185366,
+    "HD95_pixels_mean": 85.89123098247406,
+    "HD95_pixels_median": 41.0,
+    "HD95_undefined_images": 0,
+    "model_latency_ms_median": 22.042333002900705,
+    "peak_mps_driver_bytes": 1289912320
+  },
+  "wandb": {
+    "project": "logxy",
+    "group": "phase3c_isic2016_dino_unet",
+    "smoke_run_ids": ["k00hs8bi", "xmfdhc6c"],
+    "failed_pre_optimizer_run_id": "st7gyxrc",
+    "training_run_id": "6sklv3k4",
+    "evaluation_run_id": "6140no44",
+    "media_or_artifact_uploads": 0
+  }
+}

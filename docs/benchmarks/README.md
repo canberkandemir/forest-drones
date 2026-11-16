@@ -36,3 +36,9 @@ no masks or polygons.
 segmentation result family. It records dataset-level and mean-per-image
 Dice/IoU plus HD95 for the official ISIC 2016 test set. It must not be merged
 with ForestPersons box-detection AP or the earlier weak-box thermal U-Net.
+
+`phase3c_isic2016_dino_unet_inspired_20261116.json` records the directly
+matched Phase 3C ISIC result. It uses the same manifest, calibration protocol,
+official test and metric implementation as Phase 3B, while explicitly marking
+the model as an MPS-safe adaptation rather than a faithful official Dino U-Net
+reproduction.

@@ -24,3 +24,10 @@ Phase 3B adds `isic2016.py` for official image/mask pairing, exact-duplicate
 handling and deterministic train/calibration partitioning. The completed
 Original U-Net experiment uses genuine lesion masks and is scientifically
 separate from the earlier weak rectangular ForestPersonsIR targets.
+
+Phase 3C adds `dino_unet.py`, an explicitly named Dino U-Net-inspired MPS
+adaptation. It keeps a frozen DINOv3 ViT-S/16, a four-scale image-space spatial
+prior, the official FAPM modulation/refinement formulation and a U-Net decoder.
+The official custom CUDA multi-scale deformable interaction is unavailable on
+Apple MPS and is replaced by standard convolutional alignment fusion. This
+difference prevents describing the model as a faithful reproduction.

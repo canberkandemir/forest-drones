@@ -6955,3 +6955,39 @@ a genuine medical segmentation baseline only**. It must not be compared as an
 improvement over thermal person detection. Stop before Dino U-Net. See
 `docs/reports/phase3b_isic2016_original_unet_2026-11-16.md`.
 
+## 2026-11-16 — Phase 3C ISIC 2016 Dino U-Net-inspired Benchmark
+
+Completed a separate genuine-mask medical segmentation benchmark without
+changing any DINOv3/MVR/FCOS detection code or artifact. Source inspection of
+the Dino U-Net paper and official repository confirmed the frozen DINOv3,
+spatial-prior, deformable interaction, FAPM and U-Net components. The official
+multi-scale deformable-attention extension is CUDA-only, so the implemented
+model is explicitly **Dino U-Net-inspired**: it retains frozen DINOv3 ViT-S/16
+blocks3/6/9/12, stride4/8/16/32 spatial priors, the FAPM formulation and
+multiscale decoder, while replacing deformable interaction with MPS-compatible
+gated convolutional alignment.
+
+The Phase3B train716/calibration180/locked official test379 manifest and metric
+implementation were reused unchanged. Training used seed20261116, 256x256,
+AdamW, BCE+Dice, batch2, maximum20 epochs and patience5. Early stopping ended at
+epoch12 and selected epoch7. Training took 651.52 seconds; peak MPS driver
+allocation was 1.36 GiB. The model has 24.521M total parameters, of which
+2.924M are trainable and 21.597M frozen. Checkpoint SHA-256 is
+`4de96d693558e03b03997994fa42f114ce2f10ccbf03ae992fcf17375a57c342`.
+
+Calibration selected threshold0.50. On the once-only official test379,
+dataset-level Dice/lesion-IoU/mIoU/precision/recall are
+0.9196/0.8511/0.9082/0.9205/0.9187; mean-image Dice/IoU are 0.9091/0.8438.
+HD95 mean/median are 85.89/41.00 pixels with zero undefined cases. Median model
+latency is 22.04 ms/image. Against the matched Original U-Net, dataset Dice
+improved +0.1127 and lesion IoU +0.1748, while latency increased 74.2% and the
+frozen backbone adds substantial total model size.
+
+Online W&B smoke/failure-reproduction/batch2-smoke/training/evaluation runs are
+`k00hs8bi`, `st7gyxrc`, `xmfdhc6c`, `6sklv3k4` and `6140no44`; zero media or
+artifacts were uploaded. The stopped attempt exposed a non-contiguous MPS token
+grid before its first optimizer step; the tensor-layout-only fix was tested and
+the failed record preserved. Phase3C stops here with no LoRA/unfreezing or
+person-detection claim. See
+`docs/reports/phase3c_isic2016_dino_unet_2026-11-16.md`.
+
