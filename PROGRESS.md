@@ -6893,3 +6893,34 @@ ForestPersonsIR approval exists. No download, inference, W&B run or
 hard-negative training was performed. See
 `docs/reports/forestbelongings_false_positive_supervisor_experiment_2026-11-16.md`.
 
+## 2026-11-16 — Phase 3A Genuine Segmentation Dataset Research
+
+Completed a bounded official-source dataset audit and implemented the genuine
+pixel-mask benchmark foundation. No suitable genuine-mask dataset is currently
+local. ForestPersons/ForestPersonsIR remain box-only and their historical
+rectangle targets are explicitly weak supervision; they were not converted
+into synthetic ground truth.
+
+Selected UAVid2020 as the strongest verified RGB UAV human-semantic candidate,
+PST900 as the strongest compact thermal human-surrogate segmentation candidate,
+and ISIC 2016 Task 1 as the compact independent medical architecture check.
+UAVid is CC BY-NC-SA and lacks verified pose/visibility labels; PST900 is
+non-UAV and its official repository does not state a definitive data license;
+ISIC 2016 is CC-0 but was not downloaded. No verified thermal UAV human
+pixel-mask dataset was identified. These datasets remain separate benchmark
+families and must not be pooled.
+
+Added a versioned manifest loader, strict image/mask alignment and class-ID
+validation, exact-duplicate and sequence-leakage gates, deterministic paired
+augmentation, streaming Dice/IoU/mIoU/precision/recall and efficient HD95, plus
+read-only validation and W&B-required saved-mask evaluation entry points. Five
+focused synthetic-fixture tests pass. Synthetic fixtures test software only
+and are never research labels.
+
+Status is **PREPARED / BLOCKED (no local data)**. No training, inference,
+checkpoint, research metric or W&B run was produced. The next authorized step
+should be official ISIC 2016 acquisition and manifest validation; UAVid/PST900
+require their respective license gates. Stop before Dino U-Net. See
+`docs/reports/phase3a_genuine_segmentation_dataset_research_2026-11-16.md` and
+`docs/reports/phase3a_genuine_segmentation_benchmark_preparation_2026-11-16.md`.
+

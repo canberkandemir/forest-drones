@@ -96,6 +96,11 @@ before execution. Dino U-Net and nnU-Net remain gated on valid mask
 supervision; do not repurpose completed detection scripts or silently change
 their protocols.
 
+Phase 3A genuine-mask preparation adds `validate_genuine_dataset.py` and
+`evaluate_genuine_masks.py`. Both require an explicit versioned manifest.
+The evaluator requires W&B (online by default) and logs scalar metrics only.
+No locally absent dataset is downloaded or represented by synthetic box masks.
+
 ## Preservation Rules
 
 Do not rename scripts casually. Many reports, notebooks, tests, and progress

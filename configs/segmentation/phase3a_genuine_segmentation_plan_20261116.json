@@ -1,0 +1,31 @@
+{
+  "format": "logxy_phase3a_segmentation_plan_v1",
+  "date": "2026-11-16",
+  "status": "prepared_blocked_no_local_dataset",
+  "wandb": {
+    "required_for_actual_runs": true,
+    "mode": "online",
+    "group": "phase3_genuine_segmentation",
+    "upload_media_or_checkpoints": false
+  },
+  "selected_candidates": {
+    "uav_rgb_human": "UAVid2020",
+    "thermal_human": "PST900",
+    "medical_architecture_validation": "ISIC 2016 Task 1"
+  },
+  "local_dataset_available": false,
+  "training_executed": false,
+  "evaluation_executed": false,
+  "synthetic_ground_truth_allowed": false,
+  "metrics": [
+    "Dice",
+    "pixel_IoU",
+    "mIoU",
+    "precision",
+    "recall",
+    "HD95",
+    "median_inference_latency_ms",
+    "parameter_count"
+  ],
+  "seed": 20261116
+}

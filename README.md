@@ -152,6 +152,14 @@ run. Dino U-Net and genuine nnU-Net segmentation remain blocked by the valid
 mask-supervision gate. New work must not change historical detection paths or
 protocols.
 
+Phase 3A now provides a strict genuine-mask manifest, loader, integrity gate and
+semantic-segmentation metrics. The verified candidates are UAVid for RGB UAV
+human segmentation, PST900 for non-UAV RGB-thermal survivor segmentation, and
+ISIC 2016 for an independent medical architecture check. None is currently
+local, so no genuine-mask training or W&B run has been claimed. UAVid and
+PST900 remain acquisition/licensing gates; box-derived ForestPersons targets
+remain explicitly weak supervision and are not interchangeable with this path.
+
 ## ForestPersons Data
 
 The official annotation totals are 67,686/18,243/10,553 images for
