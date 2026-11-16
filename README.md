@@ -141,11 +141,13 @@ refer to them. Use the following map instead of moving completed work:
 | Cross-dataset, multimodal, and multi-view work | dedicated modules/scripts plus the experiment registry |
 | Historical and negative experiments | `docs/reports/`, preserved implementation, and registry rows marked NO-GO/BLOCKED |
 
-Phase 2 has not started. When approved, new segmentation work should use
+Phase 2 started with an independent original U-Net baseline under
 `src/forestpersons/segmentation/`, `scripts/segmentation/`,
-`configs/segmentation/`, and `tests/segmentation/`. Original U-Net, Dino U-Net,
-nnU-Net, pose/visibility figures, and ForestBelongings visualizations should be
-added there or under `docs/results/` without changing historical detection
+`configs/segmentation/`, and `tests/segmentation/`. ForestPersonsIR provides
+boxes but no genuine masks, so the first experiment is explicitly
+box-supervised and reports derived detection metrics rather than true
+segmentation accuracy. Dino U-Net and nnU-Net have not started and require a
+valid mask-supervision gate. New work must not change historical detection
 paths or protocols.
 
 ## ForestPersons Data

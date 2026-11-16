@@ -86,12 +86,15 @@ Profiling, FP16 correctness, reduced-depth DINOv3, and ANN2SNN scripts are
 preserved. These are feasibility experiments, not evidence of deployed energy
 savings. See the corresponding Phase 5 reports before rerunning them.
 
-## Future Segmentation Work
+## Phase 2 — Segmentation Research
 
-Phase 2 segmentation research has not started. Once approved, add new entry
-points under `scripts/segmentation/` and reusable implementation under
-`src/forestpersons/segmentation/`; do not repurpose the completed detection
-scripts or silently change their protocols.
+The first independent original U-Net baseline lives under
+`scripts/segmentation/`, with reusable implementation in
+`src/forestpersons/segmentation/`. It uses explicitly box-derived weak targets
+because ForestPersonsIR has no verified masks. Consult its README and report
+before execution. Dino U-Net and nnU-Net remain gated on valid mask
+supervision; do not repurpose completed detection scripts or silently change
+their protocols.
 
 ## Preservation Rules
 

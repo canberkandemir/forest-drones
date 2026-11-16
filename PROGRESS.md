@@ -6826,3 +6826,34 @@ dependency boundary does not affect `tests/`. The main DINOv3 + Full-MVR +
 FCOS architecture, dataset splits, thresholds, locked tests, and benchmark
 values remain unchanged.
 
+## 2026-11-16 — Phase 2 Original U-Net Thermal Segmentation Baseline
+
+Started Phase 2 with a conventional standalone 2D U-Net, independent from the
+DINOv3 + Full-MVR + FCOS detector. The annotation audit verified that the
+bounded ForestPersonsIR development data contains 1,900 unique box instances
+with pose/visibility but zero masks, polygons, RLEs or segmentation fields.
+Accordingly, the experiment is explicitly box-supervised: rectangle-union weak
+targets are used for optimization, and no genuine segmentation Dice/IoU/HD95
+is claimed. Train400 sequence060, calibration100 sequence056 and val600
+sequences052/073/077 remain disjoint; locked test sequences055/076/084 were not
+accessed.
+
+Implemented the original encoder–decoder U-Net, weak-target dataset, BCE+Dice
+optimization, connected-component proposalization, coordinate mapping,
+calibration-only parameter selection, derived-box evaluation and local
+qualitative gallery under the dedicated segmentation directories. The model
+has 1.942M parameters and trained for two epochs/800 exposures in 23.87 s with
+0.229 GiB peak MPS driver memory. Online W&B smoke/training/evaluation runs are
+`rejp8id7`, `chrfw6qv` and `5gt2hsnf`; zero media/artifacts were uploaded. Run
+`azwqn1qh` stopped on a gallery-report slicing bug and is retained as an
+interrupted run; the model was unchanged.
+
+On val600, AP/AP50/AP75/AR100 was 0.3502/0.8693/0.1075/0.4287. The
+calibration-selected confidence 0.88 produced recall 0.9050, R20 0.9390, R40
+0.9043 and **1.11 FP/image**, failing the 0.425 budget. Thermal clutter and
+fragmented components dominate false positives; weak rectangular supervision
+does not yield reliable person boundaries. Decision: **NO-GO**. Do not start
+Dino U-Net without genuine masks or an independently governed mask-annotation
+subset. See
+`docs/reports/forestpersons_ir_original_unet_segmentation_2026-11-16.md`.
+

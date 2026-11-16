@@ -13,6 +13,8 @@ ACTIVE_ENTRYPOINTS = (
     "scripts/evaluate_dinov3_mvr_ann2snn.py",
     "scripts/smoke_dinov3_lora_fpn_fcos.py",
     "scripts/smoke_dinov3_lora_stride8_fcos.py",
+    "scripts/segmentation/train_original_unet.py",
+    "scripts/segmentation/evaluate_original_unet.py",
 )
 
 

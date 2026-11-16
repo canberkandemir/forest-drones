@@ -1,0 +1,29 @@
+{
+  "experiment": "ForestPersonsIR box-supervised original U-Net",
+  "status": "completed_no_go",
+  "dataset": "ForestPersonsIR bounded thermal development subset",
+  "train_split": "train400 sequence 060",
+  "calibration_split": "calibration100 sequence 056",
+  "evaluation_split": "val600 sequences 052/073/077",
+  "locked_test_accessed": false,
+  "supervision": "box-derived rectangular weak masks",
+  "genuine_segmentation_metrics_available": false,
+  "metrics": {
+    "AP": 0.3502123713,
+    "AP50": 0.8692903755,
+    "AP75": 0.1075386539,
+    "AR100": 0.4286666667,
+    "recall": 0.905,
+    "R20": 0.9389671362,
+    "R40": 0.904290429,
+    "R70": 0.8285714286,
+    "R100": 0.8163265306,
+    "precision": 0.4491315136,
+    "FP_per_image": 1.11,
+    "confidence_threshold": 0.88
+  },
+  "checkpoint_sha256": "053a680d5aec0f7f4c58f3a7f0d6e3f105c450169ba765ae80f70ecec36a62bd",
+  "wandb_training_run": "chrfw6qv",
+  "wandb_evaluation_run": "5gt2hsnf",
+  "report": "docs/reports/forestpersons_ir_original_unet_segmentation_2026-11-16.md"
+}

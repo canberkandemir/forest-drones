@@ -25,3 +25,9 @@ Records are directly comparable only when dataset, split, image-set identity,
 metric family, matching, candidate budget, threshold-selection protocol and
 postprocessing provenance are compatible. Cross-dataset and cross-split rows
 remain useful evidence but are not ranked together.
+
+Phase 2 additions are kept separate from the frozen Phase 1 normalized table.
+`phase2_original_unet_results_20261116.json` records the first thermal
+box-supervised original U-Net result. It contains detection metrics only;
+genuine segmentation metrics are unavailable because ForestPersonsIR provides
+no masks or polygons.

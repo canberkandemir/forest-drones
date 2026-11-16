@@ -1,0 +1,83 @@
+{
+  "status": "completed_no_go",
+  "scientific_label": "box-supervised original U-Net research baseline",
+  "dataset": {
+    "name": "etri/ForestPersonsIR",
+    "root": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/pilot_400_100_600_20261110",
+    "train": {
+      "images": 400,
+      "sequence": "060"
+    },
+    "calibration": {
+      "images": 100,
+      "sequence": "056"
+    },
+    "validation": {
+      "images": 600,
+      "sequences": ["052", "073", "077"]
+    },
+    "locked_test_excluded": ["055", "076", "084"]
+  },
+  "supervision": {
+    "genuine_person_masks": false,
+    "source": "union of resized annotation bounding-box rectangles",
+    "limitation": "weak masks include background and cannot represent true boundaries or overlapping instances"
+  },
+  "model": {
+    "architecture": "original-style 2D U-Net",
+    "input_channels": 1,
+    "output_channels": 1,
+    "widths": [16, 32, 64, 128, 256],
+    "image_size": [240, 320]
+  },
+  "training": {
+    "seed": 20261116,
+    "epochs": 2,
+    "batch_size": 1,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "loss": "BCE plus soft Dice against weak box masks",
+    "augmentation": "deterministic horizontal flip",
+    "wandb_mode": "online"
+  },
+  "proposalization": {
+    "connectivity": 8,
+    "mask_thresholds": [0.3, 0.5, 0.7],
+    "minimum_component_areas": [4, 16],
+    "selection_split": "calibration100 only",
+    "target_false_positives_per_image": 0.425,
+    "component_confidence": "mean foreground probability"
+  },
+  "evaluation": {
+    "matching_iou": 0.5,
+    "metrics": ["AP", "AP50", "AP75", "AR100", "recall", "R20", "R40", "FP_per_image", "pose_recall"],
+    "genuine_segmentation_metrics": false
+  },
+  "execution": {
+    "checkpoint_sha256": "053a680d5aec0f7f4c58f3a7f0d6e3f105c450169ba765ae80f70ecec36a62bd",
+    "training_seconds": 23.8672,
+    "trainable_parameters": 1942289,
+    "peak_training_mps_driver_gib": 0.2294,
+    "selected_mask_threshold": 0.7,
+    "selected_minimum_component_area": 4,
+    "selected_confidence_threshold": 0.88,
+    "validation": {
+      "AP": 0.3502123713,
+      "AP50": 0.8692903755,
+      "AP75": 0.1075386539,
+      "AR100": 0.4286666667,
+      "recall": 0.905,
+      "R20": 0.9389671362,
+      "R40": 0.904290429,
+      "FP_per_image": 1.11
+    },
+    "wandb": {
+      "smoke": "rejp8id7",
+      "training": "chrfw6qv",
+      "failed_gallery_evaluation": "azwqn1qh",
+      "authoritative_evaluation": "5gt2hsnf"
+    },
+    "decision": "NO-GO: calibration-selected operating point exceeds the validation FP/image budget and AP75/localization trail the adapted DINOv3 detector"
+  }
+}
