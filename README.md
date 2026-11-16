@@ -332,6 +332,11 @@ For online LoRA+MVR continuation, use
 `scripts/train_dinov3_lora_mvr_fcos.py`; its exact completed protocol and
 commands are documented in
 `docs/reports/dinov3_mvr_frozen_vs_lora_readiness_2026-10-23.md`.
+The separate ForestPersonsIR thermal q/v LoRA experiment uses the same entry
+point and the online evaluator mode `--detector dinov3_online_mvr`. Its exact
+configuration, calibration-only checkpoint selection, metrics, and FP-budget
+limitation are recorded in
+`docs/reports/phase4_thermal_dinov3_lora_2026-11-16.md`.
 
 ## Reproducibility and Reports
 

@@ -38,7 +38,7 @@ class DummyHiddenDINO(nn.Module):
         cls = patch_tokens.mean(dim=1, keepdim=True)
         tokens = torch.cat((cls, patch_tokens), dim=1)
         hidden = tuple(tokens * (1.0 + index / 20.0) for index in range(13))
-        return SimpleNamespace(last_hidden_state=hidden[-1], hidden_states=hidden)
+        return SimpleNamespace(last_hidden_state=hidden[-1] + 5.0, hidden_states=hidden)
 
 
 class TinyAttention(nn.Module):
@@ -67,6 +67,21 @@ def test_online_multilayer_features_have_expected_shape_and_gradients() -> None:
     features.square().sum().backward()
     assert model.proj.weight.grad is not None
     assert torch.isfinite(model.proj.weight.grad).all()
+
+
+def test_online_multilayer_features_can_use_canonical_final_state() -> None:
+    model = DummyHiddenDINO()
+    image = Image.new("RGB", (32, 16), color=(100, 80, 60))
+    raw, _ = extract_lora_multilayer_patch_features(
+        image, DummyProcessor(), model, torch.device("cpu"),
+        short_side=16, layer_indices=(3, 6, 9, 12), canonical_final_layer=False,
+    )
+    canonical, _ = extract_lora_multilayer_patch_features(
+        image, DummyProcessor(), model, torch.device("cpu"),
+        short_side=16, layer_indices=(3, 6, 9, 12), canonical_final_layer=True,
+    )
+    assert torch.allclose(raw[:3], canonical[:3])
+    assert not torch.allclose(raw[-1], canonical[-1])
 
 
 def test_optimizer_groups_freeze_control_and_limit_adaptation_to_lora() -> None:

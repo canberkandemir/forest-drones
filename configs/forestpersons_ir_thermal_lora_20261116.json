@@ -1,0 +1,59 @@
+{
+  "experiment": "phase4_thermal_dinov3_lora",
+  "date": "2026-11-16",
+  "dataset": "etri/ForestPersonsIR",
+  "splits": {
+    "train": {"images": 400, "sequence": "060_FPV_Person_summer_forest"},
+    "calibration": {"images": 100, "sequence": "056_FPV_Person_summer_forest"},
+    "validation": {"images": 600, "sequences": ["052_FPV_Person_summer_forest", "073_FPV_Person_summer_forest", "077_FPV_Person_summer_forest"]},
+    "locked_test_excluded": ["055", "076", "084"]
+  },
+  "preprocessing": {
+    "thermal_input": "decoded grayscale intensity repeated identically to three channels",
+    "contrast_enhancement": false,
+    "short_side": 672,
+    "normalization": "native DINOv3 processor"
+  },
+  "model": {
+    "backbone": "facebook/dinov3-vits16-pretrain-lvd1689m",
+    "mvr_layers": [3, 6, 9, 12],
+    "canonical_final_layer": true,
+    "head": "Full-MVR FCOS",
+    "initial_head_checkpoint_sha256": "2d96582c6cdb8876b3985d1e75b3e4a0d2de24c4b6b48a4c9d9a8ce8f0267d34",
+    "lora": {
+      "rank": 4,
+      "alpha": 16.0,
+      "dropout": 0.05,
+      "targets": ["attention.q_proj", "attention.v_proj"],
+      "blocks": 12
+    }
+  },
+  "training": {
+    "epochs": 4,
+    "seed": 20261110,
+    "optimizer": "AdamW",
+    "gradient_accumulation": 4,
+    "optimizer_steps_per_epoch": 100,
+    "lora_lr": 0.0001,
+    "head_lr": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 5.0,
+    "losses": "existing focal classification + SmoothL1(log1p LTRB) regression + BCE centerness",
+    "checkpoint_selection": "highest calibration100 AP, then AP75; validation unseen until selection"
+  },
+  "evaluation": {
+    "candidate_floor": 0.001,
+    "top_k": 300,
+    "nms_iou": 0.5,
+    "matching_iou": 0.5,
+    "fp_budget_per_image": 0.425,
+    "threshold_selection": "calibration100 only",
+    "validation_use": "single final report after checkpoint selection"
+  },
+  "wandb": {
+    "project": "logxy",
+    "group": "phase4_thermal_dinov3_lora",
+    "mode": "online",
+    "automatic_media_or_artifact_upload": false
+  }
+}

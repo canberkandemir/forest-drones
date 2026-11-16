@@ -58,6 +58,7 @@ class OnlineMVRConfig:
     focal_gamma: float = 2.0
     gradient_clip_norm: float = 5.0
     seed: int = 20261012
+    canonical_final_layer: bool = False
 
 
 def parse_args() -> argparse.Namespace:
@@ -82,6 +83,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lora-alpha", type=float, default=16.0)
     parser.add_argument("--lora-dropout", type=float, default=0.05)
     parser.add_argument("--seed", type=int, default=20261012)
+    parser.add_argument(
+        "--canonical-final-layer",
+        action="store_true",
+        help="Use last_hidden_state for the final MVR scale, matching frozen caches.",
+    )
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
     parser.add_argument("--expected-samples", type=int, default=5000)
     parser.add_argument(
@@ -194,6 +200,7 @@ def main() -> None:
         focal_gamma=args.focal_gamma,
         gradient_clip_norm=args.gradient_clip,
         seed=args.seed,
+        canonical_final_layer=args.canonical_final_layer,
     )
     if config.gradient_accumulation <= 0:
         raise ValueError("gradient_accumulation must be positive")
@@ -352,6 +359,7 @@ def main() -> None:
                 features, info = extract_lora_multilayer_patch_features(
                     item["image"], processor, backbone, device,
                     short_side=config.short_side, layer_indices=MVR_LAYERS,
+                    canonical_final_layer=config.canonical_final_layer,
                 )
             classification, box_targets, centerness, positive, stats = build_fcos_targets(
                 item["ground_truth"], info

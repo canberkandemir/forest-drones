@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 from forestpersons.detection import box_iou, greedy_match, xywh_to_xyxy
@@ -84,7 +85,7 @@ def load_ground_truth(
         if image_id not in image_ids:
             continue
         attrs = annotation.get("attributes", {})
-        visibility = attrs.get("visibility_level")
+        visibility = attrs.get("visibility_level", annotation.get("visibility_level"))
         if visibility is None:
             continue
         x, y, width, height = map(float, annotation["bbox"])
@@ -94,7 +95,7 @@ def load_ground_truth(
                 "image_id": image_id,
                 "box": [x, y, x + width, y + height],
                 "visibility_level": int(visibility),
-                "pose": str(attrs.get("pose", "unknown")),
+                "pose": str(attrs.get("pose", annotation.get("pose", "unknown"))),
                 "width": width,
                 "height": height,
                 "area": width * height,
@@ -273,7 +274,49 @@ def paired_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
         subset = [row for row in rows if int(row["visibility"]) == visibility]
         counts = Counter(row["paired_outcome"] for row in subset)
         by_visibility[str(visibility)] = {"ground_truth": len(subset), **dict(counts)}
-    return {"overall": {"ground_truth": len(rows), **dict(total)}, "by_visibility": by_visibility}
+    by_pose = {}
+    for pose in sorted({str(row["pose"]) for row in rows}):
+        subset = [row for row in rows if str(row["pose"]) == pose]
+        by_pose[pose] = {"ground_truth": len(subset), **dict(Counter(row["paired_outcome"] for row in subset))}
+    by_size = {}
+    size_groups = {
+        "small_area_lt_32sq": lambda row: float(row["gt_area"]) < 32.0 ** 2,
+        "medium_area_32sq_to_96sq": lambda row: 32.0 ** 2 <= float(row["gt_area"]) < 96.0 ** 2,
+        "large_area_ge_96sq": lambda row: float(row["gt_area"]) >= 96.0 ** 2,
+    }
+    for name, predicate in size_groups.items():
+        subset = [row for row in rows if predicate(row)]
+        by_size[name] = {"ground_truth": len(subset), **dict(Counter(row["paired_outcome"] for row in subset))}
+    return {
+        "overall": {"ground_truth": len(rows), **dict(total)},
+        "by_visibility": by_visibility,
+        "by_pose": by_pose,
+        "by_size": by_size,
+    }
+
+
+def localization_summary(rows: list[dict[str, Any]], model: str) -> dict[str, Any]:
+    ious = np.asarray([float(row[f"{model}_best_saved_iou"]) for row in rows], dtype=float)
+    paired = [
+        (float(row[f"{model}_best_saved_score"]), float(row[f"{model}_best_saved_iou"]))
+        for row in rows if row[f"{model}_best_saved_score"] != ""
+    ]
+    correlation = None
+    if len(paired) >= 2:
+        scores, overlaps = zip(*paired)
+        score_ranks = np.argsort(np.argsort(np.asarray(scores, dtype=float)))
+        iou_ranks = np.argsort(np.argsort(np.asarray(overlaps, dtype=float)))
+        correlation = float(np.corrcoef(score_ranks, iou_ranks)[0, 1])
+    return {
+        "candidate_scope": "saved post-NMS, post-top-300",
+        "ground_truth": len(rows),
+        "mean_best_iou": float(ious.mean()) if len(ious) else None,
+        "median_best_iou": float(np.median(ious)) if len(ious) else None,
+        "best_iou_ge_050": int((ious >= 0.50).sum()),
+        "best_iou_ge_075": int((ious >= 0.75).sum()),
+        "score_best_iou_rank_correlation": correlation,
+        "pre_nms_available": False,
+    }
 
 
 def per_image_rows(rows: list[dict[str, Any]], manifest: dict[int, dict[str, Any]]) -> list[dict[str, Any]]:
@@ -389,6 +432,10 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--frozen-threshold", type=float, default=0.58)
     parser.add_argument("--lora-threshold", type=float, default=0.59)
+    parser.add_argument(
+        "--threshold-provenance",
+        default="separately selected on reused val600 at FP/image <= 0.425; exploratory",
+    )
     args = parser.parse_args()
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
@@ -418,13 +465,16 @@ def main() -> None:
             "iou_threshold": 0.5,
             "frozen_confidence_threshold": args.frozen_threshold,
             "lora_confidence_threshold": args.lora_threshold,
-            "threshold_provenance": "separately selected on reused val600 at FP/image <= 0.425; exploratory",
+            "threshold_provenance": args.threshold_provenance,
             "matching": "existing one-to-one IoU-greedy custom metric",
             "candidate_limitation": "saved candidates are post-NMS and post-top-300; pre-NMS causes cannot be inferred",
         },
         "leakage_audit": leakage_audit(args.train_manifest, args.val_manifest),
         "prediction_audit": {"frozen": frozen_audit, "lora": lora_audit},
         "paired": paired_summary(per_gt),
+        "localization": {
+            model: localization_summary(per_gt, model) for model in ("frozen", "lora")
+        },
         "miss_reasons": {
             model: dict(Counter(row[f"{model}_miss_reason"] for row in per_gt))
             for model in ("frozen", "lora")

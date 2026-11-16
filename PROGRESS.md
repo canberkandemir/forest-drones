@@ -6991,3 +6991,29 @@ the failed record preserved. Phase3C stops here with no LoRA/unfreezing or
 person-detection claim. See
 `docs/reports/phase3c_isic2016_dino_unet_2026-11-16.md`.
 
+## 2026-11-16 — Phase 4 ForestPersonsIR Thermal DINOv3 LoRA
+
+Completed a controlled q/v LoRA adaptation of the established thermal DINOv3
+ViT-S/16 + Full-MVR + FCOS detector. The preserved thermal head initialized
+both arms; a four-epoch matched frozen continuation isolates the effect of
+73,728 trainable LoRA parameters. Train400 sequence060, calibration100
+sequence056 and val600 sequences052/073/077 were unchanged. Locked test
+sequences055/076/084 were not accessed.
+
+Calibration-only checkpoint selection chose frozen epoch4 and LoRA epoch3.
+On val600, matched frozen/LoRA AP is 0.4752/0.5083, AP75 0.4190/0.4884,
+AR@100 0.5940/0.6170 and recall 0.9900/0.9917. Saved post-NMS GT IoU>=0.75
+coverage improves 383/600 to 414/600. However, the calibration-selected LoRA
+threshold transfers poorly: FP/image is 0.5917 versus the 0.425 target and
+0.4150 for matched frozen. At a post-hoc equal-budget val diagnostic, LoRA
+recall is 0.9883 versus frozen 0.9900; this threshold is not deployable or used
+for selection. R20 remains 0.9953; R40 is 0.9967 versus frozen 0.9934.
+
+LoRA training took 969.00 s with 3.36 GiB peak MPS allocation versus 457.84 s
+and 1.46 GiB frozen; median inference latency is 274.16 versus 255.57 ms/image.
+All smoke, training, calibration and evaluation runs were tracked online in
+W&B group `phase4_thermal_dinov3_lora` with zero media/artifact uploads. The
+result establishes a localization gain but leaves cross-sequence confidence
+calibration and generalization unresolved. See
+`docs/reports/phase4_thermal_dinov3_lora_2026-11-16.md`.
+

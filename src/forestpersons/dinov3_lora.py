@@ -187,6 +187,7 @@ def extract_lora_multilayer_patch_features(
     device: torch.device,
     short_side: int = 672,
     layer_indices: tuple[int, ...] = (3, 6, 9, 12),
+    canonical_final_layer: bool = False,
 ) -> tuple[torch.Tensor, PreprocessInfo]:
     """Extract differentiable normalized patch grids from selected DINO blocks.
 
@@ -208,8 +209,13 @@ def extract_lora_multilayer_patch_features(
         )
     num_patches = info.grid_height * info.grid_width
     grids = []
+    final_index = len(hidden_states) - 1
     for index in layer_indices:
-        tokens = hidden_states[index][0]
+        tokens = (
+            outputs.last_hidden_state[0]
+            if canonical_final_layer and index == final_index
+            else hidden_states[index][0]
+        )
         patches = tokens[-num_patches:].reshape(info.grid_height, info.grid_width, -1)
         grids.append(F.normalize(patches.float(), dim=-1))
     return torch.stack(grids), info

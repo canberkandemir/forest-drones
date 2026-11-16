@@ -65,6 +65,13 @@ analysis. Consult the registry rather than inferring execution status from a
 script's presence: prepared and NO-GO implementations remain intentionally
 available for reproducibility.
 
+The completed ForestPersonsIR thermal LoRA workflow uses
+`train_dinov3_lora_mvr_fcos.py`,
+`evaluate_forestpersons_ir_zero_shot.py --detector dinov3_online_mvr`, and
+`analyze_dinov3_mvr_frozen_vs_lora.py`. The evaluator supports
+`--calibration-only` for checkpoint selection without opening validation; its
+online checkpoint metadata records the LoRA and training configuration in W&B.
+
 ## Phase 4 — Multi-View Fusion
 
 Canonical source: `src/forestpersons/multiview.py`.

@@ -42,3 +42,10 @@ matched Phase 3C ISIC result. It uses the same manifest, calibration protocol,
 official test and metric implementation as Phase 3B, while explicitly marking
 the model as an MPS-safe adaptation rather than a faithful official Dino U-Net
 reproduction.
+
+`phase4_thermal_dinov3_lora_20261116.json` records the ForestPersonsIR
+thermal Full-MVR FCOS comparison among the historical frozen baseline, a
+training-budget-matched frozen continuation and q/v LoRA. Checkpoints and
+thresholds were selected on calibration100 before val600 was evaluated. The
+separate matched-FP entry is explicitly post-hoc diagnostic evidence and is
+not an operationally selected validation threshold.

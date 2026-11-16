@@ -1,0 +1,40 @@
+{
+  "experiment": "phase4_thermal_dinov3_lora",
+  "dataset": "ForestPersonsIR",
+  "split": "val600 sequences 052/073/077",
+  "ground_truth": 600,
+  "protocol": "COCO AP/AR plus calibration100-selected one-to-one IoU0.50 operating point",
+  "results": {
+    "historical_frozen_thermal_baseline": {
+      "AP": 0.4782957019, "AP50": 0.9406274009, "AP75": 0.3798652388, "AR100": 0.5813333333,
+      "threshold": 0.60, "precision": 0.7130750605, "recall": 0.9816666667, "false_negatives": 11,
+      "R20": 0.9953051643, "R40": 0.9966996700, "fp_per_image": 0.395,
+      "median_latency_ms": 264.1031
+    },
+    "matched_frozen_continuation_epoch4": {
+      "AP": 0.4751946067, "AP50": 0.9219411903, "AP75": 0.4189549315, "AR100": 0.594,
+      "threshold": 0.59, "precision": 0.7046263345, "recall": 0.99, "false_negatives": 6,
+      "R20": 0.9953051643, "R40": 0.9933993399, "fp_per_image": 0.415,
+      "median_latency_ms": 255.5694, "post_nms_gt_iou75_coverage": 383
+    },
+    "lora_r4_qv_epoch3": {
+      "AP": 0.5083177451, "AP50": 0.9346536798, "AP75": 0.4884209939, "AR100": 0.617,
+      "threshold": 0.54, "precision": 0.6263157895, "recall": 0.9916666667, "false_negatives": 5,
+      "R20": 0.9953051643, "R40": 0.9966996700, "fp_per_image": 0.5916666667,
+      "median_latency_ms": 274.1581, "post_nms_gt_iou75_coverage": 414
+    }
+  },
+  "matched_fp_budget_diagnostic": {
+    "scope": "post-hoc val600 description only; not an operational threshold and not used for model selection",
+    "budget": 0.425,
+    "historical_baseline": {"threshold": 0.60, "recall": 0.9816666667, "fp_per_image": 0.395},
+    "matched_frozen": {"threshold": 0.59, "recall": 0.99, "fp_per_image": 0.415},
+    "lora": {"threshold": 0.58, "recall": 0.9883333333, "fp_per_image": 0.4116666667}
+  },
+  "limitations": [
+    "LoRA's calibration-selected threshold exceeded the FP budget on validation.",
+    "The locked independent test sequences 055/076/084 were not accessed.",
+    "Saved localization diagnostics are post-NMS/post-top-300; pre-NMS attribution is unavailable.",
+    "Validation600 alone cannot establish cross-sequence generalization."
+  ]
+}

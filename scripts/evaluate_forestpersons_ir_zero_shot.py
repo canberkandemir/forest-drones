@@ -109,7 +109,11 @@ def synchronize(device: torch.device) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--detector", choices=("yolo11s", "dinov3_mvr"), required=True)
+    parser.add_argument(
+        "--detector",
+        choices=("yolo11s", "dinov3_mvr", "dinov3_online_mvr"),
+        required=True,
+    )
     parser.add_argument("--dataset-root", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -129,6 +133,11 @@ def main() -> None:
         "--fixed-threshold", type=float,
         help="Predeclared confidence threshold required by --test-only",
     )
+    parser.add_argument(
+        "--calibration-only",
+        action="store_true",
+        help="Evaluate calibration100 only for development checkpoint selection.",
+    )
     add_wandb_arguments(parser)
     args = parser.parse_args()
     if args.output_dir.exists():
@@ -142,7 +151,20 @@ def main() -> None:
         raise ValueError("--test-only requires --fixed-threshold")
     if not args.test_only and args.fixed_threshold is not None:
         raise ValueError("--fixed-threshold is only valid with --test-only")
+    if args.test_only and args.calibration_only:
+        raise ValueError("--test-only and --calibration-only are mutually exclusive")
     device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
+    online_checkpoint_metadata: dict[str, Any] = {}
+    if args.detector == "dinov3_online_mvr":
+        checkpoint_metadata = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
+        online_checkpoint_metadata = {
+            "arm": checkpoint_metadata.get("arm"),
+            "backbone_model_id": checkpoint_metadata.get("backbone_model_id"),
+            "head": checkpoint_metadata.get("head"),
+            "lora_config": checkpoint_metadata.get("lora_config"),
+            "training_config": checkpoint_metadata.get("training_config"),
+            "parameter_summary": checkpoint_metadata.get("parameter_summary"),
+        }
     tracker = ExperimentTracker.start(wandb_config_from_args(args), config={
         "experiment": f"forestpersons_ir_{args.evaluation_label}",
         "dataset": "etri/ForestPersonsIR",
@@ -157,6 +179,7 @@ def main() -> None:
         "yolo_imgsz": args.yolo_imgsz,
         "candidate_floor": 0.001,
         "nms_iou": 0.50,
+        "online_checkpoint_metadata": online_checkpoint_metadata,
         "threshold_selection": (
             f"locked external calibration100 threshold={args.fixed_threshold}; no test tuning"
             if args.test_only else "calibration100 only; FP/image <=0.425"
@@ -167,7 +190,7 @@ def main() -> None:
         from ultralytics import YOLO
         model = YOLO(args.checkpoint)
         predictor = None
-    else:
+    elif args.detector == "dinov3_mvr":
         from forestpersons.dinov3_detector import (
             DINOv3MVRFCOSHead, DINOv3NNUNetMVRFCOSHead, DINOv3UNetMVRFCOSHead,
             decode_fcos_predictions,
@@ -184,16 +207,69 @@ def main() -> None:
             "nnunet": DINOv3NNUNetMVRFCOSHead,
         }[arm]().to(device)
         head.load_state_dict(checkpoint["model_state"], strict=True); head.eval(); backbone.eval()
-        predictor = (
-            processor, backbone, head, decode_fcos_predictions,
-            extract_mvr_and_final_patch_features, 8 if arm in {"unet", "nnunet"} else 16,
+        def extract_features(image: Image.Image):
+            intermediate, final, info = extract_mvr_and_final_patch_features(
+                image, processor, backbone, device,
+                short_side=args.short_side, layer_indices=(3, 6, 9),
+            )
+            return torch.cat((intermediate, final.unsqueeze(0)), dim=0), info
+
+        predictor = (head, decode_fcos_predictions, extract_features, 8 if arm in {"unet", "nnunet"} else 16)
+        model = None
+    else:
+        from forestpersons.dinov3_detector import DINOv3MVRFCOSHead, decode_fcos_predictions, load_dinov3
+        from forestpersons.dinov3_lora import (
+            LoRAConfig,
+            extract_lora_multilayer_patch_features,
+            load_dinov3_with_lora,
+            load_lora_state_dict,
         )
+
+        checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
+        if checkpoint.get("experiment") != "frozen_vs_lora_full_mvr":
+            raise ValueError("Expected an online frozen/LoRA Full-MVR checkpoint")
+        arm = str(checkpoint.get("arm"))
+        if arm == "lora":
+            config_data = checkpoint["lora_config"]
+            lora_config = LoRAConfig(
+                rank=int(config_data["rank"]),
+                alpha=float(config_data["alpha"]),
+                dropout=float(config_data["dropout"]),
+                target_suffixes=tuple(config_data["target_suffixes"]),
+            )
+            processor, backbone, _targets = load_dinov3_with_lora(
+                device, lora_config, model_id=str(checkpoint["backbone_model_id"])
+            )
+            load_lora_state_dict(backbone, checkpoint["lora_state"])
+        elif arm == "frozen":
+            processor, backbone = load_dinov3(device)
+        else:
+            raise ValueError(f"Unsupported online MVR arm: {arm!r}")
+        if checkpoint.get("head") != "mvr_fcos":
+            raise ValueError("Online checkpoint does not contain a Full-MVR FCOS head")
+        head = DINOv3MVRFCOSHead().to(device)
+        head.load_state_dict(checkpoint["head_state"], strict=True)
+        head.eval(); backbone.eval()
+        canonical_final = bool(checkpoint["training_config"].get("canonical_final_layer", False))
+
+        def extract_features(image: Image.Image):
+            return extract_lora_multilayer_patch_features(
+                image, processor, backbone, device,
+                short_side=args.short_side,
+                layer_indices=(3, 6, 9, 12),
+                canonical_final_layer=canonical_final,
+            )
+
+        predictor = (head, decode_fcos_predictions, extract_features, 16)
         model = None
 
     all_results: dict[str, Any] = {}; split_predictions: dict[str, list[EvaluationPrediction]] = {}
     observed_memory = 0
     threshold = float(args.fixed_threshold) if args.test_only else None
-    evaluation_splits = ("test",) if args.test_only else ("calibration", "val")
+    evaluation_splits = (
+        ("test",) if args.test_only
+        else (("calibration",) if args.calibration_only else ("calibration", "val"))
+    )
     for split in evaluation_splits:
         images, gt = load_split(args.dataset_root, split)
         predictions: dict[int, list[EvaluationPrediction]] = defaultdict(list)
@@ -217,12 +293,9 @@ def main() -> None:
                                     float(box.conf[0]),
                                 ))
                 else:
-                    processor, backbone, head, decode, extract, stride = predictor
-                    intermediate, final, info = extract(
-                        thermal, processor, backbone, device,
-                        short_side=args.short_side, layer_indices=(3, 6, 9),
-                    )
-                    logits, raw_box, centerness = head(torch.cat((intermediate, final.unsqueeze(0)), dim=0))
+                    head, decode, extract, stride = predictor
+                    features, info = extract(thermal)
+                    logits, raw_box, centerness = head(features)
                     decoded = decode(
                         logits.detach().cpu(), raw_box.detach().cpu(), centerness.detach().cpu(), info,
                         conf_threshold=0.001, nms_threshold=0.50, topk=300, stride=stride,
@@ -275,6 +348,7 @@ def main() -> None:
         "device": str(device), "seed": args.seed,
         "threshold_from_calibration100": threshold,
         "test_only": args.test_only,
+        "calibration_only": args.calibration_only,
         "observed_mps_driver_bytes": observed_memory if device.type == "mps" else None,
         "results": all_results,
         "wandb_url": getattr(tracker._run, "url", None),

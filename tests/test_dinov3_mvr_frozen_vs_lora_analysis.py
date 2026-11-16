@@ -2,8 +2,11 @@ from scripts.analyze_dinov3_mvr_frozen_vs_lora import (
     best_candidate,
     build_per_gt_rows,
     miss_reason,
+    load_ground_truth,
     per_image_rows,
 )
+
+import json
 
 
 def _gt(annotation_id: int, box: list[float], visibility: int = 20) -> dict:
@@ -48,3 +51,16 @@ def test_paired_outcomes_use_same_one_to_one_matching() -> None:
     summary = per_image_rows(rows, {1: {"file_name": "scene/frame.jpg"}})
     assert summary[0]["frozen_true_positives"] == 1
     assert summary[0]["lora_true_positives"] == 1
+
+
+def test_load_ground_truth_accepts_thermal_top_level_metadata(tmp_path) -> None:
+    annotations = tmp_path / "annotations.json"
+    manifest = tmp_path / "manifest.json"
+    annotations.write_text(json.dumps({"annotations": [{
+        "id": 7, "image_id": 3, "bbox": [1, 2, 4, 5],
+        "visibility_level": 40, "pose": "lying",
+    }]}))
+    manifest.write_text(json.dumps({"images": [{"image_id": 3, "file_name": "frame.jpg"}]}))
+    ground_truth, _ = load_ground_truth(annotations, manifest)
+    assert ground_truth[3][0]["visibility_level"] == 40
+    assert ground_truth[3][0]["pose"] == "lying"
