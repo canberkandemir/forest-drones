@@ -31,3 +31,8 @@ Phase 2 additions are kept separate from the frozen Phase 1 normalized table.
 box-supervised original U-Net result. It contains detection metrics only;
 genuine segmentation metrics are unavailable because ForestPersonsIR provides
 no masks or polygons.
+
+`phase3b_isic2016_original_unet_20261116.json` is a separate genuine medical
+segmentation result family. It records dataset-level and mean-per-image
+Dice/IoU plus HD95 for the official ISIC 2016 test set. It must not be merged
+with ForestPersons box-detection AP or the earlier weak-box thermal U-Net.

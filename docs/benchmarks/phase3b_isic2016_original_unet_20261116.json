@@ -1,0 +1,20 @@
+{
+  "benchmark_family": "medical_genuine_semantic_segmentation",
+  "dataset": "ISIC 2016 Task 1",
+  "split": "official test379",
+  "model": "Original U-Net",
+  "selection": "checkpoint and threshold selected on train-derived calibration180",
+  "metrics": {
+    "dataset_level_Dice": 0.8068990257359918,
+    "dataset_level_lesion_IoU": 0.6763040540082922,
+    "dataset_level_mIoU": 0.7965001811857293,
+    "dataset_level_precision": 0.7917165397516385,
+    "dataset_level_recall": 0.8226751956149452,
+    "mean_per_image_Dice": 0.8514388058399431,
+    "mean_per_image_lesion_IoU": 0.7637944116624871,
+    "mean_HD95_pixels": 133.98550157971326,
+    "median_HD95_pixels": 60.886745094070896
+  },
+  "comparability": "Do not compare directly with ForestPersons/ForestPersonsIR detection AP or weak-box U-Net outputs.",
+  "report": "docs/reports/phase3b_isic2016_original_unet_2026-11-16.md"
+}

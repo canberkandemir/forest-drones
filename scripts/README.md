@@ -101,6 +101,12 @@ Phase 3A genuine-mask preparation adds `validate_genuine_dataset.py` and
 The evaluator requires W&B (online by default) and logs scalar metrics only.
 No locally absent dataset is downloaded or represented by synthetic box masks.
 
+The Phase 3B ISIC workflow uses `prepare_isic2016.py`,
+`train_isic2016_original_unet.py` and `evaluate_isic2016_original_unet.py`.
+Preparation removes duplicate training records while preserving the complete
+official test. Training/evaluation require online W&B and never upload data,
+masks, galleries or checkpoints.
+
 ## Preservation Rules
 
 Do not rename scripts casually. Many reports, notebooks, tests, and progress

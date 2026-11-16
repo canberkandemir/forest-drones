@@ -19,3 +19,8 @@ No genuine-mask dataset was local on 2026-11-16, so this path has not produced
 research metrics or a checkpoint. Actual training/evaluation must initialize
 online W&B under group `phase3_genuine_segmentation`; datasets, masks, images
 and checkpoints are not uploaded.
+
+Phase 3B adds `isic2016.py` for official image/mask pairing, exact-duplicate
+handling and deterministic train/calibration partitioning. The completed
+Original U-Net experiment uses genuine lesion masks and is scientifically
+separate from the earlier weak rectangular ForestPersonsIR targets.

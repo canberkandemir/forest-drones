@@ -1,0 +1,63 @@
+{
+  "format": "logxy_isic2016_original_unet_experiment_v1",
+  "status": "completed",
+  "dataset": {
+    "name": "ISIC 2016 Task 1 lesion segmentation",
+    "license": "CC0",
+    "official_train_pairs": 900,
+    "official_test_pairs": 379,
+    "prepared_train": 716,
+    "prepared_calibration": 180,
+    "prepared_test": 379,
+    "excluded_duplicate_training_records": 4,
+    "manifest_sha256": "f394598d4ad47c79ce82dffd05e27e6bec35989c2ce127dbddaa3ef625ff7a66"
+  },
+  "model": {
+    "architecture": "OriginalUNet",
+    "input_channels": 3,
+    "output_channels": 1,
+    "widths": [16, 32, 64, 128, 256],
+    "trainable_parameters": 1942577,
+    "input_size": [256, 256]
+  },
+  "training": {
+    "seed": 20261116,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "loss": "BCE + soft Dice",
+    "batch_size": 4,
+    "maximum_epochs": 20,
+    "early_stopping_patience": 5,
+    "gradient_clip_norm": 5.0,
+    "epochs_completed": 9,
+    "best_epoch": 4,
+    "training_seconds": 311.0365116250032,
+    "peak_mps_driver_bytes": 1208860672,
+    "checkpoint_sha256": "c238653179f36dbf522405276702952857306632048f9c2b67831575646ccbd5"
+  },
+  "evaluation": {
+    "threshold_selected_on_calibration": 0.6,
+    "test_images": 379,
+    "dataset_level_Dice": 0.8068990257359918,
+    "dataset_level_pixel_IoU": 0.6763040540082922,
+    "dataset_level_mIoU": 0.7965001811857293,
+    "dataset_level_precision": 0.7917165397516385,
+    "dataset_level_recall": 0.8226751956149452,
+    "mean_per_image_Dice": 0.8514388058399431,
+    "mean_per_image_pixel_IoU": 0.7637944116624871,
+    "HD95_pixels_mean": 133.98550157971326,
+    "HD95_pixels_median": 60.886745094070896,
+    "HD95_undefined_images": 0,
+    "model_latency_ms_median": 12.654958001803607,
+    "peak_mps_driver_bytes": 1168916480
+  },
+  "wandb": {
+    "project": "logxy",
+    "group": "phase3b_isic2016_original_unet",
+    "smoke_run_id": "gmf3830q",
+    "training_run_id": "a7ix29wz",
+    "evaluation_run_id": "iz37rqev",
+    "media_or_artifact_uploads": 0
+  }
+}

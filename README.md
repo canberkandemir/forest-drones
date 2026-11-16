@@ -160,6 +160,12 @@ local, so no genuine-mask training or W&B run has been claimed. UAVid and
 PST900 remain acquisition/licensing gates; box-derived ForestPersons targets
 remain explicitly weak supervision and are not interchangeable with this path.
 
+Phase 3B completed the genuine-mask Original U-Net baseline on ISIC 2016 Task
+1. The duplicate-clean development split is train716/calibration180 and the
+complete official test has 379 cases. This is a medical lesion-segmentation
+result family, not a person-detection result; see the Phase 3B report and
+benchmark JSON for Dice/IoU/HD95 provenance.
+
 ## ForestPersons Data
 
 The official annotation totals are 67,686/18,243/10,553 images for

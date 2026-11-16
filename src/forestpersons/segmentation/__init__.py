@@ -10,12 +10,14 @@ from .genuine import (
     records_for_split,
     validate_genuine_mask_dataset,
 )
-from .losses import BoxSupervisedSegmentationLoss
+from .losses import BinarySegmentationLoss, BoxSupervisedSegmentationLoss
+from .isic2016 import prepare_isic2016
 from .proposals import mask_probabilities_to_detections
 from .unet import OriginalUNet
 
 __all__ = [
     "BoxSupervisedSegmentationLoss",
+    "BinarySegmentationLoss",
     "BoxSupervisedThermalDataset",
     "GenuineMaskDataset",
     "OriginalUNet",
@@ -26,6 +28,7 @@ __all__ = [
     "read_class_id_mask",
     "records_for_split",
     "mask_probabilities_to_detections",
+    "prepare_isic2016",
     "validate_genuine_mask_dataset",
     "verify_split_sequences",
 ]

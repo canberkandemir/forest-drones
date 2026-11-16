@@ -6924,3 +6924,34 @@ require their respective license gates. Stop before Dino U-Net. See
 `docs/reports/phase3a_genuine_segmentation_dataset_research_2026-11-16.md` and
 `docs/reports/phase3a_genuine_segmentation_benchmark_preparation_2026-11-16.md`.
 
+## 2026-11-16 — Phase 3B ISIC 2016 Genuine-Mask Original U-Net
+
+Completed the first genuine pixel-mask benchmark using the official CC0 ISIC
+2016 Task 1 release. All 900 training and 379 test image/mask pairs were
+readable, non-empty, single-channel `{0,255}` masks with matching dimensions.
+Four exact-image duplicate groups were found: three crossed official
+train/test and one was within training. The four affected training records were
+excluded so the complete official test remained locked and leakage-free. The
+resulting deterministic split is train716/calibration180/test379; manifest
+SHA-256 is
+`f394598d4ad47c79ce82dffd05e27e6bec35989c2ce127dbddaa3ef625ff7a66`.
+
+Trained the existing 1.943M-parameter Original U-Net at 256×256 with genuine
+binary masks, AdamW, BCE+Dice, batch 4 and seed20261116. Early stopping selected
+epoch 4 and stopped after epoch 9. Training took 311.04 seconds with 1.13 GiB
+peak MPS driver allocation. Calibration180 selected threshold 0.60; official
+test379 was evaluated once without tuning.
+
+Test dataset-level Dice/lesion-IoU/mIoU/precision/recall are
+0.8069/0.6763/0.7965/0.7917/0.8227. Mean-per-image Dice/IoU are 0.8514/0.7638.
+Native-resolution HD95 is 133.99 pixels mean and 60.89 median with zero
+undefined cases. Median synchronized model latency is 12.65 ms/image. Worst
+cases confuse small lesions with dermoscope borders, colored stickers and
+contact artifacts.
+
+Online W&B smoke/training/evaluation runs are `gmf3830q`, `a7ix29wz` and
+`iz37rqev`; all report zero media and zero artifact uploads. Decision: **GO as
+a genuine medical segmentation baseline only**. It must not be compared as an
+improvement over thermal person detection. Stop before Dino U-Net. See
+`docs/reports/phase3b_isic2016_original_unet_2026-11-16.md`.
+
