@@ -78,3 +78,10 @@ the fixed hard-NMS, linear/Gaussian Soft-NMS and local-consensus comparisons.
 Sequence056 fit50/tune50 and val600 remain development-only; locked sequences
 055/076/084 were not accessed. The benchmark separates raw/top-300/post-NMS
 coverage from AP and labels GT-IoU ordering as a non-deployable oracle.
+
+`phase8b_thermal_quality_prediction_20261117.json` and its CSV companion record
+the candidate-only linear/MLP localization-quality experiment. Predictor fit
+uses eligible training sequences, alpha/threshold selection uses sequence056
+tune50, and val600 remains exploratory. Frozen candidates are detector-out-of-
+sample; LoRA candidates are detector-in-sample. Locked sequences055/076/084
+were not accessed.

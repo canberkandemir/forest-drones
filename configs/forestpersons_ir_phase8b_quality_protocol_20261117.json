@@ -1,0 +1,68 @@
+{
+  "protocol_id": "phase8b_thermal_quality_prediction_v1_20261117",
+  "status": "frozen_before_candidate_export_or_training",
+  "seed": 20261117,
+  "models": {
+    "train1000_frozen": {
+      "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train1000_frozen_steps750/final.pt",
+      "checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+      "candidate_eligibility": "train3000 minus train1000; detector-out-of-sample"
+    },
+    "train3000_lora": {
+      "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train3000_lora_r4_steps750/final.pt",
+      "checkpoint_sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
+      "candidate_eligibility": "train3000; detector-in-sample limitation"
+    }
+  },
+  "quality_data": {
+    "fit_images": 480,
+    "monitor_images": 120,
+    "fit_sequences": "all eligible sequences except 059 and 069",
+    "monitor_sequences": ["059", "069"],
+    "fit_monitor_sequence_overlap_allowed": false,
+    "calibration_sequence": "056",
+    "validation_sequences": ["052", "073", "077"],
+    "forbidden_sequences": ["055", "076", "084"]
+  },
+  "candidates": {
+    "source": "canonical baseline pre-NMS top300 after floor and validity",
+    "target": "maximum IoU with any image GT; joint objectness/localization soft target",
+    "positive_or_ambiguous_min_iou": 0.1,
+    "background_ratio": 3,
+    "features": [
+      "class_logit", "centerness_logit", "canonical_score",
+      "normalized_center_x", "normalized_center_y", "normalized_width",
+      "normalized_height", "log_normalized_area", "log_aspect_ratio",
+      "maximum_neighbor_iou", "neighbor_count_iou50", "maximum_neighbor_score",
+      "score_margin_to_best_neighbor"
+    ]
+  },
+  "predictors": {
+    "linear": {"hidden_dim": 0, "epochs": 10, "learning_rate": 0.003},
+    "mlp": {"hidden_dim": 32, "epochs": 10, "learning_rate": 0.001},
+    "batch_size": 2048,
+    "weight_decay": 0.0001,
+    "loss": "soft-target binary cross entropy"
+  },
+  "selection": {
+    "quality_score": "canonical_score * predicted_quality^alpha",
+    "alpha_candidates": [0.25, 0.5, 1.0],
+    "alpha_and_threshold_split": "sequence056 chronological tune50 only",
+    "selection_order": "highest tune50 AP75 among points satisfying FP/image <=0.425; then AP; then recall",
+    "fit50_use": "predictor calibration diagnostics only; no predictor gradient updates",
+    "evaluation": "val600 exploratory only"
+  },
+  "methods": [
+    "historical_hard_nms",
+    "phase8_gaussian_soft_nms",
+    "linear_quality_hard_nms",
+    "mlp_quality_hard_nms",
+    "tune50_selected_quality_gaussian_soft_nms"
+  ],
+  "tracking": {
+    "project": "logxy",
+    "group": "phase8b_thermal_quality_prediction",
+    "mode": "online",
+    "upload_media_or_artifacts": false
+  }
+}

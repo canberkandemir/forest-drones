@@ -7140,3 +7140,30 @@ sequence-diverse training-only data and a genuinely untouched acquisition, not
 another val600 NMS sweep. See
 `docs/reports/phase8_thermal_nms_localization_2026-11-17.md`.
 
+## 2026-11-17 — Phase 8B Learned Thermal Localization Quality
+
+Completed candidate-only linear and 32-hidden-unit MLP quality prediction for
+the preserved Phase 5 train1000 Frozen and train3000 LoRA detectors. Detector
+weights and boxes were unchanged. Each predictor used 480 fitting and 120
+sequence-disjoint monitoring images; sequences055/076/084 were not accessed.
+Frozen candidates are detector-out-of-sample (train3000 minus train1000), while
+LoRA candidates are detector-in-sample and retain that generalization caveat.
+
+On monitoring candidates, MLP predicted-IoU Pearson/pairwise inversion accuracy
+was 0.9544/0.4061 Frozen and 0.9708/0.4949 LoRA. On exploratory val600,
+historical→MLP-hard AP/AP75 changed 0.5435/0.5622→0.5520/0.5740 Frozen and
+0.5780/0.6095→0.5890/0.6319 LoRA. Frozen MLP-hard remained under the pooled
+budget at 0.3683 FP/image but retained 433 versus 442 post-NMS IoU75 GT and
+reduced R20 to 0.9953. Every learned LoRA operating point exceeded 0.425;
+linear-hard was lowest at 0.4717 FP/image. Quality+Gaussian gave larger
+AP75/AR gains but failed the budget for both detectors.
+
+The learned signal improves score ranking modestly but does not reproduce the
+oracle coverage gain. Sequence052 remains the dominant FP-transfer failure.
+Keep historical hard NMS and Phase 5 thresholds as operational references
+until a genuinely untouched acquisition and detector-out-of-sample LoRA
+quality pool exist. Final W&B runs are candidate exports
+`kh6kgcua`/`7p2kypi6` and analyses `2zwhd3zy`/`pai56s5h`, with zero media or
+artifact uploads. See
+`docs/reports/phase8b_thermal_quality_prediction_2026-11-17.md`.
+

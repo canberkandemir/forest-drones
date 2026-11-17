@@ -1,0 +1,28 @@
+{
+  "status": "completed_exploratory_development",
+  "protocol_id": "phase8b_thermal_quality_prediction_v1_20261117",
+  "protocol_sha256": "890a37f2e15c7e1a8e60cc652f3fcbb871282a119d16d4204ab836328b71c313",
+  "fit_images_per_model": 480,
+  "monitor_images_per_model": 120,
+  "selection_split": "sequence056 chronological tune50",
+  "evaluation_split": "val600 sequences052/073/077; exploratory",
+  "locked_test_accessed": false,
+  "fp_budget": 0.425,
+  "final_wandb_runs": {
+    "frozen_candidate_export": "kh6kgcua",
+    "lora_candidate_export": "7p2kypi6",
+    "frozen_quality": "2zwhd3zy",
+    "lora_quality": "pai56s5h"
+  },
+  "main_findings": {
+    "frozen_historical_AP75": 0.5622425529251943,
+    "frozen_mlp_hard_AP75": 0.5739504794117367,
+    "frozen_mlp_hard_fp_per_image": 0.36833333333333335,
+    "lora_historical_AP75": 0.6095269017148613,
+    "lora_linear_hard_AP75": 0.6262780799083748,
+    "lora_linear_hard_fp_per_image": 0.4716666666666667,
+    "frozen_quality_fit_detector_out_of_sample": true,
+    "lora_quality_fit_detector_out_of_sample": false
+  },
+  "source": "docs/reports/phase8b_thermal_quality_prediction_2026-11-17.md"
+}
