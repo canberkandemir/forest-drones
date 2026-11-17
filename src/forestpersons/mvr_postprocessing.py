@@ -22,6 +22,7 @@ class PostprocessConfig:
     nms_iou: float = 0.50
     max_detections: int = 300
     candidate_floor: float = 0.001
+    soft_sigma: float = 0.50
 
 
 PREDECLARED_CONFIGS = (
@@ -42,8 +43,9 @@ def decode_raw_candidate_arrays(
     centerness_logits: torch.Tensor,
     info: PreprocessInfo,
     stride: int = PATCH_SIZE,
+    include_invalid: bool = False,
 ) -> dict[str, np.ndarray]:
-    """Decode every grid cell to original-image coordinates without filtering."""
+    """Decode grid cells; optionally preserve invalid boxes for exact top-k replay."""
 
     class_scores = class_logits.detach().float().sigmoid().reshape(-1).cpu()
     center_scores = centerness_logits.detach().float().sigmoid().reshape(-1).cpu()
@@ -58,7 +60,7 @@ def decode_raw_candidate_arrays(
     centers_y = (grid_y + 0.5) * stride
     distances = F.softplus(boxes_raw).clamp(max=128.0) * stride
     left, top, right, bottom = distances.unbind(dim=1)
-    boxes = torch.stack(
+    nms_boxes = torch.stack(
         (
             (centers_x - left).clamp(0, info.resized_width - 1),
             (centers_y - top).clamp(0, info.resized_height - 1),
@@ -67,13 +69,22 @@ def decode_raw_candidate_arrays(
         ),
         dim=1,
     )
-    valid = (boxes[:, 2] > boxes[:, 0]) & (boxes[:, 3] > boxes[:, 1])
+    valid = (nms_boxes[:, 2] > nms_boxes[:, 0]) & (nms_boxes[:, 3] > nms_boxes[:, 1])
     scale = torch.tensor([info.scale_x, info.scale_y, info.scale_x, info.scale_y])
-    boxes = boxes[valid] / scale
+    boxes = nms_boxes / scale
     boxes[:, 0::2].clamp_(0, info.original_width - 1.0)
     boxes[:, 1::2].clamp_(0, info.original_height - 1.0)
+    if include_invalid:
+        return {
+            "boxes": boxes.numpy().astype(np.float32, copy=False),
+            "nms_boxes": nms_boxes.numpy().astype(np.float32, copy=False),
+            "class_scores": class_scores.numpy().astype(np.float32, copy=False),
+            "centerness_scores": center_scores.numpy().astype(np.float32, copy=False),
+            "flat_indices": indices.numpy().astype(np.int32, copy=False),
+            "valid_mask": valid.numpy().astype(np.bool_, copy=False),
+        }
     return {
-        "boxes": boxes.numpy().astype(np.float32, copy=False),
+        "boxes": boxes[valid].numpy().astype(np.float32, copy=False),
         "class_scores": class_scores[valid].numpy().astype(np.float32, copy=False),
         "centerness_scores": center_scores[valid].numpy().astype(np.float32, copy=False),
         "flat_indices": indices[valid].numpy().astype(np.int32, copy=False),
@@ -156,6 +167,36 @@ def linear_soft_nms(
     return torch.tensor(selected, dtype=torch.long), torch.tensor(selected_scores, dtype=torch.float32)
 
 
+def gaussian_soft_nms(
+    boxes: torch.Tensor,
+    scores: torch.Tensor,
+    sigma: float,
+    minimum_score: float,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Deterministic Gaussian Soft-NMS on an already bounded candidate pool."""
+
+    if sigma <= 0.0:
+        raise ValueError("Gaussian Soft-NMS sigma must be positive")
+    remaining = torch.arange(scores.numel())
+    working_scores = scores.clone()
+    selected: list[int] = []
+    selected_scores: list[float] = []
+    while remaining.numel() > 0:
+        local = int(torch.argmax(working_scores[remaining]).item())
+        index = int(remaining[local].item())
+        score = float(working_scores[index].item())
+        if score < minimum_score:
+            break
+        selected.append(index)
+        selected_scores.append(score)
+        remaining = torch.cat((remaining[:local], remaining[local + 1 :]))
+        if remaining.numel() == 0:
+            break
+        overlaps = pairwise_iou(boxes[index], boxes[remaining])
+        working_scores[remaining] *= torch.exp(-(overlaps * overlaps) / sigma)
+    return torch.tensor(selected, dtype=torch.long), torch.tensor(selected_scores, dtype=torch.float32)
+
+
 def postprocess_candidates(
     boxes_array: np.ndarray,
     class_array: np.ndarray,
@@ -209,6 +250,10 @@ def postprocess_candidate_scores(
         retained_local, retained_scores = linear_soft_nms(
             top_boxes, top_scores, config.nms_iou, config.candidate_floor
         )
+    elif config.nms_kind == "gaussian_soft":
+        retained_local, retained_scores = gaussian_soft_nms(
+            top_boxes, top_scores, config.soft_sigma, config.candidate_floor
+        )
     else:
         raise ValueError(f"Unsupported NMS kind: {config.nms_kind}")
     retained_local = retained_local[: config.max_detections]
@@ -220,6 +265,91 @@ def postprocess_candidate_scores(
         "indices": retained_indices.numpy().astype(np.int64, copy=False),
         "topk_indices": top_indices.numpy().astype(np.int64, copy=False),
         "floor_count": floor_count,
+        "topk_count": int(top_indices.numel()),
+        "nms_count": int(retained_indices.numel()),
+    }
+
+
+def postprocess_all_grid_candidate_scores(
+    boxes_array: np.ndarray,
+    scores_array: np.ndarray,
+    valid_mask_array: np.ndarray,
+    config: PostprocessConfig,
+    selection_boxes_array: np.ndarray | None = None,
+) -> dict[str, np.ndarray | float | int]:
+    """Replay canonical floor/top-k-before-validity behavior from an all-grid dump."""
+
+    boxes = torch.from_numpy(np.asarray(boxes_array, dtype=np.float32))
+    selection_boxes = torch.from_numpy(np.asarray(
+        boxes_array if selection_boxes_array is None else selection_boxes_array,
+        dtype=np.float32,
+    ))
+    scores = torch.from_numpy(np.asarray(scores_array, dtype=np.float32))
+    valid = torch.from_numpy(np.asarray(valid_mask_array, dtype=np.bool_))
+    if boxes.ndim != 2 or boxes.shape[1:] != (4,):
+        raise ValueError("boxes_array must have shape [N, 4]")
+    if selection_boxes.shape != boxes.shape:
+        raise ValueError("selection_boxes_array must match boxes_array")
+    if scores.ndim != 1 or scores.shape[0] != boxes.shape[0]:
+        raise ValueError("scores_array must have shape [N]")
+    if valid.ndim != 1 or valid.shape[0] != boxes.shape[0]:
+        raise ValueError("valid_mask_array must have shape [N]")
+    if not torch.isfinite(scores).all():
+        raise ValueError("scores_array contains non-finite values")
+    floor_indices = torch.nonzero(scores >= config.candidate_floor, as_tuple=False).flatten()
+    floor_count = int(floor_indices.numel())
+    if floor_count == 0:
+        empty = np.empty((0,), dtype=np.float32)
+        return {
+            "boxes": np.empty((0, 4), dtype=np.float32), "scores": empty,
+            "indices": np.empty((0,), dtype=np.int64), "floor_count": 0,
+            "topk_pre_valid_count": 0, "topk_indices": np.empty((0,), dtype=np.int64),
+            "topk_count": 0, "nms_count": 0,
+        }
+    floor_scores = scores[floor_indices]
+    if floor_count > config.topk:
+        top_scores, order = torch.topk(floor_scores, k=config.topk)
+        top_indices = floor_indices[order]
+    else:
+        top_scores, order = torch.sort(floor_scores, descending=True)
+        top_indices = floor_indices[order]
+    topk_pre_valid_count = int(top_indices.numel())
+    top_valid = valid[top_indices]
+    top_indices = top_indices[top_valid]
+    top_scores = top_scores[top_valid]
+    if top_indices.numel() == 0:
+        empty = np.empty((0,), dtype=np.float32)
+        return {
+            "boxes": np.empty((0, 4), dtype=np.float32), "scores": empty,
+            "indices": np.empty((0,), dtype=np.int64), "floor_count": floor_count,
+            "topk_pre_valid_count": topk_pre_valid_count,
+            "topk_indices": np.empty((0,), dtype=np.int64), "topk_count": 0,
+            "nms_count": 0,
+        }
+    top_boxes = selection_boxes[top_indices]
+    if config.nms_kind == "hard":
+        retained_local = nms(top_boxes, top_scores, config.nms_iou)
+        retained_scores = top_scores[retained_local]
+    elif config.nms_kind == "linear_soft":
+        retained_local, retained_scores = linear_soft_nms(
+            top_boxes, top_scores, config.nms_iou, config.candidate_floor
+        )
+    elif config.nms_kind == "gaussian_soft":
+        retained_local, retained_scores = gaussian_soft_nms(
+            top_boxes, top_scores, config.soft_sigma, config.candidate_floor
+        )
+    else:
+        raise ValueError(f"Unsupported NMS kind: {config.nms_kind}")
+    retained_local = retained_local[: config.max_detections]
+    retained_scores = retained_scores[: config.max_detections]
+    retained_indices = top_indices[retained_local]
+    return {
+        "boxes": boxes[retained_indices].numpy(),
+        "scores": retained_scores.numpy(),
+        "indices": retained_indices.numpy().astype(np.int64, copy=False),
+        "topk_indices": top_indices.numpy().astype(np.int64, copy=False),
+        "floor_count": floor_count,
+        "topk_pre_valid_count": topk_pre_valid_count,
         "topk_count": int(top_indices.numel()),
         "nms_count": int(retained_indices.numel()),
     }

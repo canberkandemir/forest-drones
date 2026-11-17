@@ -1,0 +1,59 @@
+{
+  "protocol_id": "phase8_thermal_nms_localization_v1_20261117",
+  "status": "frozen_before_phase8_evaluation",
+  "objective": "exploratory development-only NMS and localization-quality selection",
+  "models": [
+    {
+      "id": "train1000_frozen",
+      "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train1000_frozen_steps750/final.pt",
+      "checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+      "phase7_raw_candidates": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase7_thermal_confidence_20261117/train1000_frozen_raw_cal100_val600"
+    },
+    {
+      "id": "train3000_lora",
+      "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train3000_lora_r4_steps750/final.pt",
+      "checkpoint_sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
+      "phase7_raw_candidates": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase7_thermal_confidence_20261117/train3000_lora_raw_cal100_val600"
+    }
+  ],
+  "data": {
+    "root": "$LOGXY_ARTIFACT_ROOT/data/forestpersons_ir/pilot_400_100_600_20261110",
+    "calibration_fit": "sequence056 chronological first50; audit only because no method parameter is fitted",
+    "threshold_selection": "sequence056 chronological last50",
+    "diagnostic_evaluation": "val600 sequences052/073/077; already examined exploratory development data",
+    "forbidden_sequences": ["055", "076", "084"],
+    "locked_test_accessed": false
+  },
+  "candidate_protocol": {
+    "score": "sqrt(class probability times centerness)",
+    "candidate_floor": 0.001,
+    "topk": 300,
+    "max_detections": 300,
+    "one_to_one_matching_iou": 0.5,
+    "fp_per_image_budget": 0.425
+  },
+  "methods": [
+    {"name": "hard_nms_050", "kind": "hard", "iou": 0.5},
+    {"name": "hard_nms_040", "kind": "hard", "iou": 0.4},
+    {"name": "hard_nms_060", "kind": "hard", "iou": 0.6},
+    {"name": "linear_soft_nms_050", "kind": "linear_soft", "iou": 0.5},
+    {"name": "gaussian_soft_nms_sigma050", "kind": "gaussian_soft", "sigma": 0.5},
+    {
+      "name": "local_consensus_hard_nms_050",
+      "kind": "hard",
+      "iou": 0.5,
+      "score": "canonical score times (0.75 plus 0.25 times maximum neighbor IoU among preliminary top600)"
+    }
+  ],
+  "oracle": {
+    "name": "gt_iou_ordered_hard_nms_050",
+    "use": "coverage upper-bound diagnostic only",
+    "excluded_from_threshold_and_method_selection": true
+  },
+  "tracking": {
+    "wandb_project": "logxy",
+    "wandb_group": "phase8_thermal_nms_localization",
+    "mode": "online",
+    "upload_media_or_artifacts": false
+  }
+}

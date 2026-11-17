@@ -1,0 +1,42 @@
+{
+  "status": "completed_exploratory_development",
+  "protocol": {
+    "id": "phase8_thermal_nms_localization_v1_20261117",
+    "sha256": "0e6cd4be8a2f3f0126f75afae28d4bb810d4f8821b5f740cc145cc45498712c8",
+    "fit": {"sequence": "056", "images": 50, "use": "audit only"},
+    "threshold_selection": {"sequence": "056", "images": 50},
+    "diagnostic_evaluation": {"sequences": ["052", "073", "077"], "images": 600, "ground_truth": 600},
+    "locked_test_sequences": ["055", "076", "084"],
+    "locked_test_accessed": false,
+    "fp_per_image_budget": 0.425
+  },
+  "models": [
+    {
+      "model": "train1000_frozen",
+      "checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+      "baseline_reproduced": true,
+      "coverage": {"raw_iou50": 600, "raw_iou75": 547, "hard_nms_iou50": 600, "hard_nms_iou75": 442, "oracle_iou75": 547},
+      "wandb": {"raw_export": "lwogxcjy", "analysis": "ch12vf6z"},
+      "methods": [
+        {"method": "hard_nms_050", "threshold": 0.59, "AP": 0.5435421931, "AP75": 0.5622425529, "AR100": 0.6371666667, "recall": 0.9966666667, "false_negatives": 2, "fp_per_image": 0.3016666667, "post_iou75": 442},
+        {"method": "linear_soft_nms_050", "threshold": 0.59, "AP": 0.5437215156, "AP75": 0.5628007728, "AR100": 0.6555, "recall": 0.9966666667, "false_negatives": 2, "fp_per_image": 0.3016666667, "post_iou75": 503},
+        {"method": "gaussian_soft_nms_sigma050", "threshold": 0.57, "AP": 0.5459830005, "AP75": 0.5652071140, "AR100": 0.6626666667, "recall": 0.9966666667, "false_negatives": 2, "fp_per_image": 0.3433333333, "post_iou75": 498},
+        {"method": "local_consensus_hard_nms_050", "threshold": 0.56, "AP": 0.5454441667, "AP75": 0.5645929756, "AR100": 0.6371666667, "recall": 0.9966666667, "false_negatives": 2, "fp_per_image": 0.3716666667, "post_iou75": 443}
+      ]
+    },
+    {
+      "model": "train3000_lora",
+      "checkpoint_sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
+      "baseline_reproduced": true,
+      "coverage": {"raw_iou50": 600, "raw_iou75": 563, "hard_nms_iou50": 600, "hard_nms_iou75": 461, "oracle_iou75": 563},
+      "wandb": {"raw_export": "u7k32o0t", "analysis": "jkc0vb0e"},
+      "methods": [
+        {"method": "hard_nms_050", "threshold": 0.54, "AP": 0.5780360854, "AP75": 0.6095269017, "AR100": 0.6605, "recall": 1.0, "false_negatives": 0, "fp_per_image": 0.5266666667, "post_iou75": 461},
+        {"method": "linear_soft_nms_050", "threshold": 0.54, "AP": 0.5782346627, "AP75": 0.6101379331, "AR100": 0.6781666667, "recall": 1.0, "false_negatives": 0, "fp_per_image": 0.5266666667, "post_iou75": 514},
+        {"method": "gaussian_soft_nms_sigma050", "threshold": 0.51, "AP": 0.5790871544, "AP75": 0.6176028340, "AR100": 0.6795, "recall": 1.0, "false_negatives": 0, "fp_per_image": 0.585, "post_iou75": 508},
+        {"method": "local_consensus_hard_nms_050", "threshold": 0.53, "AP": 0.5810140641, "AP75": 0.6146114039, "AR100": 0.6613333333, "recall": 1.0, "false_negatives": 0, "fp_per_image": 0.5016666667, "post_iou75": 461}
+      ]
+    }
+  ],
+  "conclusion": "Soft-NMS recovered many IoU75-covered GT candidates and improved AR, but AP75 gains were small; tune50-selected LoRA operating points exceeded the validation FP budget. Canonical hard NMS and historical Phase 5 thresholds remain the reference."
+}

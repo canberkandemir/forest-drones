@@ -148,6 +148,11 @@ def main() -> None:
         help="Save pre-floor FCOS boxes plus class/centerness probabilities locally",
     )
     parser.add_argument(
+        "--export-raw-candidates-all-grid",
+        action="store_true",
+        help="Preserve invalid grid boxes too, enabling exact canonical top-k replay",
+    )
+    parser.add_argument(
         "--test-only", action="store_true",
         help="Evaluate annotations/test.json once using --fixed-threshold; never calibrate",
     )
@@ -178,6 +183,10 @@ def main() -> None:
         raise ValueError("--test-only and --calibration-only are mutually exclusive")
     if args.export_raw_candidates and args.detector == "yolo11s":
         raise ValueError("raw FCOS candidate export is unavailable for YOLO")
+    if args.export_raw_candidates_all_grid:
+        args.export_raw_candidates = True
+    if args.export_raw_candidates_all_grid and args.detector == "yolo11s":
+        raise ValueError("all-grid raw FCOS candidate export is unavailable for YOLO")
     device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
     online_checkpoint_metadata: dict[str, Any] = {}
     if args.detector == "dinov3_online_mvr":
@@ -218,6 +227,7 @@ def main() -> None:
         "candidate_floor": 0.001,
         "nms_iou": 0.50,
         "export_raw_candidates": args.export_raw_candidates,
+        "export_raw_candidates_all_grid": args.export_raw_candidates_all_grid,
         "online_checkpoint_metadata": online_checkpoint_metadata,
         "training_manifest": training_manifest_metadata,
         **phase_protocol,
@@ -320,6 +330,8 @@ def main() -> None:
         raw_classes: list[np.ndarray] = []
         raw_centerness: list[np.ndarray] = []
         raw_flat_indices: list[np.ndarray] = []
+        raw_valid_masks: list[np.ndarray] = []
+        raw_nms_boxes: list[np.ndarray] = []
         timings = []
         with torch.inference_mode():
             for index, image_record in enumerate(images, 1):
@@ -347,12 +359,16 @@ def main() -> None:
                         from forestpersons.mvr_postprocessing import decode_raw_candidate_arrays
                         raw = decode_raw_candidate_arrays(
                             logits, raw_box, centerness, info, stride=stride,
+                            include_invalid=args.export_raw_candidates_all_grid,
                         )
                         raw_image_ids.append(int(image_record["id"]))
                         raw_boxes.append(raw["boxes"])
                         raw_classes.append(raw["class_scores"])
                         raw_centerness.append(raw["centerness_scores"])
                         raw_flat_indices.append(raw["flat_indices"])
+                        if args.export_raw_candidates_all_grid:
+                            raw_valid_masks.append(raw["valid_mask"])
+                            raw_nms_boxes.append(raw["nms_boxes"])
                         raw_offsets.append(raw_offsets[-1] + len(raw["boxes"]))
                     decoded = decode(
                         logits.detach().cpu(), raw_box.detach().cpu(), centerness.detach().cpu(), info,
@@ -402,14 +418,19 @@ def main() -> None:
             json.dumps(predictions_to_coco_results(flat_predictions)) + "\n", encoding="utf-8"
         )
         if args.export_raw_candidates:
-            np.savez_compressed(
-                args.output_dir / f"{split}_raw_candidates.npz",
+            raw_payload = dict(
                 image_ids=np.asarray(raw_image_ids, dtype=np.int64),
                 offsets=np.asarray(raw_offsets, dtype=np.int64),
                 boxes=np.concatenate(raw_boxes, axis=0),
                 class_scores=np.concatenate(raw_classes),
                 centerness_scores=np.concatenate(raw_centerness),
                 flat_indices=np.concatenate(raw_flat_indices),
+            )
+            if args.export_raw_candidates_all_grid:
+                raw_payload["valid_mask"] = np.concatenate(raw_valid_masks)
+                raw_payload["nms_boxes"] = np.concatenate(raw_nms_boxes)
+            np.savez_compressed(
+                args.output_dir / f"{split}_raw_candidates.npz", **raw_payload,
             )
             all_results[split]["raw_candidates"] = int(raw_offsets[-1])
 

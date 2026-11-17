@@ -25,17 +25,24 @@ class RawCandidateStore:
         self.class_scores = data["class_scores"]
         self.centerness_scores = data["centerness_scores"]
         self.flat_indices = data["flat_indices"]
+        self.valid_mask = data["valid_mask"] if "valid_mask" in data.files else None
+        self.nms_boxes = data["nms_boxes"] if "nms_boxes" in data.files else None
         self.lookup = {int(image_id): index for index, image_id in enumerate(self.image_ids)}
 
     def image(self, image_id: int) -> dict[str, np.ndarray]:
         index = self.lookup[int(image_id)]
         start, end = int(self.offsets[index]), int(self.offsets[index + 1])
-        return {
+        output = {
             "boxes": np.asarray(self.boxes[start:end]),
             "class_scores": np.asarray(self.class_scores[start:end]),
             "centerness_scores": np.asarray(self.centerness_scores[start:end]),
             "flat_indices": np.asarray(self.flat_indices[start:end]),
         }
+        if self.valid_mask is not None:
+            output["valid_mask"] = np.asarray(self.valid_mask[start:end])
+        if self.nms_boxes is not None:
+            output["nms_boxes"] = np.asarray(self.nms_boxes[start:end])
+        return output
 
 
 @dataclass(frozen=True)

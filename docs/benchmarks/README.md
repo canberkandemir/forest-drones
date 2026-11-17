@@ -72,3 +72,9 @@ Locked test sequences055/076/084 were not accessed. Candidate reliability is
 reported separately from deployable operating metrics, and val-derived
 matched-FP thresholds are explicitly diagnostic rather than selected operating
 points.
+
+`phase8_thermal_nms_localization_20261117.json` and its CSV companion record
+the fixed hard-NMS, linear/Gaussian Soft-NMS and local-consensus comparisons.
+Sequence056 fit50/tune50 and val600 remain development-only; locked sequences
+055/076/084 were not accessed. The benchmark separates raw/top-300/post-NMS
+coverage from AP and labels GT-IoU ordering as a non-deployable oracle.

@@ -5,8 +5,10 @@ import torch
 from forestpersons.dinov3_detector import PreprocessInfo, decode_fcos_predictions
 from forestpersons.mvr_postprocessing import (
     PREDECLARED_CONFIGS,
+    PostprocessConfig,
     candidate_scores,
     decode_raw_candidate_arrays,
+    postprocess_all_grid_candidate_scores,
     postprocess_candidate_scores,
     postprocess_candidates,
 )
@@ -32,6 +34,32 @@ def test_raw_decode_reconstructs_canonical_baseline() -> None:
     assert len(result["scores"]) == len(expected)
     assert np.allclose(result["boxes"], np.asarray([row["box"] for row in expected]), atol=1e-5)
     assert np.allclose(result["scores"], np.asarray([row["confidence"] for row in expected]), atol=1e-6)
+
+
+def test_all_grid_decode_reconstructs_topk_before_validity_filtering() -> None:
+    logits = torch.tensor([[8.0, 6.0, 7.0]])
+    center = torch.tensor([[8.0, 6.0, 7.0]])
+    raw_box = torch.tensor([[[-20.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0], [1.0, 1.0, 1.0, 1.0]]])
+    info = PreprocessInfo(
+        original_width=16, original_height=16, resized_width=16, resized_height=16,
+        scale=1.0, grid_width=3, grid_height=1,
+    )
+    raw = decode_raw_candidate_arrays(logits, raw_box, center, info, include_invalid=True)
+    assert len(raw["boxes"]) == 3
+    assert raw["nms_boxes"].shape == raw["boxes"].shape
+    assert raw["valid_mask"].tolist() == [True, True, False]
+    scores = np.sqrt(raw["class_scores"] * raw["centerness_scores"])
+    result = postprocess_all_grid_candidate_scores(
+        raw["boxes"], scores, raw["valid_mask"],
+        PostprocessConfig("top2", topk=2, nms_iou=0.5),
+        selection_boxes_array=raw["nms_boxes"],
+    )
+    expected = decode_fcos_predictions(
+        logits, raw_box, center, info, conf_threshold=0.001, nms_threshold=0.5, topk=2,
+    )
+    assert result["topk_pre_valid_count"] == 2
+    assert len(result["boxes"]) == len(expected) == 1
+    assert np.allclose(result["boxes"], np.asarray([row["box"] for row in expected]))
 
 
 def test_scoring_formulas_are_finite_and_change_ranking() -> None:

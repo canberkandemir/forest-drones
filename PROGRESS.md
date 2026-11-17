@@ -7104,3 +7104,39 @@ result establishes a localization gain but leaves cross-sequence confidence
 calibration and generalization unresolved. See
 `docs/reports/phase4_thermal_dinov3_lora_2026-11-16.md`.
 
+## 2026-11-17 — Phase 8 Thermal NMS and Localization Quality
+
+Completed an inference-only postprocessing study on the preserved Phase 5
+train1000 frozen and train3000 q/v-LoRA thermal detectors. The fixed protocol
+used sequence056 fit50 only for audit, tune50 for method-specific threshold
+selection, and repeatedly examined val600 sequences052/073/077 for exploratory
+diagnostics. Locked sequences055/076/084 were not accessed. Detector weights,
+box coordinates and historical results are unchanged.
+
+Implemented optional all-grid raw-candidate export, exact candidate-index
+tracking, hard-NMS suppressor attribution, linear/Gaussian Soft-NMS, fixed local
+consensus scoring and a clearly isolated GT-IoU oracle. Initial exports exposed
+two replay errors—validity filtering before top-k and NMS after coordinate
+clipping—and were rejected. Corrected exports reproduce canonical outputs on
+all 700 images for both models with zero box/count/order mismatches.
+
+Raw/top-300 IoU75 coverage is 547 frozen and 563 LoRA; hard NMS retains only
+442 and 461 while preserving all 600 IoU50-covered GT. Gaussian Soft-NMS
+recovers postprocessing coverage to 498/508 and raises AR@100 from
+0.6372/0.6605 to 0.6627/0.6795, but AP75 improves only
+0.5622→0.5652 and 0.6095→0.6176. Frozen remains inside the FP budget at
+0.3433/image; tune50-selected LoRA reaches 0.5850 and fails budget transfer.
+Local consensus produces only small AP/AP75 changes. A learned quality model
+was omitted because fit50 is too small and earlier quality evidence is
+inconclusive or negative.
+
+Hard NMS costs about 0.14 ms/image, local consensus about 1.52 ms and the Python
+Soft-NMS implementations about 8.09–10.30 ms, versus inherited detector medians of
+265.35/278.43 ms. Online W&B accepted runs are raw exports
+`lwogxcjy`/`u7k32o0t` and analyses `ch12vf6z`/`jkc0vb0e`; no media or artifacts
+were uploaded. Canonical hard NMS with historical Phase 5 thresholds remains
+the reference. Further localization-quality work requires larger
+sequence-diverse training-only data and a genuinely untouched acquisition, not
+another val600 NMS sweep. See
+`docs/reports/phase8_thermal_nms_localization_2026-11-17.md`.
+
