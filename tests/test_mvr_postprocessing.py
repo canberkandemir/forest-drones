@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 import torch
 
 from forestpersons.dinov3_detector import PreprocessInfo, decode_fcos_predictions
@@ -6,6 +7,7 @@ from forestpersons.mvr_postprocessing import (
     PREDECLARED_CONFIGS,
     candidate_scores,
     decode_raw_candidate_arrays,
+    postprocess_candidate_scores,
     postprocess_candidates,
 )
 
@@ -51,3 +53,24 @@ def test_all_predeclared_configs_return_valid_indices() -> None:
         assert len(result["boxes"]) == len(result["scores"]) == len(result["indices"])
         assert np.isfinite(result["scores"]).all()
         assert set(result["indices"].tolist()) <= {0, 1, 2}
+
+
+def test_external_scores_preserve_canonical_nms_path() -> None:
+    boxes = np.asarray([[0, 0, 10, 10], [1, 1, 11, 11], [30, 30, 40, 40]], dtype=np.float32)
+    cls = np.asarray([0.9, 0.8, 0.7], dtype=np.float32)
+    center = np.asarray([0.9, 0.8, 0.7], dtype=np.float32)
+    config = PREDECLARED_CONFIGS[0]
+    expected = postprocess_candidates(boxes, cls, center, config)
+    scores = np.sqrt(cls * center)
+    observed = postprocess_candidate_scores(boxes, scores, config)
+    assert np.array_equal(observed["indices"], expected["indices"])
+    assert np.allclose(observed["scores"], expected["scores"])
+
+
+def test_external_scores_reject_invalid_shapes_and_nonfinite_values() -> None:
+    config = PREDECLARED_CONFIGS[0]
+    boxes = np.asarray([[0, 0, 10, 10]], dtype=np.float32)
+    with pytest.raises(ValueError, match="shape"):
+        postprocess_candidate_scores(boxes, np.asarray([[0.5]], dtype=np.float32), config)
+    with pytest.raises(ValueError, match="non-finite"):
+        postprocess_candidate_scores(boxes, np.asarray([np.nan], dtype=np.float32), config)

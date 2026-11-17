@@ -1,0 +1,42 @@
+{
+  "status": "completed_exploratory_development",
+  "protocol": {
+    "id": "phase7_thermal_confidence_localization_v1_20261117",
+    "sha256": "3ec9c3d6815c6b189818f7d6b02086a5979897dd6e80eabc751a5d9793fc15cd",
+    "fit": {"sequence": "056", "images": 50, "partition": "chronological first half"},
+    "threshold_selection": {"sequence": "056", "images": 50, "partition": "chronological second half"},
+    "diagnostic_evaluation": {"sequences": ["052", "073", "077"], "images": 600, "ground_truth": 600},
+    "claim": "exploratory development analysis; not independent generalization",
+    "locked_test_sequences": ["055", "076", "084"],
+    "locked_test_accessed": false,
+    "iou_matching": 0.5,
+    "fp_per_image_budget": 0.425
+  },
+  "models": [
+    {
+      "model": "train1000_frozen",
+      "checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+      "wandb": {"raw_export": "7wef4j9d", "final_analysis": "p31x0oyg"},
+      "methods": [
+        {"method": "baseline_historical", "threshold": 0.61, "AP": 0.5435421931, "AP50": 0.9698412096, "AP75": 0.5622425529, "AR100": 0.6371666667, "precision": 0.8153214774, "recall": 0.9933333333, "true_positives": 596, "false_positives": 135, "false_negatives": 4, "R20": 1.0, "R40": 1.0, "fp_per_image": 0.225, "ece": 0.1495958258, "brier": 0.0637401459, "score_iou_spearman": 0.2677734655, "raw_iou75": 547, "post_nms_iou75": 442, "nms_lost_iou75": 105},
+        {"method": "baseline_recalibrated", "threshold": 0.59, "AP": 0.5435421931, "AP75": 0.5622425529, "recall": 0.9966666667, "false_positives": 181, "false_negatives": 2, "fp_per_image": 0.3016666667},
+        {"method": "monotonic_platt", "threshold": 0.84, "slope": 2.5212546971294727, "intercept": 0.7287305662205317, "AP": 0.5435421931, "AP75": 0.5622425529, "recall": 0.9966666667, "false_positives": 181, "false_negatives": 2, "fp_per_image": 0.3016666667, "ece": 0.0331669929, "brier": 0.0427383674, "score_iou_spearman": 0.2677734620},
+        {"method": "class_temperature", "threshold": 0.59, "temperature": 0.6903496369, "AP": 0.5409264725, "AP75": 0.5538508246, "recall": 0.9983333333, "false_positives": 201, "false_negatives": 1, "fp_per_image": 0.335, "score_iou_spearman": 0.2943887064},
+        {"method": "factorized_platt", "threshold": 0.81, "class_weight": 1.9128554384201022, "centerness_weight": -1.495819561049359, "intercept": 0.3625413343820265, "AP": 0.4883691902, "AP75": 0.4217428328, "recall": 0.9883333333, "false_positives": 385, "false_negatives": 7, "fp_per_image": 0.6416666667, "post_nms_iou75": 384, "score_iou_spearman": 0.4162240707}
+      ]
+    },
+    {
+      "model": "train3000_lora",
+      "checkpoint_sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
+      "wandb": {"raw_export": "nzut3xni", "final_analysis": "yqau8e4p"},
+      "methods": [
+        {"method": "baseline_historical", "threshold": 0.58, "AP": 0.5780360854, "AP50": 0.9808756872, "AP75": 0.6095269017, "AR100": 0.6605, "precision": 0.7322738386, "recall": 0.9983333333, "true_positives": 599, "false_positives": 219, "false_negatives": 1, "R20": 1.0, "R40": 1.0, "fp_per_image": 0.365, "ece": 0.1451946728, "brier": 0.0630212637, "score_iou_spearman": 0.2669272026, "raw_iou75": 563, "post_nms_iou75": 461, "nms_lost_iou75": 102},
+        {"method": "baseline_recalibrated", "threshold": 0.54, "AP": 0.5780360854, "AP75": 0.6095269017, "recall": 1.0, "false_positives": 316, "false_negatives": 0, "fp_per_image": 0.5266666667},
+        {"method": "monotonic_platt", "threshold": 0.78, "slope": 2.6674689340877764, "intercept": 0.8499190537860767, "AP": 0.5780360854, "AP75": 0.6095269017, "recall": 1.0, "false_positives": 321, "false_negatives": 0, "fp_per_image": 0.535, "ece": 0.0228564190, "brier": 0.0422254868, "score_iou_spearman": 0.2669272026},
+        {"method": "class_temperature", "threshold": 0.56, "temperature": 0.6711926612840535, "AP": 0.5760394868, "AP75": 0.6048139460, "recall": 1.0, "false_positives": 280, "false_negatives": 0, "fp_per_image": 0.4666666667, "score_iou_spearman": 0.3095480350},
+        {"method": "factorized_platt", "threshold": 0.77, "class_weight": 1.8367054379465275, "centerness_weight": -1.4677781967844832, "intercept": 0.07532556247168855, "AP": 0.5413820548, "AP75": 0.5623567910, "recall": 0.9883333333, "false_positives": 439, "false_negatives": 7, "fp_per_image": 0.7316666667, "post_nms_iou75": 446, "score_iou_spearman": 0.4408721577}
+      ]
+    }
+  ],
+  "conclusion": "Reliability improved, but no tested method provided a reliable detection improvement over the historical operating points. Baseline NMS discarded 105 frozen and 102 LoRA IoU75-covered GT while preserving IoU50 coverage."
+}

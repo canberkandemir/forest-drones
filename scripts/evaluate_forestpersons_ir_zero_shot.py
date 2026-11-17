@@ -143,6 +143,11 @@ def main() -> None:
     parser.add_argument("--short-side", type=int, default=672)
     parser.add_argument("--yolo-imgsz", type=int, default=640)
     parser.add_argument(
+        "--export-raw-candidates",
+        action="store_true",
+        help="Save pre-floor FCOS boxes plus class/centerness probabilities locally",
+    )
+    parser.add_argument(
         "--test-only", action="store_true",
         help="Evaluate annotations/test.json once using --fixed-threshold; never calibrate",
     )
@@ -171,6 +176,8 @@ def main() -> None:
         raise ValueError("--fixed-threshold is only valid with --test-only")
     if args.test_only and args.calibration_only:
         raise ValueError("--test-only and --calibration-only are mutually exclusive")
+    if args.export_raw_candidates and args.detector == "yolo11s":
+        raise ValueError("raw FCOS candidate export is unavailable for YOLO")
     device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
     online_checkpoint_metadata: dict[str, Any] = {}
     if args.detector == "dinov3_online_mvr":
@@ -210,6 +217,7 @@ def main() -> None:
         "yolo_imgsz": args.yolo_imgsz,
         "candidate_floor": 0.001,
         "nms_iou": 0.50,
+        "export_raw_candidates": args.export_raw_candidates,
         "online_checkpoint_metadata": online_checkpoint_metadata,
         "training_manifest": training_manifest_metadata,
         **phase_protocol,
@@ -306,6 +314,12 @@ def main() -> None:
     for split in evaluation_splits:
         images, gt = load_split(args.dataset_root, split)
         predictions: dict[int, list[EvaluationPrediction]] = defaultdict(list)
+        raw_image_ids: list[int] = []
+        raw_offsets = [0]
+        raw_boxes: list[np.ndarray] = []
+        raw_classes: list[np.ndarray] = []
+        raw_centerness: list[np.ndarray] = []
+        raw_flat_indices: list[np.ndarray] = []
         timings = []
         with torch.inference_mode():
             for index, image_record in enumerate(images, 1):
@@ -329,6 +343,17 @@ def main() -> None:
                     head, decode, extract, stride = predictor
                     features, info = extract(thermal)
                     logits, raw_box, centerness = head(features)
+                    if args.export_raw_candidates:
+                        from forestpersons.mvr_postprocessing import decode_raw_candidate_arrays
+                        raw = decode_raw_candidate_arrays(
+                            logits, raw_box, centerness, info, stride=stride,
+                        )
+                        raw_image_ids.append(int(image_record["id"]))
+                        raw_boxes.append(raw["boxes"])
+                        raw_classes.append(raw["class_scores"])
+                        raw_centerness.append(raw["centerness_scores"])
+                        raw_flat_indices.append(raw["flat_indices"])
+                        raw_offsets.append(raw_offsets[-1] + len(raw["boxes"]))
                     decoded = decode(
                         logits.detach().cpu(), raw_box.detach().cpu(), centerness.detach().cpu(), info,
                         conf_threshold=0.001, nms_threshold=0.50, topk=300, stride=stride,
@@ -376,6 +401,17 @@ def main() -> None:
         (args.output_dir / f"{split}_predictions_coco.json").write_text(
             json.dumps(predictions_to_coco_results(flat_predictions)) + "\n", encoding="utf-8"
         )
+        if args.export_raw_candidates:
+            np.savez_compressed(
+                args.output_dir / f"{split}_raw_candidates.npz",
+                image_ids=np.asarray(raw_image_ids, dtype=np.int64),
+                offsets=np.asarray(raw_offsets, dtype=np.int64),
+                boxes=np.concatenate(raw_boxes, axis=0),
+                class_scores=np.concatenate(raw_classes),
+                centerness_scores=np.concatenate(raw_centerness),
+                flat_indices=np.concatenate(raw_flat_indices),
+            )
+            all_results[split]["raw_candidates"] = int(raw_offsets[-1])
 
     summary = {
         "status": f"completed_{args.evaluation_label}",

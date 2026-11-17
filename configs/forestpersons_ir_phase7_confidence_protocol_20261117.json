@@ -1,0 +1,87 @@
+{
+  "protocol_id": "phase7_thermal_confidence_localization_v1_20261117",
+  "status": "frozen_before_phase7_raw_candidate_inference",
+  "objective": "exploratory development-only confidence calibration and localization-aware ranking",
+  "models": [
+    {
+      "id": "train1000_frozen",
+      "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train1000_frozen_steps750/final.pt",
+      "checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+      "historical_threshold": 0.61
+    },
+    {
+      "id": "train3000_lora",
+      "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train3000_lora_r4_steps750/final.pt",
+      "checkpoint_sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
+      "historical_threshold": 0.58
+    }
+  ],
+  "data": {
+    "root": "$LOGXY_ARTIFACT_ROOT/data/forestpersons_ir/pilot_400_100_600_20261110",
+    "audit_sha256": "57e9a136fb7401716865ae1086e15fc0f7e2b55fcbb0c8577b6c35a3b1275087",
+    "calibration_annotations_sha256": "1c8e57d1e734bf88d2e1fa7249fde33e2af952b12aab60997aa6bbbe293ea9e5",
+    "validation_annotations_sha256": "40fa32a6e3cbb5c0468f1f0ef1e1567c380e9496a49a017a74721dff31ce1a69",
+    "fit": {
+      "sequence": "056",
+      "rule": "chronologically sorted first 50 calibration images",
+      "first_file": "056_FPV_Person_summer_forest/056_FPV_Person_summer_forest-00004.jpg",
+      "last_file": "056_FPV_Person_summer_forest/056_FPV_Person_summer_forest-00272.jpg"
+    },
+    "threshold_selection": {
+      "sequence": "056",
+      "rule": "chronologically sorted last 50 calibration images",
+      "first_file": "056_FPV_Person_summer_forest/056_FPV_Person_summer_forest-00276.jpg",
+      "last_file": "056_FPV_Person_summer_forest/056_FPV_Person_summer_forest-00592.jpg",
+      "fp_per_image_budget": 0.425
+    },
+    "diagnostic_evaluation": {
+      "sequences": ["052", "073", "077"],
+      "images": 600,
+      "claim": "exploratory development analysis; not independent generalization"
+    },
+    "forbidden": {
+      "sequences": ["055", "076", "084"],
+      "reason": "previously exposed locked assessment; no Phase 7 access or optimization"
+    }
+  },
+  "candidate_protocol": {
+    "preprocessing": "thermal intensity repeated to three channels; native DINOv3 normalization; short side 672",
+    "raw_export": "all valid FCOS grid boxes with class and centerness probabilities",
+    "fit_pool": "canonical-score pre-NMS top300 per image",
+    "candidate_label": "maximum IoU with any GT box >= 0.50",
+    "candidate_label_interpretation": "localization-valid candidate, not an independent Bernoulli person observation",
+    "candidate_floor": 0.001,
+    "topk": 300,
+    "nms": "class-agnostic hard NMS at IoU 0.50",
+    "max_detections": 300,
+    "detection_matching": "one-to-one greedy IoU 0.50"
+  },
+  "methods": [
+    {
+      "name": "baseline_historical",
+      "description": "canonical sqrt(class probability times centerness) with the Phase 5 threshold"
+    },
+    {
+      "name": "baseline_recalibrated",
+      "description": "canonical score with a threshold selected on sequence056 tune50"
+    },
+    {
+      "name": "monotonic_platt",
+      "description": "positive-slope Platt mapping of canonical score; ranking invariant by construction"
+    },
+    {
+      "name": "class_temperature",
+      "description": "single temperature fitted to class logits before canonical centerness combination"
+    },
+    {
+      "name": "factorized_platt",
+      "description": "logistic score from class and centerness logits; lightweight localization-aware reranking"
+    }
+  ],
+  "tracking": {
+    "wandb_project": "logxy",
+    "wandb_group": "phase7_thermal_confidence_localization",
+    "mode": "online",
+    "upload_media_or_artifacts": false
+  }
+}

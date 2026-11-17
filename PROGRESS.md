@@ -2,6 +2,31 @@
 
 ## Completed
 
+- Completed Phase 7 thermal confidence calibration and localization analysis
+  on 2026-11-17 without detector/backbone training or box-coordinate changes.
+  The immutable protocol
+  `phase7_thermal_confidence_localization_v1_20261117` split calibration
+  sequence056 chronologically into fit50/tune50 and used val600
+  sequences052/073/077 only as an already-examined development diagnostic.
+  Locked test sequences055/076/084 were not accessed.
+- Historical val600 operating points remain strongest: train1000 frozen
+  AP/AP75/recall/FP-image 0.5435/0.5622/0.9933/0.2250 and train3000 LoRA
+  0.5780/0.6095/0.9983/0.3650. Monotonic Platt reduced ECE from
+  0.1496 to 0.0332 frozen and 0.1452 to 0.0229 LoRA, but preserved ranking/AP
+  and tune50 thresholds raised FP/image to 0.3017 and 0.5350. Class-temperature
+  scoring modestly improved score-IoU correlation but did not provide a robust
+  operating improvement; factorized class/centerness Platt materially degraded
+  AP, AP75, NMS retention and FP control.
+- Raw/top300 candidate coverage is complete at IoU50 and includes 547 frozen
+  and 563 LoRA IoU75-covered GT. Baseline NMS retains only 442 and 461,
+  respectively, losing 105/102 strict-localization opportunities while losing
+  no IoU50 coverage. Sequence052 remains the development FP concentration:
+  frozen/LoRA both recall 200/200 GT but produce 87/136 FP. Available intensity
+  and contrast statistics do not support a validated acquisition-aware
+  calibrator. Online W&B runs `7wef4j9d`, `nzut3xni`, `p31x0oyg`, and
+  `yqau8e4p` logged metrics/config only. See
+  `docs/reports/phase7_thermal_confidence_localization_2026-11-17.md`.
+
 - Completed Phase 6 ForestPersonsIR thermal generalization and calibration
   transfer on 2026-11-17 without training or weight changes. The selected
   train1000 frozen checkpoint SHA256

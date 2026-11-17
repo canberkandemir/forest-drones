@@ -166,6 +166,24 @@ def postprocess_candidates(
     cls = torch.from_numpy(np.asarray(class_array, dtype=np.float32))
     center = torch.from_numpy(np.asarray(centerness_array, dtype=np.float32))
     scores = candidate_scores(boxes, cls, center, config.score_formula)
+    return postprocess_candidate_scores(boxes_array, scores.numpy(), config)
+
+
+def postprocess_candidate_scores(
+    boxes_array: np.ndarray,
+    scores_array: np.ndarray,
+    config: PostprocessConfig,
+) -> dict[str, np.ndarray | float | int]:
+    """Apply the canonical floor/top-k/NMS path to externally computed scores."""
+
+    boxes = torch.from_numpy(np.asarray(boxes_array, dtype=np.float32))
+    scores = torch.from_numpy(np.asarray(scores_array, dtype=np.float32))
+    if boxes.ndim != 2 or boxes.shape[1:] != (4,):
+        raise ValueError("boxes_array must have shape [N, 4]")
+    if scores.ndim != 1 or scores.shape[0] != boxes.shape[0]:
+        raise ValueError("scores_array must have shape [N]")
+    if not torch.isfinite(scores).all():
+        raise ValueError("scores_array contains non-finite values")
     floor_indices = torch.nonzero(scores >= config.candidate_floor, as_tuple=False).flatten()
     floor_count = int(floor_indices.numel())
     if floor_count == 0:

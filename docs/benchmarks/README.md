@@ -63,3 +63,12 @@ sequence remained; these files therefore label the result as a previously
 exposed locked final assessment, not a new independent benchmark. Pooled AP is
 kept separate from per-sequence AP, and evaluation-derived threshold sweeps
 are excluded from the operational table.
+
+`phase7_thermal_confidence_localization_20261117.json` and its CSV companion
+record development-only confidence calibration and score re-ranking on
+ForestPersonsIR. Sequence056 is chronologically divided into fit50 and tune50;
+val600 sequences052/073/077 are diagnostic and have been examined previously.
+Locked test sequences055/076/084 were not accessed. Candidate reliability is
+reported separately from deployable operating metrics, and val-derived
+matched-FP thresholds are explicitly diagnostic rather than selected operating
+points.
