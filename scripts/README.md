@@ -71,6 +71,11 @@ The completed ForestPersonsIR thermal LoRA workflow uses
 `analyze_dinov3_mvr_frozen_vs_lora.py`. The evaluator supports
 `--calibration-only` for checkpoint selection without opening validation; its
 online checkpoint metadata records the LoRA and training configuration in W&B.
+Phase 5 data scaling adds `prepare_forestpersons_ir_scaling.py` for deterministic
+nested train400/train1000/train3000 manifests and
+`summarize_forestpersons_ir_scaling.py` for inference-free aggregation of the
+six calibration-locked evaluations. The latter labels validation-only
+matched-FP curves as diagnostics and never accesses the locked test split.
 
 ## Phase 4 — Multi-View Fusion
 

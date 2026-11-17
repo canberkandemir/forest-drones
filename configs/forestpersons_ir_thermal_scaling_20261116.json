@@ -1,0 +1,64 @@
+{
+  "experiment": "phase5_thermal_data_scaling",
+  "date": "2026-11-16",
+  "dataset": {
+    "repository": "etri/ForestPersonsIR",
+    "revision": "19ae63eadbaabf83e72ac499be3f9fb554f287a1",
+    "development_root": "$LOGXY_ARTIFACT_ROOT/data/forestpersons_ir/pilot_400_100_600_20261110",
+    "scaling_root": "$LOGXY_ARTIFACT_ROOT/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2",
+    "training_subsets": [400, 1000, 3000],
+    "calibration_images": 100,
+    "validation_images": 600,
+    "locked_test_accessed": false,
+    "training_sequences": ["045", "046", "047", "048", "059", "060", "062", "063", "068", "069", "078", "079"],
+    "calibration_sequences": ["056"],
+    "validation_sequences": ["052", "073", "077"],
+    "locked_test_sequences": ["055", "076", "084"]
+  },
+  "model": {
+    "backbone": "facebook/dinov3-vits16-pretrain-lvd1689m",
+    "architecture": "DINOv3 ViT-S/16 + Full-MVR + FCOS",
+    "mvr_layers": [3, 6, 9, 12],
+    "canonical_final_layer": true,
+    "short_side": 672,
+    "initial_head_checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/dinov3_mvr_finetune_train400_20261110/training/dinov3_head.pt",
+    "initial_head_sha256": "2d96582c6cdb8876b3985d1e75b3e4a0d2de24c4b6b48a4c9d9a8ce8f0267d34",
+    "lora": {
+      "targets": ["q_proj", "v_proj"],
+      "rank": 4,
+      "alpha": 16.0,
+      "dropout": 0.05
+    }
+  },
+  "training": {
+    "seed": 20261116,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "head_learning_rate": 0.0003,
+    "lora_learning_rate": 0.0001,
+    "gradient_accumulation": 4,
+    "optimizer_steps": 750,
+    "image_exposures": 3000,
+    "epochs_or_partial_epochs": {
+      "400": "7 full epochs plus 200 images of epoch 8",
+      "1000": "3 full epochs",
+      "3000": "1 full epoch"
+    },
+    "checkpoint_selection": "predeclared final checkpoint at exactly 750 optimizer steps; no validation checkpoint selection"
+  },
+  "evaluation": {
+    "threshold_selection": "calibration100 only; highest recall at FP/image <= 0.425",
+    "validation": "val600 once after threshold lock",
+    "candidate_floor": 0.001,
+    "nms_iou": 0.5,
+    "top_k": 300,
+    "matching_iou": 0.5,
+    "validation_fp_curves": "diagnostic only; not deployable threshold selection"
+  },
+  "tracking": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase5_thermal_data_scaling",
+    "upload_media_or_artifacts": false
+  }
+}

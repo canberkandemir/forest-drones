@@ -2,6 +2,37 @@
 
 ## Completed
 
+- Completed Phase 5 ForestPersonsIR thermal data scaling on 2026-11-17.
+  Built deterministic nested train400/train1000/train3000 subsets from official
+  revision `19ae63eadbaabf83e72ac499be3f9fb554f287a1`, excluding calibration056,
+  val052/073/077 and locked test055/076/084. Counts are 400/1,109 people,
+  1,000/2,338 and 3,000/6,770; manifests are sequence-disjoint from development,
+  exact-duplicate clean and preserve train400 exactly. Locked test images were
+  not accessed.
+- Trained the complete six-cell frozen-versus-q/v-LoRA matrix with matched seed
+  20261116, initialization, 750 optimizer steps and 3,000 image exposures per
+  cell. All runs were finite and online W&B tracked; one train400 LoRA process
+  interruption was resumed from preserved optimizer/model state. Frozen used
+  923,622 trainable parameters and approximately 1.46 GiB peak MPS; LoRA added
+  73,728 parameters and used approximately 3.36 GiB.
+- Calibration100-locked val600 results (AP/AP75/recall/FP-image): train400
+  frozen 0.4662/0.4242/0.9900/0.5283, train400 LoRA
+  0.4949/0.4679/0.9900/0.6283; train1000 frozen
+  0.5435/0.5622/0.9933/0.2250, train1000 LoRA
+  0.5464/0.5619/0.9950/0.3717; train3000 frozen
+  0.5485/0.5461/0.9983/0.2317, train3000 LoRA
+  0.5780/0.6095/0.9983/0.3650. R20/R40 reached 1.0 for every train1000 and
+  train3000 arm. train3000 LoRA is strongest for AP/AP75/AR; train1000 frozen
+  offers the lowest FP cost. Both train400 arms fail the transferred 0.425
+  budget; all larger-data arms satisfy it in aggregate.
+- Saved post-NMS/top300 IoU75 coverage is 386/408, 442/444 and 435/461 for
+  frozen/LoRA at 400/1000/3000. train3000 LoRA therefore adds 26 accurately
+  localized candidates over its matched frozen control. Score-IoU correlation
+  remains weak. Sequence052 still exceeds the FP budget even when aggregate
+  val600 passes, so independent generalization is not claimed. See
+  `docs/reports/phase5_thermal_data_scaling_2026-11-16.md` and
+  `docs/benchmarks/phase5_thermal_data_scaling_20261117.json`.
+
 - Read the LogXY internship PDF and extracted the ForestPersons-specific scope.
 - Inspected the existing project directory.
 - Confirmed `test_dinov3.py` exists and left it unchanged.

@@ -49,3 +49,9 @@ training-budget-matched frozen continuation and q/v LoRA. Checkpoints and
 thresholds were selected on calibration100 before val600 was evaluated. The
 separate matched-FP entry is explicitly post-hoc diagnostic evidence and is
 not an operationally selected validation threshold.
+
+`phase5_thermal_data_scaling_20261117.json` and its CSV companion record the
+equal-exposure train400/train1000/train3000 matrix for frozen and q/v LoRA
+Full-MVR FCOS. Every arm uses 750 optimizer steps and calibration100-only
+threshold selection. The locked test was not accessed. train400→train1000 also
+changes sequence diversity; saved-candidate localization is post-top300/NMS.

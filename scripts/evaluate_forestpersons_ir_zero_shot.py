@@ -116,6 +116,10 @@ def main() -> None:
     )
     parser.add_argument("--dataset-root", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument(
+        "--training-manifest", type=Path,
+        help="Optional provenance manifest for an adapted checkpoint",
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
     parser.add_argument("--seed", type=int, default=20261110)
@@ -164,6 +168,17 @@ def main() -> None:
             "lora_config": checkpoint_metadata.get("lora_config"),
             "training_config": checkpoint_metadata.get("training_config"),
             "parameter_summary": checkpoint_metadata.get("parameter_summary"),
+            "training_manifest": checkpoint_metadata.get("manifest"),
+            "training_manifest_sha256": checkpoint_metadata.get("manifest_sha256"),
+            "training_samples": checkpoint_metadata.get("training_samples"),
+        }
+    training_manifest_metadata = None
+    if args.training_manifest is not None:
+        manifest_data = json.loads(args.training_manifest.read_text(encoding="utf-8"))
+        training_manifest_metadata = {
+            "path": str(args.training_manifest.resolve()),
+            "sha256": digest(args.training_manifest),
+            "images": len(manifest_data["images"]),
         }
     tracker = ExperimentTracker.start(wandb_config_from_args(args), config={
         "experiment": f"forestpersons_ir_{args.evaluation_label}",
@@ -180,6 +195,7 @@ def main() -> None:
         "candidate_floor": 0.001,
         "nms_iou": 0.50,
         "online_checkpoint_metadata": online_checkpoint_metadata,
+        "training_manifest": training_manifest_metadata,
         "threshold_selection": (
             f"locked external calibration100 threshold={args.fixed_threshold}; no test tuning"
             if args.test_only else "calibration100 only; FP/image <=0.425"

@@ -1,0 +1,28 @@
+{
+  "experiment": "phase5_thermal_data_scaling",
+  "dataset": "ForestPersonsIR",
+  "protocol": {
+    "train_sizes": [400, 1000, 3000],
+    "optimizer_steps": 750,
+    "image_exposures": 3000,
+    "seed": 20261116,
+    "calibration": "calibration100 sequence056; FP/image <=0.425",
+    "evaluation": "val600 sequences052/073/077",
+    "locked_test_accessed": false
+  },
+  "results": [
+    {"train_images": 400, "arm": "frozen", "AP": 0.4661736462, "AP50": 0.9053443484, "AP75": 0.4242137690, "AR100": 0.5910000000, "recall": 0.9900000000, "R20": 0.9953051643, "R40": 0.9933993399, "false_negatives": 6, "fp_per_image": 0.5283333333, "threshold": 0.57, "iou75_saved_candidate_coverage": 386},
+    {"train_images": 400, "arm": "lora", "AP": 0.4948816144, "AP50": 0.9176026537, "AP75": 0.4679147112, "AR100": 0.6148333333, "recall": 0.9900000000, "R20": 0.9906103286, "R40": 1.0000000000, "false_negatives": 6, "fp_per_image": 0.6283333333, "threshold": 0.54, "iou75_saved_candidate_coverage": 408},
+    {"train_images": 1000, "arm": "frozen", "AP": 0.5435421931, "AP50": 0.9698412096, "AP75": 0.5622425529, "AR100": 0.6371666667, "recall": 0.9933333333, "R20": 1.0000000000, "R40": 1.0000000000, "false_negatives": 4, "fp_per_image": 0.2250000000, "threshold": 0.61, "iou75_saved_candidate_coverage": 442},
+    {"train_images": 1000, "arm": "lora", "AP": 0.5464338836, "AP50": 0.9687595081, "AP75": 0.5619388177, "AR100": 0.6381666667, "recall": 0.9950000000, "R20": 1.0000000000, "R40": 1.0000000000, "false_negatives": 3, "fp_per_image": 0.3716666667, "threshold": 0.59, "iou75_saved_candidate_coverage": 444},
+    {"train_images": 3000, "arm": "frozen", "AP": 0.5485021507, "AP50": 0.9807812824, "AP75": 0.5461224513, "AR100": 0.6351666667, "recall": 0.9983333333, "R20": 1.0000000000, "R40": 1.0000000000, "false_negatives": 1, "fp_per_image": 0.2316666667, "threshold": 0.60, "iou75_saved_candidate_coverage": 435},
+    {"train_images": 3000, "arm": "lora", "AP": 0.5780360854, "AP50": 0.9808756872, "AP75": 0.6095269017, "AR100": 0.6605000000, "recall": 0.9983333333, "R20": 1.0000000000, "R40": 1.0000000000, "false_negatives": 1, "fp_per_image": 0.3650000000, "threshold": 0.58, "iou75_saved_candidate_coverage": 461}
+  ],
+  "limitations": [
+    "single seed",
+    "train400 to train1000 changes sequence diversity as well as image count",
+    "validation-only matched-FP analyses are non-deployable diagnostics",
+    "saved-candidate localization is post-top300 and post-NMS",
+    "locked independent test was not accessed"
+  ]
+}

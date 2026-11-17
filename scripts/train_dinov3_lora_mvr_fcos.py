@@ -59,6 +59,7 @@ class OnlineMVRConfig:
     gradient_clip_norm: float = 5.0
     seed: int = 20261012
     canonical_final_layer: bool = False
+    max_optimizer_steps: int | None = None
 
 
 def parse_args() -> argparse.Namespace:
@@ -90,6 +91,10 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
     parser.add_argument("--expected-samples", type=int, default=5000)
+    parser.add_argument(
+        "--max-optimizer-steps", type=int,
+        help="Stop a full run at this exact optimizer-step budget, including mid-epoch.",
+    )
     parser.add_argument(
         "--smoke-optimizer-steps",
         type=int,
@@ -180,6 +185,10 @@ def main() -> None:
     args = parse_args()
     if args.smoke_optimizer_steps is not None and args.smoke_optimizer_steps <= 0:
         raise ValueError("smoke_optimizer_steps must be positive")
+    if args.max_optimizer_steps is not None and args.max_optimizer_steps <= 0:
+        raise ValueError("max-optimizer-steps must be positive")
+    if args.max_optimizer_steps is not None and args.smoke_optimizer_steps is not None:
+        raise ValueError("max-optimizer-steps and smoke-optimizer-steps are mutually exclusive")
     if args.resume and args.smoke_optimizer_steps is not None:
         raise ValueError("Smoke runs are intentionally non-resumable")
     if (args.vcpc_prototypes is None) != (args.vcpc_weight == 0.0):
@@ -201,6 +210,7 @@ def main() -> None:
         gradient_clip_norm=args.gradient_clip,
         seed=args.seed,
         canonical_final_layer=args.canonical_final_layer,
+        max_optimizer_steps=args.max_optimizer_steps,
     )
     if config.gradient_accumulation <= 0:
         raise ValueError("gradient_accumulation must be positive")
@@ -263,7 +273,9 @@ def main() -> None:
             raise ValueError("Resume arm or manifest differs")
         if saved["initial_head_sha256"] != initial_head_sha:
             raise ValueError("Resume Full MVR initialization differs")
-        if saved["training_config"] != asdict(config):
+        saved_training_config = dict(saved["training_config"])
+        saved_training_config.setdefault("max_optimizer_steps", None)
+        if saved_training_config != asdict(config):
             raise ValueError("Resume training configuration differs")
         if saved["backbone_model_id"] != args.model_id:
             raise ValueError("Resume backbone model differs")
@@ -339,6 +351,8 @@ def main() -> None:
     )
     optimizer.zero_grad(set_to_none=True)
     for epoch in range(completed_epoch + 1, config.epochs + 1):
+        if config.max_optimizer_steps is not None and global_step >= config.max_optimizer_steps:
+            break
         totals = {"loss": 0.0, "detection": 0.0, "classification": 0.0, "box": 0.0, "centerness": 0.0, "vcpc": 0.0}
         positives = fallbacks = overwrites = 0
         vcpc_eligible_bags = vcpc_usable_bags = vcpc_positive_patches = vcpc_negative_patches = 0
@@ -424,6 +438,8 @@ def main() -> None:
                 optimizer.zero_grad(set_to_none=True)
                 global_step += 1
                 epoch_steps += 1
+                if config.max_optimizer_steps is not None and global_step >= config.max_optimizer_steps:
+                    break
                 if (
                     args.smoke_optimizer_steps is not None
                     and global_step >= args.smoke_optimizer_steps
@@ -455,6 +471,9 @@ def main() -> None:
             "optimizer_steps_total": global_step,
             "processed_images": processed_images,
             "epoch_complete": processed_images == len(dataset),
+            "optimizer_budget_complete": (
+                config.max_optimizer_steps is not None and global_step >= config.max_optimizer_steps
+            ),
             "max_pre_clip_gradient_norm": max_grad_norm,
             "clipped_steps": clipped_steps,
             "sample_order_sha256": hashlib.sha256("\n".join(sample_keys).encode()).hexdigest(),
@@ -526,6 +545,8 @@ def main() -> None:
         atomic_torch_save(payload, output / f"epoch_{epoch:03d}.pt")
         (output / "train_history.json").write_text(json.dumps(history, indent=2) + "\n")
         print(json.dumps(row), flush=True)
+        if row["optimizer_budget_complete"]:
+            break
     if not history:
         tracker.finish()
         raise RuntimeError("No epoch was executed; increase --epochs or use the existing final checkpoint")

@@ -1,10 +1,11 @@
 {
-  "registry_rows": 143,
+  "registry_rows": 150,
   "normalized_result_rows": 26,
   "status_counts": {
     "blocked": 1,
     "blocked_feasibility": 2,
-    "completed": 83,
+    "blocked_license_and_payload": 1,
+    "completed": 86,
     "completed_access_verified": 1,
     "completed_access_verified_incomplete_release": 1,
     "completed_analysis": 1,
@@ -18,10 +19,12 @@
     "completed_go_bounded": 1,
     "completed_go_optional": 1,
     "completed_go_validation": 1,
+    "completed_mixed": 1,
     "completed_modality_specific_fusion_blocked": 1,
-    "completed_no_go": 12,
+    "completed_no_go": 13,
     "completed_no_go_hardware": 1,
     "completed_no_go_replacement": 1,
+    "completed_preparation_superseded_by_phase3b": 1,
     "completed_profile": 1,
     "completed_skip_redundant": 1,
     "completed_validation": 1,
@@ -37,8 +40,8 @@
     "prepared_blocked_license": 1
   },
   "execution_class_counts": {
-    "blocked": 3,
-    "executed_or_verified": 125,
+    "blocked": 4,
+    "executed_or_verified": 131,
     "interrupted": 1,
     "not_executed": 2,
     "other": 1,
