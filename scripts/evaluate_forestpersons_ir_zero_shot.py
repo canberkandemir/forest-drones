@@ -27,6 +27,11 @@ from forestpersons.evaluation import (
 )
 from forestpersons.experiment_tracking import ExperimentTracker, add_wandb_arguments, wandb_config_from_args
 from forestpersons.forestpersons_ir import thermal_to_rgb
+from forestpersons.thermal_generalization import (
+    evaluate_per_sequence,
+    macro_operating_summary,
+    protocol_metadata,
+)
 
 
 THRESHOLDS = (0.001, 0.005) + tuple(value / 100 for value in range(1, 101))
@@ -120,6 +125,14 @@ def main() -> None:
         "--training-manifest", type=Path,
         help="Optional provenance manifest for an adapted checkpoint",
     )
+    parser.add_argument(
+        "--protocol-id",
+        help="Immutable evaluation-protocol identifier recorded in outputs and W&B",
+    )
+    parser.add_argument(
+        "--protocol-sha256",
+        help="SHA-256 of the immutable protocol document",
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
     parser.add_argument("--seed", type=int, default=20261110)
@@ -144,6 +157,7 @@ def main() -> None:
     )
     add_wandb_arguments(parser)
     args = parser.parse_args()
+    phase_protocol = protocol_metadata(args.protocol_id, args.protocol_sha256)
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
     args.output_dir.mkdir(parents=True)
@@ -184,7 +198,9 @@ def main() -> None:
         "experiment": f"forestpersons_ir_{args.evaluation_label}",
         "dataset": "etri/ForestPersonsIR",
         "dataset_revision": audit["revision"],
+        "dataset_audit_sha256": digest(args.dataset_root / "audit.json"),
         "dataset_counts": {k: v["count"] for k, v in audit["selection"].items()},
+        "dataset_sequences": {k: v.get("sequences", []) for k, v in audit["selection"].items()},
         "detector": args.detector,
         "checkpoint": str(args.checkpoint.resolve()),
         "checkpoint_sha256": digest(args.checkpoint),
@@ -196,6 +212,7 @@ def main() -> None:
         "nms_iou": 0.50,
         "online_checkpoint_metadata": online_checkpoint_metadata,
         "training_manifest": training_manifest_metadata,
+        **phase_protocol,
         "threshold_selection": (
             f"locked external calibration100 threshold={args.fixed_threshold}; no test tuning"
             if args.test_only else "calibration100 only; FP/image <=0.425"
@@ -350,6 +367,12 @@ def main() -> None:
             add_recall_intervals(operating)
             all_results[split]["locked_operating_point"] = operating
             all_results[split]["recall_by_pose"] = pose_metrics(gt, predictions, threshold)
+            all_results[split]["per_sequence"] = evaluate_per_sequence(
+                images, gt, predictions, threshold,
+            )
+            all_results[split]["macro_sequence_operating"] = macro_operating_summary(
+                all_results[split]["per_sequence"],
+            )
         (args.output_dir / f"{split}_predictions_coco.json").write_text(
             json.dumps(predictions_to_coco_results(flat_predictions)) + "\n", encoding="utf-8"
         )
@@ -366,6 +389,7 @@ def main() -> None:
         "test_only": args.test_only,
         "calibration_only": args.calibration_only,
         "observed_mps_driver_bytes": observed_memory if device.type == "mps" else None,
+        **phase_protocol,
         "results": all_results,
         "wandb_url": getattr(tracker._run, "url", None),
     }

@@ -1,0 +1,73 @@
+{
+  "protocol_id": "phase6_thermal_generalization_v1_20261117",
+  "status": "frozen_before_phase6_test_inference",
+  "frozen_on": "2026-11-17 Europe/Rome",
+  "researcher_exposure": {
+    "genuinely_untouched_accessible_sequences_available": false,
+    "final_evaluation_sequences": ["055", "076", "084"],
+    "disclosure": "These sequences were previously evaluated with an earlier train400 thermal model. They were not used to train, calibrate, validate, or select the Phase 5 models. This is a one-time final assessment of the two preselected Phase 5 checkpoints; results cannot be described as researcher-unseen."
+  },
+  "models": [
+    {
+      "id": "train1000_frozen",
+      "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train1000_frozen_steps750/final.pt",
+      "checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+      "checkpoint_bytes": 11187397,
+      "confidence_threshold": 0.61,
+      "threshold_source": "calibration100 sequence056 only",
+      "total_parameters": 22520166,
+      "trainable_parameters_during_training": 923622
+    },
+    {
+      "id": "train3000_lora",
+      "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train3000_lora_r4_steps750/final.pt",
+      "checkpoint_sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
+      "checkpoint_bytes": 12173509,
+      "confidence_threshold": 0.58,
+      "threshold_source": "calibration100 sequence056 only",
+      "total_parameters": 22593894,
+      "trainable_parameters_during_training": 997350
+    }
+  ],
+  "dataset": {
+    "repository": "etri/ForestPersonsIR",
+    "revision": "19ae63eadbaabf83e72ac499be3f9fb554f287a1",
+    "evaluation_root": "$LOGXY_ARTIFACT_ROOT/data/forestpersons_ir/official_test_1376_20261110",
+    "images": 1376,
+    "ground_truth_people": 1577,
+    "sequences": ["055", "076", "084"],
+    "audit_sha256": "405fadee9f11e7a1a225c3717698ef05983dddb494b67d639e2ba6323dd7a8a9",
+    "manifest_sha256": "ab2be1248b42cbbba7a68c0da8ec5508d3054a6c08252a0b24f531bd6307a7cc",
+    "annotations_sha256": "12a2f56cea2096cf3bba28fdb2d6b2094c3b2981e5a73f1a91c11e7458f08d50"
+  },
+  "preprocessing": {
+    "thermal_decode": "PIL intensity; equal-channel grayscale repeated/converted to RGB",
+    "contrast_enhancement": false,
+    "short_side": 672,
+    "patch_multiple": 16,
+    "normalization": "native DINOv3 processor"
+  },
+  "inference": {
+    "candidate_floor": 0.001,
+    "top_k": 300,
+    "nms_iou": 0.5,
+    "feature_stride": 16,
+    "box_coordinates": "decoded in resized pixels then independently rescaled to original x/y coordinates"
+  },
+  "evaluation": {
+    "matching": "one-to-one greedy matching",
+    "operating_iou": 0.5,
+    "fp_per_image_budget": 0.425,
+    "coco_metrics": ["AP", "AP50", "AP75", "AR100"],
+    "operating_metrics": ["precision", "recall", "false_negatives", "R20", "R40", "FP_per_image"],
+    "threshold_tuning_on_evaluation": false,
+    "per_sequence_thresholds": false,
+    "diagnostic_curves": "evaluation-derived thresholds are oracle diagnostics only"
+  },
+  "tracking": {
+    "wandb_project": "logxy",
+    "wandb_group": "phase6_thermal_generalization",
+    "mode": "online",
+    "upload_media_or_artifacts": false
+  }
+}

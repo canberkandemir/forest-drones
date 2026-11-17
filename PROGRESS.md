@@ -2,6 +2,37 @@
 
 ## Completed
 
+- Completed Phase 6 ForestPersonsIR thermal generalization and calibration
+  transfer on 2026-11-17 without training or weight changes. The selected
+  train1000 frozen checkpoint SHA256
+  `62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650`
+  retained calibration threshold 0.61; train3000 q/v-LoRA SHA256
+  `1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383`
+  retained threshold 0.58. The protocol was frozen before inference as
+  `phase6_thermal_generalization_v1_20261117`, SHA256
+  `bf0548263e3a165f62863f0fa7edb4dc872c378fbf910ac0e4056746b01a2bf0`.
+- The accessible thermal inventory has no genuinely untouched sequence:
+  training uses 045/046/047/048/059/060/062/063/068/069/078/079,
+  calibration 056, validation 052/073/077, and previously evaluated test
+  055/076/084. Phase 6 therefore reports a **previously exposed locked final
+  assessment**, not a researcher-unseen independent benchmark. Exact
+  split-qualified paths and bytes remain disjoint; physical scene independence
+  beyond official sequence IDs is unverified.
+- On pooled test055/076/084 (1,376 images, 1,577 GT), frozen versus LoRA
+  AP/AP75/AR100 was 0.3678/0.2813/0.4798 versus
+  0.3769/0.3335/0.4856. At immutable thresholds, recall/R20/R40/FP-image was
+  0.8694/0.9463/0.9323/0.4397 versus
+  0.8662/0.9094/0.9611/0.5756. LoRA retained the strict-localization benefit
+  (788 versus 736 saved IoU75-covered GT), while frozen retained the lower-FP
+  characteristic. Neither transferred threshold met 0.425 FP/image; sequence076
+  dominated with 0.9276 frozen and 1.1194 LoRA FP/image.
+- Existing sequence052 development predictions confirm 200/200 recall for
+  both but 87 frozen versus 136 LoRA FP. Pre-NMS/NMS-only causality is not
+  measurable because preserved candidates are post-top300/NMS. Online W&B
+  runs `1tj2ilc4` and `sq4wjdo3` logged metrics/config only. See
+  `docs/reports/phase6_thermal_generalization_2026-11-17.md` and
+  `docs/benchmarks/phase6_thermal_generalization_20261117.json`.
+
 - Completed Phase 5 ForestPersonsIR thermal data scaling on 2026-11-17.
   Built deterministic nested train400/train1000/train3000 subsets from official
   revision `19ae63eadbaabf83e72ac499be3f9fb554f287a1`, excluding calibration056,

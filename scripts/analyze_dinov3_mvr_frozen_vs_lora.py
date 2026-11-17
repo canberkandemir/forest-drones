@@ -427,6 +427,10 @@ def main() -> None:
     parser.add_argument("--data-root", type=Path, required=True)
     parser.add_argument("--train-manifest", type=Path, required=True)
     parser.add_argument("--val-manifest", type=Path, required=True)
+    parser.add_argument(
+        "--split", choices=("val", "test"), default="val",
+        help="Annotation split represented by --val-manifest (legacy argument name retained)",
+    )
     parser.add_argument("--frozen-predictions", type=Path, required=True)
     parser.add_argument("--lora-predictions", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -442,7 +446,7 @@ def main() -> None:
     args.output_dir.mkdir(parents=True)
 
     ground_truth, manifest = load_ground_truth(
-        args.data_root / "annotations" / "val.json", args.val_manifest
+        args.data_root / "annotations" / f"{args.split}.json", args.val_manifest
     )
     image_ids = set(manifest)
     frozen_predictions, frozen_audit = load_predictions(args.frozen_predictions, image_ids)

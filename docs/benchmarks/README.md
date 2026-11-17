@@ -55,3 +55,11 @@ equal-exposure train400/train1000/train3000 matrix for frozen and q/v LoRA
 Full-MVR FCOS. Every arm uses 750 optimizer steps and calibration100-only
 threshold selection. The locked test was not accessed. train400→train1000 also
 changes sequence diversity; saved-candidate localization is post-top300/NMS.
+
+`phase6_thermal_generalization_20261117.json` and its CSV companion record the
+fixed-threshold assessment of the selected train1000 frozen and train3000 LoRA
+thermal detectors on sequences055/076/084. No genuinely untouched accessible
+sequence remained; these files therefore label the result as a previously
+exposed locked final assessment, not a new independent benchmark. Pooled AP is
+kept separate from per-sequence AP, and evaluation-derived threshold sweeps
+are excluded from the operational table.

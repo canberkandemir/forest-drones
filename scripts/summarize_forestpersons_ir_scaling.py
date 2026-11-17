@@ -35,10 +35,10 @@ def sequence_from_name(file_name: str) -> str:
     return Path(file_name).parts[0].split("_", 1)[0]
 
 
-def load_ground_truth(root: Path) -> tuple[
+def load_ground_truth(root: Path, split: str = "val") -> tuple[
     list[int], dict[int, str], dict[int, list[EvaluationGroundTruth]],
 ]:
-    data = json.loads((root / "annotations" / "val.json").read_text(encoding="utf-8"))
+    data = json.loads((root / "annotations" / f"{split}.json").read_text(encoding="utf-8"))
     image_ids = [int(row["id"]) for row in data["images"]]
     sequence = {int(row["id"]): sequence_from_name(str(row["file_name"])) for row in data["images"]}
     ground_truth: dict[int, list[EvaluationGroundTruth]] = defaultdict(list)
@@ -113,11 +113,12 @@ def summarize_run(
     image_ids: list[int],
     sequence: dict[int, str],
     ground_truth: dict[int, list[EvaluationGroundTruth]],
+    split: str = "val",
 ) -> dict[str, Any]:
     summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
-    predictions = load_predictions(directory / "val_predictions_coco.json")
+    predictions = load_predictions(directory / f"{split}_predictions_coco.json")
     threshold = float(summary["threshold_from_calibration100"])
-    operating = summary["results"]["val"]["locked_operating_point"]
+    operating = summary["results"][split]["locked_operating_point"]
     sweep = evaluate_confidence_sweep(
         ground_truth, predictions, image_ids, THRESHOLDS, 0.50, (0.425,),
     )
@@ -131,7 +132,7 @@ def summarize_run(
             **sequence_metrics["overall"],
             "false_positives_per_image": sequence_metrics["false_positives_per_image"],
         }
-    val = summary["results"]["val"]
+    val = summary["results"][split]
     overall = operating["overall"]
     return {
         "label": label,
@@ -150,10 +151,11 @@ def summarize_run(
         "R40": operating["by_visibility"]["40"]["recall"],
         "R70": operating["by_visibility"]["70"]["recall"],
         "R100": operating["by_visibility"]["100"]["recall"],
-        "pose": summary["results"]["val"]["recall_by_pose"],
+        "pose": summary["results"][split]["recall_by_pose"],
         "latency_median_seconds": val["latency_median_seconds"],
         "latency_p95_seconds": val["latency_p95_seconds"],
         "peak_mps_driver_bytes": summary["observed_mps_driver_bytes"],
+        "evaluation_only_matched_fp_diagnostic": sweep["matched_false_positive_budgets"]["0.425"],
         "validation_only_matched_fp_diagnostic": sweep["matched_false_positive_budgets"]["0.425"],
         "localization": localization_summary(ground_truth, predictions, threshold),
         "per_sequence": per_sequence,
@@ -163,25 +165,30 @@ def summarize_run(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset-root", type=Path, required=True)
+    parser.add_argument("--split", choices=("val", "test"), default="val")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--run", action="append", type=parse_run, required=True)
     args = parser.parse_args()
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
     args.output_dir.mkdir(parents=True)
-    image_ids, sequence, ground_truth = load_ground_truth(args.dataset_root)
+    image_ids, sequence, ground_truth = load_ground_truth(args.dataset_root, args.split)
     records = [
-        summarize_run(label, directory, image_ids, sequence, ground_truth)
+        summarize_run(label, directory, image_ids, sequence, ground_truth, args.split)
         for label, directory in args.run
     ]
     payload = {
         "protocol": {
-            "dataset": "ForestPersonsIR val600",
+            "dataset": f"ForestPersonsIR {args.split}",
             "sequences": sorted(set(sequence.values())),
             "locked_thresholds": "calibration100 only",
             "operating_budget": 0.425,
-            "validation_only_curves": "diagnostic, non-deployable",
-            "locked_test_accessed": False,
+            "evaluation_only_curves": "diagnostic, non-deployable",
+            "locked_test_accessed": args.split == "test",
+            "evaluation_exposure": (
+                "previously exposed locked final assessment"
+                if args.split == "test" else "development validation"
+            ),
         },
         "runs": records,
     }

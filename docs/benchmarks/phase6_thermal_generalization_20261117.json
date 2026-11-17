@@ -1,0 +1,75 @@
+{
+  "status": "completed_with_prior_exposure_limitation",
+  "protocol": {
+    "id": "phase6_thermal_generalization_v1_20261117",
+    "sha256": "bf0548263e3a165f62863f0fa7edb4dc872c378fbf910ac0e4056746b01a2bf0",
+    "evaluation_exposure": "previously exposed locked final assessment",
+    "genuinely_untouched_accessible_sequences": [],
+    "sequences": ["055", "076", "084"],
+    "images": 1376,
+    "ground_truth": 1577,
+    "iou_matching": 0.5,
+    "fp_per_image_budget": 0.425,
+    "threshold_selection": "calibration100 sequence056 only; no test recalibration"
+  },
+  "models": [
+    {
+      "model": "train1000_frozen",
+      "checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+      "threshold": 0.61,
+      "AP": 0.3678056252015711,
+      "AP50": 0.8231091233988771,
+      "AP75": 0.28131646734219407,
+      "AR100": 0.47983512999365885,
+      "precision": 0.6938259109311741,
+      "recall": 0.8693722257450857,
+      "true_positives": 1371,
+      "false_positives": 605,
+      "false_negatives": 206,
+      "R20": 0.9463087248322147,
+      "R40": 0.9323181049069373,
+      "R70": 0.8776371308016878,
+      "R100": 0.7317073170731707,
+      "fp_per_image": 0.43968023255813954,
+      "post_nms_iou75_coverage": 736,
+      "latency_median_seconds": 0.25452554199728183,
+      "latency_p95_seconds": 0.2621489065058995,
+      "peak_mps_driver_bytes": 1538146304,
+      "wandb_run_id": "1tj2ilc4",
+      "per_sequence": {
+        "055": {"images": 168, "ground_truth": 360, "AP": 0.433126403971895, "AP75": 0.3794944302114119, "recall": 0.8805555555555555, "false_negatives": 43, "fp_per_image": 0.25},
+        "076": {"images": 511, "ground_truth": 511, "AP": 0.22582136584422333, "AP75": 0.10920586923328701, "recall": 0.7534246575342466, "false_negatives": 126, "fp_per_image": 0.9275929549902152},
+        "084": {"images": 697, "ground_truth": 706, "AP": 0.4661986118559107, "AP75": 0.4007821478825019, "recall": 0.9475920679886686, "false_negatives": 37, "fp_per_image": 0.12769010043041606}
+      }
+    },
+    {
+      "model": "train3000_lora",
+      "checkpoint_sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
+      "threshold": 0.58,
+      "AP": 0.37686486180991513,
+      "AP50": 0.8132787803504185,
+      "AP75": 0.3334528744138317,
+      "AR100": 0.4856055802155993,
+      "precision": 0.6329935125115848,
+      "recall": 0.8662016487000634,
+      "true_positives": 1366,
+      "false_positives": 792,
+      "false_negatives": 211,
+      "R20": 0.9093959731543624,
+      "R40": 0.961082910321489,
+      "R70": 0.8438818565400844,
+      "R100": 0.7250554323725056,
+      "fp_per_image": 0.5755813953488372,
+      "post_nms_iou75_coverage": 788,
+      "latency_median_seconds": 0.2599288744968362,
+      "latency_p95_seconds": 0.28898832249251427,
+      "peak_mps_driver_bytes": 1538146304,
+      "wandb_run_id": "sq4wjdo3",
+      "per_sequence": {
+        "055": {"images": 168, "ground_truth": 360, "AP": 0.5162650903723007, "AP75": 0.5445397850993117, "recall": 0.9277777777777778, "false_negatives": 26, "fp_per_image": 0.32142857142857145},
+        "076": {"images": 511, "ground_truth": 511, "AP": 0.2053218046180647, "AP75": 0.11316937394292421, "recall": 0.6888454011741683, "false_negatives": 159, "fp_per_image": 1.1193737769080234},
+        "084": {"images": 697, "ground_truth": 706, "AP": 0.47130302932370177, "AP75": 0.4532108622583287, "recall": 0.9631728045325779, "false_negatives": 26, "fp_per_image": 0.2381635581061693}
+      }
+    }
+  ]
+}
