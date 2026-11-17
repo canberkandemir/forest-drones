@@ -2,6 +2,30 @@
 
 ## Completed
 
+- Completed Phase 9 RGB–thermal feasibility consolidation on 2026-11-17
+  without model training, inference, downloads or checkpoint changes. AOS
+  integral images are the only local verified common-coordinate paired source:
+  9,612 renderings per modality but only 18 independent scene products. Its
+  existing matched test10/57-GT experiment remains negative for fusion:
+  thermal-only AP/recall 0.2628/0.4561, mean fusion 0.1218/0.0877 and
+  validation-selected thermal-weighted alpha0.90 0.2492/0.3684.
+- RGBTDronePerson has 6,125 same-filename pairs but remains unregistered and
+  not verified scene-disjoint: median cross-modal center shift is 12.04 px,
+  same-coordinate IoU 0.0332, 53 validation pairs are strong train
+  near-neighbors, and the held-out image-only registration pilot did not meet
+  its success/residual gate. ForestPersons RGB and ForestPersonsIR are
+  unpaired; their RGB and thermal metrics remain protocol-separated. SARD is
+  RGB-only.
+- Public-source discovery identified NII-CU MAPD as the strongest next paired
+  candidate: 5,880 officially homography-aligned RGB+FIR UAV pairs, RGB-frame
+  boxes and occlusion/modality-visibility fields in a 9.1 GB labeled archive.
+  It is not local, and CC BY-NC-SA 3.0 intended-use authorization plus a
+  sequence/residual-registration audit are required before training. WiSARD
+  exposes 15,453 temporally synchronized pairs but does not establish spatial
+  registration on its public page. No new W&B run was created because Phase 9
+  executed no model experiment. See
+  `docs/reports/phase9_rgb_thermal_feasibility_2026-11-17.md`.
+
 - Completed Phase 7 thermal confidence calibration and localization analysis
   on 2026-11-17 without detector/backbone training or box-coordinate changes.
   The immutable protocol

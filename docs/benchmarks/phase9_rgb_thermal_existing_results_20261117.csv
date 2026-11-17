@@ -1,0 +1,8 @@
+dataset,split,arm,images,gt,ap,ap50,ap75,ar100,recall,fp_per_image,threshold,comparability_note
+AOS_integral,canonical_test10,rgb,10,57,0.021409,0.075162,0.006601,0.063158,0.000000,0.000000,0.80,"Matched official integral frame; only 18 independent scene products overall"
+AOS_integral,canonical_test10,thermal,10,57,0.262774,0.739010,0.063892,0.363158,0.456140,0.200000,0.70,"Matched official integral frame; strongest AOS arm"
+AOS_integral,canonical_test10,mean_fusion,10,57,0.121812,0.360348,0.052865,0.249123,0.087719,0.200000,0.70,"Matched official integral frame; already completed"
+AOS_integral,canonical_test10,thermal_weighted_090,10,57,0.249222,0.726935,0.077206,0.349123,0.368421,0.100000,0.70,"Alpha selected on validation; below thermal AP and recall"
+RGBTDronePerson,near_duplicate_filtered_val1172,thermal,1172,11641,0.000527,0.002951,0.000089,0.020179,0.003007,0.369454,0.43,"Exploratory; not scene-disjoint"
+RGBTDronePerson,near_duplicate_filtered_val1172,rgb_to_thermal,1172,11641,0.000171,0.000847,0.000026,0.013719,0.000773,0.505119,0.40,"Coordinate validity not established; diagnostic only"
+RGBTDronePerson,near_duplicate_filtered_val1172,local_window_fusion,1172,11641,0.001104,0.006246,0.000089,0.028915,0.005584,0.406997,0.44,"Exploratory local-window pilot; later registration gate failed"

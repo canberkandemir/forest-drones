@@ -1,0 +1,18 @@
+{
+  "phase": 9,
+  "date": "2026-11-17",
+  "new_training_or_inference": false,
+  "source_results": [
+    "/Users/canberk/Desktop/LogXY/outputs/aos/dinov3_rgb_thermal_detection_20261020/evaluation/metrics.json",
+    "/Users/canberk/Desktop/LogXY/outputs/aos/dinov3_thermal_weighted_fusion_20261020/evaluation/metrics.json",
+    "/Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/full_mvr_fusion_pilot_20261104/evaluation/metrics.json",
+    "/Users/canberk/Desktop/LogXY/outputs/rgbtdroneperson/registration_pilot_20261105_rerun2/summary.json"
+  ],
+  "conclusions": {
+    "AOS_integral": "Scientifically valid only within the official virtual integral-image frame; thermal-only exceeded all tested fusion arms on AP and recall.",
+    "RGBTDronePerson": "Paired but not reliably registered; prior local-window numbers are exploratory and do not establish valid common-coordinate fusion.",
+    "ForestPersons_and_ForestPersonsIR": "Unpaired modalities; separate detector/adaptation evidence only."
+  },
+  "wandb_runs": [],
+  "wandb_note": "No new model training or evaluation was executed in Phase 9, so no W&B run was created."
+}

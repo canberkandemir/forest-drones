@@ -1,0 +1,98 @@
+{
+  "protocol_id": "phase9_rgb_thermal_feasibility_v1_20261117",
+  "new_training_or_inference": false,
+  "wandb_required_for_future_execution": true,
+  "datasets": [
+    {
+      "name": "ForestPersons RGB",
+      "local_available": true,
+      "modalities": ["rgb"],
+      "pairing_status": "unpaired",
+      "annotations": "person boxes with visibility 20/40/70/100",
+      "split_evidence": "project train5000/calibration200/val600/holdout1200 manifests"
+    },
+    {
+      "name": "ForestPersonsIR",
+      "local_available": true,
+      "modalities": ["rgb", "thermal"],
+      "pairing_status": "unpaired",
+      "rgb_images_present": 6908,
+      "thermal_images_present": 9347,
+      "annotations": "person boxes; pose and visibility encoded by category",
+      "split_evidence": "thermal sequence-disjoint train/val/test directories; no RGB-IR pair IDs, timestamps or calibration"
+    },
+    {
+      "name": "AOS canonical integral images",
+      "local_available": true,
+      "modalities": ["rgb", "thermal"],
+      "pairing_status": "verified_paired_registered",
+      "pair_count": 9612,
+      "independent_scene_products": 18,
+      "common_coordinate_frame": true,
+      "registration_evidence": "matching stems and byte-identical labels in the official 512x512 virtual integral-image frame",
+      "split_evidence": "7 train, 1 validation and 10 test scene products",
+      "limitation": "renderings are correlated variants of only 18 independent scenes"
+    },
+    {
+      "name": "AOS raw views",
+      "local_available": true,
+      "modalities": ["rgb", "thermal"],
+      "pairing_status": "verified_paired_unregistered",
+      "pair_count": 6271,
+      "annotations": "no directly usable raw-view person boxes",
+      "limitation": "raw-to-virtual reprojection lacks terrain/focal surface, exact virtual-camera configuration and released 3D person contours"
+    },
+    {
+      "name": "RGBTDronePerson",
+      "local_available": true,
+      "modalities": ["rgb", "thermal"],
+      "pairing_status": "verified_paired_unregistered",
+      "pair_count": 6125,
+      "annotations": "person/rider/crowd boxes; thermal-reference full labels; only 1013 training pairs have modality-specific labels",
+      "split_evidence": "official 4900/1225 image split; no scene IDs and 53 near-duplicate validation pairs",
+      "limitation": "median cross-modal center shift 12.04 px and same-coordinate IoU 0.0332"
+    },
+    {
+      "name": "SARD",
+      "local_available": true,
+      "modalities": ["rgb"],
+      "pairing_status": "unpaired",
+      "annotations": "RGB person boxes",
+      "limitation": "no thermal modality"
+    },
+    {
+      "name": "NII-CU MAPD",
+      "local_available": false,
+      "modalities": ["rgb", "thermal"],
+      "pairing_status": "verified_paired_registered",
+      "pair_count": 5880,
+      "common_coordinate_frame": true,
+      "registration_evidence": "official lens correction and homography warp; boxes use RGB image coordinates",
+      "license": "CC BY-NC-SA 3.0; intended LogXY use requires confirmation",
+      "download_size_gb": 9.1,
+      "source": "https://www.nii-cu-multispectral.org/"
+    },
+    {
+      "name": "WiSARD",
+      "local_available": false,
+      "modalities": ["rgb", "thermal"],
+      "pairing_status": "verified_paired_unregistered",
+      "pair_count": 15453,
+      "registration_evidence": "official source verifies temporal synchronization only",
+      "download_size_gb": 40.54,
+      "license": "web page reproduces software-style MIT text; imagery terms remain ambiguous",
+      "source": "https://sites.google.com/uw.edu/wisard"
+    }
+  ],
+  "recommended_next_gate": {
+    "dataset": "NII-CU MAPD",
+    "action": "obtain intended-use approval, then download and audit only the official labeled 9.1 GB archive",
+    "required_checks": [
+      "archive checksum and file inventory",
+      "official train/validation provenance and sequence leakage",
+      "4-channel subset pair completeness",
+      "residual registration error without evaluation-box fitting",
+      "person type/occlusion/bad label policy"
+    ]
+  }
+}

@@ -85,3 +85,10 @@ uses eligible training sequences, alpha/threshold selection uses sequence056
 tune50, and val600 remains exploratory. Frozen candidates are detector-out-of-
 sample; LoRA candidates are detector-in-sample. Locked sequences055/076/084
 were not accessed.
+
+`phase9_rgb_thermal_existing_results_20261117.json` and its CSV companion
+consolidate only previously executed AOS integral and RGBTDronePerson results.
+They do not introduce a new cross-dataset ranking: AOS is valid only in its
+official virtual integral frame, while the RGBTDronePerson local-window pilot
+is explicitly exploratory because a later registration gate failed. Phase 9
+performed no model inference or training and therefore created no W&B run.
