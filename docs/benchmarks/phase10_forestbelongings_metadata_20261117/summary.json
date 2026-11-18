@@ -1,0 +1,204 @@
+{
+  "protocol_id": "phase10_forestbelongings_metadata_gate_v1_20261117",
+  "revision": "380f4c82be633135bd73dcc477efa928d5738842",
+  "metadata_only": true,
+  "detector_evaluation_executed": false,
+  "wandb_runs": [],
+  "annotation_sha256": {
+    "train": "bdb2f3b03bdb714bbbac7e4f70d4d9d5fe0ad9e00b8daa9792931e3e0c74205b",
+    "val": "d689cf70a9b562d6be362001e6bb560df42740fb28ab0987a1a5a14e902ef1c4",
+    "test": "e12651768e5482e4907cbc8a8c6d250e11c5f752f9a7ef7fd9ff9e120e0fcd65"
+  },
+  "audits": {
+    "train": {
+      "images": 22984,
+      "annotations": 28238,
+      "sequences": 177,
+      "acquisition_groups": 94,
+      "dimensions": {
+        "1920x1080": 20233,
+        "1280x720": 2751
+      },
+      "category_boxes_all": {
+        "bag": 3847,
+        "etc": 277,
+        "person": 179,
+        "clothes": 15325,
+        "shoes": 3591,
+        "gloves": 2282,
+        "hat": 2737
+      },
+      "category_boxes_scored": {
+        "bag": 3757,
+        "etc": 277,
+        "person": 179,
+        "clothes": 15197,
+        "shoes": 3514,
+        "gloves": 2193,
+        "hat": 2685
+      },
+      "category_boxes_crowd": {
+        "clothes": 128,
+        "bag": 90,
+        "hat": 52,
+        "gloves": 89,
+        "shoes": 77
+      },
+      "category_images": {
+        "bag": 3596,
+        "clothes": 12739,
+        "etc": 263,
+        "gloves": 1963,
+        "hat": 2613,
+        "person": 163,
+        "shoes": 2520
+      },
+      "category_median_area_px2": {
+        "bag": 5301.0,
+        "clothes": 8515.0,
+        "etc": 1782.0,
+        "gloves": 4661.0,
+        "hat": 4032.0,
+        "person": 2418.0,
+        "shoes": 4233.0
+      },
+      "images_without_any_annotation": 2878,
+      "duplicate_filenames": 0,
+      "missing_image_references": 0,
+      "invalid_boxes": 0
+    },
+    "val": {
+      "images": 4486,
+      "annotations": 6399,
+      "sequences": 35,
+      "acquisition_groups": 19,
+      "dimensions": {
+        "1920x1080": 3730,
+        "1280x720": 756
+      },
+      "category_boxes_all": {
+        "clothes": 3501,
+        "gloves": 539,
+        "bag": 869,
+        "hat": 620,
+        "person": 48,
+        "shoes": 803,
+        "etc": 19
+      },
+      "category_boxes_scored": {
+        "clothes": 3472,
+        "gloves": 513,
+        "bag": 857,
+        "hat": 603,
+        "person": 47,
+        "shoes": 714,
+        "etc": 19
+      },
+      "category_boxes_crowd": {
+        "gloves": 26,
+        "clothes": 29,
+        "hat": 17,
+        "bag": 12,
+        "shoes": 89,
+        "person": 1
+      },
+      "category_images": {
+        "bag": 766,
+        "clothes": 2815,
+        "etc": 19,
+        "gloves": 468,
+        "hat": 583,
+        "person": 47,
+        "shoes": 526
+      },
+      "category_median_area_px2": {
+        "bag": 5313.0,
+        "clothes": 8578.0,
+        "etc": 8580.0,
+        "gloves": 3690.0,
+        "hat": 4368.0,
+        "person": 3416.0,
+        "shoes": 2682.0
+      },
+      "images_without_any_annotation": 175,
+      "duplicate_filenames": 0,
+      "missing_image_references": 0,
+      "invalid_boxes": 0
+    },
+    "test": {
+      "images": 4427,
+      "annotations": 5890,
+      "sequences": 38,
+      "acquisition_groups": 19,
+      "dimensions": {
+        "1920x1080": 3700,
+        "1280x720": 727
+      },
+      "category_boxes_all": {
+        "clothes": 3276,
+        "bag": 703,
+        "hat": 602,
+        "person": 28,
+        "gloves": 515,
+        "shoes": 713,
+        "etc": 53
+      },
+      "category_boxes_scored": {
+        "clothes": 3228,
+        "bag": 701,
+        "hat": 600,
+        "person": 28,
+        "gloves": 498,
+        "shoes": 696,
+        "etc": 53
+      },
+      "category_boxes_crowd": {
+        "clothes": 48,
+        "bag": 2,
+        "shoes": 17,
+        "gloves": 17,
+        "hat": 2
+      },
+      "category_images": {
+        "bag": 681,
+        "clothes": 2493,
+        "etc": 49,
+        "gloves": 448,
+        "hat": 565,
+        "person": 27,
+        "shoes": 503
+      },
+      "category_median_area_px2": {
+        "bag": 8778.0,
+        "clothes": 4760.0,
+        "etc": 2242.0,
+        "gloves": 4796.0,
+        "hat": 5103.0,
+        "person": 892.0,
+        "shoes": 5521.0
+      },
+      "images_without_any_annotation": 180,
+      "duplicate_filenames": 0,
+      "missing_image_references": 0,
+      "invalid_boxes": 0
+    }
+  },
+  "evaluation_manifest": {
+    "records": 4486,
+    "eligible_records": 1179,
+    "excluded_records": 3307,
+    "validation_sequences": 35,
+    "validation_acquisition_groups": 19,
+    "overlapping_acquisition_groups": [
+      "20260204_valley_am_team1_eo_belongings_spot1",
+      "legacy_20230925_forest",
+      "legacy_20231101_forest"
+    ]
+  },
+  "limitations": [
+    "image payload is absent",
+    "ForestBelongings intended-use authorization is not recorded",
+    "person annotation exhaustiveness is unverified",
+    "acquisition groups are conservatively inferred from sequence names"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "protocol_id": "phase10_forestbelongings_confusion_v1_20261117",
+  "dataset": {
+    "repository": "etri/ForestBelongings",
+    "revision": "380f4c82be633135bd73dcc477efa928d5738842",
+    "license": "CC BY-NC-SA 4.0 plus repository terms",
+    "authenticated_access_verified": true,
+    "intended_use_authorization_recorded": false,
+    "images_local": false,
+    "metadata_local_bytes_approx": 12582912,
+    "repository_bytes": 10907199768,
+    "minimum_validation_payload_images": 4486,
+    "minimum_validation_payload_bytes_approx": 1380000000
+  },
+  "manifest": {
+    "path": "docs/benchmarks/phase10_forestbelongings_metadata_20261117/evaluation_manifest.jsonl",
+    "sha256": "3f5852b7a5caf95714e23b7b44856a7d28db269f51e2879f6b76a002fae1935a",
+    "official_validation_images": 4486,
+    "primary_eligible_images": 1179,
+    "excluded_train_group_overlap_images": 3307,
+    "group_rule": "sequence-name acquisition descriptor; legacy FPV grouped conservatively by date and terrain"
+  },
+  "models": [
+    {
+      "name": "YOLO11s RGB train5000",
+      "checkpoint_sha256": "cf30fae2b6fc08c84a26c9310114fb15fe60e844b6e510d09003372f785cf896",
+      "threshold": 0.04
+    },
+    {
+      "name": "Frozen DINOv3 Full-MVR FCOS",
+      "checkpoint_sha256": "6843d1d519adb2fc26fd13827774c3b8c5c06a3ac6516ac4b394e1edc3f46796",
+      "threshold": 0.59
+    },
+    {
+      "name": "LoRA DINOv3 Full-MVR FCOS",
+      "checkpoint_sha256": "67cca34f29ae99d11a6b945203a4820d33e942442aa4502d961875a211807400",
+      "threshold": 0.59
+    }
+  ],
+  "matching": {
+    "person_iou": 0.5,
+    "belonging_candidate_iou": 0.3,
+    "ignore_iou": 0.5,
+    "belonging_overlap_is_confirmed_false_positive": false,
+    "manual_review_required": true
+  },
+  "wandb": {
+    "required_for_actual_evaluation": true,
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase10_forestbelongings_confusion",
+    "upload_media_or_artifacts": false
+  },
+  "execution_status": "blocked_before_image_download_and_inference",
+  "blockers": [
+    "ForestBelongings intended-use authorization is not recorded",
+    "validation JPEG payload is absent",
+    "person annotation exhaustiveness is unverified",
+    "manual review is required before hard-negative labels can be created"
+  ]
+}

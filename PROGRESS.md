@@ -2,6 +2,28 @@
 
 ## Completed
 
+- Completed the executable metadata and infrastructure portion of Phase 10
+  ForestBelongings confusion analysis on 2026-11-17. Authenticated access to
+  revision `380f4c82be633135bd73dcc477efa928d5738842` was reverified; the remote
+  repository has 31,904 files/10,907,199,768 bytes, while the local cache still
+  contains only about 12 MiB of metadata and four COCO JSONs. No JPEG is local.
+  ForestBelongings intended-use authorization equivalent to ForestPersonsIR is
+  still not recorded, so no download, inference, training or W&B run occurred.
+- Verified the seven classes and scored totals: person 254, clothes 21,897,
+  hat 3,888, gloves 3,204, bag 5,315, shoes 4,924 and etc 349. Across 31,897
+  images/40,527 annotations there are 696 crowd/ignore boxes, zero invalid
+  boxes, missing image references or duplicate filenames, and 3,233 images
+  without annotations. Empty/unmatched regions are not assumed person-free.
+- Added a conservative acquisition-group audit. Although exact sequence IDs
+  are split-disjoint, 3 of 19 validation acquisition groups overlap train;
+  3,307/4,486 validation images are marked overlap-limited, leaving 1,179
+  primary-eligible candidates. The frozen manifest SHA256 is
+  `3f5852b7a5caf95714e23b7b44856a7d28db269f51e2879f6b76a002fae1935a`.
+  Implemented strict person one-to-one matching, crowd ignores, mutually
+  exclusive belongings-overlap candidates, ambiguity preservation, manual
+  review gating for hard negatives and a W&B-required saved-prediction entry
+  point. See `docs/reports/phase10_forestbelongings_confusion_2026-11-17.md`.
+
 - Completed Phase 9 RGB–thermal feasibility consolidation on 2026-11-17
   without model training, inference, downloads or checkpoint changes. AOS
   integral images are the only local verified common-coordinate paired source:

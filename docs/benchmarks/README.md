@@ -92,3 +92,10 @@ They do not introduce a new cross-dataset ranking: AOS is valid only in its
 official virtual integral frame, while the RGBTDronePerson local-window pilot
 is explicitly exploratory because a later registration gate failed. Phase 9
 performed no model inference or training and therefore created no W&B run.
+
+`phase10_forestbelongings_metadata_20261117/` contains a metadata-only audit,
+class-count table and frozen official-validation manifest. The manifest marks
+conservatively inferred train acquisition-group overlap and leaves 1,179 of
+4,486 validation images primary-eligible. It contains no images, predictions
+or detector metrics. Belonging overlaps remain review candidates rather than
+confirmed false positives.
