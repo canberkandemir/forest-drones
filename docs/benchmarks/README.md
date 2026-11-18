@@ -99,3 +99,10 @@ conservatively inferred train acquisition-group overlap and leaves 1,179 of
 4,486 validation images primary-eligible. It contains no images, predictions
 or detector metrics. Belonging overlaps remain review candidates rather than
 confirmed false positives.
+
+`phase10b_forestbelongings_evaluation_20261118.json` records the subsequent
+authorized validation acquisition and unchanged YOLO11s/Frozen-MVR/LoRA-MVR
+evaluation on the 1,179 primary-eligible images. It reports released-person
+matches and conservative belonging-overlap candidates separately, records nine
+online W&B run IDs, and explicitly leaves confirmed false positives null. Raw
+images, predictions and the local review gallery remain outside Git.

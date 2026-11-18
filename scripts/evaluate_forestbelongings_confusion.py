@@ -101,6 +101,7 @@ def main() -> None:
         people: defaultdict[int, list[list[float]]] = defaultdict(list)
         belongings: defaultdict[int, list[dict[str, Any]]] = defaultdict(list)
         ignores: defaultdict[int, list[list[float]]] = defaultdict(list)
+        belonging_object_counts: defaultdict[str, int] = defaultdict(int)
         for item in annotations["annotations"]:
             image_id = int(item["image_id"])
             if image_id not in image_ids:
@@ -111,9 +112,11 @@ def main() -> None:
             elif categories[int(item["category_id"])] == "person":
                 people[image_id].append(box)
             else:
+                category = categories[int(item["category_id"])]
                 belongings[image_id].append(
-                    {"box": box, "category": categories[int(item["category_id"])]}
+                    {"box": box, "category": category, "annotation_id": int(item["id"])}
                 )
+                belonging_object_counts[category] += 1
         prediction_payload = json.loads(args.predictions.read_text())
         predictions: defaultdict[int, list[dict[str, Any]]] = defaultdict(list)
         for item in prediction_payload:
@@ -133,6 +136,7 @@ def main() -> None:
             rows,
             images=len(image_ids),
             person_ground_truth=sum(len(value) for value in people.values()),
+            belonging_object_counts=belonging_object_counts,
         )
         summary.update(
             {
@@ -142,6 +146,7 @@ def main() -> None:
                 "manifest_sha256": manifest_sha,
                 "annotation_sha256": sha256(args.annotations),
                 "overlap_excluded_groups_included": args.include_overlap_excluded,
+                "wandb_url": getattr(tracker._run, "url", None),
             }
         )
         args.output_dir.mkdir(parents=True, exist_ok=False)

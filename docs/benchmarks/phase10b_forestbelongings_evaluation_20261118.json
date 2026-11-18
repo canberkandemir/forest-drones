@@ -1,0 +1,90 @@
+{
+  "protocol": "phase10b_forestbelongings_evaluation_v1_20261118",
+  "dataset_revision": "380f4c82be633135bd73dcc477efa928d5738842",
+  "manifest_sha256": "3f5852b7a5caf95714e23b7b44856a7d28db269f51e2879f6b76a002fae1935a",
+  "download": {
+    "validation_images": 4486,
+    "image_bytes": 1379813213,
+    "readable_images": 4486,
+    "missing": 0,
+    "dimension_mismatches": 0,
+    "primary_evaluation_images": 1179
+  },
+  "evaluation": {
+    "person_iou": 0.5,
+    "belonging_candidate_iou": 0.3,
+    "confirmed_false_positives": null,
+    "warning": "Belonging overlap candidates require manual review and are not verified false positives.",
+    "released_person_ground_truth": 29,
+    "models": {
+      "yolo11s": {
+        "threshold": 0.04,
+        "person_tp": 4,
+        "person_recall": 0.1379310345,
+        "predictions": 1637,
+        "belonging_overlap_candidates": 817,
+        "ambiguous_or_other": 815,
+        "candidate_overlaps_by_class": {
+          "person": 4,
+          "clothes": 479,
+          "hat": 100,
+          "gloves": 36,
+          "bag": 102,
+          "shoes": 95,
+          "etc": 5
+        },
+        "seconds_per_image": 0.0255069566,
+        "peak_mps_driver_bytes": 169541632,
+        "wandb_runs": {"inference": "6d73oq7h", "evaluation": "5522ffbl", "threshold_sensitivity": "zokiz1pf"}
+      },
+      "frozen_mvr": {
+        "threshold": 0.59,
+        "person_tp": 10,
+        "person_recall": 0.3448275862,
+        "predictions": 1651,
+        "belonging_overlap_candidates": 1114,
+        "ambiguous_or_other": 527,
+        "candidate_overlaps_by_class": {
+          "person": 10,
+          "clothes": 663,
+          "hat": 106,
+          "gloves": 50,
+          "bag": 142,
+          "shoes": 144,
+          "etc": 9
+        },
+        "seconds_per_image": 0.47174467,
+        "peak_mps_driver_bytes": 1747877888,
+        "wandb_runs": {"inference": "yfez80ir", "evaluation": "fmki6fk3", "threshold_sensitivity": "9sg4l6fj"}
+      },
+      "lora_mvr": {
+        "threshold": 0.59,
+        "person_tp": 10,
+        "person_recall": 0.3448275862,
+        "predictions": 1720,
+        "belonging_overlap_candidates": 1154,
+        "ambiguous_or_other": 556,
+        "candidate_overlaps_by_class": {
+          "person": 10,
+          "clothes": 688,
+          "hat": 107,
+          "gloves": 57,
+          "bag": 142,
+          "shoes": 151,
+          "etc": 9
+        },
+        "seconds_per_image": 0.4664612049,
+        "peak_mps_driver_bytes": 1747845120,
+        "wandb_runs": {"inference": "z3x3nija", "evaluation": "os39mhs1", "threshold_sensitivity": "wfq3dkyu"}
+      }
+    }
+  },
+  "mitigation": {
+    "selected": null,
+    "thresholding_result": "Higher thresholds reduced candidate overlaps but caused material ForestPersons val600 recall and R20/R40 losses.",
+    "hard_negative_filter": "not trained; no reviewed negative labels",
+    "detector_adaptation": "not run; incomplete person annotation and no isolated training/calibration protocol",
+    "manual_review_cases": 60,
+    "manual_review_disagreements": 56
+  }
+}

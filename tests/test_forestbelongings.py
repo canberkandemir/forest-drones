@@ -120,3 +120,28 @@ def test_summary_never_promotes_overlap_candidates_to_confirmed_fp() -> None:
     assert summary["person_recall"] == 0.5
     assert summary["belonging_overlap_candidates_by_class"]["bag"]["candidate_overlaps"] == 1
     assert summary["confirmed_belonging_false_positives"] is None
+
+
+def test_summary_aggregates_unique_objects_and_different_sizes() -> None:
+    rows = [
+        {
+            "outcome": "belonging_overlap_requires_review", "belonging_category": "bag",
+            "belonging_annotation_id": 8, "belonging_area_px2": 400, "score": 0.9,
+        },
+        {
+            "outcome": "belonging_overlap_requires_review", "belonging_category": "bag",
+            "belonging_annotation_id": 8, "belonging_area_px2": 400, "score": 0.8,
+        },
+        {
+            "outcome": "belonging_overlap_requires_review", "belonging_category": "bag",
+            "belonging_annotation_id": 9, "belonging_area_px2": 10_000, "score": 0.7,
+        },
+    ]
+    summary = summarize_attributions(
+        rows, images=2, person_ground_truth=0, belonging_object_counts={"bag": 4}
+    )
+    bag = summary["belonging_overlap_candidates_by_class"]["bag"]
+    assert bag["candidate_overlaps"] == 3
+    assert bag["unique_overlapped_objects"] == 2
+    assert bag["unique_object_overlap_fraction"] == 0.5
+    assert bag["candidate_overlaps_by_object_size"] == {"small": 2, "large": 1}

@@ -1,0 +1,57 @@
+{
+  "protocol_id": "phase10b_forestbelongings_evaluation_v1_20261118",
+  "authorization": {
+    "recorded_date": "2026-11-18",
+    "scope": "ForestBelongings use for the LogXY research project",
+    "source": "user-reported supervisor authorization in the Phase 10B task",
+    "publisher_written_license_independently_verified": false,
+    "redistribution_authorized": false
+  },
+  "dataset": {
+    "repository": "etri/ForestBelongings",
+    "revision": "380f4c82be633135bd73dcc477efa928d5738842",
+    "license": "CC BY-NC-SA 4.0 plus repository terms",
+    "validation_images": 4486,
+    "validation_image_bytes": 1379813213,
+    "local_root": "/Users/canberk/Desktop/LogXY/data/forestbelongings/revision_380f4c8/validation/images",
+    "committed_to_git": false
+  },
+  "manifest": {
+    "path": "docs/benchmarks/phase10_forestbelongings_metadata_20261117/evaluation_manifest.jsonl",
+    "sha256": "3f5852b7a5caf95714e23b7b44856a7d28db269f51e2879f6b76a002fae1935a",
+    "primary_images": 1179,
+    "excluded_train_group_overlap_images": 3307,
+    "selection_locked_before_inference": true
+  },
+  "inference": {
+    "candidate_floor": 0.001,
+    "nms_iou": 0.5,
+    "topk": 300,
+    "historical_thresholds": {
+      "yolo11s": 0.04,
+      "frozen_mvr": 0.59,
+      "lora_mvr": 0.59
+    }
+  },
+  "matching": {
+    "person_iou": 0.5,
+    "belonging_candidate_iou": 0.3,
+    "ignore_iou": 0.5,
+    "candidate_overlap_is_confirmed_false_positive": false,
+    "manual_review_required": true
+  },
+  "wandb": {
+    "required": true,
+    "mode": "online",
+    "project": "logxy",
+    "inference_group": "phase10b_forestbelongings_inference",
+    "evaluation_group": "phase10b_forestbelongings_evaluation",
+    "upload_media_or_artifacts": false
+  },
+  "mitigation_guardrails": {
+    "primary_partition_may_select_thresholds": false,
+    "primary_partition_may_train_classifier": false,
+    "confirmed_negative_review_required": true,
+    "forestpersons_recall_preservation_required": true
+  }
+}

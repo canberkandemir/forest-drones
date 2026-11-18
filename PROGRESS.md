@@ -2,6 +2,29 @@
 
 ## Completed
 
+- Completed Phase 10B ForestBelongings acquisition and experimental evaluation
+  on 2026-11-18/19. User-reported supervisor authorization for LogXY research
+  was recorded without claiming independently verified publisher permission.
+  Authenticated revision `380f4c8` supplied exactly 4,486 readable validation
+  JPEGs (1,379,813,213 bytes); zero paths, dimensions or files failed. The
+  frozen manifest hash remained
+  `3f5852b7a5caf95714e23b7b44856a7d28db269f51e2879f6b76a002fae1935a`,
+  and only its 1,179 primary-eligible images were inferred.
+- At immutable historical thresholds, YOLO/Frozen-MVR/LoRA-MVR produced
+  817/1,114/1,154 belonging-overlap review candidates and matched 4/10/10 of
+  the 29 released person boxes. Clothes dominated (479/663/688 candidates),
+  but **zero candidates are reported as confirmed false positives** because
+  label completeness is unverified and manual review is pending. A local
+  60-case package contains 56 cross-model disagreements and was not uploaded.
+- Global threshold sensitivity reduced overlap candidates only by materially
+  degrading ForestPersons val600 recall and low-visibility recall. For example,
+  Frozen 0.59→0.65 reduced candidates 1,114→866 but recall/R20/R40
+  0.8411/0.6149/0.8235→0.7770/0.5402/0.7235; LoRA showed the same trade-off.
+  No mitigation was adopted, and no hard-negative classifier or FCOS adaptation
+  was trained without reviewed negatives. Nine online W&B runs logged scalar
+  metadata only. See
+  `docs/reports/phase10b_forestbelongings_evaluation_2026-11-18.md`.
+
 - Completed the executable metadata and infrastructure portion of Phase 10
   ForestBelongings confusion analysis on 2026-11-17. Authenticated access to
   revision `380f4c82be633135bd73dcc477efa928d5738842` was reverified; the remote

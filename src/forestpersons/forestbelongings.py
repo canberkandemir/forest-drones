@@ -241,17 +241,21 @@ def attribute_person_predictions(
             result.append({**prediction, "outcome": "ignored_region", "overlap_iou": best_ignore})
             continue
         candidates = [
-            (box_iou(prediction["box"], item["box"]), item["category"])
+            (box_iou(prediction["box"], item["box"]), item)
             for item in belonging_rows
         ]
-        best_belonging = max(candidates, default=(0.0, ""))
-        if best_belonging[0] >= belonging_iou:
+        best_iou, best_belonging = max(candidates, key=lambda row: row[0], default=(0.0, {}))
+        if best_iou >= belonging_iou:
+            width = best_belonging["box"][2] - best_belonging["box"][0]
+            height = best_belonging["box"][3] - best_belonging["box"][1]
             result.append(
                 {
                     **prediction,
                     "outcome": "belonging_overlap_requires_review",
-                    "belonging_category": best_belonging[1],
-                    "overlap_iou": best_belonging[0],
+                    "belonging_category": best_belonging["category"],
+                    "belonging_annotation_id": best_belonging.get("annotation_id"),
+                    "belonging_area_px2": width * height,
+                    "overlap_iou": best_iou,
                 }
             )
         else:
@@ -275,7 +279,8 @@ def hard_negative_labels(attributions: Iterable[Mapping[str, Any]]) -> list[int]
 
 
 def summarize_attributions(
-    rows: Iterable[Mapping[str, Any]], *, images: int, person_ground_truth: int
+    rows: Iterable[Mapping[str, Any]], *, images: int, person_ground_truth: int,
+    belonging_object_counts: Mapping[str, int] | None = None,
 ) -> dict[str, Any]:
     """Summarize conservative outcomes without relabeling candidates as FPs."""
 
@@ -290,10 +295,28 @@ def summarize_attributions(
             and item.get("belonging_category") == category
         ]
         scores = [float(item["score"]) for item in selected]
+        object_ids = {
+            int(item["belonging_annotation_id"])
+            for item in selected if item.get("belonging_annotation_id") is not None
+        }
+        evaluated_objects = (
+            int(belonging_object_counts.get(category, 0)) if belonging_object_counts else None
+        )
+        size_counts = Counter()
+        for item in selected:
+            area = float(item.get("belonging_area_px2", 0.0))
+            size_counts["small" if area < 32**2 else "medium" if area < 96**2 else "large"] += 1
         categories[category] = {
+            "evaluated_objects": evaluated_objects,
             "candidate_overlaps": len(selected),
+            "unique_overlapped_objects": len(object_ids) if object_ids else None,
+            "unique_object_overlap_fraction": (
+                len(object_ids) / evaluated_objects if object_ids and evaluated_objects else None
+            ),
             "mean_confidence": sum(scores) / len(scores) if scores else None,
             "median_confidence": median(scores) if scores else None,
+            "maximum_confidence": max(scores) if scores else None,
+            "candidate_overlaps_by_object_size": dict(size_counts),
         }
     true_positives = outcomes.get("person_tp", 0)
     return {
