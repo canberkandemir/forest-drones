@@ -2,11 +2,30 @@
 
 ## Completed
 
+- Extended Phase 10C on 2026-11-19 with an explicit bulk-review workflow after
+  the user reported that all 60 selected detections are false person
+  detections. This is recorded as one user statement, not 60 claims of
+  individual visual verification; no belonging/other/ambiguous subtype was
+  inferred or written automatically.
+- The local interface now supports Select All/Select Unreviewed and one-
+  confirmation bulk assignment for `confirmed_belonging_false_positive`,
+  `other_confirmed_false_positive`, or `ambiguous`. Bulk rows record reviewer,
+  timestamp, operation ID, scope and method. Atomic collision checks prevent
+  silent replacement of existing reviews; explicit individual corrections
+  remain possible. The 1,179-image partition stays excluded from fitting and
+  calibration, and no classifier was trained.
+- The preserved local review store already contained six individually saved
+  `confirmed_belonging_false_positive` records. Bulk application of the same
+  label to all 60 preserves those six records and writes only the remaining
+  54; a conflicting bulk label is rejected. No structured label was applied
+  automatically in this implementation task.
+
 - Completed the available Phase 10C review-infrastructure work on 2026-11-19
   without inventing labels or training on the Phase 10B holdout. The frozen
-  60-case package has 57 unique images, 56 model disagreements and **zero
-  human-reviewed cases**; its overlap rows therefore yield zero confirmed
-  false positives and zero verified hard negatives. A local v3 package now
+  60-case package has 57 unique images and 56 model disagreements. At initial
+  package generation it had zero reviews; six individual belonging-FP reviews
+  were subsequently saved, while all held-out rows still yield zero
+  training-eligible hard negatives. A local v3 package now
   restores stable model/image/box/score detection IDs and shows original RGB,
   released GT/target overlays and all three fixed-threshold detectors.
 - Added a dependency-light local interface with validated five-way labels,

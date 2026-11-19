@@ -8,6 +8,7 @@ import pytest
 from forestpersons.forestbelongings_review import (
     LogisticCandidateFilter,
     ReviewStore,
+    build_bulk_reviews,
     build_verified_candidate_dataset,
     load_review_cases,
     stable_detection_id,
@@ -43,7 +44,86 @@ def test_review_store_validates_and_resumes_atomically(tmp_path: Path) -> None:
     store.save_one(review)
     assert store.load()[case["detection_id"]]["notes"] == "occluded"
     with pytest.raises(ValueError, match="invalid review label"):
-        store.save_one({**review, "label": "negative"})
+        store.save_one({**review, "label": "negative"}, allow_overwrite=True)
+
+
+def test_bulk_review_records_one_method_and_does_not_claim_individual_review(
+    tmp_path: Path,
+) -> None:
+    cases = [_case(1), _case(2), _case(3)]
+    store = ReviewStore(tmp_path / "reviews.json", [case["detection_id"] for case in cases])
+    bulk = build_bulk_reviews(
+        [case["detection_id"] for case in cases],
+        label="other_confirmed_false_positive", reviewer="reviewer-1",
+        timestamp="2026-11-19T12:00:00+00:00", notes="one bulk decision",
+    )
+    saved = store.save_many(bulk)
+    assert len(saved) == 3
+    assert {review["method"] for review in saved} == {"bulk_select_all"}
+    assert {review["bulk_labeling_method"] for review in saved} == {
+        "select_all_single_confirmation"
+    }
+    assert {review["bulk_scope_size"] for review in saved} == {3}
+    assert len({review["bulk_operation_id"] for review in saved}) == 1
+
+
+@pytest.mark.parametrize("label", ["confirmed_person", "ignore_crowd", "not_a_label"])
+def test_bulk_review_rejects_labels_outside_explicit_bulk_set(label: str) -> None:
+    with pytest.raises(ValueError, match="not allowed for bulk review"):
+        build_bulk_reviews(
+            [_case()["detection_id"]], label=label, reviewer="r",
+            timestamp="2026-11-19T12:00:00+00:00",
+        )
+
+
+def test_bulk_review_never_silently_overwrites_and_individual_correction_can(
+    tmp_path: Path,
+) -> None:
+    cases = [_case(1), _case(2)]
+    store = ReviewStore(tmp_path / "reviews.json", [case["detection_id"] for case in cases])
+    original = {
+        "detection_id": cases[0]["detection_id"], "label": "ambiguous",
+        "reviewer": "r", "timestamp": "2026-11-19T12:00:00+00:00", "notes": "",
+        "method": "individual",
+    }
+    store.save_one(original)
+    bulk = build_bulk_reviews(
+        [case["detection_id"] for case in cases],
+        label="confirmed_belonging_false_positive", reviewer="r",
+        timestamp="2026-11-19T12:01:00+00:00",
+    )
+    with pytest.raises(ValueError, match="would overwrite 1 existing"):
+        store.save_many(bulk)
+    assert store.load() == {cases[0]["detection_id"]: {**original, "method": "individual"}}
+    corrected = {**original, "label": "other_confirmed_false_positive",
+                 "method": "individual_correction"}
+    store.save_one(corrected, allow_overwrite=True)
+    assert store.load()[cases[0]["detection_id"]]["label"] == corrected["label"]
+
+
+def test_bulk_review_can_preserve_existing_identical_labels_without_overwrite(
+    tmp_path: Path,
+) -> None:
+    cases = [_case(1), _case(2)]
+    store = ReviewStore(tmp_path / "reviews.json", [case["detection_id"] for case in cases])
+    original = {
+        "detection_id": cases[0]["detection_id"],
+        "label": "confirmed_belonging_false_positive", "reviewer": "first-reviewer",
+        "timestamp": "2026-11-19T12:00:00+00:00", "notes": "individual",
+        "method": "individual",
+    }
+    store.save_one(original)
+    bulk = build_bulk_reviews(
+        [case["detection_id"] for case in cases],
+        label="confirmed_belonging_false_positive", reviewer="bulk-reviewer",
+        timestamp="2026-11-19T12:01:00+00:00",
+    )
+    saved = store.save_many(bulk, preserve_identical=True)
+    assert [review["detection_id"] for review in saved] == [cases[1]["detection_id"]]
+    reviews = store.load()
+    assert reviews[cases[0]["detection_id"]]["reviewer"] == "first-reviewer"
+    assert reviews[cases[0]["detection_id"]]["method"] == "individual"
+    assert reviews[cases[1]["detection_id"]]["method"] == "bulk_select_all"
 
 
 def test_review_package_loader_requires_stable_unique_identity(tmp_path: Path) -> None:

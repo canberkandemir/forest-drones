@@ -2,7 +2,7 @@
 
 Date: 2026-11-19
 
-Status: **REVIEW INFRASTRUCTURE COMPLETED / HUMAN LABELS PENDING / FILTER NOT TRAINED**
+Status: **BULK REVIEW INFRASTRUCTURE COMPLETED / STRUCTURED SUBTYPE PENDING / FILTER NOT TRAINED**
 
 ## Objective and preserved baseline
 
@@ -67,23 +67,45 @@ the same `reviews.json`. The labels are `confirmed_person`,
 `confirmed_belonging_false_positive`, `other_confirmed_false_positive`,
 `ambiguous` and `ignore_crowd`.
 
+The interface also provides `Select All`, `Select Unreviewed`, and clear-
+selection actions. One explicitly confirmed bulk operation may assign
+`confirmed_belonging_false_positive`, `other_confirmed_false_positive`, or
+`ambiguous` to the selected set. Every row receives the same bulk operation
+ID, reviewer, UTC timestamp, scope size, and method
+`select_all_single_confirmation`. Bulk submission is atomic and refuses to
+overwrite any existing review. A previously saved case can still be corrected
+individually, but the interface asks for a separate overwrite confirmation and
+records `individual_correction`.
+
 ## Current human-review evidence
 
 | Quantity | Verified count |
 |---|---:|
 | Prepared cases | 60 |
-| Actually reviewed by a human | 0 |
+| Saved individual human reviews | 6 |
 | Confirmed person | 0 |
-| Confirmed belonging-related false positive | 0 |
+| Confirmed belonging-related false positive | 6 |
 | Other confirmed false positive | 0 |
 | Ambiguous | 0 |
 | Crowd/ignore | 0 |
-| Unreviewed | 60 |
+| Unreviewed | 54 |
 | Verified hard-negative records | 0 |
 
-These zeros mean that review has not occurred; they do not mean the candidates
-were verified as negatives. No overall false-positive rate can be estimated
-from this selectively sampled package.
+Before the bulk feature was committed, the preserved local `reviews.json`
+contained six earlier individual saves, all labeled
+`confirmed_belonging_false_positive`. They are retained unchanged. After
+inspecting the workflow, the user reported that all 60 selected
+detections are false person detections. This is a single bulk statement, not a
+claim that 60 cases were individually visually verified. The user did not
+select whether the set should be recorded as belonging-related false positives,
+other false positives, or ambiguous. The software therefore did not infer a
+subtype or write labels automatically for the remaining 54. The structured
+counts above remain at six until the user chooses one of the three bulk labels
+in the interface. Selecting all 60 with the same existing label preserves the
+six original records and writes only the 54 missing records; selecting a
+different label is rejected rather than overwriting them. No
+overall false-positive rate can be estimated from this selectively sampled
+package.
 
 ## Leakage protection and filter status
 
@@ -125,10 +147,15 @@ for these cases but cannot make them eligible for training.
 
 ## Recommended continuation
 
-Complete the 60-case human review for qualitative attribution. If the reviewed
-cases justify pursuing filtering, prepare a separate acquisition-group-
+Use the bulk interface to record the user's intended structured subtype for the
+remaining cases; individual relabeling is required only for exceptions. If the
+reviewed cases justify pursuing filtering, prepare a separate acquisition-group-
 disjoint sample from eligible training imagery, review it independently, and
 reserve distinct groups for filter fitting and calibration. Only then run a
 frozen-detector logistic baseline with mandatory online W&B and a matched
 ForestPersons recall-preservation evaluation. Phase 10C stops before that
 supervised experiment.
+
+Even after a bulk label is applied, all 60 cases remain qualitative/evaluation
+annotations from the protected 1,179-image partition. The export guard rejects
+them for filter fitting or calibration.

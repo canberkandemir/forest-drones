@@ -7,7 +7,8 @@ import json
 import math
 import os
 import tempfile
-from collections import Counter, defaultdict
+import uuid
+from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from datetime import datetime
 from pathlib import Path
@@ -25,6 +26,17 @@ TRAINABLE_LABELS = frozenset({
     "confirmed_person",
     "confirmed_belonging_false_positive",
     "other_confirmed_false_positive",
+})
+BULK_REVIEW_LABELS = frozenset({
+    "confirmed_belonging_false_positive",
+    "other_confirmed_false_positive",
+    "ambiguous",
+})
+REVIEW_METHODS = frozenset({
+    "individual",
+    "individual_correction",
+    "individual_legacy",
+    "bulk_select_all",
 })
 
 
@@ -62,13 +74,53 @@ def validate_review(review: Mapping[str, Any], case_ids: set[str]) -> dict[str, 
         datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
     except ValueError as error:
         raise ValueError("timestamp must use ISO 8601") from error
-    return {
+    method = str(review.get("method", "individual_legacy"))
+    if method not in REVIEW_METHODS:
+        raise ValueError(f"invalid review method: {method}")
+    validated = {
         "detection_id": detection_id,
         "label": label,
         "reviewer": reviewer,
         "timestamp": timestamp,
         "notes": str(review.get("notes", "")).strip(),
+        "method": method,
     }
+    if method == "bulk_select_all":
+        operation_id = str(review.get("bulk_operation_id", "")).strip()
+        scope_size = int(review.get("bulk_scope_size", 0))
+        if not operation_id or scope_size < 1:
+            raise ValueError("bulk reviews require operation ID and positive scope size")
+        validated.update({
+            "bulk_operation_id": operation_id,
+            "bulk_scope_size": scope_size,
+            "bulk_labeling_method": "select_all_single_confirmation",
+        })
+    return validated
+
+
+def build_bulk_reviews(
+    detection_ids: Iterable[str], *, label: str, reviewer: str, timestamp: str,
+    notes: str = "",
+) -> list[dict[str, Any]]:
+    """Build one auditable bulk operation without implying per-case inspection."""
+
+    if label not in BULK_REVIEW_LABELS:
+        raise ValueError(f"label is not allowed for bulk review: {label}")
+    identifiers = list(dict.fromkeys(str(value) for value in detection_ids))
+    if not identifiers:
+        raise ValueError("bulk review selection is empty")
+    operation_id = f"bulk_{uuid.uuid4().hex}"
+    return [{
+        "detection_id": detection_id,
+        "label": label,
+        "reviewer": reviewer,
+        "timestamp": timestamp,
+        "notes": notes,
+        "method": "bulk_select_all",
+        "bulk_operation_id": operation_id,
+        "bulk_scope_size": len(identifiers),
+        "bulk_labeling_method": "select_all_single_confirmation",
+    } for detection_id in identifiers]
 
 
 def load_review_cases(path: Path) -> list[dict[str, Any]]:
@@ -122,10 +174,7 @@ class ReviewStore:
             reviews[detection_id] = validated
         return reviews
 
-    def save_one(self, review: Mapping[str, Any]) -> dict[str, Any]:
-        validated = validate_review(review, self.case_ids)
-        reviews = self.load()
-        reviews[validated["detection_id"]] = validated
+    def _write(self, reviews: Mapping[str, Mapping[str, Any]]) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload = {"schema_version": 1, "reviews": reviews}
         descriptor, temporary_name = tempfile.mkstemp(
@@ -139,6 +188,44 @@ class ReviewStore:
         except Exception:
             Path(temporary_name).unlink(missing_ok=True)
             raise
+
+    def save_one(
+        self, review: Mapping[str, Any], *, allow_overwrite: bool = False
+    ) -> dict[str, Any]:
+        validated = validate_review(review, self.case_ids)
+        reviews = self.load()
+        if validated["detection_id"] in reviews and not allow_overwrite:
+            raise ValueError("review already exists; explicit overwrite confirmation required")
+        reviews[validated["detection_id"]] = validated
+        self._write(reviews)
+        return validated
+
+    def save_many(
+        self, incoming: Iterable[Mapping[str, Any]], *, allow_overwrite: bool = False,
+        preserve_identical: bool = False,
+    ) -> list[dict[str, Any]]:
+        validated = [validate_review(review, self.case_ids) for review in incoming]
+        identifiers = [review["detection_id"] for review in validated]
+        if len(identifiers) != len(set(identifiers)):
+            raise ValueError("bulk review contains duplicate detection IDs")
+        reviews = self.load()
+        collisions = sorted(set(identifiers).intersection(reviews))
+        if collisions and not allow_overwrite:
+            incoming_by_id = {review["detection_id"]: review for review in validated}
+            incompatible = [
+                detection_id for detection_id in collisions
+                if reviews[detection_id]["label"] != incoming_by_id[detection_id]["label"]
+            ]
+            if incompatible or not preserve_identical:
+                raise ValueError(
+                    f"bulk review would overwrite {len(collisions)} existing review(s); "
+                    "correct them individually"
+                )
+            validated = [
+                review for review in validated if review["detection_id"] not in collisions
+            ]
+        reviews.update({review["detection_id"]: review for review in validated})
+        self._write(reviews)
         return validated
 
 

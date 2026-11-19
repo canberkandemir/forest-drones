@@ -11,7 +11,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from forestpersons.forestbelongings_review import ReviewStore, load_review_cases
+from forestpersons.forestbelongings_review import (
+    ReviewStore,
+    build_bulk_reviews,
+    load_review_cases,
+)
 
 
 HTML = r"""<!doctype html><html><head><meta charset="utf-8"><title>Phase 10C review</title>
@@ -20,21 +24,32 @@ HTML = r"""<!doctype html><html><head><meta charset="utf-8"><title>Phase 10C rev
 button{padding:8px 12px}.selected{outline:3px solid #ffd400}textarea{width:100%;height:70px}
 .bar{display:flex;justify-content:space-between;align-items:center}.meta{white-space:pre-wrap;color:#bbb}</style></head>
 <body><div class="bar"><h2>ForestBelongings Phase 10C review</h2><b id="progress"></b></div>
-<div><button onclick="move(-1)">Previous</button> <button onclick="move(1)">Next</button></div>
+<div><button onclick="move(-1)">Previous</button> <button onclick="move(1)">Next</button>
+ <label><input id="casecheck" type="checkbox" onchange="toggleCurrent()"> Select current</label></div>
 <p class="meta" id="meta"></p><img id="image"><div class="labels" id="labels"></div>
 <textarea id="notes" placeholder="Reviewer notes (optional)"></textarea><p><button onclick="save()">Save review</button> <span id="status"></span></p>
+<hr><h3>Bulk review</h3><p>Bulk labels record one user decision for the selected set; they do not claim individual visual verification.</p>
+<p><button onclick="selectAll()">Select All</button> <button onclick="selectUnreviewed()">Select Unreviewed</button> <button onclick="clearSelection()">Clear</button> <b id="selection"></b></p>
+<p><select id="bulklabel"><option value="confirmed_belonging_false_positive">confirmed_belonging_false_positive</option><option value="other_confirmed_false_positive">other_confirmed_false_positive</option><option value="ambiguous">ambiguous</option></select>
+ <button onclick="bulkSave()">Apply label to selected</button></p>
 <script>
 const labels=['confirmed_person','confirmed_belonging_false_positive','other_confirmed_false_positive','ambiguous','ignore_crowd'];
-let cases=[],reviews={},index=0,selected='';
+let cases=[],reviews={},index=0,selected='',selectedCases=new Set();
 async function init(){cases=await (await fetch('/api/cases')).json();reviews=await (await fetch('/api/reviews')).json();render()}
 function drawLabels(){document.getElementById('labels').innerHTML=labels.map(x=>`<button class="${selected===x?'selected':''}" onclick="pick('${x}')">${x}</button>`).join('')}
 function render(){let c=cases[index],r=reviews[c.detection_id];selected=r?r.label:'';document.getElementById('image').src='/'+c.review_image;
  document.getElementById('meta').textContent=`Case ${index+1}/${cases.length} | ${c.detection_id}\nmodel=${c.model_id} image=${c.image_id} score=${c.score.toFixed(4)} belonging=${c.belonging_category} overlap=${c.belonging_overlap_iou.toFixed(4)}\nHELD-OUT: qualitative/evaluation review only; never filter training/calibration.`;
  document.getElementById('notes').value=r?r.notes:'';drawLabels();
- document.getElementById('progress').textContent=`Reviewed ${Object.keys(reviews).length}/${cases.length}`;document.getElementById('status').textContent=r?'Saved':''}
+ document.getElementById('casecheck').checked=selectedCases.has(c.detection_id);updateSelection();
+ document.getElementById('progress').textContent=`Reviewed ${Object.keys(reviews).length}/${cases.length}`;document.getElementById('status').textContent=r?`Saved (${r.method})`:''}
 function pick(x){selected=x;drawLabels();document.getElementById('status').textContent='Unsaved'} function move(d){index=(index+d+cases.length)%cases.length;render()}
-async function save(){if(!selected){alert('Select a label');return}let c=cases[index];let response=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({detection_id:c.detection_id,label:selected,notes:document.getElementById('notes').value})});
+function updateSelection(){document.getElementById('selection').textContent=`Selected ${selectedCases.size}/${cases.length}`}
+function toggleCurrent(){let id=cases[index].detection_id;if(document.getElementById('casecheck').checked)selectedCases.add(id);else selectedCases.delete(id);updateSelection()}
+function selectAll(){selectedCases=new Set(cases.map(c=>c.detection_id));render()} function selectUnreviewed(){selectedCases=new Set(cases.filter(c=>!reviews[c.detection_id]).map(c=>c.detection_id));render()} function clearSelection(){selectedCases.clear();render()}
+async function save(){if(!selected){alert('Select a label');return}let c=cases[index],overwrite=false;if(reviews[c.detection_id]){overwrite=confirm('This case already has a human review. Confirm replacing it with this individual correction.');if(!overwrite)return}let response=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({detection_id:c.detection_id,label:selected,notes:document.getElementById('notes').value,allow_overwrite:overwrite})});
  let body=await response.json();if(!response.ok){alert(body.error);return}reviews[c.detection_id]=body;document.getElementById('status').textContent='Saved';render()}
+async function bulkSave(){if(!selectedCases.size){alert('Select at least one case');return}let label=document.getElementById('bulklabel').value,n=selectedCases.size;if(!confirm(`Apply ${label} to ${n} selected cases as ONE bulk decision? Existing reviews will not be overwritten. This does not claim individual visual verification.`))return;
+ let response=await fetch('/api/reviews/bulk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({detection_ids:[...selectedCases],label:label,notes:'User-applied bulk review decision',confirmed:true})});let body=await response.json();if(!response.ok){alert(body.error);return}for(let r of body.reviews)reviews[r.detection_id]=r;selectedCases.clear();render();alert(`Saved ${body.reviews.length} new bulk reviews; preserved ${body.preserved_existing} existing identical reviews.`)}
 init();</script></body></html>"""
 
 
@@ -67,13 +82,36 @@ def make_handler(package_dir: Path, reviewer: str):
             self.send_error(HTTPStatus.NOT_FOUND)
 
         def do_POST(self):
-            if urlparse(self.path).path != "/api/review": self.send_error(HTTPStatus.NOT_FOUND); return
+            path = urlparse(self.path).path
+            if path not in {"/api/review", "/api/reviews/bulk"}:
+                self.send_error(HTTPStatus.NOT_FOUND); return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
                 incoming = json.loads(self.rfile.read(length))
+                timestamp = datetime.now(timezone.utc).isoformat()
+                if path == "/api/reviews/bulk":
+                    if incoming.get("confirmed") is not True:
+                        raise ValueError("bulk review requires explicit confirmation")
+                    bulk = build_bulk_reviews(
+                        incoming.get("detection_ids", []), label=str(incoming.get("label", "")),
+                        reviewer=reviewer, timestamp=timestamp,
+                        notes=str(incoming.get("notes", "")),
+                    )
+                    existing = store.load()
+                    preserved = sum(
+                        review["detection_id"] in existing
+                        and existing[review["detection_id"]]["label"] == review["label"]
+                        for review in bulk
+                    )
+                    saved = store.save_many(
+                        bulk, allow_overwrite=False, preserve_identical=True
+                    )
+                    self._json({"reviews": saved, "preserved_existing": preserved}); return
                 incoming["reviewer"] = reviewer
-                incoming["timestamp"] = datetime.now(timezone.utc).isoformat()
-                saved = store.save_one(incoming)
+                incoming["timestamp"] = timestamp
+                overwrite = incoming.pop("allow_overwrite", False) is True
+                incoming["method"] = "individual_correction" if overwrite else "individual"
+                saved = store.save_one(incoming, allow_overwrite=overwrite)
             except (ValueError, json.JSONDecodeError) as error:
                 self._json({"error": str(error)}, HTTPStatus.BAD_REQUEST); return
             self._json(saved)

@@ -108,8 +108,10 @@ online W&B run IDs, and explicitly leaves confirmed false positives null. Raw
 images, predictions and the local review gallery remain outside Git.
 
 `phase10c_forestbelongings_review_20261119.json` records the review gate rather
-than a model benchmark. Sixty held-out candidates are prepared, but zero have
-been human-reviewed and zero verified hard negatives exist. Its zero label
-counts mean "not reviewed", not "confirmed negative". The local composites,
-reviews and raw predictions remain outside Git; held-out cases are blocked
-from filter fitting and calibration.
+than a model benchmark. Sixty held-out candidates are prepared. The user later
+reported all 60 as false person detections in one bulk statement, but did not
+select a structured belonging/other/ambiguous subtype; this is not represented
+as 60 individual visual verifications. The interface can now store a single
+confirmed bulk decision with provenance and without overwriting existing
+reviews. The local composites, reviews and raw predictions remain outside Git;
+held-out cases are blocked from filter fitting and calibration.
