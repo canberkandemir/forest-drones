@@ -1,0 +1,18 @@
+{
+  "protocol_id": "phase11_pose_season_visibility_v1_20261119",
+  "paths": {
+    "rgb_summary": "${LOGXY_ARTIFACT_ROOT}/outputs/benchmark/forestpersons_final_detectors_holdout1200_20261102/summary.json",
+    "rgb_per_gt": "${LOGXY_ARTIFACT_ROOT}/outputs/benchmark/forestpersons_final_detectors_holdout1200_20261102/per_gt.csv",
+    "rgb_annotations": "${LOGXY_ARTIFACT_ROOT}/data/annotations/val.json",
+    "thermal_annotations": "${LOGXY_ARTIFACT_ROOT}/data/forestpersons_ir/official_test_1376_20261110/annotations/test.json",
+    "thermal_frozen_summary": "${LOGXY_ARTIFACT_ROOT}/outputs/forestpersons_ir/phase6_thermal_generalization_20261117/train1000_frozen_test055_076_084/summary.json",
+    "thermal_lora_summary": "${LOGXY_ARTIFACT_ROOT}/outputs/forestpersons_ir/phase6_thermal_generalization_20261117/train3000_lora_test055_076_084/summary.json"
+  },
+  "wandb": {
+    "project": "logxy",
+    "entity": "canberkandemir23-politecnico-di-torino",
+    "run_name": "phase11_pose_season_visibility_saved_predictions",
+    "group": "phase11_robustness",
+    "tags": ["phase11", "robustness", "saved-predictions", "no-training"]
+  }
+}

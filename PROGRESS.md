@@ -2,6 +2,35 @@
 
 ## Completed
 
+- Completed Phase 11 pose, season, visibility and acquisition robustness on
+  2026-11-19 using saved predictions only; no inference, training, threshold
+  tuning or weight changes were performed. Online W&B run `0uynr5k9` synced
+  scalar metrics/configuration and zero media/artifacts.
+- RGB holdout1200 contains 1,461 GT with verified pose
+  lying/sitting/standing = 247/986/228, visibility 20/40/70/100 =
+  341/330/343/447 and fall/summer/winter = 186/1,063/212. Walking is absent.
+  YOLO/Frozen/LoRA AP is 0.5710/0.3628/0.3660, AP75
+  0.6247/0.2741/0.2657, recall 0.9062/0.8371/0.8392 and FP/image
+  0.3367/0.3750/0.3933. R20 is 0.7859/0.6305/0.6452 and R40 is
+  0.8818/0.7758/0.7818. Visibility is the strongest consistent weakness;
+  season is strongly confounded by sequence, camera, place and visibility.
+- Thermal test1376 contains only lying/standing and summer images. Frozen/LoRA
+  AP75 is 0.2813/0.3335, recall 0.8694/0.8662 and FP/image
+  0.4397/0.5756. Sequence076 dominates failure at recall 0.7534/0.6888 and
+  FP/image 0.9276/1.1194. Thermal season, weather and camera comparisons are
+  unsupported; no matching YOLO predictions exist on this locked test.
+- Added `src/forestpersons/robustness.py`,
+  `scripts/analyze_phase11_pose_season_visibility.py`, focused tests, portable
+  config and benchmark metadata. See
+  `docs/reports/phase11_pose_season_visibility_robustness_2026-11-19.md`.
+- Phase 11 validation passed: 7 focused tracking/robustness tests and the
+  maintained `tests/` suite with 487 passed and 3 skipped, plus Python
+  compilation, metric-transcription, JSON/CSV and `git diff --check` checks.
+  Unscoped repository-wide pytest discovery additionally finds vendored
+  DEIMv2 and top-level environment probes whose optional TensorBoard and
+  Ultralytics dependencies are not installed in the DINOv3 environment; they
+  are outside the maintained suite.
+
 - Completed Phase 10E automatic silver-label hard-negative learning on
   2026-11-19 without using any Phase 10C label or protected ForestBelongings
   image for fitting, calibration, feature selection or model selection.

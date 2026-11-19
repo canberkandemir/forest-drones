@@ -1,0 +1,42 @@
+{
+  "protocol_id": "phase11_pose_season_visibility_v1_20261119",
+  "status": "completed_saved_prediction_analysis",
+  "rgb_holdout1200": {
+    "images": 1200,
+    "ground_truth": 1461,
+    "provenance": "image-disjoint but not scene-disjoint; previously examined; fixed calibration-only thresholds",
+    "models": {
+      "yolo11s": {"AP": 0.5709521719, "AP50": 0.9027037428, "AP75": 0.6246706971, "AR100": 0.6373032170, "recall": 0.9062286105, "FP_per_image": 0.3366666667},
+      "frozen_mvr": {"AP": 0.3627856496, "AP50": 0.8132940592, "AP75": 0.2740599096, "AR100": 0.4822724162, "recall": 0.8370978782, "FP_per_image": 0.375},
+      "lora_mvr": {"AP": 0.3659529213, "AP50": 0.8198777777, "AP75": 0.2657368816, "AR100": 0.4837782341, "recall": 0.8391512663, "FP_per_image": 0.3933333333}
+    },
+    "recall_by_visibility": {
+      "20": {"gt": 341, "yolo11s": 0.7859237537, "frozen_mvr": 0.6304985337, "lora_mvr": 0.6451612903},
+      "40": {"gt": 330, "yolo11s": 0.8818181818, "frozen_mvr": 0.7757575758, "lora_mvr": 0.7818181818},
+      "70": {"gt": 343, "yolo11s": 0.9475218659, "frozen_mvr": 0.9067055394, "lora_mvr": 0.9037900875},
+      "100": {"gt": 447, "yolo11s": 0.9843400447, "frozen_mvr": 0.9865771812, "lora_mvr": 0.9798657718}
+    },
+    "recall_by_pose": {
+      "lying": {"gt": 247, "yolo11s": 0.8744939271, "frozen_mvr": 0.8542510121, "lora_mvr": 0.8542510121},
+      "sitting": {"gt": 986, "yolo11s": 0.9188640974, "frozen_mvr": 0.8407707911, "lora_mvr": 0.8438133874},
+      "standing": {"gt": 228, "yolo11s": 0.8859649123, "frozen_mvr": 0.8026315789, "lora_mvr": 0.8026315789}
+    },
+    "recall_by_season": {
+      "fall": {"gt": 186, "yolo11s": 0.7688172043, "frozen_mvr": 0.8333333333, "lora_mvr": 0.8440860215},
+      "summer": {"gt": 1063, "yolo11s": 0.9219190969, "frozen_mvr": 0.8174976482, "lora_mvr": 0.8165569144},
+      "winter": {"gt": 212, "yolo11s": 0.9481132075, "frozen_mvr": 0.9386792453, "lora_mvr": 0.9481132075}
+    }
+  },
+  "thermal_test1376": {
+    "images": 1376,
+    "ground_truth": 1577,
+    "provenance": "sequence-disjoint from training/calibration/validation but previously exposed; fixed Phase 6 thresholds",
+    "models": {
+      "frozen_mvr": {"AP": 0.3678056252, "AP50": 0.8231091234, "AP75": 0.2813164673, "AR100": 0.4798351300, "recall": 0.8693722257, "FP_per_image": 0.4396802326},
+      "lora_mvr": {"AP": 0.3768648618, "AP50": 0.8132787804, "AP75": 0.3334528744, "AR100": 0.4856055802, "recall": 0.8662016487, "FP_per_image": 0.5755813953}
+    },
+    "metadata_limits": "standing/lying and visibility 20/40/70/100 available; all images summer; no usable weather/camera variation; no sitting/walking",
+    "yolo11s_matching_test_status": "unavailable"
+  },
+  "wandb_run": "0uynr5k9"
+}

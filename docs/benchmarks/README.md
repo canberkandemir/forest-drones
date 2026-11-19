@@ -131,3 +131,8 @@ negatives. Geometry-only logistic/MLP filters are calibrated on independent
 groups, evaluated on scene216, and only then applied to the protected
 ForestBelongings partition. Proxy overlap suppression and the selectively
 reviewed 60-case result are kept separate from verified population FP claims.
+
+`phase11_pose_season_visibility_20261119.json` records the immutable saved-
+prediction robustness comparison on RGB holdout1200 and thermal test1376,
+including supported visibility, pose and season summaries and explicit
+metadata limitations.
