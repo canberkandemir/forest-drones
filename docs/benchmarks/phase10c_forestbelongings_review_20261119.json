@@ -1,0 +1,19 @@
+{
+  "protocol_id": "phase10c_forestbelongings_manual_review_v1_20261119",
+  "status": "review_infrastructure_completed_awaiting_human_labels",
+  "phase10b_primary_images_protected": 1179,
+  "review_cases": 60,
+  "unique_review_images": 57,
+  "human_reviewed_cases": 0,
+  "confirmed_person": 0,
+  "confirmed_belonging_false_positive": 0,
+  "other_confirmed_false_positive": 0,
+  "ambiguous": 0,
+  "ignore_crowd": 0,
+  "unreviewed": 60,
+  "verified_hard_negative_records": 0,
+  "leakage_safe_filter_training_data_available": false,
+  "filter_trained": false,
+  "wandb_run": null,
+  "notes": "Zero counts represent absence of completed human review, not semantic negatives. The selected sample is enriched for model disagreement and cannot estimate population rates."
+}

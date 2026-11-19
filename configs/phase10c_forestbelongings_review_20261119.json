@@ -1,0 +1,48 @@
+{
+  "protocol_id": "phase10c_forestbelongings_manual_review_v1_20261119",
+  "phase10b_manifest": {
+    "path": "docs/benchmarks/phase10_forestbelongings_metadata_20261117/evaluation_manifest.jsonl",
+    "sha256": "3f5852b7a5caf95714e23b7b44856a7d28db269f51e2879f6b76a002fae1935a",
+    "protected_primary_images": 1179
+  },
+  "review_package": {
+    "local_path": "/Users/canberk/Desktop/LogXY/outputs/forestbelongings/phase10c_manual_review_20261119/review_v3",
+    "cases": 60,
+    "unique_images": 57,
+    "model_counts": {
+      "yolo": 23,
+      "frozen": 17,
+      "lora": 20
+    },
+    "model_disagreement_cases": 56,
+    "human_reviewed_cases_at_close": 0,
+    "sampling": "category-balanced and enriched for model disagreement",
+    "population_rate_estimation_valid": false
+  },
+  "labels": [
+    "confirmed_person",
+    "confirmed_belonging_false_positive",
+    "other_confirmed_false_positive",
+    "ambiguous",
+    "ignore_crowd"
+  ],
+  "guardrails": {
+    "overlap_is_human_label": false,
+    "held_out_cases_may_train_or_calibrate_filter": false,
+    "ambiguous_or_ignore_may_train_filter": false,
+    "separate_acquisition_group_disjoint_development_labels_required": true
+  },
+  "filter_experiment": {
+    "status": "awaiting_human_labels_and_leakage_safe_development_data",
+    "trained": false,
+    "verified_hard_negative_records": 0
+  },
+  "wandb": {
+    "project": "logxy",
+    "group": "phase10c_verified_hard_negatives",
+    "required_for_actual_training_or_evaluation": true,
+    "upload_media_or_artifacts": false,
+    "run_created": false,
+    "reason": "manual-review preparation and static tests only"
+  }
+}

@@ -2,6 +2,21 @@
 
 ## Completed
 
+- Completed the available Phase 10C review-infrastructure work on 2026-11-19
+  without inventing labels or training on the Phase 10B holdout. The frozen
+  60-case package has 57 unique images, 56 model disagreements and **zero
+  human-reviewed cases**; its overlap rows therefore yield zero confirmed
+  false positives and zero verified hard negatives. A local v3 package now
+  restores stable model/image/box/score detection IDs and shows original RGB,
+  released GT/target overlays and all three fixed-threshold detectors.
+- Added a dependency-light local interface with validated five-way labels,
+  reviewer/timestamp/notes, atomic save/resume, confirmed-label export,
+  duplicate/group checks and code-level protection for all 1,179 held-out
+  Phase 10B images. No leakage-safe reviewed development set exists, so no
+  filter, threshold selection, ForestPersons filtered evaluation or W&B run
+  was performed. See
+  `docs/reports/phase10c_manual_review_hard_negative_filtering_2026-11-19.md`.
+
 - Completed Phase 10B ForestBelongings acquisition and experimental evaluation
   on 2026-11-18/19. User-reported supervisor authorization for LogXY research
   was recorded without claiming independently verified publisher permission.
