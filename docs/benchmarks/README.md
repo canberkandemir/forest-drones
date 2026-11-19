@@ -123,3 +123,11 @@ local-only packages. It contains no learned-filter metric: the protected Phase
 10C labels remain evaluation-only and the new packages have zero human labels,
 so fitting, calibration, ForestPersons comparison, and protected evaluation
 were intentionally not performed.
+
+`phase10e_forestbelongings_silver_filter_20261119.json` records the exploratory
+automatic-label experiment. ForestPersons GT matches supply positives and
+person/crowd-excluded ForestBelongings overlaps supply explicitly noisy silver
+negatives. Geometry-only logistic/MLP filters are calibrated on independent
+groups, evaluated on scene216, and only then applied to the protected
+ForestBelongings partition. Proxy overlap suppression and the selectively
+reviewed 60-case result are kept separate from verified population FP claims.

@@ -1,0 +1,41 @@
+{
+  "protocol_id": "phase10e_forestbelongings_silver_filter_v1_20261119",
+  "seed": 20261119,
+  "minimum_calibration_person_recall": 0.99,
+  "detector_confidence_threshold": 0.59,
+  "paths": {
+    "forestpersons_train_annotations": "${LOGXY_ARTIFACT_ROOT}/data/annotations/train.json",
+    "forestpersons_val_annotations": "${LOGXY_ARTIFACT_ROOT}/data/annotations/val.json",
+    "forestpersons_train_manifest": "${LOGXY_ARTIFACT_ROOT}/outputs/subsets/forestpersons_train_5000_seed20261012_manifest_proposal.json",
+    "forestpersons_calibration_manifest": "${LOGXY_ARTIFACT_ROOT}/outputs/subsets/forestpersons_val_fusion_calibration_200_seed20261015_manifest.json",
+    "forestpersons_evaluation_manifest": "${LOGXY_ARTIFACT_ROOT}/outputs/subsets/forestpersons_val_scene_disjoint_216_20261027_manifest.json",
+    "forestpersons_train_predictions": "${LOGXY_ARTIFACT_ROOT}/outputs/dinov3_mvr/hard_sampling/train5000_baseline_predictions/predictions_coco.json",
+    "forestpersons_calibration_predictions": "${LOGXY_ARTIFACT_ROOT}/outputs/dinov3_mvr/box_scale_independent_scene216_20261102_inference/baseline_calibration200_predictions_coco.json",
+    "forestpersons_evaluation_predictions": "${LOGXY_ARTIFACT_ROOT}/outputs/dinov3_mvr/box_scale_independent_scene216_20261102_inference/baseline_scene216_predictions_coco.json",
+    "forestbelongings_annotations": "${LOGXY_ARTIFACT_ROOT}/data/forestbelongings/revision_380f4c8/metadata/annotations/train.json",
+    "forestbelongings_training_manifest": "docs/benchmarks/phase10d_forestbelongings_development_20261119/training.jsonl",
+    "forestbelongings_calibration_manifest": "docs/benchmarks/phase10d_forestbelongings_development_20261119/calibration.jsonl",
+    "forestbelongings_development_evaluation_manifest": "docs/benchmarks/phase10d_forestbelongings_development_20261119/development_evaluation.jsonl",
+    "forestbelongings_development_predictions": "${LOGXY_ARTIFACT_ROOT}/outputs/forestbelongings/phase10d_development_20261119/frozen_mvr_inference/predictions_coco.json",
+    "forestbelongings_protected_annotations": "${LOGXY_ARTIFACT_ROOT}/data/forestbelongings/revision_380f4c8/metadata/annotations/val.json",
+    "forestbelongings_protected_manifest": "docs/benchmarks/phase10_forestbelongings_metadata_20261117/evaluation_manifest.jsonl",
+    "forestbelongings_protected_predictions": "${LOGXY_ARTIFACT_ROOT}/outputs/forestbelongings/phase10b_evaluation_20261118/frozen_mvr_inference/predictions_coco.json",
+    "phase10c_cases": "${LOGXY_ARTIFACT_ROOT}/outputs/forestbelongings/phase10c_manual_review_20261119/review_v3/cases.json",
+    "phase10c_reviews": "${LOGXY_ARTIFACT_ROOT}/outputs/forestbelongings/phase10c_manual_review_20261119/review_v3/reviews.json"
+  },
+  "features": {
+    "names": ["normalized_width", "normalized_height", "log_normalized_area", "log_aspect_ratio"],
+    "detector_confidence_used": false,
+    "reason": "existing train5000 positives and Phase10B/10D negatives come from different frozen-head checkpoints"
+  },
+  "models": {
+    "logistic": {"epochs": 600, "learning_rate": 0.03, "weight_decay": 0.0001},
+    "mlp": {"epochs": 600, "learning_rate": 0.01, "weight_decay": 0.001, "hidden": 8}
+  },
+  "wandb": {
+    "project": "logxy",
+    "group": "phase10e_silver_hard_negative_filtering",
+    "mode": "online",
+    "upload_media_or_artifacts": false
+  }
+}

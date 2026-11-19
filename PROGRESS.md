@@ -2,6 +2,33 @@
 
 ## Completed
 
+- Completed Phase 10E automatic silver-label hard-negative learning on
+  2026-11-19 without using any Phase 10C label or protected ForestBelongings
+  image for fitting, calibration, feature selection or model selection.
+  Train/calibration used 6,369/234 reliable ForestPersons GT-matched positives
+  and 358/274 conservative belonging-overlap silver negatives. Silver labels
+  are explicitly noisy proxies, not verified false positives.
+- Trained fixed 5-parameter logistic and 49-parameter MLP geometry filters with
+  train-only normalization and calibration-only thresholds. On scene216,
+  baseline/logistic/MLP AP was 0.43604/0.43605/0.43512; AP75
+  0.33543/0.33543/0.33544; recall/R20/R40 stayed
+  0.88225/0.74194/0.63158, and FP/image stayed 0.48611. No detector-quality
+  improvement was measured.
+- After freezing models and thresholds, protected ForestBelongings overlap
+  candidates fell 1,114→1,058 logistic and 1,114→1,079 MLP while released-
+  person TP stayed 10/29. These 5.03%/3.14% changes are proxy overlap
+  suppression, not verified-FP rates. On the enriched Phase 10C set, only 3/60
+  and 5/60 reviewed cases were suppressed; Frozen-only counts were 1/17 and
+  2/17. Neither filter is adopted.
+- Cross-dataset screening of 5,416 ForestPersons and 539 ForestBelongings
+  images found zero exact SHA-256 overlap and zero dHash-distance <=2 pairs.
+  Online W&B runs `8ks9v1qa` and `zmsrxa53` logged scalar/config data with zero
+  media/artifact uploads. See
+  `docs/reports/phase10e_silver_hard_negative_filtering_2026-11-19.md`.
+- Phase 10E validation passed: 27 focused tests, 484 maintained tests with 3
+  skips, Python compilation, JSON/CSV parsing, checkpoint/manifest integrity,
+  and `git diff --check`.
+
 - Completed the executable, leakage-safe portion of Phase 10D on 2026-11-19.
   Verified all 60 protected Phase 10C reviews as
   `confirmed_belonging_false_positive`, while preserving provenance: 54 one-

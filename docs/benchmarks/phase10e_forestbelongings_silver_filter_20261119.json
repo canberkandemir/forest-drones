@@ -1,0 +1,31 @@
+{
+  "protocol_id": "phase10e_forestbelongings_silver_filter_v1_20261119",
+  "status": "completed_exploratory_no_material_benefit",
+  "training": {
+    "forestpersons_gt_positive_candidates": 6369,
+    "forestbelongings_silver_negative_candidates": 358,
+    "silver_negative_images": 242,
+    "calibration_positive_candidates": 234,
+    "calibration_silver_negative_candidates": 274,
+    "features": ["normalized_width", "normalized_height", "log_normalized_area", "log_aspect_ratio"],
+    "phase10c_protected_labels_used": false
+  },
+  "forestpersons_scene216": {
+    "baseline": {"AP": 0.4360405837, "AP50": 0.8975928469, "AP75": 0.3354293134, "AR100": 0.5390784983, "recall": 0.8822525597, "R20": 0.7419354839, "R40": 0.6315789474, "FN": 69, "FP_per_image": 0.4861111111},
+    "logistic": {"AP": 0.4360471492, "AP50": 0.8976065908, "AP75": 0.3354343838, "AR100": 0.5390784983, "recall": 0.8822525597, "R20": 0.7419354839, "R40": 0.6315789474, "FN": 69, "FP_per_image": 0.4861111111},
+    "mlp": {"AP": 0.4351218094, "AP50": 0.8959358427, "AP75": 0.3354425098, "AR100": 0.5377133106, "recall": 0.8822525597, "R20": 0.7419354839, "R40": 0.6315789474, "FN": 69, "FP_per_image": 0.4861111111}
+  },
+  "protected_forestbelongings_1179": {
+    "baseline_belonging_overlap_candidates": 1114,
+    "baseline_person_recall": 0.3448275862,
+    "logistic": {"remaining_overlap_candidates": 1058, "suppressed": 56, "suppression_fraction": 0.0502692998, "person_recall": 0.3448275862},
+    "mlp": {"remaining_overlap_candidates": 1079, "suppressed": 35, "suppression_fraction": 0.0314183124, "person_recall": 0.3448275862}
+  },
+  "reviewed_phase10c_60": {
+    "logistic": {"suppressed_all_models": 3, "suppressed_frozen_only": 1, "frozen_cases": 17},
+    "mlp": {"suppressed_all_models": 5, "suppressed_frozen_only": 2, "frozen_cases": 17},
+    "sampling_limitation": "enriched selected sample; not a population estimate"
+  },
+  "wandb_runs": {"logistic": "8ks9v1qa", "mlp": "zmsrxa53", "failed_cache_preflight_before_fix": "u3h0lryc"},
+  "conclusion": "Silver geometry filters preserve operating recall but provide only 3.1-5.0% proxy overlap suppression and no material ForestPersons AP/FP improvement. Verified suppression evidence is only 1/17 and 2/17 primary Frozen reviewed cases."
+}
