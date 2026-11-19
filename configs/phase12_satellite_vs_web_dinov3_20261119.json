@@ -1,0 +1,50 @@
+{
+  "protocol_id": "phase12_satellite_vs_web_dinov3_20261119",
+  "status": "completed",
+  "dataset": "ForestPersons RGB",
+  "models": {
+    "web": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "satellite": "facebook/dinov3-vitl16-pretrain-sat493m"
+  },
+  "architecture": {
+    "backbone": "frozen DINOv3 ViT-L/16",
+    "embedding_dimension": 1024,
+    "transformer_depth": 24,
+    "attention_heads": 16,
+    "patch_size": 16,
+    "register_tokens": 4,
+    "mvr_layers": [6, 12, 18, 24],
+    "head": "Full-MVR + FCOS"
+  },
+  "training": {
+    "images": 400,
+    "epochs": 2,
+    "batch_size": 1,
+    "short_side": 336,
+    "seed": 20261119,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "backbone_frozen": true,
+    "matched_head_initialization": true
+  },
+  "evaluation": {
+    "calibration_images": 200,
+    "validation_images": 600,
+    "target_fp_per_image": 0.425,
+    "threshold_source": "calibration200 only",
+    "nms_iou": 0.5,
+    "candidate_limit": 300
+  },
+  "manifest_sha256": {
+    "train400": "c8ea7511d8d5c0b1d3ad4ed54a5b83874b9e33b70afd0beeb771a0275116ca9c",
+    "calibration200": "6de112fb6c4013e95b4f931c88193c18cb25af7a034a97ee86241364cfc9091e",
+    "val600": "06a6d72d0895c4f1b8c254eed13123af5856d6d274966711b668beb3c84b5ed4"
+  },
+  "wandb": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase12_satellite_vs_web_dinov3",
+    "upload_media_or_artifacts": false
+  }
+}

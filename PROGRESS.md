@@ -7356,3 +7356,27 @@ quality pool exist. Final W&B runs are candidate exports
 artifact uploads. See
 `docs/reports/phase8b_thermal_quality_prediction_2026-11-17.md`.
 
+## 2026-11-19 — Phase 12 Web vs Satellite DINOv3
+
+Completed the bounded architecture-matched frozen ViT-L/16 Full-MVR + FCOS
+comparison requested in the original work plan. The canonical project model
+remains web-pretrained ViT-S/16; Meta releases SAT-493M only for ViT-L/16 and
+ViT-7B/16, so a pure ViT-S pretraining ablation is unavailable.
+
+Both ViT-L arms used identical train400/two-epoch/short-side-336 settings,
+fresh matched head initialization, layers 6/12/18/24, calibration200-only
+threshold selection and val600 evaluation. Web versus satellite AP was
+0.1736/0.0738, AP75 0.0450/0.0084, AR@100 0.3280/0.2450, recall
+0.5541/0.3017, R20 0.3103/0.1494 and R40 0.4529/0.2000. Web remained within
+budget at 0.3500 FP/image; the satellite calibration-selected threshold
+transferred to 0.4317. Web was also stronger for lying, sitting and standing.
+
+On a fixed 100-image aggregate feature audit, deeper web layers had materially
+larger foreground/background centroid separation than satellite layers; this
+is associative, not causal. Train times were 315.40/312.58 s, val inference
+356.16/349.65 ms/image and peak MPS driver memory 2.27 GiB. Online W&B runs
+were `qh9fj9by`, `onr21vwo`, `tgwe5a16`, `tpxiv2vm` and `utnnko4s`, with zero
+media/artifact uploads. No new LoRA run was repeated and no thermal extension
+was started. See
+`docs/reports/phase12_satellite_vs_web_dinov3_2026-11-19.md`.
+

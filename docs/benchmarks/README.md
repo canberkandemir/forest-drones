@@ -136,3 +136,9 @@ reviewed 60-case result are kept separate from verified population FP claims.
 prediction robustness comparison on RGB holdout1200 and thermal test1376,
 including supported visibility, pose and season summaries and explicit
 metadata limitations.
+
+`phase12_satellite_vs_web_dinov3_20261119.json` records the bounded matched
+frozen ViT-L/16 Full-MVR comparison. It is a controlled web-versus-satellite
+pretraining comparison within ViT-L, but not a controlled comparison against
+the canonical ViT-S model because no official SAT-493M ViT-S/16 checkpoint is
+available. Calibration200 and val600 are image-disjoint but share scene IDs.
