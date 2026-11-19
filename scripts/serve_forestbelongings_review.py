@@ -18,12 +18,12 @@ from forestpersons.forestbelongings_review import (
 )
 
 
-HTML = r"""<!doctype html><html><head><meta charset="utf-8"><title>Phase 10C review</title>
+HTML = r"""<!doctype html><html><head><meta charset="utf-8"><title>ForestBelongings review</title>
 <style>body{font:15px system-ui;background:#161616;color:#eee;margin:20px}button,textarea{font:inherit}
 #image{max-width:100%;border:1px solid #555}.labels{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 button{padding:8px 12px}.selected{outline:3px solid #ffd400}textarea{width:100%;height:70px}
 .bar{display:flex;justify-content:space-between;align-items:center}.meta{white-space:pre-wrap;color:#bbb}</style></head>
-<body><div class="bar"><h2>ForestBelongings Phase 10C review</h2><b id="progress"></b></div>
+<body><div class="bar"><h2>ForestBelongings candidate review</h2><b id="progress"></b></div>
 <div><button onclick="move(-1)">Previous</button> <button onclick="move(1)">Next</button>
  <label><input id="casecheck" type="checkbox" onchange="toggleCurrent()"> Select current</label></div>
 <p class="meta" id="meta"></p><img id="image"><div class="labels" id="labels"></div>
@@ -38,7 +38,8 @@ let cases=[],reviews={},index=0,selected='',selectedCases=new Set();
 async function init(){cases=await (await fetch('/api/cases')).json();reviews=await (await fetch('/api/reviews')).json();render()}
 function drawLabels(){document.getElementById('labels').innerHTML=labels.map(x=>`<button class="${selected===x?'selected':''}" onclick="pick('${x}')">${x}</button>`).join('')}
 function render(){let c=cases[index],r=reviews[c.detection_id];selected=r?r.label:'';document.getElementById('image').src='/'+c.review_image;
- document.getElementById('meta').textContent=`Case ${index+1}/${cases.length} | ${c.detection_id}\nmodel=${c.model_id} image=${c.image_id} score=${c.score.toFixed(4)} belonging=${c.belonging_category} overlap=${c.belonging_overlap_iou.toFixed(4)}\nHELD-OUT: qualitative/evaluation review only; never filter training/calibration.`;
+ let provenance=c.phase10d_partition ? `partition=${c.phase10d_partition}; automatic suggestion is NOT a human label` : 'HELD-OUT: qualitative/evaluation review only; never filter training/calibration';
+ document.getElementById('meta').textContent=`Case ${index+1}/${cases.length} | ${c.detection_id}\nmodel=${c.model_id} image=${c.image_id} score=${c.score.toFixed(4)} belonging=${c.belonging_category||'none'} overlap=${(c.belonging_overlap_iou||0).toFixed(4)}\n${provenance}`;
  document.getElementById('notes').value=r?r.notes:'';drawLabels();
  document.getElementById('casecheck').checked=selectedCases.has(c.detection_id);updateSelection();
  document.getElementById('progress').textContent=`Reviewed ${Object.keys(reviews).length}/${cases.length}`;document.getElementById('status').textContent=r?`Saved (${r.method})`:''}

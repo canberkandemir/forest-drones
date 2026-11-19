@@ -15,7 +15,7 @@
       "lora": 20
     },
     "model_disagreement_cases": 56,
-    "human_reviewed_cases_at_close": 0,
+    "human_reviewed_cases_at_close": 60,
     "structured_reviews_before_bulk_feature_commit": {
       "reviewed": 6,
       "confirmed_belonging_false_positive": 6,
@@ -26,7 +26,13 @@
       "cases": 60,
       "recorded_date": "2026-11-19",
       "individually_visual_verified_claimed": false,
-      "structured_subtype_selected": false
+      "structured_subtype_selected": true,
+      "selected_subtype": "confirmed_belonging_false_positive",
+      "review_provenance": {
+        "bulk_select_all": 54,
+        "individual_legacy": 5,
+        "individual_correction": 1
+      }
     },
     "sampling": "category-balanced and enriched for model disagreement",
     "population_rate_estimation_valid": false

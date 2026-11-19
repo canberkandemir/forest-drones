@@ -1,0 +1,59 @@
+{
+  "combined_manifest_sha256": "67bf035de93f0f95a466c6464570c4bb1eb7ac04aa4ff9eee3bb6f44f6b0d4e4",
+  "dataset_revision": "380f4c82be633135bd73dcc477efa928d5738842",
+  "group_disjoint": true,
+  "limitations": [
+    "acquisition groups are conservatively inferred from filenames",
+    "physical scene identity is not author-verified",
+    "person annotation exhaustiveness is undocumented"
+  ],
+  "partitions": {
+    "calibration": {
+      "acquisition_groups": 1,
+      "belonging_boxes": 352,
+      "expected_image_bytes": 144748329,
+      "images": 169,
+      "manifest_sha256": "22df060ea7bf8b7c3eb39f048085cbffecb4d0ee20dd118861cd05a177523dd9",
+      "person_boxes": 10,
+      "sequences": 3
+    },
+    "development_evaluation": {
+      "acquisition_groups": 1,
+      "belonging_boxes": 126,
+      "expected_image_bytes": 18397688,
+      "images": 45,
+      "manifest_sha256": "b12384fe02417ad9d1c51403539daaae395d1e6812c9d0e12a102e5e167671eb",
+      "person_boxes": 17,
+      "sequences": 1
+    },
+    "training": {
+      "acquisition_groups": 2,
+      "belonging_boxes": 501,
+      "crowd_or_ignore": 53,
+      "expected_image_bytes": 402004028,
+      "images": 325,
+      "manifest_sha256": "ce3445f971480e95119669b2de01c50ff80e7e5ed74fc4d1c21dfd2b8abc1a82",
+      "person_boxes": 40,
+      "sequences": 4
+    }
+  },
+  "physical_scene_independence_verified": false,
+  "protected_evaluation_excluded": true,
+  "protected_manifest_sha256": "3f5852b7a5caf95714e23b7b44856a7d28db269f51e2879f6b76a002fae1935a",
+  "protocol_id": "phase10d_forestbelongings_development_v1_20261119",
+  "split_groups": {
+    "calibration": [
+      "20260710_forest_pm_team1_eo_belongings_spot1"
+    ],
+    "development_evaluation": [
+      "20260317_forest_pm_team1_eo_belongings_spot4"
+    ],
+    "training": [
+      "20260714_forest_am_team1_eo_belongings_spot3",
+      "20251130_forest_am_team2_eo_belongings_spot2"
+    ]
+  },
+  "total_expected_image_bytes": 565150045,
+  "total_images": 539,
+  "train_annotation_sha256": "bdb2f3b03bdb714bbbac7e4f70d4d9d5fe0ad9e00b8daa9792931e3e0c74205b"
+}

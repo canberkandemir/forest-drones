@@ -1,0 +1,38 @@
+{
+  "protocol_id": "phase10d_forestbelongings_hard_negative_v1_20261119",
+  "status": "prepared_awaiting_independent_human_labels",
+  "phase10c_review_verification": {
+    "reviewed": 60,
+    "confirmed_belonging_false_positive": 60,
+    "individual_legacy": 5,
+    "individual_correction": 1,
+    "bulk_select_all": 54,
+    "bulk_decision_claims_individual_visual_verification": false,
+    "eligible_for_training_or_calibration": false
+  },
+  "development_data": {
+    "images": 539,
+    "bytes": 565150045,
+    "training_images": 325,
+    "calibration_images": 169,
+    "development_evaluation_images": 45,
+    "person_boxes": 67,
+    "manifest_sha256": "67bf035de93f0f95a466c6464570c4bb1eb7ac04aa4ff9eee3bb6f44f6b0d4e4",
+    "protected_manifest_overlap": 0
+  },
+  "fixed_threshold_development_evaluation": {
+    "Frozen-MVR": {"person_tp": 10, "person_gt": 67, "recall": 0.14925373134328357, "belonging_overlap_candidates": 458},
+    "LoRA-MVR": {"person_tp": 10, "person_gt": 67, "recall": 0.14925373134328357, "belonging_overlap_candidates": 456},
+    "YOLO11s": {"person_tp": 14, "person_gt": 67, "recall": 0.208955223880597, "belonging_overlap_candidates": 280}
+  },
+  "review_packages": {
+    "training": {"cases": 120, "reviewed": 0},
+    "calibration": {"cases": 60, "reviewed": 0},
+    "development_evaluation": {"cases": 60, "reviewed": 0}
+  },
+  "verified_training_labels": {"positive": 0, "negative": 0},
+  "classifier": {"logistic_regression_trained": false, "mlp_trained": false},
+  "protected_evaluation_run": false,
+  "forestpersons_filter_evaluation_run": false,
+  "notes": "Detector/GT overlap is used only for candidate prioritization. Independent human labels are required before fitting or calibration. No filter result or suppression claim exists."
+}

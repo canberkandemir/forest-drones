@@ -76,6 +76,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--topk", type=int, default=300)
     parser.add_argument("--include-overlap-excluded", action="store_true")
     parser.add_argument("--max-images", type=int)
+    parser.add_argument("--protocol-id", default="phase10b_forestbelongings_inference_v1")
     add_wandb_arguments(parser)
     args = parser.parse_args()
     if args.wandb_group is None:
@@ -107,7 +108,7 @@ def main() -> None:
     tracker = ExperimentTracker.start(
         wandb_config_from_args(args),
         config={
-            "protocol": "phase10b_forestbelongings_inference_v1",
+            "protocol": args.protocol_id,
             "dataset_revision": "380f4c82be633135bd73dcc477efa928d5738842",
             "manifest_sha256": manifest_hash,
             "primary_only": not args.include_overlap_excluded,
@@ -199,7 +200,7 @@ def main() -> None:
             json.dumps(output) + "\n", encoding="utf-8"
         )
         metadata = {
-            "protocol": "phase10b_forestbelongings_inference_v1",
+            "protocol": args.protocol_id,
             "model": model_name,
             "checkpoint": str(args.checkpoint.resolve()),
             "checkpoint_sha256": checkpoint_hash,

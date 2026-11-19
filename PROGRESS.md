@@ -2,6 +2,36 @@
 
 ## Completed
 
+- Completed the executable, leakage-safe portion of Phase 10D on 2026-11-19.
+  Verified all 60 protected Phase 10C reviews as
+  `confirmed_belonging_false_positive`, while preserving provenance: 54 one-
+  operation bulk rows, five legacy individual rows and one individual
+  correction. These selectively sampled protected labels remain excluded from
+  fitting and calibration.
+- Acquired only 539 official-train ForestBelongings images (565,150,045 bytes)
+  and created metadata-derived acquisition-group-disjoint training/calibration/
+  development-evaluation partitions of 325/169/45 images with 40/10/17 person
+  boxes. The combined manifest SHA-256 is
+  `67bf035de93f0f95a466c6464570c4bb1eb7ac04aa4ff9eee3bb6f44f6b0d4e4`;
+  no protected primary-evaluation group overlaps.
+- Ran unchanged Frozen-MVR, LoRA-MVR and YOLO11s development inference and
+  evaluation with online W&B. At historical thresholds they matched 10/10/14
+  of 67 released person boxes and produced 458/456/280 belonging-overlap review
+  candidates. Prepared separate 120/60/60-case training/calibration/
+  development-evaluation review packages spanning confidence, category and
+  detector-agreement strata. All 240 cases remain unreviewed; automatic GT
+  overlaps are not human labels.
+- With zero independently verified training positives and negatives, no
+  logistic/MLP filter, calibration, ForestPersons comparison, or protected
+  evaluation was run. The code and review workflow are ready, but supervised
+  work is blocked pending independent human labels. See
+  `docs/reports/phase10d_hard_negative_filtering_2026-11-19.md`.
+- Phase 10D validation passed: 22 focused tests and the complete maintained
+  `tests/` suite (479 passed, 3 skipped), Python compilation, JSON/JSONL/CSV
+  parsing, checkpoint/manifest hashes, and `git diff --check`. Root-wide pytest
+  also discovers optional vendor/exploratory tests whose absent tensorboard and
+  ultralytics dependencies are outside the maintained DINO test environment.
+
 - Extended Phase 10C on 2026-11-19 with an explicit bulk-review workflow after
   the user reported that all 60 selected detections are false person
   detections. This is recorded as one user statement, not 60 claims of

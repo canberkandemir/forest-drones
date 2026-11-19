@@ -181,6 +181,21 @@ def test_held_out_phase10b_cases_cannot_become_training_or_calibration_data() ->
     assert len(qualitative["records"]) == 1
 
 
+def test_official_train_id_collision_is_not_mistaken_for_protected_val() -> None:
+    case = {**_case(99), "official_split": "train"}
+    review = {
+        case["detection_id"]: {
+            "detection_id": case["detection_id"],
+            "label": "confirmed_person", "reviewer": "r",
+            "timestamp": "t", "notes": "",
+        }
+    }
+    dataset = build_verified_candidate_dataset(
+        [case], review, protected_evaluation_image_ids={99}, purpose="training"
+    )
+    assert dataset["records"][0]["official_split"] == "train"
+
+
 def test_duplicate_conflicts_and_group_leakage_are_rejected() -> None:
     case = _case()
     with pytest.raises(ValueError, match="conflicting duplicate"):

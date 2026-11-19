@@ -43,6 +43,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--checkpoint-sha256", required=True)
     parser.add_argument("--confidence-threshold", type=float, required=True)
     parser.add_argument("--include-overlap-excluded", action="store_true")
+    parser.add_argument("--protocol-id", default="phase10_forestbelongings_confusion_v1")
     add_wandb_arguments(parser)
     args = parser.parse_args()
     if args.wandb_group is None:
@@ -77,7 +78,7 @@ def main() -> None:
     tracker = ExperimentTracker.start(
         wandb_config_from_args(args),
         config={
-            "protocol": "phase10_forestbelongings_confusion_v1",
+            "protocol": args.protocol_id,
             "dataset_revision": "380f4c82be633135bd73dcc477efa928d5738842",
             "manifest_sha256": manifest_sha,
             "model_name": args.model_name,

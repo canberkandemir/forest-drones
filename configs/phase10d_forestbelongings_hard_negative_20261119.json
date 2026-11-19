@@ -1,0 +1,50 @@
+{
+  "protocol_id": "phase10d_forestbelongings_hard_negative_v1_20261119",
+  "dataset_revision": "380f4c82be633135bd73dcc477efa928d5738842",
+  "development_manifest": {
+    "path": "docs/benchmarks/phase10d_forestbelongings_development_20261119/all_development.jsonl",
+    "sha256": "67bf035de93f0f95a466c6464570c4bb1eb7ac04aa4ff9eee3bb6f44f6b0d4e4",
+    "images": 539,
+    "official_split": "train",
+    "group_disjoint_partitions": true,
+    "author_verified_scene_disjoint": false
+  },
+  "partitions": {
+    "training": {"images": 325, "person_boxes": 40, "acquisition_groups": 2},
+    "calibration": {"images": 169, "person_boxes": 10, "acquisition_groups": 1},
+    "development_evaluation": {"images": 45, "person_boxes": 17, "acquisition_groups": 1},
+    "protected_final_evaluation": {
+      "images": 1179,
+      "manifest_sha256": "3f5852b7a5caf95714e23b7b44856a7d28db269f51e2879f6b76a002fae1935a",
+      "may_train_or_calibrate": false
+    }
+  },
+  "candidate_generation": {
+    "candidate_floor": 0.001,
+    "nms_iou": 0.5,
+    "topk": 300,
+    "person_iou": 0.5,
+    "belonging_candidate_iou": 0.3,
+    "automatic_attribution_is_human_label": false
+  },
+  "review_packages": {
+    "training_cases": 120,
+    "calibration_cases": 60,
+    "development_evaluation_cases": 60,
+    "human_reviewed_cases": 0,
+    "sampling": "deterministic round-robin over model/outcome/category/confidence/agreement"
+  },
+  "filter": {
+    "status": "blocked_pending_independent_human_labels",
+    "detector_weights_frozen": true,
+    "logistic_regression_ready": true,
+    "mlp_allowed_only_after_sufficient_diverse_labels": true,
+    "trained": false
+  },
+  "wandb": {
+    "project": "logxy",
+    "group": "phase10d_hard_negative_filtering",
+    "online_required_for_actual_inference_training_evaluation": true,
+    "upload_media_or_artifacts": false
+  }
+}

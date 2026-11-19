@@ -267,13 +267,22 @@ def build_verified_candidate_dataset(
             excluded[label] += 1
             continue
         image_id = int(case["image_id"])
-        if purpose in {"training", "calibration"} and image_id in protected_evaluation_image_ids:
+        # COCO image IDs are scoped to an official split and may collide across
+        # train/val JSON files.  Legacy Phase 10C cases did not record a split,
+        # so they deliberately default to protected validation provenance.
+        official_split = str(case.get("official_split", "val"))
+        if (
+            purpose in {"training", "calibration"}
+            and official_split == "val"
+            and image_id in protected_evaluation_image_ids
+        ):
             raise ValueError(
                 f"held-out Phase 10B image {image_id} cannot be used for {purpose}"
             )
         records.append({
             "detection_id": detection_id,
             "image_id": image_id,
+            "official_split": official_split,
             "model_id": str(case["model_id"]),
             "acquisition_group": str(case["acquisition_group"]),
             "box_xyxy": [float(value) for value in case["box_xyxy"]],

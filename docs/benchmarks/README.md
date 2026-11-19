@@ -115,3 +115,11 @@ as 60 individual visual verifications. The interface can now store a single
 confirmed bulk decision with provenance and without overwriting existing
 reviews. The local composites, reviews and raw predictions remain outside Git;
 held-out cases are blocked from filter fitting and calibration.
+
+`phase10d_forestbelongings_hard_negative_20261119.json` records the independent
+development-data gate. It verifies acquisition-group-isolated official-train
+partitions, unchanged detector candidate generation, and three unreviewed
+local-only packages. It contains no learned-filter metric: the protected Phase
+10C labels remain evaluation-only and the new packages have zero human labels,
+so fitting, calibration, ForestPersons comparison, and protected evaluation
+were intentionally not performed.

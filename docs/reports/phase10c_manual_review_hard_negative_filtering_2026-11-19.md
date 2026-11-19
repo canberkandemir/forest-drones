@@ -2,7 +2,7 @@
 
 Date: 2026-11-19
 
-Status: **BULK REVIEW INFRASTRUCTURE COMPLETED / STRUCTURED SUBTYPE PENDING / FILTER NOT TRAINED**
+Status: **BULK REVIEW COMPLETED / PROTECTED EVALUATION LABELS ONLY / FILTER NOT TRAINED**
 
 ## Objective and preserved baseline
 
@@ -82,30 +82,23 @@ records `individual_correction`.
 | Quantity | Verified count |
 |---|---:|
 | Prepared cases | 60 |
-| Saved individual human reviews | 6 |
+| Saved reviewed cases | 60 |
 | Confirmed person | 0 |
-| Confirmed belonging-related false positive | 6 |
+| Confirmed belonging-related false positive | 60 |
 | Other confirmed false positive | 0 |
 | Ambiguous | 0 |
 | Crowd/ignore | 0 |
-| Unreviewed | 54 |
+| Unreviewed | 0 |
 | Verified hard-negative records | 0 |
 
-Before the bulk feature was committed, the preserved local `reviews.json`
-contained six earlier individual saves, all labeled
-`confirmed_belonging_false_positive`. They are retained unchanged. After
-inspecting the workflow, the user reported that all 60 selected
-detections are false person detections. This is a single bulk statement, not a
-claim that 60 cases were individually visually verified. The user did not
-select whether the set should be recorded as belonging-related false positives,
-other false positives, or ambiguous. The software therefore did not infer a
-subtype or write labels automatically for the remaining 54. The structured
-counts above remain at six until the user chooses one of the three bulk labels
-in the interface. Selecting all 60 with the same existing label preserves the
-six original records and writes only the 54 missing records; selecting a
-different label is rejected rather than overwriting them. No
-overall false-positive rate can be estimated from this selectively sampled
-package.
+The final local store contains 60
+`confirmed_belonging_false_positive` labels from reviewer `canberk`: 54 rows
+share one `bulk_select_all` operation, five retain `individual_legacy`
+provenance, and one is an `individual_correction`. The bulk rows record one
+user decision and do not claim individual visual verification. No overall
+false-positive rate can be estimated from this selectively sampled package.
+All 60 remain protected evaluation evidence and yield zero eligible training
+or calibration records.
 
 ## Leakage protection and filter status
 
@@ -147,14 +140,10 @@ for these cases but cannot make them eligible for training.
 
 ## Recommended continuation
 
-Use the bulk interface to record the user's intended structured subtype for the
-remaining cases; individual relabeling is required only for exceptions. If the
-reviewed cases justify pursuing filtering, prepare a separate acquisition-group-
-disjoint sample from eligible training imagery, review it independently, and
-reserve distinct groups for filter fitting and calibration. Only then run a
-frozen-detector logistic baseline with mandatory online W&B and a matched
-ForestPersons recall-preservation evaluation. Phase 10C stops before that
-supervised experiment.
+Phase 10D has now prepared separate acquisition-group-disjoint training,
+calibration and development-evaluation review packages. They require
+independent human labels before a frozen-detector logistic baseline can be
+fitted. Phase 10C remains closed without supervised training.
 
 Even after a bulk label is applied, all 60 cases remain qualitative/evaluation
 annotations from the protected 1,179-image partition. The export guard rejects
