@@ -1,0 +1,72 @@
+{
+  "phase": 13,
+  "experiment": "few_shot_label_efficiency",
+  "seed": 20261012,
+  "nested_subset_seed": 20261023,
+  "training_budgets": [100, 400, 1000, 3000, 5000],
+  "primary_schedule": {
+    "epochs": 20,
+    "comparison_type": "fixed-epoch practical label-efficiency curve",
+    "note": "Optimizer steps increase with the image budget; this is not compute matched."
+  },
+  "matrix": {
+    "frozen_full_mvr_fcos": {
+      "100": "reuse_verified_historical_checkpoint",
+      "400": "reuse_verified_historical_checkpoint",
+      "1000": "reuse_verified_historical_checkpoint",
+      "3000": "execute_new_cached_feature_training",
+      "5000": "reuse_verified_historical_checkpoint"
+    },
+    "lora_full_mvr_fcos": {
+      "100": "execute_new_independent_fresh_initialization",
+      "400": "unexecuted_resource_limit",
+      "1000": "unexecuted_resource_limit",
+      "3000": "unexecuted_resource_limit",
+      "5000": "unexecuted_resource_limit"
+    },
+    "yolo11s": {
+      "100": "execute_new",
+      "400": "unexecuted_resource_limit",
+      "1000": "execute_new",
+      "3000": "unexecuted_resource_limit",
+      "5000": "historical_50_epoch_context_only_not_primary_matched"
+    }
+  },
+  "dino": {
+    "input_policy": "short side 672; patch multiple; unchanged normalization",
+    "frozen_optimizer": "AdamW lr=3e-4 weight_decay=1e-4",
+    "lora_optimizer": "AdamW LoRA lr=1e-4 head lr=3e-4 weight_decay=1e-4",
+    "lora": {"rank": 4, "alpha": 16.0, "dropout": 0.05, "targets": ["q_proj", "v_proj"]},
+    "loss": "focal + 2*SmoothL1(log LTRB) + positive-only BCE centerness"
+  },
+  "yolo11s": {
+    "input_size": 640,
+    "batch": 8,
+    "pretrained_checkpoint_sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+    "fixed_final_epoch_selection": true,
+    "early_stopping": false
+  },
+  "calibration": {
+    "images": 200,
+    "manifest_sha256": "6de112fb6c4013e95b4f931c88193c18cb25af7a034a97ee86241364cfc9091e",
+    "threshold_rule": "maximum recall with FP/image <= 0.425"
+  },
+  "evaluation": {
+    "split": "val600",
+    "images": 600,
+    "manifest_sha256": "06a6d72d0895c4f1b8c254eed13123af5856d6d274966711b668beb3c84b5ed4",
+    "threshold_tuning": false,
+    "candidate_floor": 0.001,
+    "nms_iou": 0.5,
+    "topk": 300,
+    "matching_iou": 0.5
+  },
+  "wandb": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase13_few_shot_label_efficiency",
+    "upload_media_or_artifacts": false,
+    "abort_if_initialization_fails": true
+  },
+  "statistical_scope": "single-seed exploratory; no claim of statistically established superiority"
+}

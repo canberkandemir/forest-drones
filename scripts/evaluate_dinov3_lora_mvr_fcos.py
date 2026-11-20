@@ -108,6 +108,9 @@ def evaluate_arm(
             features, info = extract_lora_multilayer_patch_features(
                 image, processor, backbone, device,
                 short_side=short_side, layer_indices=MVR_LAYERS,
+                canonical_final_layer=bool(
+                    checkpoint["training_config"].get("canonical_final_layer", False)
+                ),
             )
             logits, raw_box, centerness = head(features)
             decoded = decode_fcos_predictions(

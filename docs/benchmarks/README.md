@@ -142,3 +142,9 @@ frozen ViT-L/16 Full-MVR comparison. It is a controlled web-versus-satellite
 pretraining comparison within ViT-L, but not a controlled comparison against
 the canonical ViT-S model because no official SAT-493M ViT-S/16 checkpoint is
 available. Calibration200 and val600 are image-disjoint but share scene IDs.
+
+`phase13_few_shot_label_efficiency_20261120.json` and its CSV companion record
+the bounded single-seed label-efficiency matrix. Frozen Full-MVR covers all
+five nested budgets; LoRA covers B100 and YOLO11s covers B100/B1000. Missing
+matrix cells are explicitly unexecuted, not zeros. Thresholds come only from
+calibration200; actual val600 FP-budget overshoots are retained.

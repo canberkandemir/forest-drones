@@ -137,6 +137,17 @@ class ExperimentTracker:
     def enabled(self) -> bool:
         return self._run is not None
 
+    @property
+    def run_id(self) -> str | None:
+        return str(self._run.id) if self._run is not None else None
+
+    @property
+    def run_url(self) -> str | None:
+        if self._run is None:
+            return None
+        value = getattr(self._run, "url", None)
+        return str(value) if value else None
+
     def log(self, metrics: Mapping[str, Any], *, step: int | None = None) -> None:
         if self._run is None:
             return

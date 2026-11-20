@@ -2,6 +2,30 @@
 
 ## Completed
 
+- Completed the bounded Phase 13 ForestPersons RGB label-efficiency study on
+  2026-11-20. Exact nested B100/B400/B1000/B3000/B5000 prefixes contain
+  142/520/1,303/3,875/6,431 people and have zero filename overlap with
+  calibration200 or val600. Calibration and validation are image-disjoint but
+  share scene folders; scene-disjoint generalization is not claimed.
+- Evaluated Frozen Full-MVR at all five budgets, independently initialized q/v
+  LoRA at B100, and YOLO11s at B100/B1000 using one seed, 20 fixed epochs,
+  final-epoch checkpoints and calibration-only threshold selection. This is a
+  partial single-seed matrix; unexecuted LoRA/YOLO cells are resource-limit
+  gaps rather than negative results.
+- Frozen AP/AP75/recall increased from 0.0844/0.0151/0.3231 at B100 to
+  0.3353/0.2169/0.8358 at B5000, with a B3000-B5000 plateau and slight
+  recall/R20/R40 decline. At B100, LoRA reached
+  0.1393/0.0259/0.5127 versus YOLO11s 0.2881/0.2395/0.6222. YOLO B1000 reached
+  AP 0.4604, AP75 0.4306, recall 0.8785, R20 0.7644 and R40 0.8588. The
+  executed evidence does not show a DINOv3 label-efficiency advantage over
+  YOLO11s; LoRA does improve over Frozen at B100.
+- All rows met FP/image <=0.425 on calibration200, but only Frozen B100/B400
+  remained within budget on val600. The remaining rows transferred to
+  0.435-0.528 FP/image and were not retuned on validation. Accepted online W&B
+  runs uploaded zero media/artifacts. See
+  `docs/reports/phase13_few_shot_label_efficiency_2026-11-19.md` and
+  `docs/benchmarks/phase13_few_shot_label_efficiency_20261120.{json,csv}`.
+
 - Completed Phase 11 pose, season, visibility and acquisition robustness on
   2026-11-19 using saved predictions only; no inference, training, threshold
   tuning or weight changes were performed. Online W&B run `0uynr5k9` synced

@@ -743,6 +743,8 @@ def main() -> None:
             "sampling": sampling_plan.source,
             "runtime_seconds": runtime,
             "peak_mps_driver_bytes": peak_mps,
+            "wandb_run_id": tracker.run_id,
+            "wandb_run_url": tracker.run_url,
         }
         save_checkpoint(output / f"epoch_{epoch:03d}.pt", payload)
         save_checkpoint(latest, payload)

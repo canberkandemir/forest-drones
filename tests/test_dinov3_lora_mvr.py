@@ -18,6 +18,7 @@ from scripts.evaluate_dinov3_lora_mvr_fcos import validate_matched_checkpoints
 from scripts.train_dinov3_lora_mvr_fcos import (
     gradient_group_summary,
     load_initial_mvr_head,
+    make_fresh_mvr_head,
     optimizer_parameter_groups,
 )
 
@@ -129,6 +130,19 @@ def test_full_mvr_initialization_strict_loads_existing_checkpoint(tmp_path: Path
     assert metadata["completed_epoch"] == 20
     for name, expected in original.state_dict().items():
         assert torch.equal(loaded.state_dict()[name], expected)
+
+
+def test_fresh_full_mvr_initialization_matches_cached_feature_trainer() -> None:
+    first, first_metadata = make_fresh_mvr_head(torch.device("cpu"), 20261012)
+    second, second_metadata = make_fresh_mvr_head(torch.device("cpu"), 20261012)
+    assert first_metadata == second_metadata
+    assert first_metadata["completed_epoch"] == 0
+    assert first_metadata["initialization_mode"] == "fresh_canonical"
+    assert first_metadata["model_initial_sha256"] == (
+        "346a513dd0453e645c06002340c9c062e871e9b7d750646f17211dff25125ef6"
+    )
+    for name, expected in first.state_dict().items():
+        assert torch.equal(second.state_dict()[name], expected)
 
 
 def matched_checkpoint(arm: str) -> dict:

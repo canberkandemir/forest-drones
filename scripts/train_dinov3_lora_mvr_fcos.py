@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import math
@@ -18,6 +19,7 @@ import torch
 import torch.nn.functional as F
 
 from forestpersons.dinov3_detector import (
+    DINOv3FCOSHead,
     DINOv3MVRFCOSHead,
     MODEL_ID,
     build_fcos_targets,
@@ -33,7 +35,12 @@ from forestpersons.dinov3_lora import (
 )
 from scripts.train_dinov3_detector_head import fcos_box_loss, sigmoid_focal_loss
 from scripts.train_dinov3_lora_fcos import OnlineForestPersonsDataset
-from scripts.train_dinov3_mvr_fcos import epoch_order, file_digest, state_digest
+from scripts.train_dinov3_mvr_fcos import (
+    epoch_order,
+    file_digest,
+    make_model,
+    state_digest,
+)
 from forestpersons.vcpc import VCPCLossConfig, vcpc_loss
 from forestpersons.experiment_tracking import (
     ExperimentTracker,
@@ -67,7 +74,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--arm", choices=("frozen", "lora"), required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
-    parser.add_argument("--init-mvr-checkpoint", type=Path, required=True)
+    parser.add_argument("--init-mvr-checkpoint", type=Path)
+    parser.add_argument(
+        "--fresh-mvr-head",
+        action="store_true",
+        help=(
+            "Initialize Full-MVR/FCOS exactly like the cached-feature trainer instead "
+            "of continuing from a trained head. This is required for independent "
+            "label-budget experiments."
+        ),
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--model-id", default=MODEL_ID)
     parser.add_argument("--epochs", type=int, default=2)
@@ -114,6 +130,26 @@ def load_initial_mvr_head(path: Path, device: torch.device) -> tuple[DINOv3MVRFC
     head = DINOv3MVRFCOSHead().to(device)
     head.load_state_dict(checkpoint["model_state"], strict=True)
     return head, checkpoint
+
+
+def make_fresh_mvr_head(
+    device: torch.device, seed: int
+) -> tuple[DINOv3MVRFCOSHead, dict[str, Any]]:
+    """Reproduce the canonical cached-feature trainer's fresh initialization."""
+
+    torch.manual_seed(seed)
+    canonical_fcos = DINOv3FCOSHead()
+    fcos_state = copy.deepcopy(canonical_fcos.state_dict())
+    head = make_model("mvr", fcos_state, "shared")
+    if not isinstance(head, DINOv3MVRFCOSHead):
+        raise TypeError("Canonical fresh initialization did not produce Full MVR")
+    metadata = {
+        "initialization_mode": "fresh_canonical",
+        "completed_epoch": 0,
+        "fcos_initial_sha256": state_digest(fcos_state),
+        "model_initial_sha256": state_digest(head.state_dict()),
+    }
+    return head.to(device), metadata
 
 
 def optimizer_parameter_groups(
@@ -183,6 +219,10 @@ def mps_driver_memory() -> int:
 
 def main() -> None:
     args = parse_args()
+    if (args.init_mvr_checkpoint is None) == (not args.fresh_mvr_head):
+        raise ValueError(
+            "Select exactly one initialization: --init-mvr-checkpoint or --fresh-mvr-head"
+        )
     if args.smoke_optimizer_steps is not None and args.smoke_optimizer_steps <= 0:
         raise ValueError("smoke_optimizer_steps must be positive")
     if args.max_optimizer_steps is not None and args.max_optimizer_steps <= 0:
@@ -234,7 +274,10 @@ def main() -> None:
         processor, backbone = load_dinov3(device)
         target_names = []
         backbone.eval()
-    head, init_checkpoint = load_initial_mvr_head(args.init_mvr_checkpoint, device)
+    if args.fresh_mvr_head:
+        head, init_checkpoint = make_fresh_mvr_head(device, config.seed)
+    else:
+        head, init_checkpoint = load_initial_mvr_head(args.init_mvr_checkpoint, device)
     head.train()
     initial_head_sha = state_digest(head.state_dict())
     vcpc_config = VCPCLossConfig()
@@ -315,10 +358,23 @@ def main() -> None:
             "manifest": str(args.manifest.resolve()),
             "manifest_sha256": manifest_sha,
             "training_samples": len(dataset),
-            "init_mvr_checkpoint": str(args.init_mvr_checkpoint.resolve()),
-            "init_mvr_checkpoint_sha256": file_digest(args.init_mvr_checkpoint),
+            "initialization_mode": init_checkpoint.get(
+                "initialization_mode", "trained_checkpoint"
+            ),
+            "init_mvr_checkpoint": (
+                str(args.init_mvr_checkpoint.resolve())
+                if args.init_mvr_checkpoint is not None
+                else None
+            ),
+            "init_mvr_checkpoint_sha256": (
+                file_digest(args.init_mvr_checkpoint)
+                if args.init_mvr_checkpoint is not None
+                else None
+            ),
             "initial_head_sha256": initial_head_sha,
             "initial_checkpoint_epoch": int(init_checkpoint["completed_epoch"]),
+            "fcos_initial_sha256": init_checkpoint.get("fcos_initial_sha256"),
+            "model_initial_sha256": init_checkpoint.get("model_initial_sha256"),
             "parameter_summary": trainable_parameter_summary(backbone, head),
             "device": str(device),
             "losses": "unchanged mean focal + 2*SmoothL1(log LTRB) + positive-only BCE centerness",
@@ -483,11 +539,21 @@ def main() -> None:
             "vcpc_weight": args.vcpc_weight,
             "vcpc_config": asdict(vcpc_config) if args.vcpc_weight > 0 else None,
             "vcpc_prototype_sha256": prototype_sha,
+            "initialization_mode": init_checkpoint.get(
+                "initialization_mode", "trained_checkpoint"
+            ),
+            "fcos_initial_sha256": init_checkpoint.get("fcos_initial_sha256"),
+            "model_initial_sha256": init_checkpoint.get("model_initial_sha256"),
+            "wandb_run_id": tracker.run_id,
+            "wandb_run_url": tracker.run_url,
         }
         history.append(row)
+        tracked_row = {
+            key: value for key, value in row.items() if key != "gradient_snapshots"
+        }
         tracker.log(
             {
-                "train": row,
+                "train": tracked_row,
                 "optimizer": {
                     group.get("name", f"group_{index}"): group["lr"]
                     for index, group in enumerate(optimizer.param_groups)
@@ -544,7 +610,7 @@ def main() -> None:
         atomic_torch_save(payload, latest)
         atomic_torch_save(payload, output / f"epoch_{epoch:03d}.pt")
         (output / "train_history.json").write_text(json.dumps(history, indent=2) + "\n")
-        print(json.dumps(row), flush=True)
+        print(json.dumps(tracked_row), flush=True)
         if row["optimizer_budget_complete"]:
             break
     if not history:
