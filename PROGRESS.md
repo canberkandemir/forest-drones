@@ -2,6 +2,34 @@
 
 ## Completed
 
+- Completed Phase 14 alternative-detector and EfficientAD work on 2026-11-20.
+  A new COCO-pretrained RT-DETR-L train400 pilot ran for 20 fixed epochs/8,000
+  MPS optimizer steps with final-epoch selection and online W&B. Training took
+  68.7 minutes, peak reported MPS memory was about 2.86 GiB, and inference
+  averaged 81.7 ms/image. PyTorch used documented CPU fallback for
+  `grid_sampler_2d_backward`; all losses and gradients remained finite.
+- On calibration-locked val600, RT-DETR-L reached AP/AP75/AR100
+  0.4443/0.4433/0.6423, recall 0.7957, R20/R40 0.6149/0.7353 and 0.4617
+  FP/image. Calibration200 selected threshold 0.26 at 0.410 FP/image, so the
+  unchanged val600 point exceeded the 0.425 target and was not retuned. Native
+  top-300 query coverage was 95.33% at IoU50 and 69.03% at IoU75;
+  score-best-IoU Spearman was 0.6554. The matched train400 Frozen MVR reference
+  was AP/AP75/AR100 0.1735/0.0547/0.3387, recall 0.5461 and 0.3733 FP/image.
+  This is single-seed bounded evidence, not a train5000 or scene-disjoint
+  conclusion.
+- Reused the completed masked-background EfficientAD-S adaptation rather than
+  retraining it: patch AUROC/AP remains 0.6018/0.0339 versus RX
+  0.5787/0.0314 and patch-kNN 0.8037/0.1338. A calibration200-only connected-
+  component proposal check recovered no calibration person and produced zero
+  val600 proposals/recall/AP, confirming that patch ranking is not a usable
+  person-box detector. Deformable R-CNN/Deformable DETR remain blocked by
+  faithful CUDA operators; DEIMv2 zero-shot and custom MVR-DETR historical
+  results were preserved rather than repeated.
+- Accepted W&B runs were RT-DETR training `vrcm8n1x`, evaluation `jf4tv5xu`
+  and EfficientAD proposalization `b2o7miln`; all synced zero media/artifacts.
+  See `docs/reports/phase14_alternative_detectors_efficientad_2026-11-20.md`
+  and `docs/benchmarks/phase14_alternative_detectors_efficientad_20261120.*`.
+
 - Completed the bounded Phase 13 ForestPersons RGB label-efficiency study on
   2026-11-20. Exact nested B100/B400/B1000/B3000/B5000 prefixes contain
   142/520/1,303/3,875/6,431 people and have zero filename overlap with

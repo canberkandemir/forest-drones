@@ -1,0 +1,79 @@
+{
+  "phase": 14,
+  "date": "2026-11-20",
+  "scope": "bounded alternative-detector and anomaly-proposal evaluation",
+  "protocol": {
+    "training": "ForestPersons nested train400, 20 fixed epochs, seed 20261012",
+    "calibration": "calibration200 only, maximum recall at FP/image <=0.425",
+    "evaluation": "val600, no threshold retuning",
+    "scene_disjoint": false,
+    "statistical_scope": "single seed"
+  },
+  "detectors": [
+    {
+      "model": "frozen_dinov3_vits16_full_mvr_fcos",
+      "training_images": 400,
+      "AP": 0.17346611584009222,
+      "AP50": 0.5280409888985007,
+      "AP75": 0.054653079002677504,
+      "AR100": 0.33871829105473966,
+      "recall": 0.5460614152202937,
+      "R20": 0.2471264367816092,
+      "R40": 0.4470588235294118,
+      "false_positives_per_image": 0.37333333333333335,
+      "protocol_role": "matched train400 reference"
+    },
+    {
+      "model": "rtdetr_l",
+      "training_images": 400,
+      "AP": 0.4443349428651529,
+      "AP50": 0.7861036500698185,
+      "AP75": 0.44327969983167265,
+      "AR100": 0.6423230974632844,
+      "precision": 0.6827033218785796,
+      "recall": 0.7957276368491322,
+      "R20": 0.6149425287356322,
+      "R40": 0.7352941176470589,
+      "R70": 0.8808290155440415,
+      "R100": 0.9150943396226415,
+      "false_positives_per_image": 0.46166666666666667,
+      "calibration_false_positives_per_image": 0.41,
+      "confidence_threshold": 0.26,
+      "iou75_candidate_coverage": 0.6902536715620827,
+      "evaluation_seconds_per_image": 0.08173288790829247,
+      "training_seconds": 4121.907959708013,
+      "parameters": 32808131,
+      "checkpoint_sha256": "2b039491df77dbaa2c142a369eda54e0d9ac0e6f3825922b0585fb16e277622a",
+      "wandb_training_run_id": "vrcm8n1x",
+      "wandb_evaluation_run_id": "jf4tv5xu",
+      "protocol_role": "new bounded alternative"
+    }
+  ],
+  "anomaly": {
+    "patch_metrics": [
+      {"method": "rx_rgb6", "AUROC": 0.5787, "average_precision": 0.0314},
+      {"method": "masked_background_efficientad_s", "AUROC": 0.6018017650193641, "average_precision": 0.033854760191678025},
+      {"method": "dinov3_patch_knn", "AUROC": 0.8037, "average_precision": 0.1338}
+    ],
+    "efficientad_proposalization": {
+      "calibration_images": 200,
+      "evaluation_images": 600,
+      "AP": 0.0,
+      "AP50": 0.0,
+      "AP75": 0.0,
+      "AR100": 0.0,
+      "recall": 0.0,
+      "R20": 0.0,
+      "R40": 0.0,
+      "false_positives_per_image": 0.0,
+      "wandb_run_id": "b2o7miln"
+    }
+  },
+  "unsupported_or_reused": {
+    "deformable_rcnn": "blocked by faithful CUDA DCN/MMCV dependency",
+    "deformable_detr": "blocked by custom CUDA multi-scale deformable-attention implementations",
+    "deimv2_s": "reused completed COCO zero-shot result; fine-tuning remains license-gated",
+    "custom_mvr_detr": "reused completed four-epoch result",
+    "rf_detr": "not selected; DINOv2/PE-Core rather than DINOv3"
+  }
+}

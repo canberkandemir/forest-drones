@@ -148,3 +148,11 @@ the bounded single-seed label-efficiency matrix. Frozen Full-MVR covers all
 five nested budgets; LoRA covers B100 and YOLO11s covers B100/B1000. Missing
 matrix cells are explicitly unexecuted, not zeros. Thresholds come only from
 calibration200; actual val600 FP-budget overshoots are retained.
+
+`phase14_alternative_detectors_efficientad_20261120.json` and its CSV companion
+record the single-seed train400 RT-DETR-L pilot against the matched Frozen
+Full-MVR reference, plus calibration-locked EfficientAD proposalization.
+RT-DETR exceeds the val600 FP target after calibration transfer, and the
+EfficientAD proposal row must not be confused with its separate patch AUROC/AP.
+CUDA-only and license-gated candidates remain descriptive rather than
+zero-valued benchmark rows.

@@ -1,0 +1,4 @@
+family,model,training_images,AP,AP50,AP75,AR100,precision,recall,R20,R40,false_positives_per_image,threshold,protocol_role,wandb_run_id
+detector,frozen_dinov3_vits16_full_mvr_fcos,400,0.1734661158,0.5280409889,0.0546530790,0.3387182911,0.6461295419,0.5460614152,0.2471264368,0.4470588235,0.3733333333,0.6,matched_train400_reference,xo4crdm3
+detector,rtdetr_l,400,0.4443349429,0.7861036501,0.4432796998,0.6423230975,0.6827033219,0.7957276368,0.6149425287,0.7352941176,0.4616666667,0.26,new_bounded_alternative,jf4tv5xu
+anomaly_proposals,masked_background_efficientad_s,unavailable,0,0,0,0,0,0,0,0,0,21.2872447968,calibration_locked_connected_components,b2o7miln

@@ -1,0 +1,47 @@
+{
+  "phase": 14,
+  "experiment": "alternative_detectors_and_efficientad",
+  "seed": 20261012,
+  "detector_pilot": {
+    "model": "Ultralytics RT-DETR-L",
+    "pretraining": "COCO",
+    "pretrained_checkpoint_sha256": "6de60b10d4bc566f00cda0f5b4d64afe4b66d48dc9695d2171effb7859d8e73f",
+    "training_images": 400,
+    "epochs": 20,
+    "batch": 1,
+    "input_size": 640,
+    "device": "mps",
+    "mps_cpu_fallback": true,
+    "checkpoint_selection": "final epoch only",
+    "architecture": "HGNetV2 backbone, hybrid encoder, 300-query RT-DETR decoder",
+    "postprocessing": "native RT-DETR query decoding without added conventional NMS"
+  },
+  "calibration": {
+    "images": 200,
+    "manifest_sha256": "6de112fb6c4013e95b4f931c88193c18cb25af7a034a97ee86241364cfc9091e",
+    "threshold_rule": "maximum recall with FP/image <= 0.425"
+  },
+  "evaluation": {
+    "split": "val600",
+    "images": 600,
+    "manifest_sha256": "06a6d72d0895c4f1b8c254eed13123af5856d6d274966711b668beb3c84b5ed4",
+    "threshold_tuning": false,
+    "candidate_floor": 0.001,
+    "topk": 300,
+    "matching_iou": 0.5
+  },
+  "historical_reuse": {
+    "efficientad": "reuse completed masked-background EfficientAD-S adaptation; no retraining",
+    "deimv2": "reuse completed official DEIMv2-S COCO zero-shot benchmark",
+    "mvr_detr": "reuse completed custom Full-MVR DETR pilot",
+    "deformable_rcnn": "unsupported locally because faithful DCN/MMCV backward requires CUDA"
+  },
+  "wandb": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase14_alternative_detectors_efficientad",
+    "upload_media_or_artifacts": false,
+    "abort_if_initialization_fails": true
+  },
+  "statistical_scope": "single-seed bounded train400 pilot; contextual comparison only unless protocols match"
+}
