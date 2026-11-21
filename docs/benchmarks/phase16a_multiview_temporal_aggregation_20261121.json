@@ -1,0 +1,155 @@
+{
+  "phase": "16A",
+  "date": "2026-11-21",
+  "scope": "multi-view evidence consolidation and saved-prediction temporal aggregation",
+  "dataset_inventory": [
+    {
+      "dataset": "AOS raw RGB/thermal",
+      "case": "A_geometry_verified_evaluation_blocked",
+      "frames": "6271 synchronized pairs across 18 flights",
+      "frame_order": true,
+      "timestamps": false,
+      "camera_calibration": true,
+      "camera_poses": true,
+      "person_boxes": "integral coordinates only",
+      "person_identities": false,
+      "feasibility": "raw-view detection fusion blocked by missing terrain/virtual-camera/annotation mapping"
+    },
+    {
+      "dataset": "Song et al. POP",
+      "case": "B_verified_ordered_sequence_frame_level_only",
+      "frames": "2320 validation and 900 test",
+      "frame_order": true,
+      "timestamps": false,
+      "camera_calibration": false,
+      "camera_poses": false,
+      "person_boxes": true,
+      "person_identities": false,
+      "feasibility": "frame-level temporal scoring with scene-disjoint calibration/test"
+    },
+    {
+      "dataset": "SARD pilot200",
+      "case": "B_verified_ordered_sequence_bounded",
+      "frames": 200,
+      "frame_order": true,
+      "timestamps": false,
+      "camera_calibration": false,
+      "camera_poses": false,
+      "person_boxes": true,
+      "person_identities": false,
+      "feasibility": "frame-level temporal scoring on seven image-derived clips; no official split"
+    },
+    {
+      "dataset": "ForestPersonsIR local development subsets",
+      "case": "C_sequence_grouping_sparse_frames",
+      "frames": "100 calibration and 600 validation subset images",
+      "frame_order": true,
+      "timestamps": false,
+      "camera_calibration": false,
+      "camera_poses": false,
+      "person_boxes": true,
+      "person_identities": false,
+      "feasibility": "local bounded subsets omit many intervening frames; not used for temporal aggregation"
+    },
+    {
+      "dataset": "ForestPersons RGB",
+      "case": "C_unverified_image_grouping",
+      "frames": "sequence-prefixed still images",
+      "frame_order": "filename-derived only",
+      "timestamps": false,
+      "camera_calibration": false,
+      "camera_poses": false,
+      "person_boxes": true,
+      "person_identities": false,
+      "feasibility": "historical pseudo-multiview studies only; no new physical-person claim"
+    },
+    {
+      "dataset": "RGBTDronePerson",
+      "case": "C_paired_modalities_not_temporal",
+      "frames": 6125,
+      "frame_order": false,
+      "timestamps": false,
+      "camera_calibration": false,
+      "camera_poses": false,
+      "person_boxes": true,
+      "person_identities": false,
+      "feasibility": "substantial cross-modal misalignment; pairs are not consecutive frames"
+    },
+    {
+      "dataset": "WiSARD",
+      "case": "C_metadata_only_local_data_absent",
+      "frames": "15453 synchronized RGB-thermal pairs reported",
+      "frame_order": "reported but not locally validated",
+      "timestamps": "not locally validated",
+      "camera_calibration": "not locally validated",
+      "camera_poses": false,
+      "person_boxes": "reported",
+      "person_identities": "not verified",
+      "feasibility": "full data, terms, pairing and geometry audit required"
+    },
+    {
+      "dataset": "NOMAD",
+      "case": "C_metadata_only_local_data_absent",
+      "frames": 42825,
+      "frame_order": "sequence metadata reported",
+      "timestamps": "not locally verified",
+      "camera_calibration": false,
+      "camera_poses": false,
+      "person_boxes": true,
+      "person_identities": "actor IDs reported",
+      "feasibility": "potential future temporal dataset after acquisition and actor-disjoint protocol"
+    }
+  ],
+  "historical_multiview": {
+    "benchmark49": {
+      "single": {"AP": 0.4142, "AP75": 0.3099, "AR100": 0.5094, "recall": 0.8706, "R20": 0.6667, "R40": 0.8, "fp_per_image": 0.2449},
+      "equal_mean": {"AP": 0.2291, "AP75": 0.0628, "AR100": 0.36, "recall": 0.5882, "R20": 0.6667, "R40": 0.6, "fp_per_image": 0.4286, "recovered": 2, "lost": 26},
+      "selective": {"AP": 0.4183, "AP75": 0.2758, "AR100": 0.5235, "recall": 0.8824, "R20": 0.6667, "R40": 0.8, "fp_per_image": 0.2245, "recovered": 1, "lost": 0},
+      "limitation": "No verified person identity or camera geometry; selective method was designed after benchmark inspection."
+    },
+    "train112_validation33": {
+      "single": {"AP": 0.6134, "AP75": 0.7742, "AR100": 0.7021, "recall": 0.8542, "R20": 0.8182, "R40": 0.7273, "fp_per_image": 0.1818},
+      "learned_selective": {"AP": 0.6132, "AP75": 0.7734, "AR100": 0.7021, "recall": 0.8542, "R20": 0.8182, "R40": 0.7273, "fp_per_image": 0.1818, "recovered": 0, "lost": 0},
+      "limitation": "Base detector had already trained on these images; fusion-only sequence split is not an independent detector test."
+    }
+  },
+  "temporal_results": {
+    "sard": {
+      "protocol": "segments1-3 calibration (90 frames); segments4-7 evaluation (110 frames); no official split",
+      "yolo11s": {
+        "baseline": {"AP": 0.0003036, "AP75": 0.0000347, "AR100": 0.0265455, "recall": 0.0, "fp_per_frame": 0.1364},
+        "temporal": {"AP": 0.0002532, "AP75": 0.0000334, "AR100": 0.0265455, "recall": 0.0, "fp_per_frame": 0.1182, "recovered": 0, "lost": 0}
+      },
+      "lora_mvr": {
+        "baseline": {"AP": 0.0086249, "AP75": 0.0063583, "AR100": 0.0632727, "recall": 0.0982, "fp_per_frame": 2.1273},
+        "temporal": {"AP": 0.0040471, "AP75": 0.0034949, "AR100": 0.0625455, "recall": 0.0655, "fp_per_frame": 1.9818, "recovered": 0, "lost": 9}
+      },
+      "rtdetr_l": {
+        "baseline": {"AP": 0.0012922, "AP75": 0.0000864, "AR100": 0.0890909, "recall": 0.0182, "fp_per_frame": 0.9091},
+        "temporal": {"AP": 0.0004561, "AP75": 0.0000366, "AR100": 0.0643636, "recall": 0.0145, "fp_per_frame": 1.7273, "recovered": 0, "lost": 1}
+      }
+    },
+    "pop": {
+      "protocol": "F13-F16 calibration; scene-disjoint T1-T3 test; temporal configuration fixed from SARD",
+      "frozen": {
+        "baseline": {"AP": 0.0121677, "AP75": 0.0116536, "AR100": 0.033913, "recall": 0.0495, "fp_per_frame": 0.9289},
+        "temporal": {"AP": 0.0108007, "AP75": 0.0106422, "AR100": 0.033913, "recall": 0.0397, "fp_per_frame": 4.2111, "recovered": 10, "lost": 28}
+      },
+      "lora": {
+        "baseline": {"AP": 0.0127778, "AP75": 0.0129586, "AR100": 0.0352174, "recall": 0.0457, "fp_per_frame": 0.8411},
+        "temporal": {"AP": 0.0121147, "AP75": 0.0118689, "AR100": 0.0352174, "recall": 0.0451, "fp_per_frame": 3.5267, "recovered": 23, "lost": 24}
+      }
+    }
+  },
+  "runtime": {
+    "sard_selected_aggregation_seconds_200_frames": {"yolo11s": 0.0135, "lora_mvr": 0.2237, "rtdetr_l": 3.3816},
+    "pop_aggregation_seconds_3220_frames": {"frozen": 0.7375, "lora": 0.5869},
+    "mps_memory_bytes": 0,
+    "diagnostic_max_rss_bytes": {"sard_rtdetr": 305446912, "pop_lora_validation": 392937472}
+  },
+  "wandb": {
+    "sard": "1841p491",
+    "pop": "7kojztwn",
+    "media_or_artifacts_uploaded": false
+  }
+}

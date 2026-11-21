@@ -7472,3 +7472,44 @@ suite passed 517 tests with 3 skips. See
 `docs/reports/phase15_remaining_datasets_generalization_2026-11-20.md` and
 `docs/benchmarks/phase15_cross_dataset_generalization_20261121.json`.
 
+## 2026-11-21 — Phase 16A Multi-View and Temporal Aggregation
+
+Completed a bounded multi-view/temporal evidence study without model training,
+checkpoint changes or DINO-WM. No new geometry-based multi-view experiment is
+scientifically executable: AOS has calibrated overlapping flights but still
+lacks raw-person/terrain/virtual-camera annotation linkage; ForestPersons has
+no identities, timestamps or camera geometry; RGBTDronePerson pairs are
+misregistered modalities rather than temporal frames; and WiSARD/NOMAD are not
+locally available. Historical ForestPersons benchmark49 equal averaging
+reduced AP75/recall from 0.3099/0.8706 to 0.0628/0.5882. Selective fusion
+restored recall to 0.8824 but did not improve R20/R40 and reduced AP75 to
+0.2758. The learned train112 gate recovered zero additional GT.
+
+Implemented identity-free temporal score aggregation that never creates or
+moves boxes. SARD clips1–3 calibrated 2/3/5-frame configurations; clips4–7
+(110 frames, 275 GT) remained evaluation-only. The selected two-frame methods
+recovered zero new GT. LoRA-MVR AP/AP75/recall changed
+0.0086/0.0064/0.0982→0.0040/0.0035/0.0655 and lost nine matches; RT-DETR
+changed 0.0013/0.00009/0.0182→0.00046/0.00004/0.0145 and lost one. Their
+evaluation FP rates remained 1.98 and 1.73/frame despite calibration-budget
+selection. YOLO stayed below budget but had zero recall.
+
+Applied the predeclared SARD DINO configuration to independent POP scenes,
+using F13–F16 only for threshold calibration and T1–T3 only for evaluation.
+Frozen AP/AP75/recall changed 0.0122/0.0117/0.0495→
+0.0108/0.0106/0.0397 while FP/frame rose 0.9289→4.2111; LoRA changed
+0.0128/0.0130/0.0457→0.0121/0.0119/0.0451 while FP/frame rose
+0.8411→3.5267. Temporal support increased, but persistent background false
+positives were reinforced. POP/SARD have no visibility labels, so new R20/R40
+claims are unavailable.
+
+Aggregation added about 0.07/1.12/16.91 ms/frame for SARD
+YOLO/LoRA/RT-DETR and 0.18–0.23 ms/frame for POP DINO predictions, excluding
+detector inference. It used CPU only; diagnostic peak RSS was 291–375 MiB.
+Accepted online W&B runs are SARD `1841p491` and POP `7kojztwn`, with zero
+media/artifact uploads. See
+`docs/reports/phase16a_multiview_temporal_aggregation_2026-11-21.md` and
+`docs/benchmarks/phase16a_multiview_temporal_aggregation_20261121.json`.
+The focused Phase 16A validation passed 52 tests, and the maintained suite
+passed 525 tests with 3 skips.
+

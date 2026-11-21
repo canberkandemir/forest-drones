@@ -163,3 +163,11 @@ SARD comparisons and the incompatible AOS integral representation. POP AP is
 threshold-independent; strict source and target-calibrated rows differ only in
 operating metrics. Missing target visibility labels are null, not zero. NOMAD,
 WiSARD and HERIDAL inventory entries are audits rather than executed results.
+
+`phase16a_multiview_temporal_aggregation_20261121.json` and its CSV companion
+consolidate historical ForestPersons pseudo-multiview evidence and new
+saved-prediction temporal scoring on SARD and POP. POP configuration is fixed
+from the independent SARD calibration before POP evaluation. Rows use
+frame-level metrics only: no target provides track identity, and blank R20/R40
+values are unavailable rather than zero. AOS geometry is inventory evidence,
+not an executed raw-view detector comparison.

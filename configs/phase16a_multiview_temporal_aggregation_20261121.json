@@ -1,0 +1,44 @@
+{
+  "phase": "phase16a_multiview_temporal_aggregation",
+  "wandb": {
+    "project": "logxy",
+    "group": "phase16a_multiview_temporal_aggregation",
+    "mode": "online"
+  },
+  "multiview": {
+    "new_experiment": false,
+    "reason": "No locally available dataset combines evaluable person ground truth with verified cross-view geometry and correspondence.",
+    "historical_reference": "ForestPersons benchmark49 and train112 studies"
+  },
+  "sard_temporal": {
+    "manifest": "$LOGXY_ARTIFACT_ROOT/outputs/sard/pilot200_preparation_20261016/pilot200_manifest.json",
+    "segment_starts": [1, 31, 61, 91, 121, 151, 190],
+    "calibration_segments": [1, 2, 3],
+    "evaluation_segments": [4, 5, 6, 7],
+    "fp_per_frame_budget": 0.425,
+    "candidate_windows": [2, 3, 5],
+    "candidate_association_iou": [0.1, 0.3, 0.5],
+    "candidate_alpha": [0.25, 0.5, 0.75],
+    "selection": "maximum calibration AP; AP75 tie-break; smaller-window tie-break"
+  },
+  "pop_temporal": {
+    "dataset_root": "$LOGXY_ARTIFACT_ROOT/data/pop_song_2024/extracted/POP",
+    "calibration_scenes": ["F13", "F14", "F15", "F16"],
+    "evaluation_scenes": ["T1", "T2", "T3"],
+    "fp_per_frame_budget": 0.425,
+    "fixed_config": {
+      "window_size": 2,
+      "association_iou": 0.5,
+      "alpha": 0.75,
+      "source": "fixed from independent SARD calibration before POP evaluation"
+    }
+  },
+  "method_constraints": {
+    "box_coordinates_modified": false,
+    "boxes_created": false,
+    "identity_claim": false,
+    "track_metrics": false,
+    "timestamps_invented": false,
+    "dino_wm": false
+  }
+}
