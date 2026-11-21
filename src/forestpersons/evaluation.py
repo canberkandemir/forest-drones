@@ -348,7 +348,6 @@ def evaluate_custom_metrics(
                 "annotation_id": gt.annotation_id,
             }
             for gt in ground_truth_by_image.get(image_id, [])
-            if gt.visibility_level is not None
         ]
         predictions = [
             {"box": pred.box, "confidence": pred.confidence}

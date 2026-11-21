@@ -7432,3 +7432,43 @@ media/artifact uploads. No new LoRA run was repeated and no thermal extension
 was started. See
 `docs/reports/phase12_satellite_vs_web_dinov3_2026-11-19.md`.
 
+## 2026-11-21 — Phase 15 Remaining Datasets and Cross-Dataset Generalization
+
+Completed the bounded remaining-dataset audit and two new zero-shot target
+evaluations without training or checkpoint changes. NOMAD was verified as a
+42,825-frame RGB aerial person dataset with boxes and ten-level visibility;
+WiSARD as a 40.54 GB RGB/thermal wilderness release with 15,453 synchronized
+pairs but unverified registration/imagery terms; and HERIDAL as a useful RGB
+SAR benchmark whose original/modified package provenance and license remain
+unresolved. None was downloaded under the available-space and licensing gates.
+
+Acquired only the official Song et al. POP thermal validation/test subsets.
+The 643,136,554-byte archive matched official SHA-256 and MD5 metadata. All
+2,320 validation images/6,546 boxes and 900 test images/1,840 boxes passed
+pairing, readability, coordinate, duplicate and scene-disjointness checks. The
+adapter recomputes bbox area because every released COCO area value is wrong.
+
+On POP T1–T3, strict source-threshold Frozen/LoRA AP was 0.0122/0.0128, AP75
+0.0117/0.0130, AR@100 0.0339/0.0352, recall 0.0538/0.0543 and FP/image
+1.1756/1.2256. POP-validation calibration met the budget on F13–F16 but
+transferred to 0.9289/0.8411 FP/image and lower recall on test. T2 was the
+dominant failure with approximately zero recall and more than 2.28 FP/image.
+POP boxes occupy roughly four to six times less normalized area than
+ForestPersonsIR val, but verified scene differences show that scale alone does
+not explain the collapse.
+
+Evaluated the Phase 14 RT-DETR-L train400 checkpoint on the unchanged SARD
+pilot200 with its ForestPersons calibration threshold 0.26. AP/AP75/AR@100 was
+0.0019/0.0005/0.1239, recall 0.0525 and FP/image 1.53. Its AR exceeds the
+historical YOLO and LoRA-MVR rows, but LoRA-MVR remains stronger in AP, AP75,
+recall, precision and FP rate. Historical AOS canonical integral18 results are
+retained only as incompatible representation context.
+
+Accepted online W&B runs are POP Frozen `4e89re7p`, POP LoRA `iks8tt2x` and
+SARD RT-DETR `vqt34zgo`; no media or artifacts were uploaded. The evaluation
+interface now includes GT without visibility in overall metrics while omitting
+unsupported subgroup metrics. Focused tests passed 17/17 and the maintained
+suite passed 517 tests with 3 skips. See
+`docs/reports/phase15_remaining_datasets_generalization_2026-11-20.md` and
+`docs/benchmarks/phase15_cross_dataset_generalization_20261121.json`.
+

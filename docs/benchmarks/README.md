@@ -156,3 +156,10 @@ RT-DETR exceeds the val600 FP target after calibration transfer, and the
 EfficientAD proposal row must not be confused with its separate patch AUROC/AP.
 CUDA-only and license-gated candidates remain descriptive rather than
 zero-valued benchmark rows.
+
+`phase15_cross_dataset_generalization_20261121.json` and its CSV companion
+separate source-domain context, controlled POP thermal transfer, historical
+SARD comparisons and the incompatible AOS integral representation. POP AP is
+threshold-independent; strict source and target-calibrated rows differ only in
+operating metrics. Missing target visibility labels are null, not zero. NOMAD,
+WiSARD and HERIDAL inventory entries are audits rather than executed results.

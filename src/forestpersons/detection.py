@@ -100,7 +100,10 @@ def evaluate_image_matches(
     overall["false_negatives"] += len(ground_truth) - len(matched_gt)
 
     for gt_index, gt in enumerate(ground_truth):
-        visibility = int(gt["visibility_level"])
+        raw_visibility = gt.get("visibility_level")
+        if raw_visibility is None:
+            continue
+        visibility = int(raw_visibility)
         if gt_index in matched_gt:
             by_visibility[visibility]["true_positives"] += 1
         else:
@@ -110,7 +113,9 @@ def evaluate_image_matches(
         if pred_index in matched_pred or not ground_truth:
             continue
         best_gt = max(ground_truth, key=lambda gt: box_iou(gt["box"], pred["box"]))
-        by_visibility[int(best_gt["visibility_level"])]["false_positives"] += 1
+        raw_visibility = best_gt.get("visibility_level")
+        if raw_visibility is not None:
+            by_visibility[int(raw_visibility)]["false_positives"] += 1
 
     return matches, matched_gt, matched_pred, overall, by_visibility
 

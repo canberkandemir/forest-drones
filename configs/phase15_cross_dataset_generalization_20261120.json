@@ -1,0 +1,32 @@
+{
+  "phase": "phase15_cross_dataset_generalization",
+  "wandb": {"project": "logxy", "group": "phase15_cross_dataset_generalization", "mode": "online"},
+  "pop": {
+    "official_source": "https://osf.io/kmcva/",
+    "archive_sha256": "14e7c4ddffe6555de1da9033217a7d95981fa1bc63f9cd6a514c348e593741cf",
+    "target_calibration_scenes": ["F13", "F14", "F15", "F16"],
+    "locked_test_scenes": ["T1", "T2", "T3"],
+    "fp_per_image_budget": 0.425,
+    "models": {
+      "thermal_frozen_train1000": {
+        "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train1000_frozen_steps750/final.pt",
+        "checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+        "source_threshold": 0.61
+      },
+      "thermal_lora_train3000": {
+        "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train3000_lora_r4_steps750/final.pt",
+        "checkpoint_sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
+        "source_threshold": 0.58
+      }
+    }
+  },
+  "sard_rtdetr": {
+    "dataset": "SARD v1.0 mountains pilot200",
+    "manifest": "$LOGXY_ARTIFACT_ROOT/outputs/sard/pilot200_preparation_20261016/pilot200_manifest.json",
+    "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/phase14_alternative_detectors_efficientad_20261120/rtdetr_l_train400_e20_seed20261012/weights/last.pt",
+    "checkpoint_sha256": "2b039491df77dbaa2c142a369eda54e0d9ac0e6f3825922b0585fb16e277622a",
+    "source_threshold": 0.26,
+    "threshold_source": "ForestPersons calibration200",
+    "target_tuning": false
+  }
+}
