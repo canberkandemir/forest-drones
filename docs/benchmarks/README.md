@@ -171,3 +171,10 @@ from the independent SARD calibration before POP evaluation. Rows use
 frame-level metrics only: no target provides track identity, and blank R20/R40
 values are unavailable rather than zero. AOS geometry is inventory evidence,
 not an executed raw-view detector comparison.
+
+`phase16a1_forestpersons_multiscale_tta_20261121.json` and its CSV companion
+contain the calibration200-locked single-image scale/flip TTA comparison for
+Frozen Full-MVR, LoRA Full-MVR and YOLO11s on val600. All augmentation boxes
+are restored to original-image coordinates. WBF confidence is averaged rather
+than summed. Actual val600 FP rates are preserved even when calibration
+transfer exceeds 0.425 FP/image; these rows are not temporal or multi-view.

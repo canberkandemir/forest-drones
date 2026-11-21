@@ -7513,3 +7513,27 @@ media/artifact uploads. See
 The focused Phase 16A validation passed 52 tests, and the maintained suite
 passed 525 tests with 3 skips.
 
+## 2026-11-21 — Phase 16A.1 ForestPersons Multi-Scale TTA
+
+Completed calibration200-locked scale/flip TTA on val600 without training or
+checkpoint changes. Frozen/LoRA canonical AP/AP75 was 0.3533/0.2362 and
+0.3652/0.2722. Three-scale WBF improved these to 0.3850/0.3150 and
+0.3898/0.3025, with matched-IoU gains, but transferred to 0.5283/0.5533
+FP/image. The only Frozen TTA row below 0.425 FP/image was six-view hard NMS,
+which reduced AP/AP75/recall; no LoRA TTA row met the strict val ceiling.
+
+YOLO11s canonical AP/AP75/recall/R20/R40 was
+0.5546/0.5751/0.9119/0.7989/0.8824 at 0.4067 FP/image. Three-scale WBF reached
+0.5815/0.6039/0.9292/0.8218/0.9235 at 0.4200 FP/image, recovering 19 and
+losing 6 baseline GT. Soft-NMS reached AP75 0.6273 but exceeded the budget at
+0.4933 FP/image. WBF latency was 1.742/1.756/0.0876 s per image for
+Frozen/LoRA/YOLO, about 3.64x/3.59x/2.88x baseline.
+
+Accepted online W&B runs are smoke `b2h9mgxk`, Frozen `smdpkub1`, LoRA
+`zgldg88c` and YOLO11s `hn4hxpc1`; no media or artifacts were uploaded. No
+holdout/test data, temporal association or genuine multi-view evidence was
+used. See `docs/reports/phase16a1_forestpersons_multiscale_tta_2026-11-21.md`
+and `docs/benchmarks/phase16a1_forestpersons_multiscale_tta_20261121.json`.
+Focused validation passed 26 tests; the maintained suite passed 535 tests with
+3 skips.
+

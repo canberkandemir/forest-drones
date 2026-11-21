@@ -1,0 +1,29 @@
+{
+  "phase": "16A.1",
+  "experiment": "ForestPersons multi-scale and horizontal-flip TTA",
+  "training": false,
+  "dataset_root": "/Users/canberk/Desktop/LogXY/data",
+  "calibration_manifest": "/Users/canberk/Desktop/LogXY/outputs/subsets/forestpersons_val_fusion_calibration_200_seed20261015_manifest.json",
+  "calibration_manifest_sha256": "6de112fb6c4013e95b4f931c88193c18cb25af7a034a97ee86241364cfc9091e",
+  "evaluation_manifest": "/Users/canberk/Desktop/LogXY/outputs/subsets/forestpersons_val_600_seed20261010_manifest.json",
+  "evaluation_manifest_sha256": "06a6d72d0895c4f1b8c254eed13123af5856d6d274966711b668beb3c84b5ed4",
+  "models": {
+    "frozen": "6843d1d519adb2fc26fd13827774c3b8c5c06a3ac6516ac4b394e1edc3f46796",
+    "lora": "67cca34f29ae99d11a6b945203a4820d33e942442aa4502d961875a211807400",
+    "yolo11s": "cf30fae2b6fc08c84a26c9310114fb15fe60e844b6e510d09003372f785cf896"
+  },
+  "scale_factors": [0.75, 1.0, 1.25],
+  "dino_target_short_sides": [512, 672, 832],
+  "yolo_target_sizes": [480, 640, 800],
+  "horizontal_flip": true,
+  "candidate_floor": 0.001,
+  "max_detections": 300,
+  "fp_per_image_budget": 0.425,
+  "hard_nms_iou_grid": [0.45, 0.5, 0.55],
+  "soft_nms_iou_grid": [0.45, 0.5, 0.55],
+  "wbf_iou_grid": [0.45, 0.55, 0.65],
+  "selection": "calibration200 only: recall, R20+R40, AP75, precision, then lower FP/image",
+  "evaluation": "val600 once with fixed fusion parameters and threshold",
+  "wandb_group": "phase16a1_forestpersons_multiscale_tta",
+  "raw_outputs": "/Users/canberk/Desktop/LogXY/outputs/phase16a1_forestpersons_multiscale_tta_20261121"
+}
