@@ -1,0 +1,29 @@
+{
+  "phase": "16A.4",
+  "title": "Training-Time Hard Negative Mining",
+  "status": "BLOCKED_UNSUPPORTED_NEGATIVE_LABELS",
+  "reference_detector": "Frozen DINOv3 ViT-S/16 + Full-MVR + FCOS",
+  "source_threshold": 0.59,
+  "negative_label_policy": {
+    "accepted": ["confirmed_belonging_false_positive", "other_confirmed_false_positive"],
+    "excluded": ["confirmed_person", "ambiguous", "ignore_crowd"],
+    "belonging_overlap_is_verified_negative": false,
+    "unannotated_region_is_person_free": false,
+    "minimum_verified_training_negatives": 100
+  },
+  "development_data": {
+    "forestbelongings_training_images": 325,
+    "acquisition_groups": [
+      "20251130_forest_am_team2_eo_belongings_spot2",
+      "20260714_forest_am_team1_eo_belongings_spot3"
+    ],
+    "protected_phase10c_images": 1179,
+    "protected_reviews": 60,
+    "protected_reviews_training_eligible": false
+  },
+  "planned_arms": ["A_matched_control", "B_random_verified", "C_mined_verified", "D_category_balanced_verified"],
+  "executed_arms": [],
+  "wandb_required_if_training_or_evaluation_runs": true,
+  "wandb_runs": [],
+  "blocker": "The acquisition-disjoint training partition has zero independently reviewed negative regions; automatic belonging overlaps and unannotated regions cannot be promoted to verified background supervision."
+}

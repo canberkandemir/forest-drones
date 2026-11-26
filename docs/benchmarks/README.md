@@ -191,3 +191,11 @@ blocked acquisition gate, not detector performance. Official annotations and
 a fixed actor/location-disjoint bounded protocol were prepared, but the
 official Google Drive image quota prevented all selected image downloads.
 Unavailable metrics are not zero and no W&B inference run exists.
+
+`phase16a4_hard_negative_mining_20261126.json` and its CSV companion record a
+blocked supervision gate, not detector performance. Saved Phase 10D Frozen-MVR
+attributions identify candidate regions, but the eligible acquisition-isolated
+training partition has zero independently reviewed negatives. Annotation
+overlaps remain uncertain, and the 60 Phase 10C confirmed false positives stay
+protected evaluation-only evidence. All planned training metrics are null or
+`unavailable`, not zero; no W&B run exists.

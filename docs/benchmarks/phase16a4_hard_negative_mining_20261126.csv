@@ -1,0 +1,5 @@
+arm,status,verified_negative_regions,ap,ap75,recall,r20,r40,fp_per_image,wandb_run
+A_matched_control,unexecuted_evidence_gate_failed,0,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable
+B_random_verified,unexecuted_evidence_gate_failed,0,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable
+C_mined_verified,unexecuted_evidence_gate_failed,0,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable
+D_category_balanced_verified,unexecuted_evidence_gate_failed,0,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable,unavailable

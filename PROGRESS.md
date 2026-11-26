@@ -7581,3 +7581,29 @@ used. The benchmark is PREPARED/BLOCKED rather than completed; empty metrics
 are unavailable, not zero. See
 `docs/reports/phase16a3_nomad_generalization_2026-11-26.md`.
 
+## 2026-11-26 — Phase 16A.4 Training-Time Hard Negative Mining
+
+Completed the supervision and leakage gate without detector training. The
+acquisition-isolated Phase 10D ForestBelongings training partition contains
+325 images from two groups and 120 prepared review cases, but zero human review
+decisions and therefore zero independently verified negative regions. The 60
+confirmed Phase 10C false positives remain protected evaluation-only evidence
+and were not reused for training or calibration.
+
+Reused the saved canonical Frozen-MVR Phase 10D attributions rather than
+running inference. At the fixed 0.59 source threshold, the eligible training
+partition contains 315 candidates on 195 images: 5 released-person TP, 198
+belonging overlaps requiring review and 112 ambiguous/other candidates. The
+198 overlaps are clothes134, bag22, shoes21, hat16 and gloves5. Neither an
+annotation overlap nor an unannotated region establishes a verified false
+person detection, so all 310 non-TP candidates remain uncertain.
+
+The predeclared minimum was 100 verified negatives; available count is zero.
+Matched control, random-negative, mined-negative and category-balanced arms
+were therefore not run. Metrics are unavailable rather than zero, and no W&B
+run was created because no mining inference, training or evaluation occurred.
+Focused validation passed 15 tests; the maintained suite passed 547 tests with
+3 skips. See
+`docs/reports/phase16a4_hard_negative_mining_2026-11-26.md` and
+`docs/benchmarks/phase16a4_hard_negative_mining_20261126.json`.
+

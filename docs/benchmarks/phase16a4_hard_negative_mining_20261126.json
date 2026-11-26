@@ -1,0 +1,38 @@
+{
+  "phase": "16A.4",
+  "status": "BLOCKED_UNSUPPORTED_NEGATIVE_LABELS",
+  "metric_semantics": "Unavailable experiment metrics are null, not zero.",
+  "eligibility": {
+    "training_images": 325,
+    "training_acquisition_groups": 2,
+    "review_package_cases": 120,
+    "human_reviewed_training_cases": 0,
+    "verified_training_negatives": 0,
+    "required_minimum": 100
+  },
+  "saved_prediction_audit": {
+    "reference": "canonical Frozen-MVR predictions previously exported in Phase 10D",
+    "source_threshold": 0.59,
+    "candidate_images": 195,
+    "candidates": 315,
+    "person_tp": 5,
+    "belonging_overlap_requires_review": 198,
+    "ambiguous_or_other": 112,
+    "uncertain_negative_candidates": 310,
+    "belonging_categories": {"clothes": 134, "bag": 22, "shoes": 21, "hat": 16, "gloves": 5},
+    "automatic_candidates_are_verified_negatives": false
+  },
+  "protected_evaluation": {
+    "phase10c_reviewed_cases": 60,
+    "confirmed_false_positives": 60,
+    "eligible_for_training_or_calibration": false
+  },
+  "arms": [
+    {"arm": "A_matched_control", "executed": false, "ap": null, "ap75": null, "recall": null, "r20": null, "r40": null, "fp_per_image": null},
+    {"arm": "B_random_verified", "executed": false, "ap": null, "ap75": null, "recall": null, "r20": null, "r40": null, "fp_per_image": null},
+    {"arm": "C_mined_verified", "executed": false, "ap": null, "ap75": null, "recall": null, "r20": null, "r40": null, "fp_per_image": null},
+    {"arm": "D_category_balanced_verified", "executed": false, "ap": null, "ap75": null, "recall": null, "r20": null, "r40": null, "fp_per_image": null}
+  ],
+  "wandb_runs": [],
+  "conclusion": "No training or evaluation was run because the required verified-negative supervision does not exist in the eligible development partition."
+}
