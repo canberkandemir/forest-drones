@@ -1,0 +1,46 @@
+{
+  "phase": "16A.5.1",
+  "status": "completed_bounded_mixed_1to1",
+  "checkpoint_sha256": "0dd192abcb742bf8be770ab3e1ac4f427aee43c478c82f3e3e000a2253db5a94",
+  "training": {
+    "target_images": 100,
+    "source_replay_images": 100,
+    "target_exposures": 200,
+    "source_exposures": 200,
+    "ratio": "1:1",
+    "epochs": 2,
+    "optimizer_steps": 50,
+    "gradient_accumulation": 8,
+    "trainable_parameters": 923622,
+    "runtime_seconds": 115.80188829207327,
+    "peak_mps_bytes": 1800962048,
+    "seed": 20261126
+  },
+  "pop_test900": {
+    "zero_shot": {"AP": 0.0121677172, "AP50": 0.0207601244, "AP75": 0.0116535676, "AR100": 0.0339130435, "threshold": 0.61, "recall": 0.0538043478, "precision": 0.0855661193, "FP_per_image": 1.1755555556},
+    "target_only_train100": {"AP": 0.1145067358, "AP50": 0.3717325819, "AP75": 0.0337983870, "AR100": 0.2774456522, "threshold": 0.55, "recall": 0.4298913043, "precision": 0.4339001646, "FP_per_image": 1.1466666667},
+    "mixed_1to1": {"AP": 0.1192811300, "AP50": 0.3666500570, "AP75": 0.0374313917, "AR100": 0.2806521739, "target_threshold": 0.52, "recall": 0.4494565217, "precision": 0.4293873313, "FP_per_image": 1.2211111111, "source_threshold": 0.61, "source_threshold_recall": 0.2684782609, "source_threshold_precision": 0.5393013100, "source_threshold_FP_per_image": 0.4688888889, "post_nms_coverage_iou50": 0.7309782609, "post_nms_coverage_iou75": 0.1440217391, "latency_median_seconds": 0.2469883755},
+    "mixed_size_groups": {
+      "tiny_lt32px": {"ground_truth": 200, "recall": 0.035, "coverage_iou50": 0.25, "coverage_iou75": 0.02},
+      "small_32_64px": {"ground_truth": 1499, "recall": 0.4656437625, "coverage_iou50": 0.7718478986, "coverage_iou75": 0.1367578386},
+      "large_ge64px": {"ground_truth": 141, "recall": 0.8652482270, "coverage_iou50": 0.9787234043, "coverage_iou75": 0.3971631206}
+    }
+  },
+  "forestpersonsir_test1376": {
+    "original_source": {"AP": 0.3678056, "AP75": 0.2813165, "AR100": 0.4798351, "recall": 0.8693722, "R20": 0.9463087, "R40": 0.9323181, "FP_per_image": 0.4396802},
+    "target_only_train100": {"AP": 0.2636875475, "AP75": 0.1783746141, "AR100": 0.3814204185, "recall": 0.7507926443, "R20": 0.7416107383, "R40": 0.9018612521, "FP_per_image": 1.0377906977},
+    "mixed_1to1": {"AP": 0.3710088058, "AP50": 0.8098876564, "AP75": 0.3140883723, "AR100": 0.4797083069, "threshold": 0.61, "recall": 0.8681039949, "precision": 0.6506653992, "R20": 0.9261744966, "R40": 0.9323181049, "FP_per_image": 0.5341569767, "latency_median_seconds": 0.2743019160}
+  },
+  "shared_threshold": {
+    "selection": "maximize mean source/target calibration recall subject to both FP/image<=0.425",
+    "threshold": 0.61,
+    "source_calibration_FP_per_image": 0.39,
+    "target_calibration_FP_per_image": 0.125,
+    "source_test_FP_per_image": 0.5341569767,
+    "target_test_FP_per_image": 0.4688888889,
+    "evaluation_budget_compliance": false
+  },
+  "wandb_runs": {"smoke": "0vdzsfv4", "training": "8tfxw0qo", "pop_evaluation": "ifsabst2", "source_calibration": "vzswluwe", "source_retention": "4fd7jffu"},
+  "unexecuted": ["source-only continuation", "1:2 replay", "2:1 replay", "weight regularization", "LoRA replay"],
+  "limitations": ["single seed", "POP test900 and ForestPersonsIR test1376 were historically exposed", "no POP visibility labels", "saved target candidates are post-NMS/top-300", "calibration FP budgets did not transfer to protected evaluations"]
+}

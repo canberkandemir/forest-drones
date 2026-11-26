@@ -180,6 +180,8 @@ def main() -> None:
     parser.add_argument("--adapted-predictions", type=Path, required=True)
     parser.add_argument("--baseline-threshold", type=float, required=True)
     parser.add_argument("--adapted-threshold", type=float, required=True)
+    parser.add_argument("--baseline-label", default="zero_shot")
+    parser.add_argument("--adapted-label", default="adapted_train100")
     parser.add_argument("--output-json", type=Path, required=True)
     parser.add_argument("--output-csv", type=Path, required=True)
     args = parser.parse_args()
@@ -193,8 +195,12 @@ def main() -> None:
             "candidate_stage": "saved post-NMS=0.50, top-300, confidence>=0.001",
         },
         "models": {
-            "zero_shot": analyze(ground_truth, load_predictions(args.baseline_predictions), args.baseline_threshold),
-            "adapted_train100": analyze(ground_truth, load_predictions(args.adapted_predictions), args.adapted_threshold),
+            args.baseline_label: analyze(
+                ground_truth, load_predictions(args.baseline_predictions), args.baseline_threshold
+            ),
+            args.adapted_label: analyze(
+                ground_truth, load_predictions(args.adapted_predictions), args.adapted_threshold
+            ),
         },
     }
     args.output_json.parent.mkdir(parents=True, exist_ok=True)

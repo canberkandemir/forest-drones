@@ -208,3 +208,10 @@ historically exposed, visibility metrics are unavailable, and the separate
 diagnostic files report saved post-NMS/top-300 coverage rather than raw-head
 proposal coverage. The RGB ForestPersons→SARD task remains blocked because no
 independent target training partition exists.
+
+`phase16a5_1_mixed_domain_adaptation_20261126.json` and its CSV companion
+record the target-exposure- and optimizer-step-matched 1:1 ForestPersonsIR
+replay pilot. The benchmark separates target calibration from source
+calibration, reports the calibration-selected shared threshold separately, and
+retains actual test FP-budget failures. Other replay ratios and regularization
+are unexecuted, not negative results.

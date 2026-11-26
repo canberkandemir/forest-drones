@@ -47,6 +47,7 @@ from forestpersons.experiment_tracking import (
     add_wandb_arguments,
     wandb_config_from_args,
 )
+from forestpersons.domain_adaptation import MixedDomainDataset
 
 
 MVR_LAYERS = (3, 6, 9, 12)
@@ -74,6 +75,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--arm", choices=("frozen", "lora"), required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--source-root", type=Path)
+    parser.add_argument("--source-manifest", type=Path)
     parser.add_argument("--init-mvr-checkpoint", type=Path)
     parser.add_argument(
         "--init-online-checkpoint", type=Path,
@@ -274,6 +277,8 @@ def main() -> None:
         raise ValueError("vcpc-weight cannot be negative")
     if args.vcpc_weight > 0 and args.arm != "lora":
         raise ValueError("VCPC is defined only for the LoRA arm")
+    if (args.source_root is None) != (args.source_manifest is None):
+        raise ValueError("source-root and source-manifest must be provided together")
     config = OnlineMVRConfig(
         epochs=args.epochs,
         gradient_accumulation=args.gradient_accumulation,
@@ -333,13 +338,29 @@ def main() -> None:
             raise ValueError("VCPC prototypes must be 384-dimensional vectors")
         prototype_sha = file_digest(args.vcpc_prototypes)
 
-    dataset = OnlineForestPersonsDataset(
+    target_dataset = OnlineForestPersonsDataset(
         args.root, "train", args.manifest,
         require_visibility=not args.allow_missing_visibility,
     )
+    source_manifest_sha = None
+    if args.source_manifest is not None:
+        source_dataset = OnlineForestPersonsDataset(
+            args.source_root, "train", args.source_manifest, require_visibility=True,
+        )
+        dataset = MixedDomainDataset(source_dataset, target_dataset)
+        source_manifest_sha = file_digest(args.source_manifest)
+    else:
+        dataset = target_dataset
     if len(dataset) != args.expected_samples:
         raise ValueError(f"Expected {args.expected_samples} samples, found {len(dataset)}")
-    manifest_sha = file_digest(args.manifest)
+    target_manifest_sha = file_digest(args.manifest)
+    manifest_sha = (
+        hashlib.sha256(
+            f"target:{target_manifest_sha}|source:{source_manifest_sha}".encode()
+        ).hexdigest()
+        if source_manifest_sha is not None
+        else target_manifest_sha
+    )
     groups = optimizer_parameter_groups(
         args.arm, backbone, head, config.lr_lora, config.lr_head
     )
@@ -401,6 +422,11 @@ def main() -> None:
             "lora_target_modules": target_names,
             "manifest": str(args.manifest.resolve()),
             "manifest_sha256": manifest_sha,
+            "target_manifest_sha256": target_manifest_sha,
+            "source_manifest": str(args.source_manifest.resolve()) if args.source_manifest else None,
+            "source_manifest_sha256": source_manifest_sha,
+            "source_training_samples": len(source_dataset) if args.source_manifest else 0,
+            "target_training_samples": len(target_dataset),
             "training_samples": len(dataset),
             "allow_missing_visibility": args.allow_missing_visibility,
             "initialization_mode": init_checkpoint.get(
@@ -452,6 +478,10 @@ def main() -> None:
             "dataset_split": "train",
             "manifest": str(args.manifest.resolve()),
             "manifest_sha256": manifest_sha,
+            "target_manifest_sha256": target_manifest_sha,
+            "source_manifest_sha256": source_manifest_sha,
+            "source_training_samples": len(source_dataset) if args.source_manifest else 0,
+            "target_training_samples": len(target_dataset),
             "training_samples": len(dataset),
             "allow_missing_visibility": args.allow_missing_visibility,
             "seed": config.seed,
@@ -465,6 +495,10 @@ def main() -> None:
         if config.max_optimizer_steps is not None and global_step >= config.max_optimizer_steps:
             break
         totals = {"loss": 0.0, "detection": 0.0, "classification": 0.0, "box": 0.0, "centerness": 0.0, "vcpc": 0.0}
+        domain_totals: dict[str, dict[str, float]] = {
+            "source": {"images": 0, "classification": 0.0, "box": 0.0, "centerness": 0.0},
+            "target": {"images": 0, "classification": 0.0, "box": 0.0, "centerness": 0.0},
+        }
         positives = fallbacks = overwrites = 0
         vcpc_eligible_bags = vcpc_usable_bags = vcpc_positive_patches = vcpc_negative_patches = 0
         sample_keys: list[str] = []
@@ -477,6 +511,7 @@ def main() -> None:
         order = epoch_order(len(dataset), config.seed, epoch)
         for position, index in enumerate(order, start=1):
             item = dataset[int(index)]
+            domain = str(item.get("domain", "target"))
             processed_images += 1
             sample_keys.append(f"{item['image_id']}\t{item['file_name']}")
             context = torch.enable_grad() if args.arm == "lora" else torch.no_grad()
@@ -524,6 +559,10 @@ def main() -> None:
             totals["box"] += float(box_loss.detach().cpu())
             totals["centerness"] += float(center_loss.detach().cpu())
             totals["vcpc"] += float(contrastive_loss.detach().cpu())
+            domain_totals[domain]["images"] += 1
+            domain_totals[domain]["classification"] += float(classification_loss.detach().cpu())
+            domain_totals[domain]["box"] += float(box_loss.detach().cpu())
+            domain_totals[domain]["centerness"] += float(center_loss.detach().cpu())
             vcpc_eligible_bags += int(contrastive_stats["eligible_bags"])
             vcpc_usable_bags += int(contrastive_stats["usable_bags"])
             vcpc_positive_patches += int(contrastive_stats["positive_patches"])
@@ -601,6 +640,15 @@ def main() -> None:
             "model_initial_sha256": init_checkpoint.get("model_initial_sha256"),
             "wandb_run_id": tracker.run_id,
             "wandb_run_url": tracker.run_url,
+        }
+        row["domain_losses"] = {
+            domain: {
+                "images": int(values["images"]),
+                "classification_loss": values["classification"] / max(1, values["images"]),
+                "box_loss": values["box"] / max(1, values["images"]),
+                "centerness_loss": values["centerness"] / max(1, values["images"]),
+            }
+            for domain, values in domain_totals.items() if values["images"]
         }
         history.append(row)
         tracked_row = {

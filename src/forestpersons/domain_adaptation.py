@@ -7,6 +7,8 @@ import random
 from collections import Counter, defaultdict
 from typing import Any, Iterable
 
+from torch.utils.data import Dataset
+
 from forestpersons.phase15_datasets import pop_filename_metadata
 
 
@@ -136,3 +138,74 @@ def annotation_distribution(coco: dict[str, Any]) -> dict[str, Any]:
         "median_normalized_area": median(areas), "median_aspect_ratio": median(aspects),
         "mean_people_per_image": len(coco["annotations"]) / max(len(images), 1),
     }
+
+
+class MixedDomainDataset(Dataset):
+    """Deterministic concatenation that records each sample's training domain."""
+
+    def __init__(self, source: Dataset, target: Dataset) -> None:
+        if len(source) <= 0 or len(target) <= 0:
+            raise ValueError("Mixed training requires non-empty source and target datasets")
+        self.source = source
+        self.target = target
+
+    def __len__(self) -> int:
+        return len(self.source) + len(self.target)
+
+    def __getitem__(self, index: int) -> dict[str, Any]:
+        if not 0 <= index < len(self):
+            raise IndexError(index)
+        if index < len(self.source):
+            item = dict(self.source[index])
+            item["domain"] = "source"
+            return item
+        item = dict(self.target[index - len(self.source)])
+        item["domain"] = "target"
+        return item
+
+
+def deterministic_replay_rows(
+    manifest_rows: Iterable[dict[str, Any]],
+    annotations: Iterable[dict[str, Any]],
+    count: int,
+    seed: int,
+) -> list[dict[str, Any]]:
+    """Select sequence-diverse replay rows while preserving pose/visibility variety."""
+
+    rows = list(manifest_rows)
+    if count <= 0 or count > len(rows):
+        raise ValueError("Replay count must fit the eligible manifest")
+    labels: dict[int, set[tuple[str, int]]] = defaultdict(set)
+    for annotation in annotations:
+        visibility = annotation.get("visibility_level")
+        pose = annotation.get("pose")
+        if visibility is not None and pose is not None:
+            labels[int(annotation["image_id"])].add((str(pose), int(visibility)))
+    by_sequence: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        sequence = str(row["file_name"]).split("/", 1)[0]
+        enriched = dict(row)
+        enriched["_labels"] = sorted(labels.get(int(row["image_id"]), set()))
+        by_sequence[sequence].append(enriched)
+    for sequence, sequence_rows in by_sequence.items():
+        sequence_rows.sort(key=lambda row: (len(row["_labels"]), str(row["file_name"])), reverse=True)
+        random.Random(_scene_seed(seed, sequence)).shuffle(sequence_rows)
+    selected: list[dict[str, Any]] = []
+    offsets = {sequence: 0 for sequence in by_sequence}
+    sequences = sorted(by_sequence)
+    while len(selected) < count:
+        progressed = False
+        for sequence in sequences:
+            offset = offsets[sequence]
+            if offset >= len(by_sequence[sequence]):
+                continue
+            row = dict(by_sequence[sequence][offset])
+            row.pop("_labels", None)
+            selected.append(row)
+            offsets[sequence] += 1
+            progressed = True
+            if len(selected) == count:
+                break
+        if not progressed:
+            raise RuntimeError("Replay sampler exhausted eligible rows")
+    return selected

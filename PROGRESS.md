@@ -7642,3 +7642,29 @@ adaptation and alternative detectors remain unexecuted. See
 `docs/benchmarks/phase16a5_domain_adaptation_20261126.json`. Focused validation
 passed 37 tests; the maintained suite passed 555 tests with 3 skips.
 
+## 2026-11-26 — Phase 16A.5.1 Mixed Source–Target Adaptation
+
+Completed one bounded 1:1 ForestPersonsIR replay experiment from the original
+source checkpoint. A deterministic replay100 spans all 12 eligible source
+training sequences and excludes every source calibration/validation/test
+sequence. Two epochs provided exactly 200 POP target and 200 source exposures;
+gradient accumulation 8 preserved the target-only experiment's 50 optimizer
+steps. Training took 115.80 s and peaked at 1.677 GiB MPS memory.
+
+On POP test900, target-only→mixed AP/AP75/AR changed
+0.1145/0.0338/0.2774→0.1193/0.0374/0.2807. Target-calibrated recall improved
+0.4299→0.4495, but FP/image worsened 1.1467→1.2211. Tiny-person recall remained
+0.035. On ForestPersonsIR test1376, mixed replay recovered source AP/AP75/recall
+to 0.3710/0.3141/0.8681 versus original 0.3678/0.2813/0.8694 and target-only
+0.2637/0.1784/0.7508. R20 recovered from 0.7416 to 0.9262, but FP/image was
+0.5342 versus original 0.4397.
+
+Calibration-only shared-threshold selection chose 0.61 and met both calibration
+budgets, but transferred to 0.534 source and 0.469 target FP/image. Replay
+therefore nearly eliminated catastrophic accuracy forgetting and slightly
+improved target ranking, without restoring deployable FP control. Accepted W&B
+runs are `0vdzsfv4`, `8tfxw0qo`, `ifsabst2`, `vzswluwe`, and `4fd7jffu`.
+Focused validation passed 24 tests; the maintained suite passed 557 tests with
+3 skips. See
+`docs/reports/phase16a5_1_mixed_domain_adaptation_2026-11-26.md`.
+

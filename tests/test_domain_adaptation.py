@@ -2,7 +2,8 @@ import pytest
 import torch
 
 from forestpersons.domain_adaptation import (
-    assert_role_isolation, nested_scene_balanced_rows, subset_coco,
+    MixedDomainDataset, assert_role_isolation, deterministic_replay_rows,
+    nested_scene_balanced_rows, subset_coco,
 )
 from forestpersons.dinov3_detector import DINOv3MVRFCOSHead
 from forestpersons.dinov3_detector import annotations_to_ground_truth
@@ -97,3 +98,27 @@ def test_saved_prediction_diagnostics_separate_fp_types():
     assert operating["mislocalized_fp_iou10_50"] == 1
     assert operating["background_fp_iou_lt10"] == 1
     assert result["by_size"]["tiny_lt32px"]["operating_recall"] == 1.0
+
+
+def test_mixed_domain_dataset_records_domain_and_exposure():
+    source = [{"image_id": 1}, {"image_id": 2}]
+    target = [{"image_id": 3}]
+    mixed = MixedDomainDataset(source, target)
+    assert len(mixed) == 3
+    assert [mixed[index]["domain"] for index in range(3)] == ["source", "source", "target"]
+    assert source[0].get("domain") is None
+
+
+def test_source_replay_is_deterministic_and_sequence_balanced():
+    replay_rows = [
+        {"image_id": index, "file_name": f"{sequence}/img_{index}.jpg"}
+        for index, sequence in enumerate(["045"] * 4 + ["046"] * 4 + ["047"] * 4)
+    ]
+    annotations = [
+        {"image_id": row["image_id"], "pose": "standing", "visibility_level": 40}
+        for row in replay_rows
+    ]
+    first = deterministic_replay_rows(replay_rows, annotations, 6, seed=9)
+    second = deterministic_replay_rows(replay_rows, annotations, 6, seed=9)
+    assert first == second
+    assert {row["file_name"].split("/")[0] for row in first} == {"045", "046", "047"}

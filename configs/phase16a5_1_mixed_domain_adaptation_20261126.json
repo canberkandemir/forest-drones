@@ -1,0 +1,59 @@
+{
+  "phase": "16A.5.1",
+  "status": "completed_bounded_mixed_1to1",
+  "architecture": "Frozen DINOv3 ViT-S/16 + Full-MVR + FCOS",
+  "initialization_checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+  "target": {
+    "dataset": "Song et al. POP",
+    "manifest": "phase16a5 train100",
+    "images_per_epoch": 100,
+    "scenes": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"]
+  },
+  "source_replay": {
+    "dataset": "ETRI ForestPersonsIR",
+    "images_per_epoch": 100,
+    "eligible_manifest": "phase5 train1000",
+    "eligible_manifest_sha256": "80b805c11c8e0833497f441b67a0a7faf5e0665e30b63cb5cb30cf3e87e31d9f",
+    "sequences": ["045", "046", "047", "048", "059", "060", "062", "063", "068", "069", "078", "079"]
+  },
+  "training": {
+    "strategy": "mixed_source_target_head_adaptation",
+    "source_to_target_ratio": "1:1",
+    "epochs": 2,
+    "source_image_exposures": 200,
+    "target_image_exposures": 200,
+    "gradient_accumulation": 8,
+    "optimizer_steps": 50,
+    "head_learning_rate": 0.0003,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "seed": 20261126,
+    "checkpoint_selection": "final checkpoint fixed before evaluation",
+    "trainable_parameters": 923622
+  },
+  "evaluation": {
+    "pop_calibration": "F13/F14 calibration200",
+    "pop_development": "F15/F16 development200",
+    "pop_protected_test": "T1/T2/T3 test900, historically exposed",
+    "source_calibration": "sequence056 calibration100",
+    "source_test": "sequences055/076/084 test1376, historically exposed",
+    "candidate_floor": 0.001,
+    "nms_iou": 0.5,
+    "top_k": 300,
+    "matching_iou": 0.5,
+    "fp_budget": 0.425
+  },
+  "tracking": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase16a5_1_mixed_domain_adaptation",
+    "upload_media_or_artifacts": false
+  },
+  "unexecuted": [
+    "source-only continued-training control",
+    "1:2 source-to-target ratio",
+    "2:1 source-to-target ratio",
+    "weight regularization",
+    "LoRA mixed adaptation"
+  ]
+}
