@@ -7564,3 +7564,20 @@ media/artifact uploads. See
 `docs/reports/phase16a2_thermal_multiscale_tta_2026-11-25.md` and
 `docs/benchmarks/phase16a2_thermal_multiscale_tta_20261125.json`.
 
+## 2026-11-26 — Phase 16A.3 NOMAD Generalization
+
+Verified the official CC BY 4.0 NOMAD release and acquired/hash-validated its
+four annotation/metadata JSON files. The release contains 42,825 5472×3078 RGB
+frames, 43,487 person boxes, 100 actors, five distances and ten visible-body
+percentage bins. A deterministic annotation-only bounded protocol was frozen:
+calibration200 uses Actors001/002 at Farm; evaluation800 uses eight different
+actors across eight non-Farm location categories, with balanced distance and
+near-balanced native visibility coverage.
+
+Official Google Drive image acquisition is BLOCKED by its download quota: the
+first selected image failed eight official requests, and no image was accepted.
+No mirror, resized derivative, inference, target calibration or W&B run was
+used. The benchmark is PREPARED/BLOCKED rather than completed; empty metrics
+are unavailable, not zero. See
+`docs/reports/phase16a3_nomad_generalization_2026-11-26.md`.
+

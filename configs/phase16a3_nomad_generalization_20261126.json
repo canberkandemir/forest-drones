@@ -1,0 +1,26 @@
+{
+  "phase": "16A.3",
+  "status": "blocked_official_image_download_quota",
+  "dataset": "NOMAD bounded representative subset",
+  "official_repository": "https://github.com/ArtRuss/NOMAD",
+  "official_drive_folder_id": "1zRiOzedR-PzO1bps5I1vb6jtVoQHFWzg",
+  "license": "CC BY 4.0",
+  "seed": 20261126,
+  "calibration": {"actors": [1, 2], "locations": ["Farm"], "images": 200, "manifest_sha256": "24111aba218bbebb568fe2060d7a53f649a2aa54278658f5b6d29467b116d15d"},
+  "evaluation": {"actors": [6, 21, 39, 41, 78, 79, 84, 96], "images": 800, "person_boxes": 804, "manifest_sha256": "d704b27def9a61b0d186cb32101f0bada1b09ea532bab609d038176321ba68e9"},
+  "selection": "annotation-only; 100 images/actor; 20 images/distance; round-robin native visibility; no pixels or predictions inspected",
+  "isolation": "actor- and released-location-disjoint; not an official split or verified physical scene split",
+  "models": {
+    "yolo11s_rgb_train5000": {"threshold": 0.04, "checkpoint_sha256": "cf30fae2b6fc08c84a26c9310114fb15fe60e844b6e510d09003372f785cf896"},
+    "frozen_full_mvr_fcos": {"threshold": 0.59, "checkpoint_sha256": "6843d1d519adb2fc26fd13827774c3b8c5c06a3ac6516ac4b394e1edc3f46796"},
+    "lora_full_mvr_fcos": {"threshold": 0.59, "checkpoint_sha256": "67cca34f29ae99d11a6b945203a4820d33e942442aa4502d961875a211807400"},
+    "rtdetr_l_train400": {"threshold": 0.26, "checkpoint_sha256": "2b039491df77dbaa2c142a369eda54e0d9ac0e6f3825922b0585fb16e277622a", "limitation": "different source training budget"}
+  },
+  "candidate_floor": 0.001,
+  "nms_iou": 0.5,
+  "max_detections": 100,
+  "target_fp_per_image_budget": 0.425,
+  "wandb": {"project": "logxy", "group": "phase16a3_nomad_generalization", "mode": "online", "required_for_inference": true},
+  "local_data_root": "/Users/canberk/Desktop/LogXY/data/nomad_phase16a3",
+  "blocker": "Official Google Drive returned quota-exceeded HTML for every selected image after eight retries; no third-party mirror was substituted."
+}

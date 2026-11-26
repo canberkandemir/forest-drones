@@ -1,0 +1,14 @@
+{
+  "phase": "16A.3",
+  "status": "BLOCKED",
+  "benchmark_scope": "prepared bounded subset; no model inference",
+  "dataset": {
+    "full_release": {"images": 42825, "person_boxes": 43487, "actors": 100, "resolution": [5472, 3078], "modality": "RGB"},
+    "calibration": {"images": 200, "person_boxes": 200, "actors": 2, "available_images": 0},
+    "evaluation": {"images": 800, "person_boxes": 804, "actors": 8, "available_images": 0}
+  },
+  "results": [],
+  "wandb_runs": [],
+  "blocked_reason": "Official Google Drive per-file downloads returned quota-exceeded responses on 2026-11-26. Annotation-only preparation completed; inference did not start.",
+  "not_zero": "An empty results array means not executed, not zero performance."
+}

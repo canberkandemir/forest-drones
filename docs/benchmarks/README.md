@@ -185,3 +185,9 @@ selects parameters; val600 is development evidence and the sequence-disjoint
 test1376 result is explicitly historically examined rather than pristine
 unseen evidence. The YOLO11s row is RGB-train5000 zero-shot, not thermal
 training. Actual FP-budget failures and all negative configurations are kept.
+
+`phase16a3_nomad_generalization_20261126.json` and its CSV companion record a
+blocked acquisition gate, not detector performance. Official annotations and
+a fixed actor/location-disjoint bounded protocol were prepared, but the
+official Google Drive image quota prevented all selected image downloads.
+Unavailable metrics are not zero and no W&B inference run exists.
