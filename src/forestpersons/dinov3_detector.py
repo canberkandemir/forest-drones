@@ -958,19 +958,21 @@ def load_compatible_fcos_weights_into_stride8(
     }
 
 
-def annotations_to_ground_truth(annotations: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def annotations_to_ground_truth(
+    annotations: list[dict[str, Any]], *, require_visibility: bool = True,
+) -> list[dict[str, Any]]:
     ground_truth: list[dict[str, Any]] = []
     for annotation in annotations:
         metadata = annotation.get("metadata", {})
         visibility = metadata.get("visibility_level")
-        if visibility is None:
+        if visibility is None and require_visibility:
             continue
         x, y, width, height = [float(value) for value in annotation["bbox"]]
         ground_truth.append(
             {
                 "annotation_id": annotation.get("id"),
                 "box": [x, y, x + width, y + height],
-                "visibility_level": int(visibility),
+                "visibility_level": int(visibility) if visibility is not None else None,
                 "pose": metadata.get("pose", "unknown"),
             }
         )

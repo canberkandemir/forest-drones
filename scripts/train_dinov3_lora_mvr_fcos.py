@@ -76,6 +76,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--init-mvr-checkpoint", type=Path)
     parser.add_argument(
+        "--init-online-checkpoint", type=Path,
+        help="Continue from a verified frozen/LoRA online Full-MVR checkpoint.",
+    )
+    parser.add_argument(
         "--fresh-mvr-head",
         action="store_true",
         help=(
@@ -108,6 +112,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
     parser.add_argument("--expected-samples", type=int, default=5000)
     parser.add_argument(
+        "--allow-missing-visibility", action="store_true",
+        help="Train on valid person boxes when the target dataset has no visibility labels.",
+    )
+    parser.add_argument(
         "--max-optimizer-steps", type=int,
         help="Stop a full run at this exact optimizer-step budget, including mid-epoch.",
     )
@@ -130,6 +138,29 @@ def load_initial_mvr_head(path: Path, device: torch.device) -> tuple[DINOv3MVRFC
     head = DINOv3MVRFCOSHead().to(device)
     head.load_state_dict(checkpoint["model_state"], strict=True)
     return head, checkpoint
+
+
+def load_online_mvr_initialization(
+    path: Path, arm: str, backbone: torch.nn.Module, device: torch.device,
+) -> tuple[DINOv3MVRFCOSHead, dict[str, Any]]:
+    """Load a source-task online checkpoint without carrying optimizer state."""
+
+    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    if checkpoint.get("experiment") != "frozen_vs_lora_full_mvr":
+        raise ValueError("Online initialization is not a frozen/LoRA Full-MVR checkpoint")
+    if checkpoint.get("head") != "mvr_fcos" or checkpoint.get("arm") != arm:
+        raise ValueError("Online initialization arm/head differs from requested adaptation arm")
+    head = DINOv3MVRFCOSHead().to(device)
+    head.load_state_dict(checkpoint["head_state"], strict=True)
+    if arm == "lora":
+        load_lora_state_dict(backbone, checkpoint["lora_state"])
+    metadata = {
+        **checkpoint,
+        "initialization_mode": "source_online_checkpoint",
+        "source_checkpoint_optimizer_steps": int(checkpoint["optimizer_steps"]),
+        "source_checkpoint_manifest_sha256": str(checkpoint["manifest_sha256"]),
+    }
+    return head, metadata
 
 
 def make_fresh_mvr_head(
@@ -219,9 +250,15 @@ def mps_driver_memory() -> int:
 
 def main() -> None:
     args = parse_args()
-    if (args.init_mvr_checkpoint is None) == (not args.fresh_mvr_head):
+    initialization_count = sum((
+        args.init_mvr_checkpoint is not None,
+        args.init_online_checkpoint is not None,
+        bool(args.fresh_mvr_head),
+    ))
+    if initialization_count != 1:
         raise ValueError(
-            "Select exactly one initialization: --init-mvr-checkpoint or --fresh-mvr-head"
+            "Select exactly one initialization: --init-mvr-checkpoint, "
+            "--init-online-checkpoint or --fresh-mvr-head"
         )
     if args.smoke_optimizer_steps is not None and args.smoke_optimizer_steps <= 0:
         raise ValueError("smoke_optimizer_steps must be positive")
@@ -276,6 +313,10 @@ def main() -> None:
         backbone.eval()
     if args.fresh_mvr_head:
         head, init_checkpoint = make_fresh_mvr_head(device, config.seed)
+    elif args.init_online_checkpoint is not None:
+        head, init_checkpoint = load_online_mvr_initialization(
+            args.init_online_checkpoint, args.arm, backbone, device
+        )
     else:
         head, init_checkpoint = load_initial_mvr_head(args.init_mvr_checkpoint, device)
     head.train()
@@ -292,7 +333,10 @@ def main() -> None:
             raise ValueError("VCPC prototypes must be 384-dimensional vectors")
         prototype_sha = file_digest(args.vcpc_prototypes)
 
-    dataset = OnlineForestPersonsDataset(args.root, "train", args.manifest)
+    dataset = OnlineForestPersonsDataset(
+        args.root, "train", args.manifest,
+        require_visibility=not args.allow_missing_visibility,
+    )
     if len(dataset) != args.expected_samples:
         raise ValueError(f"Expected {args.expected_samples} samples, found {len(dataset)}")
     manifest_sha = file_digest(args.manifest)
@@ -358,18 +402,21 @@ def main() -> None:
             "manifest": str(args.manifest.resolve()),
             "manifest_sha256": manifest_sha,
             "training_samples": len(dataset),
+            "allow_missing_visibility": args.allow_missing_visibility,
             "initialization_mode": init_checkpoint.get(
                 "initialization_mode", "trained_checkpoint"
             ),
-            "init_mvr_checkpoint": (
-                str(args.init_mvr_checkpoint.resolve())
-                if args.init_mvr_checkpoint is not None
-                else None
+            "initialization_checkpoint": str(
+                (args.init_online_checkpoint or args.init_mvr_checkpoint).resolve()
+            ) if not args.fresh_mvr_head else None,
+            "initialization_checkpoint_sha256": file_digest(
+                args.init_online_checkpoint or args.init_mvr_checkpoint
+            ) if not args.fresh_mvr_head else None,
+            "source_checkpoint_optimizer_steps": init_checkpoint.get(
+                "source_checkpoint_optimizer_steps"
             ),
-            "init_mvr_checkpoint_sha256": (
-                file_digest(args.init_mvr_checkpoint)
-                if args.init_mvr_checkpoint is not None
-                else None
+            "source_checkpoint_manifest_sha256": init_checkpoint.get(
+                "source_checkpoint_manifest_sha256"
             ),
             "initial_head_sha256": initial_head_sha,
             "initial_checkpoint_epoch": int(init_checkpoint["completed_epoch"]),
@@ -384,6 +431,13 @@ def main() -> None:
             "vcpc_config": asdict(vcpc_config) if args.vcpc_weight > 0 else None,
             "vcpc_prototypes": str(args.vcpc_prototypes.resolve()) if args.vcpc_prototypes else None,
             "vcpc_prototype_sha256": prototype_sha,
+            "initialization_mode": init_checkpoint.get(
+                "initialization_mode", "trained_checkpoint"
+            ),
+            "initialization_checkpoint_sha256": (
+                file_digest(args.init_online_checkpoint or args.init_mvr_checkpoint)
+                if not args.fresh_mvr_head else None
+            ),
         }
         (output / "run_config.json").write_text(json.dumps(run_config, indent=2) + "\n")
 
@@ -399,6 +453,7 @@ def main() -> None:
             "manifest": str(args.manifest.resolve()),
             "manifest_sha256": manifest_sha,
             "training_samples": len(dataset),
+            "allow_missing_visibility": args.allow_missing_visibility,
             "seed": config.seed,
             "lora": asdict(lora_config) if args.arm == "lora" else None,
             "device": str(device),
@@ -588,6 +643,19 @@ def main() -> None:
             "vcpc_weight": args.vcpc_weight,
             "vcpc_config": asdict(vcpc_config) if args.vcpc_weight > 0 else None,
             "vcpc_prototype_sha256": prototype_sha,
+            "initialization_mode": init_checkpoint.get(
+                "initialization_mode", "trained_checkpoint"
+            ),
+            "initialization_checkpoint_sha256": (
+                file_digest(args.init_online_checkpoint or args.init_mvr_checkpoint)
+                if not args.fresh_mvr_head else None
+            ),
+            "source_checkpoint_optimizer_steps": init_checkpoint.get(
+                "source_checkpoint_optimizer_steps"
+            ),
+            "source_checkpoint_manifest_sha256": init_checkpoint.get(
+                "source_checkpoint_manifest_sha256"
+            ),
         }
         if args.smoke_optimizer_steps is not None:
             atomic_torch_save(payload, output / "smoke.pt")

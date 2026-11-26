@@ -199,3 +199,12 @@ training partition has zero independently reviewed negatives. Annotation
 overlaps remain uncertain, and the 60 Phase 10C confirmed false positives stay
 protected evaluation-only evidence. All planned training metrics are null or
 `unavailable`, not zero; no W&B run exists.
+
+`phase16a5_domain_adaptation_20261126.json` and its CSV companion record the
+bounded ForestPersonsIR→POP train100 frozen-backbone head adaptation and its
+matched zero-shot/source-retention evidence. Exact scene-isolated calibration
+and development manifests are used. POP test900 is protected from tuning but
+historically exposed, visibility metrics are unavailable, and the separate
+diagnostic files report saved post-NMS/top-300 coverage rather than raw-head
+proposal coverage. The RGB ForestPersons→SARD task remains blocked because no
+independent target training partition exists.

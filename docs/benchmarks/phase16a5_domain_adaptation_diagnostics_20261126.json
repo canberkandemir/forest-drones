@@ -1,0 +1,145 @@
+{
+  "protocol": {
+    "dataset": "Song et al. POP official test",
+    "image_ids": 900,
+    "matching_iou": 0.5,
+    "size_groups": "maximum GT box side: <32, 32-64, >=64 pixels",
+    "candidate_stage": "saved post-NMS=0.50, top-300, confidence>=0.001"
+  },
+  "models": {
+    "zero_shot": {
+      "images": 900,
+      "ground_truth": 1840,
+      "threshold": 0.61,
+      "operating": {
+        "predictions": 1157,
+        "true_positives": 99,
+        "false_positives": 1058,
+        "false_negatives": 1741,
+        "background_fp_iou_lt10": 859,
+        "mislocalized_fp_iou10_50": 199,
+        "recall": 0.05380434782608696,
+        "precision": 0.08556611927398444,
+        "false_positives_per_image": 1.1755555555555555
+      },
+      "saved_post_nms_candidate_coverage": {
+        "iou50": 0.10108695652173913,
+        "iou75": 0.020652173913043477,
+        "best_iou_distribution": {
+          "median": 0.25678198959650056,
+          "p25": 0.15787494434304455,
+          "p75": 0.36735533039051493
+        }
+      },
+      "matched_iou_distribution": {
+        "median": 0.684000267792702,
+        "p25": 0.5643443147930505,
+        "p75": 0.7968319287786179
+      },
+      "by_size": {
+        "large_ge64px": {
+          "ground_truth": 141,
+          "saved_post_nms_coverage_iou50": 87,
+          "operating_true_positives": 74,
+          "saved_post_nms_coverage_iou75": 35,
+          "operating_false_negatives": 67,
+          "saved_post_nms_coverage_iou50_rate": 0.6170212765957447,
+          "saved_post_nms_coverage_iou75_rate": 0.24822695035460993,
+          "operating_recall": 0.524822695035461
+        },
+        "small_32_64px": {
+          "ground_truth": 1499,
+          "operating_false_negatives": 1474,
+          "saved_post_nms_coverage_iou50": 99,
+          "operating_true_positives": 25,
+          "saved_post_nms_coverage_iou75": 3,
+          "saved_post_nms_coverage_iou50_rate": 0.06604402935290193,
+          "saved_post_nms_coverage_iou75_rate": 0.0020013342228152103,
+          "operating_recall": 0.01667778519012675
+        },
+        "tiny_lt32px": {
+          "ground_truth": 200,
+          "operating_false_negatives": 200,
+          "saved_post_nms_coverage_iou50": 0,
+          "saved_post_nms_coverage_iou50_rate": 0.0,
+          "saved_post_nms_coverage_iou75": 0,
+          "saved_post_nms_coverage_iou75_rate": 0.0,
+          "operating_true_positives": 0,
+          "operating_recall": 0.0
+        }
+      },
+      "limitations": [
+        "Predictions were exported after NMS=0.50 and top-300 selection.",
+        "Raw dense-head/pre-NMS proposal coverage and direct NMS loss cannot be recovered from these files.",
+        "POP has no visibility labels, so R20/R40 are unavailable rather than zero."
+      ]
+    },
+    "adapted_train100": {
+      "images": 900,
+      "ground_truth": 1840,
+      "threshold": 0.55,
+      "operating": {
+        "predictions": 1823,
+        "true_positives": 791,
+        "false_positives": 1032,
+        "false_negatives": 1049,
+        "background_fp_iou_lt10": 919,
+        "mislocalized_fp_iou10_50": 113,
+        "recall": 0.4298913043478261,
+        "precision": 0.4339001645639057,
+        "false_positives_per_image": 1.1466666666666667
+      },
+      "saved_post_nms_candidate_coverage": {
+        "iou50": 0.7418478260869565,
+        "iou75": 0.14347826086956522,
+        "best_iou_distribution": {
+          "median": 0.6060031898624596,
+          "p25": 0.4970131815500662,
+          "p75": 0.7007586812379285
+        }
+      },
+      "matched_iou_distribution": {
+        "median": 0.6594916315937048,
+        "p25": 0.5955756130672838,
+        "p75": 0.7373996900882288
+      },
+      "by_size": {
+        "large_ge64px": {
+          "ground_truth": 141,
+          "saved_post_nms_coverage_iou50": 138,
+          "saved_post_nms_coverage_iou75": 49,
+          "operating_true_positives": 121,
+          "operating_false_negatives": 20,
+          "saved_post_nms_coverage_iou50_rate": 0.9787234042553191,
+          "saved_post_nms_coverage_iou75_rate": 0.3475177304964539,
+          "operating_recall": 0.8581560283687943
+        },
+        "small_32_64px": {
+          "ground_truth": 1499,
+          "operating_false_negatives": 836,
+          "saved_post_nms_coverage_iou50": 1175,
+          "operating_true_positives": 663,
+          "saved_post_nms_coverage_iou75": 214,
+          "saved_post_nms_coverage_iou50_rate": 0.7838559039359573,
+          "saved_post_nms_coverage_iou75_rate": 0.142761841227485,
+          "operating_recall": 0.44229486324216144
+        },
+        "tiny_lt32px": {
+          "ground_truth": 200,
+          "operating_false_negatives": 193,
+          "saved_post_nms_coverage_iou50": 52,
+          "operating_true_positives": 7,
+          "saved_post_nms_coverage_iou75": 1,
+          "saved_post_nms_coverage_iou50_rate": 0.26,
+          "saved_post_nms_coverage_iou75_rate": 0.005,
+          "operating_recall": 0.035
+        }
+      },
+      "limitations": [
+        "Predictions were exported after NMS=0.50 and top-300 selection.",
+        "Raw dense-head/pre-NMS proposal coverage and direct NMS loss cannot be recovered from these files.",
+        "POP has no visibility labels, so R20/R40 are unavailable rather than zero."
+      ]
+    }
+  }
+}

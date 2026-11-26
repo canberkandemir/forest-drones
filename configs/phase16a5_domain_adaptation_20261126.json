@@ -1,0 +1,66 @@
+{
+  "phase": "16A.5",
+  "status": "completed_bounded_pop_train100_frozen_head",
+  "rgb_sard": {
+    "status": "blocked_no_independent_target_training_partition",
+    "available_images": 200,
+    "available_scene": "mountains",
+    "historical_evaluation_exposed": true
+  },
+  "thermal_pop": {
+    "status": "completed_single_seed_train100_frozen_head",
+    "archive_sha256": "14e7c4ddffe6555de1da9033217a7d95981fa1bc63f9cd6a514c348e593741cf",
+    "adaptation_train_scenes": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"],
+    "nested_budgets": [25, 100, 400],
+    "executed_budget": 100,
+    "calibration_scenes": ["F13", "F14"],
+    "development_scenes": ["F15", "F16"],
+    "protected_evaluation_scenes": ["T1", "T2", "T3"],
+    "protected_evaluation_images": 900,
+    "visibility_labels": null
+  },
+  "model": {
+    "architecture": "DINOv3 ViT-S/16 + Full-MVR + FCOS",
+    "source_checkpoint": "/Users/canberk/Desktop/LogXY/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train1000_frozen_steps750/final.pt",
+    "strategy": "frozen_backbone_head_adaptation",
+    "trainable_parameters": 923622,
+    "short_side": 672,
+    "mvr_layers": [3, 6, 9, 12]
+  },
+  "training": {
+    "seed": 20261126,
+    "epochs": 2,
+    "gradient_accumulation": 4,
+    "max_optimizer_steps": 50,
+    "image_exposures": 200,
+    "head_learning_rate": 0.0003,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "losses": "unchanged focal + 2*SmoothL1(log LTRB) + positive-only BCE centerness",
+    "checkpoint_selection": "predeclared final checkpoint; no evaluation selection"
+  },
+  "evaluation": {
+    "candidate_floor": 0.001,
+    "nms_iou": 0.5,
+    "top_k": 300,
+    "matching_iou": 0.5,
+    "fp_budget": 0.425,
+    "threshold_selection": "F13/F14 calibration scenes only",
+    "development": "F15/F16 only",
+    "protected_test": "T1/T2/T3 once after final checkpoint; historically exposed, not pristine"
+  },
+  "tracking": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase16a5_domain_adaptation",
+    "upload_media_or_artifacts": false
+  },
+  "unexecuted": [
+    "LoRA POP adaptation",
+    "source-target mixed training",
+    "target-only initialization",
+    "scale-aware adaptation",
+    "YOLO or RT-DETR adaptation",
+    "SARD adaptation"
+  ]
+}

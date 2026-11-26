@@ -7607,3 +7607,38 @@ Focused validation passed 15 tests; the maintained suite passed 547 tests with
 `docs/reports/phase16a4_hard_negative_mining_2026-11-26.md` and
 `docs/benchmarks/phase16a4_hard_negative_mining_20261126.json`.
 
+## 2026-11-26 — Phase 16A.5 Cross-Dataset Domain Adaptation
+
+Completed one bounded, single-seed ForestPersonsIR→POP adaptation pilot while
+preserving the canonical DINOv3 ViT-S/16 + Full-MVR + FCOS architecture. RGB
+ForestPersons→SARD remains BLOCKED because the only local official 200-image
+SARD mountain set is already the historical evaluation pilot and provides no
+independent target training partition.
+
+For POP, deterministic nested train25/100/400 subsets were frozen across
+F1–F12; only train100 was executed. Calibration200 uses F13/F14,
+development200 F15/F16, and protected test900 T1–T3. There is no scene or exact
+duplicate leakage. The test set remains historically exposed, not pristine.
+The frozen-backbone head adaptation trained 923,622 parameters for two epochs,
+50 optimizer steps and 200 image exposures. Training took 55.23 s and peaked
+at 1.423 GiB MPS memory.
+
+On POP test900, zero-shot→adapted AP/AP75/AR@100 changed
+0.0122/0.0117/0.0339→0.1145/0.0338/0.2774. Calibration-selected recall rose
+0.0538→0.4299, but FP/image remained unacceptable at 1.1756→1.1467; the 0.425
+calibration budget also failed on development (0.650). Saved post-NMS IoU≥0.50
+coverage rose 0.1011→0.7418 and IoU≥0.75 coverage 0.0207→0.1435. Tiny-person
+recall (<32 px) remained only 0.035. POP has no visibility labels, so R20/R40
+are unavailable.
+
+Source retention showed substantial catastrophic forgetting: on the fixed
+ForestPersonsIR test1376 protocol, AP/AP75/recall/R20 changed
+0.3678/0.2813/0.8694/0.9463→0.2637/0.1784/0.7508/0.7416 and FP/image rose
+0.4397→1.0378. Accepted online W&B runs are `16semk1p`, `pmtgyj9m`,
+`0krt4kw5`, `syx5u8pr` and `7m4fcszc`; no media or artifacts were uploaded.
+LoRA, mixed source-target training, target-only initialization, scale-aware
+adaptation and alternative detectors remain unexecuted. See
+`docs/reports/phase16a5_domain_adaptation_2026-11-26.md` and
+`docs/benchmarks/phase16a5_domain_adaptation_20261126.json`. Focused validation
+passed 37 tests; the maintained suite passed 555 tests with 3 skips.
+

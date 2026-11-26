@@ -52,13 +52,17 @@ from forestpersons.experiment_tracking import (
 
 
 class OnlineForestPersonsDataset(Dataset):
-    def __init__(self, root: Path, split: str, manifest: Path, max_images: int | None = None) -> None:
+    def __init__(
+        self, root: Path, split: str, manifest: Path, max_images: int | None = None,
+        require_visibility: bool = True,
+    ) -> None:
         self.dataset = ForestPersonsDataset(root, split=split)
         manifest_data = json.loads(manifest.read_text(encoding="utf-8"))
         items = manifest_data["images"] if isinstance(manifest_data, dict) else manifest_data
         if max_images is not None:
             items = items[:max_images]
         self.samples = resolve_manifest_samples(self.dataset.samples, items)
+        self.require_visibility = require_visibility
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -66,7 +70,9 @@ class OnlineForestPersonsDataset(Dataset):
     def __getitem__(self, index: int) -> dict[str, Any]:
         sample = self.samples[index]
         image = Image.open(sample.image_path).convert("RGB")
-        ground_truth = annotations_to_ground_truth(sample.annotations)
+        ground_truth = annotations_to_ground_truth(
+            sample.annotations, require_visibility=self.require_visibility
+        )
         return {
             "image_id": sample.image_id,
             "file_name": sample.file_name,

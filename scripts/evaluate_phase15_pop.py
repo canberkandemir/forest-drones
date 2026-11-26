@@ -95,7 +95,18 @@ def main() -> None:
     parser.add_argument("--dataset-audit", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--source-threshold", type=float, required=True)
-    parser.add_argument("--model-label", choices=("thermal_frozen_train1000", "thermal_lora_train3000"), required=True)
+    parser.add_argument("--model-label", required=True)
+    parser.add_argument(
+        "--calibration-scenes", nargs="+",
+        help="Optional scene-isolated subset of POP val used for threshold selection.",
+    )
+    parser.add_argument(
+        "--development-scenes", nargs="+",
+        help="Optional disjoint POP val scenes used only for development reporting.",
+    )
+    parser.add_argument("--calibration-manifest", type=Path)
+    parser.add_argument("--development-manifest", type=Path)
+    parser.add_argument("--adaptation-protocol", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument(
         "--reuse-predictions-dir", type=Path,
@@ -107,6 +118,14 @@ def main() -> None:
     args = parser.parse_args()
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
+    if (args.calibration_scenes is None) != (args.development_scenes is None):
+        raise ValueError("calibration-scenes and development-scenes must be provided together")
+    if (args.calibration_manifest is None) != (args.development_manifest is None):
+        raise ValueError("calibration-manifest and development-manifest must be provided together")
+    if args.calibration_scenes is not None and args.calibration_manifest is not None:
+        raise ValueError("Select scene roles or exact manifests, not both")
+    if args.calibration_scenes is not None and set(args.calibration_scenes) & set(args.development_scenes):
+        raise ValueError("Calibration and development scenes overlap")
     audit = json.loads(args.dataset_audit.read_text(encoding="utf-8"))
     if not all(audit["splits"][split]["valid"] for split in ("val", "test")):
         raise ValueError("POP dataset audit is not valid")
@@ -125,6 +144,12 @@ def main() -> None:
         "target_test_scenes": sorted(audit["splits"]["test"]["scenes"]),
         "target_fp_budget": 0.425, "seed": args.seed,
         "preprocessing": "decode thermal JPEG; convert L; repeat to RGB; DINOv3 native normalization",
+        "calibration_scenes": args.calibration_scenes,
+        "development_scenes": args.development_scenes,
+        "calibration_manifest_sha256": sha256_file(args.calibration_manifest) if args.calibration_manifest else None,
+        "development_manifest_sha256": sha256_file(args.development_manifest) if args.development_manifest else None,
+        "adaptation_protocol": str(args.adaptation_protocol.resolve()) if args.adaptation_protocol else None,
+        "adaptation_protocol_sha256": sha256_file(args.adaptation_protocol) if args.adaptation_protocol else None,
     }, job_type="evaluation")
     device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
     if args.reuse_predictions_dir is None:
@@ -140,6 +165,20 @@ def main() -> None:
     with torch.inference_mode():
         for split in ("val", "test"):
             images, gt, image_root = load_split(args.dataset_root, split)
+            if split == "val" and args.calibration_manifest is not None:
+                requested = set()
+                for path in (args.calibration_manifest, args.development_manifest):
+                    payload = json.loads(path.read_text(encoding="utf-8"))
+                    requested.update(
+                        (int(item["image_id"]), str(item["file_name"]))
+                        for item in payload["images"]
+                    )
+                images = [
+                    item for item in images
+                    if (int(item["id"]), str(item["file_name"])) in requested
+                ]
+                if len(images) != len(requested):
+                    raise ValueError("Not every requested POP val manifest sample was resolved")
             predictions: dict[int, list[EvaluationPrediction]] = defaultdict(list)
             timings = []
             if args.reuse_predictions_dir is not None:
@@ -182,12 +221,64 @@ def main() -> None:
                 "source_threshold_operating": operating(gt, predictions, ids, args.source_threshold),
             }
             if split == "val":
-                sweep = evaluate_confidence_sweep(gt, predictions, ids, THRESHOLDS, 0.50, (0.425,))
+                calibration_ids = ids
+                scenes_by_id = {
+                    int(item["id"]): pop_filename_metadata(item["file_name"])["scene_id"]
+                    for item in images
+                }
+                names_by_id = {int(item["id"]): str(item["file_name"]) for item in images}
+                if args.calibration_manifest is not None:
+                    def manifest_ids(path: Path) -> list[int]:
+                        payload = json.loads(path.read_text(encoding="utf-8"))
+                        result = []
+                        for item in payload["images"]:
+                            image_id = int(item["image_id"])
+                            if image_id not in names_by_id or names_by_id[image_id] != str(item["file_name"]):
+                                raise ValueError(f"Manifest sample is absent from POP val: {item}")
+                            result.append(image_id)
+                        if len(result) != len(set(result)):
+                            raise ValueError(f"Duplicate IDs in {path}")
+                        return result
+                    calibration_ids = manifest_ids(args.calibration_manifest)
+                    development_ids = manifest_ids(args.development_manifest)
+                    if set(calibration_ids) & set(development_ids):
+                        raise ValueError("Calibration/development manifests overlap")
+                    calibration_scenes = {scenes_by_id[value] for value in calibration_ids}
+                    development_scenes = {scenes_by_id[value] for value in development_ids}
+                    if calibration_scenes & development_scenes:
+                        raise ValueError("Calibration/development manifest scenes overlap")
+                elif args.calibration_scenes is not None:
+                    calibration_ids = [
+                        image_id for image_id in ids
+                        if scenes_by_id[image_id] in set(args.calibration_scenes)
+                    ]
+                    development_ids = [
+                        image_id for image_id in ids
+                        if scenes_by_id[image_id] in set(args.development_scenes)
+                    ]
+                    if not calibration_ids or not development_ids:
+                        raise ValueError("Requested calibration/development scenes produced an empty role")
+                    unassigned = set(ids) - set(calibration_ids) - set(development_ids)
+                    if unassigned:
+                        raise ValueError(f"POP val images remain unassigned: {len(unassigned)}")
+                sweep = evaluate_confidence_sweep(gt, predictions, calibration_ids, THRESHOLDS, 0.50, (0.425,))
                 selected = sweep["matched_false_positive_budgets"]["0.425"]
                 if selected is None:
                     raise RuntimeError("No POP validation threshold satisfies FP/image <=0.425")
                 target_threshold = float(selected["confidence_threshold"])
                 row["target_calibration_selected"] = selected
+                row["target_calibration_images"] = len(calibration_ids)
+                if args.calibration_scenes is not None or args.calibration_manifest is not None:
+                    for role, role_ids in (("calibration", calibration_ids), ("development", development_ids)):
+                        role_gt = [item for image_id in role_ids for item in gt[image_id]]
+                        role_pred = [item for image_id in role_ids for item in predictions[image_id]]
+                        role_ranked = evaluate_coco_style(role_gt, role_pred, role_ids)
+                        row[role] = {
+                            "images": len(role_ids), "ground_truth": len(role_gt),
+                            "AP": role_ranked["AP"], "AP50": role_ranked["AP50"],
+                            "AP75": role_ranked["AP75"], "AR100": role_ranked["AR_by_max_dets"]["100"],
+                            "operating": operating(gt, predictions, role_ids, target_threshold),
+                        }
                 summary["target_threshold"] = target_threshold
             else:
                 target_threshold = float(summary["target_threshold"])

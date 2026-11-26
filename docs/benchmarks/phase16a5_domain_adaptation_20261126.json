@@ -1,0 +1,101 @@
+{
+  "phase": "16A.5",
+  "date": "2026-11-26",
+  "status": "completed_bounded",
+  "tasks": {
+    "rgb_forestpersons_to_sard": {
+      "status": "blocked_no_independent_target_training_partition",
+      "available_images": 200,
+      "historical_evaluation_exposed": true,
+      "metrics": null
+    },
+    "thermal_forestpersonsir_to_pop": {
+      "status": "completed_single_seed_train100_frozen_head",
+      "source_checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+      "adapted_checkpoint_sha256": "4d1061b0e1b29969832e6866c138d43b40da99de143cf2a977e5b6ea96165d62",
+      "training": {
+        "target_images": 100,
+        "target_people": 333,
+        "epochs": 2,
+        "optimizer_steps": 50,
+        "image_exposures": 200,
+        "trainable_parameters": 923622,
+        "training_seconds": 55.2312,
+        "peak_mps_bytes": 1527611392,
+        "seed": 20261126
+      },
+      "target_test900": {
+        "historically_exposed_not_pristine": true,
+        "images": 900,
+        "ground_truth": 1840,
+        "zero_shot": {
+          "AP": 0.0121677172,
+          "AP50": 0.0207601244,
+          "AP75": 0.0116535676,
+          "AR100": 0.0339130435,
+          "threshold": 0.61,
+          "recall": 0.0538043478,
+          "precision": 0.0855661193,
+          "false_positives_per_image": 1.1755555556,
+          "saved_post_nms_coverage_iou50": 0.1010869565,
+          "saved_post_nms_coverage_iou75": 0.0206521739
+        },
+        "adapted_train100": {
+          "AP": 0.1145067358,
+          "AP50": 0.3717325819,
+          "AP75": 0.0337983870,
+          "AR100": 0.2774456522,
+          "calibration_threshold": 0.55,
+          "recall": 0.4298913043,
+          "precision": 0.4339001646,
+          "false_positives_per_image": 1.1466666667,
+          "source_threshold": 0.61,
+          "source_threshold_recall": 0.3125,
+          "source_threshold_precision": 0.5198915009,
+          "source_threshold_false_positives_per_image": 0.59,
+          "saved_post_nms_coverage_iou50": 0.7418478261,
+          "saved_post_nms_coverage_iou75": 0.1434782609,
+          "latency_median_seconds": 0.2404704170,
+          "peak_mps_bytes": 1500413952
+        },
+        "adapted_size_groups": {
+          "tiny_lt32px": {"ground_truth": 200, "recall": 0.035, "coverage_iou50": 0.26, "coverage_iou75": 0.005},
+          "small_32_64px": {"ground_truth": 1499, "recall": 0.4422948632, "coverage_iou50": 0.7838559039, "coverage_iou75": 0.1427618412},
+          "large_ge64px": {"ground_truth": 141, "recall": 0.8581560284, "coverage_iou50": 0.9787234043, "coverage_iou75": 0.3475177305}
+        }
+      },
+      "target_development200": {
+        "threshold": 0.55,
+        "AP": 0.2693897345,
+        "AP50": 0.6186024502,
+        "AP75": 0.1724374706,
+        "AR100": 0.4123616236,
+        "recall": 0.5590405904,
+        "precision": 0.6997690531,
+        "false_positives_per_image": 0.65
+      },
+      "source_retention_test1376": {
+        "threshold": 0.61,
+        "baseline": {"AP": 0.3678056, "AP75": 0.2813165, "AR100": 0.4798351, "recall": 0.8693722, "R20": 0.9463087, "R40": 0.9323181, "false_positives_per_image": 0.4396802},
+        "adapted": {"AP": 0.2636875475, "AP75": 0.1783746141, "AR100": 0.3814204185, "recall": 0.7507926443, "R20": 0.7416107383, "R40": 0.9018612521, "false_positives_per_image": 1.0377906977},
+        "delta": {"AP": -0.1041180525, "AP75": -0.1029418859, "AR100": -0.0984146815, "recall": -0.1185795557, "R20": -0.2046979617, "R40": -0.0304568479, "false_positives_per_image": 0.5981104977}
+      }
+    }
+  },
+  "wandb_runs": {
+    "accepted_zero_shot": "16semk1p",
+    "accepted_smoke": "pmtgyj9m",
+    "training": "0krt4kw5",
+    "adapted_target_evaluation": "syx5u8pr",
+    "source_retention": "7m4fcszc",
+    "rejected_protocol_runs": ["5jrdg6hm", "fqmu6k1d"]
+  },
+  "limitations": [
+    "Single-seed exploratory target-head adaptation only.",
+    "POP test900 was historically examined and is protected from tuning but is not pristine unseen evidence.",
+    "POP has no visibility labels; R20 and R40 are unavailable.",
+    "Saved candidates are post-NMS/top-300, so raw-head coverage and direct NMS loss are unavailable.",
+    "Target calibration did not transfer the 0.425 FP/image budget to development or test.",
+    "Source retention shows substantial catastrophic forgetting."
+  ]
+}
