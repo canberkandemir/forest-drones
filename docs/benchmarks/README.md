@@ -178,3 +178,10 @@ Frozen Full-MVR, LoRA Full-MVR and YOLO11s on val600. All augmentation boxes
 are restored to original-image coordinates. WBF confidence is averaged rather
 than summed. Actual val600 FP rates are preserved even when calibration
 transfer exceeds 0.425 FP/image; these rows are not temporal or multi-view.
+
+`phase16a2_thermal_multiscale_tta_20261125.json` and its CSV companion extend
+the identical scale/flip matrix to ForestPersonsIR. Calibration100 alone
+selects parameters; val600 is development evidence and the sequence-disjoint
+test1376 result is explicitly historically examined rather than pristine
+unseen evidence. The YOLO11s row is RGB-train5000 zero-shot, not thermal
+training. Actual FP-budget failures and all negative configurations are kept.

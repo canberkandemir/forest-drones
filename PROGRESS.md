@@ -7537,3 +7537,30 @@ and `docs/benchmarks/phase16a1_forestpersons_multiscale_tta_20261121.json`.
 Focused validation passed 26 tests; the maintained suite passed 535 tests with
 3 skips.
 
+## 2026-11-25–26 — Phase 16A.2 Thermal Multi-Scale TTA
+
+Completed calibration100-locked scale/flip TTA for the preserved ForestPersonsIR
+train1000 Frozen and train3000 q/v-LoRA Full-MVR FCOS checkpoints, plus the RGB
+train5000 YOLO11s zero-shot reference. On val600, Frozen/LoRA WBF changed
+AP/AP75 from 0.5436/0.5623 and 0.5780/0.6095 to 0.5682/0.6331 and
+0.6007/0.6738 at 0.2650/0.4167 FP/image. Calibration selected 1.25× Frozen and
+six-view LoRA independently; no val/test result altered those choices.
+
+On the historically examined sequence-disjoint test1376, Frozen 1.25×
+regressed AP/AP75/recall from 0.3678/0.2813/0.8694 to
+0.2654/0.1575/0.7590 and raised FP/image 0.4542→0.7195. LoRA six-view improved
+AP/AP75/recall/R20 from 0.3769/0.3335/0.8662/0.9094 to
+0.4146/0.3576/0.9068/0.9530, but FP/image rose 0.5756→0.7820. Sequence076
+provided most LoRA recovery and most added FP. RGB-trained YOLO zero-shot also
+improved ranking/recall with six views but reached 1.0327 FP/image.
+
+Thermal DINO canonical predictions were more scale-consistent than the Phase
+16A.1 RGB counterparts, and WBF gave meaningful val localization gains, but
+configuration transfer and the 0.425 FP budget were not robust. Three-scale
+WBF cost about 3.5× DINO latency and six-view TTA about 6.9×. Canonical
+single-scale inference remains the reference. Accepted online W&B runs are
+Frozen `7p723mj9`, LoRA `vo9g6fjd`, and YOLO `z50regid`, with zero
+media/artifact uploads. See
+`docs/reports/phase16a2_thermal_multiscale_tta_2026-11-25.md` and
+`docs/benchmarks/phase16a2_thermal_multiscale_tta_20261125.json`.
+
