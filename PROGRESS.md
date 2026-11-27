@@ -2,6 +2,25 @@
 
 ## Completed
 
+- Completed the bounded Phase 16A.6 thermal-trained YOLO11s baseline on
+  2026-11-26–27. Independent standard-pretrained train400/train1000 arms used
+  20 epochs, final-epoch checkpoints, calibration100-only thresholds and
+  mandatory online W&B. A train3000 arm completed epoch 1 but was interrupted
+  during epoch 2 after measured cost projected beyond 100 minutes; it is
+  preserved and explicitly unevaluated.
+- On val600, thermal YOLO train400/train1000 reached AP 0.6986/0.7796, AP75
+  0.8352/0.9435, AR100 0.7688/0.8225 and recall 0.9383/0.9933. train400 met the
+  FP budget at 0.4050; train1000 transferred to 0.4817 and was not retuned.
+  Historical Frozen train1000 and LoRA train3000 AP75 are 0.5622/0.6095.
+- On historically examined test1376, train1000 YOLO reached AP/AP75/recall
+  0.6172/0.7147/0.9594 versus Frozen 0.3678/0.2813/0.8694 and LoRA
+  0.3769/0.3335/0.8662, but all three exceeded 0.425 FP/image; YOLO was 0.7253.
+  Train1000 test R20/R40 is 0.9799/0.9729 and IoU75 candidate coverage 79.39%.
+- POP strict zero-shot remains poor: YOLO train1000 AP 0.0174, recall 0.1370
+  and 2.7889 FP/image. It slightly exceeds DINO zero-shot AP but has much worse
+  FP control. W&B runs are documented in
+  `docs/reports/phase16a6_thermal_yolo_training_2026-11-26.md`.
+
 - Completed Phase 14 alternative-detector and EfficientAD work on 2026-11-20.
   A new COCO-pretrained RT-DETR-L train400 pilot ran for 20 fixed epochs/8,000
   MPS optimizer steps with final-epoch selection and online W&B. Training took

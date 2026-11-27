@@ -1,0 +1,29 @@
+{
+  "experiment": "phase16a6_thermal_yolo_training",
+  "status": "completed_bounded_train400_train1000; train3000_interrupted_unevaluated",
+  "protocol": {
+    "seed": 20261116,
+    "epochs": 20,
+    "image_size": 640,
+    "calibration": "calibration100 sequence056 only",
+    "fp_budget": 0.425,
+    "validation": "val600 sequences052/073/077",
+    "test": "historically exposed test1376 sequences055/076/084",
+    "pop": "strict zero-shot test900; source threshold primary"
+  },
+  "results": [
+    {"dataset":"ForestPersonsIR","split":"val600","model":"YOLO11s RGB train5000 zero-shot","train_images":0,"AP":0.626518,"AP50":0.957102,"AP75":0.777471,"AR100":0.6935,"recall":0.975,"R20":0.981221,"R40":0.990099,"fp_per_image":0.755,"threshold":0.01},
+    {"dataset":"ForestPersonsIR","split":"val600","model":"YOLO11s thermal","train_images":400,"AP":0.698562,"AP50":0.915018,"AP75":0.835228,"AR100":0.768833,"recall":0.938333,"R20":0.953052,"R40":0.993399,"fp_per_image":0.405,"threshold":0.03},
+    {"dataset":"ForestPersonsIR","split":"val600","model":"YOLO11s thermal","train_images":1000,"AP":0.779635,"AP50":0.986503,"AP75":0.943533,"AR100":0.8225,"recall":0.993333,"R20":1.0,"R40":1.0,"fp_per_image":0.481667,"threshold":0.02},
+    {"dataset":"ForestPersonsIR","split":"val600","model":"Frozen DINOv3 Full-MVR FCOS","train_images":1000,"AP":0.543542,"AP50":0.969841,"AP75":0.562243,"AR100":0.637167,"recall":0.993333,"R20":1.0,"R40":1.0,"fp_per_image":0.225,"threshold":0.61},
+    {"dataset":"ForestPersonsIR","split":"val600","model":"LoRA DINOv3 Full-MVR FCOS","train_images":3000,"AP":0.578036,"AP50":0.980876,"AP75":0.609527,"AR100":0.6605,"recall":0.998333,"R20":1.0,"R40":1.0,"fp_per_image":0.365,"threshold":0.58},
+    {"dataset":"ForestPersonsIR","split":"test1376","model":"YOLO11s thermal","train_images":400,"AP":0.454222,"AP50":0.761457,"AP75":0.48327,"AR100":0.576665,"recall":0.817375,"R20":0.936242,"R40":0.939086,"fp_per_image":0.805233,"threshold":0.03},
+    {"dataset":"ForestPersonsIR","split":"test1376","model":"YOLO11s thermal","train_images":1000,"AP":0.617184,"AP50":0.938007,"AP75":0.714667,"AR100":0.693659,"recall":0.959417,"R20":0.979866,"R40":0.972927,"fp_per_image":0.725291,"threshold":0.02},
+    {"dataset":"ForestPersonsIR","split":"test1376","model":"Frozen DINOv3 Full-MVR FCOS","train_images":1000,"AP":0.367806,"AP50":0.823109,"AP75":0.281316,"AR100":0.479835,"recall":0.869372,"R20":0.946309,"R40":0.932318,"fp_per_image":0.43968,"threshold":0.61},
+    {"dataset":"ForestPersonsIR","split":"test1376","model":"LoRA DINOv3 Full-MVR FCOS","train_images":3000,"AP":0.376865,"AP50":0.813279,"AP75":0.333453,"AR100":0.485606,"recall":0.866202,"R20":0.909396,"R40":0.961083,"fp_per_image":0.575581,"threshold":0.58},
+    {"dataset":"POP","split":"test900","model":"YOLO11s thermal","train_images":400,"AP":0.0000114,"AP50":0.0000345,"AP75":0.00000555,"AR100":0.005489,"recall":0.000543,"R20":null,"R40":null,"fp_per_image":3.818889,"threshold":0.03},
+    {"dataset":"POP","split":"test900","model":"YOLO11s thermal","train_images":1000,"AP":0.017378,"AP50":0.027166,"AP75":0.020366,"AR100":0.193859,"recall":0.136957,"R20":null,"R40":null,"fp_per_image":2.788889,"threshold":0.02},
+    {"dataset":"POP","split":"test900","model":"Frozen DINOv3 Full-MVR FCOS","train_images":1000,"AP":0.012168,"AP50":0.02076,"AP75":0.011654,"AR100":0.033913,"recall":0.053804,"R20":null,"R40":null,"fp_per_image":1.175556,"threshold":0.61},
+    {"dataset":"POP","split":"test900","model":"LoRA DINOv3 Full-MVR FCOS","train_images":3000,"AP":0.012778,"AP50":0.022492,"AP75":0.012959,"AR100":0.035217,"recall":0.054348,"R20":null,"R40":null,"fp_per_image":1.225556,"threshold":0.58}
+  ]
+}

@@ -91,6 +91,7 @@ def operating(gt, predictions, ids, threshold):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--detector", choices=("dinov3_mvr", "yolo11s"), default="dinov3_mvr")
     parser.add_argument("--dataset-root", type=Path, required=True)
     parser.add_argument("--dataset-audit", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
@@ -137,13 +138,18 @@ def main() -> None:
         "experiment": "phase15_pop_cross_dataset_generalization",
         "dataset": "Song et al. POP", "dataset_source": audit["official_source"],
         "dataset_archive_sha256": audit["archive_sha256"], "modality": "thermal",
-        "model_label": args.model_label, "checkpoint_sha256": checkpoint_hash,
+        "model_label": args.model_label, "detector": args.detector,
+        "checkpoint_sha256": checkpoint_hash,
         "source_training_dataset": "ETRI ForestPersonsIR", "source_threshold": args.source_threshold,
         "source_threshold_protocol": "ForestPersonsIR calibration100 sequence056",
         "target_calibration_scenes": sorted(audit["splits"]["val"]["scenes"]),
         "target_test_scenes": sorted(audit["splits"]["test"]["scenes"]),
         "target_fp_budget": 0.425, "seed": args.seed,
-        "preprocessing": "decode thermal JPEG; convert L; repeat to RGB; DINOv3 native normalization",
+        "preprocessing": (
+            "decode thermal JPEG; convert L; repeat to RGB; YOLO letterbox/normalization"
+            if args.detector == "yolo11s" else
+            "decode thermal JPEG; convert L; repeat to RGB; DINOv3 native normalization"
+        ),
         "calibration_scenes": args.calibration_scenes,
         "development_scenes": args.development_scenes,
         "calibration_manifest_sha256": sha256_file(args.calibration_manifest) if args.calibration_manifest else None,
@@ -153,7 +159,31 @@ def main() -> None:
     }, job_type="evaluation")
     device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
     if args.reuse_predictions_dir is None:
-        arm, infer = load_model(args.checkpoint, device)
+        if args.detector == "yolo11s":
+            from ultralytics import YOLO, settings
+
+            settings.update({"wandb": False})
+            yolo = YOLO(str(args.checkpoint))
+            arm = "thermal_yolo11s"
+
+            def infer(image: Image.Image):
+                result = yolo.predict(
+                    source=np.asarray(image), conf=0.001, iou=0.50, max_det=300,
+                    imgsz=640, device=str(device), verbose=False, save=False,
+                )[0]
+                if result.boxes is None:
+                    return []
+                return [
+                    {"box": [float(value) for value in box], "confidence": float(score)}
+                    for box, score, cls in zip(
+                        result.boxes.xyxy.cpu().tolist(),
+                        result.boxes.conf.cpu().tolist(),
+                        result.boxes.cls.cpu().tolist(),
+                    )
+                    if int(cls) == 0
+                ]
+        else:
+            arm, infer = load_model(args.checkpoint, device)
         reused_summary = None
     else:
         reused_summary = json.loads((args.reuse_predictions_dir / "summary.json").read_text(encoding="utf-8"))

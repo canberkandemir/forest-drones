@@ -215,3 +215,10 @@ replay pilot. The benchmark separates target calibration from source
 calibration, reports the calibration-selected shared threshold separately, and
 retains actual test FP-budget failures. Other replay ratios and regularization
 are unexecuted, not negative results.
+
+`phase16a6_thermal_yolo_training_20261126.json` and its CSV companion add the
+missing thermal-trained YOLO11s baseline. train400/train1000 are completed
+20-epoch final-checkpoint arms; train3000 is preserved as interrupted and is
+not benchmarked. Calibration100-only thresholds, actual val/test FP-budget
+overshoots, historical DINO protocol differences, and strict POP zero-shot
+results are retained rather than normalized away.

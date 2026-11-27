@@ -1,0 +1,30 @@
+{
+  "phase": "16A.6",
+  "dataset": "etri/ForestPersonsIR revision 19ae63eadbaabf83e72ac499be3f9fb554f287a1",
+  "training_manifests": [400, 1000, 3000],
+  "calibration": "sequence056 calibration100; highest recall at FP/image <= 0.425",
+  "validation": "sequences052/073/077 val600",
+  "historically_exposed_test": "sequences055/076/084 test1376",
+  "model": "Ultralytics YOLO11s standard pretrained initialization",
+  "training": {
+    "epochs": 20,
+    "batch": 8,
+    "image_size": 640,
+    "seed": 20261116,
+    "device": "mps",
+    "optimizer": "Ultralytics auto: AdamW lr=0.002 momentum=0.9 weight_decay=0.0005",
+    "checkpoint_selection": "predeclared final epoch last.pt",
+    "thermal_augmentation": "geometric defaults retained; hsv_h/s/v disabled"
+  },
+  "executed": {
+    "train400": "completed_20_epochs",
+    "train1000": "completed_20_epochs",
+    "train3000": "interrupted_after_epoch1_during_epoch2; unevaluated"
+  },
+  "tracking": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase16a6_thermal_yolo_training",
+    "media_or_artifact_uploads": false
+  }
+}
