@@ -231,3 +231,8 @@ thresholds; val600 reports actual transfer, including Random Erasing's FP
 budget failure. Historical controlled/vegetation experiments are referenced
 but not mixed into the matched rows. holdout1200 is explicitly unavailable
 because its cleaned caches were not regenerated.
+
+`phase16a8_visibility_aware_training_20261127.json` and its CSV companion
+record the matched train400 positive-only visibility-loss and combined
+visibility-sampling/loss study. Historical sampling-only train5000 results are
+retained as an explicitly unmatched reference.

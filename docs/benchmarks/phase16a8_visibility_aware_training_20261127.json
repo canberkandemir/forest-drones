@@ -1,0 +1,22 @@
+{
+  "experiment": "phase16a8_visibility_aware_training",
+  "date": "2026-11-27",
+  "status": "completed_bounded_single_seed_rgb",
+  "protocol": {
+    "architecture": "Frozen DINOv3 ViT-S/16 + Full-MVR + shared FCOS",
+    "training": "train400, 20 epochs, 8000 exposures, seed 20261012",
+    "threshold_selection": "calibration200 only, target FP/image <= 0.425",
+    "evaluation": "val600, 749 visibility-labelled GT; development data",
+    "holdout1200": "not run; required caches absent after cleanup",
+    "thermal": "not run; optional and resource-deferred"
+  },
+  "weights": {"20": 2.0, "40": 1.5, "70": 1.0, "100": 1.0},
+  "historical_sampling_reference": {"comparison": "unmatched train5000", "AP": 0.3474, "AP50": 0.8071, "AP75": 0.2410, "AR100": 0.4700, "precision": 0.7433, "recall": 0.8207, "R20": 0.6334, "R40": 0.7697, "R70": 0.8980, "R100": 0.9418, "FP_per_image": 0.3450, "recovered": 61, "lost": 96},
+  "models": {
+    "standard_control": {"AP": 0.1734661158, "AP50": 0.5280409889, "AP75": 0.0546530790, "AR100": 0.3387182911, "precision": 0.6461295419, "recall": 0.5460614152, "R20": 0.2471264368, "R40": 0.4470588235, "R70": 0.6424870466, "R100": 0.7830188679, "FP_per_image": 0.3733333333, "threshold": 0.60, "raw_iou75": 400, "post_nms_iou75": 149},
+    "visibility_loss": {"AP": 0.1925887104, "AP50": 0.5599096635, "AP75": 0.0562485106, "AR100": 0.3503337784, "precision": 0.6264534884, "recall": 0.5754339119, "R20": 0.2931034483, "R40": 0.4882352941, "R70": 0.6891191710, "R100": 0.7735849057, "FP_per_image": 0.4283333333, "threshold": 0.62, "raw_iou75": 422, "post_nms_iou75": 155, "recovered": 51, "lost": 29},
+    "combined_sampling_loss": {"AP": 0.2002192973, "AP50": 0.5572885766, "AP75": 0.0858093223, "AR100": 0.3476635514, "precision": 0.6341463415, "recall": 0.5206942590, "R20": 0.2528735632, "R40": 0.4058823529, "R70": 0.6476683938, "R100": 0.7169811321, "FP_per_image": 0.375, "threshold": 0.60, "raw_iou75": 420, "post_nms_iou75": 161, "recovered": 53, "lost": 72}
+  },
+  "wandb": {"training_visibility_loss": "u9up7xgj", "training_combined": "sfkyyjvw", "evaluation": "8j3aaiwz", "analysis": "6bcenxib", "accepted_smoke": "ksz2ouk6"},
+  "limitations": ["single seed", "val600 is development data and not scene-disjoint from calibration", "visibility-loss val FP/image overshot by 0.00333", "historical sampling-only arm is train5000 and not a matched train400 result"]
+}

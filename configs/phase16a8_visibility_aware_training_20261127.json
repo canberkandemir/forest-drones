@@ -1,0 +1,20 @@
+{
+  "phase": "16A.8",
+  "architecture": "Frozen DINOv3 ViT-S/16 + Full-MVR + shared FCOS",
+  "train_manifest": "outputs/subsets/label_efficiency/forestpersons_train_nested_400_seed20261023_manifest.json",
+  "calibration_manifest": "outputs/subsets/forestpersons_val_fusion_calibration_200_seed20261015_manifest.json",
+  "evaluation_manifest": "outputs/subsets/forestpersons_val_600_seed20261010_manifest.json",
+  "seed": 20261012,
+  "epochs": 20,
+  "exposures": 8000,
+  "optimizer": {"name": "AdamW", "learning_rate": 0.0003, "weight_decay": 0.0001},
+  "visibility_weights": {"20": 2.0, "40": 1.5, "70": 1.0, "100": 1.0},
+  "image_sampling_rule": "maximum configured weight among people in the image",
+  "positive_loss_rule": "weight only positive FCOS classification locations by final owning GT visibility; normalize by expected positive-cell weight under each sampling plan",
+  "background_regression_centerness": "unchanged",
+  "fp_budget": 0.425,
+  "wandb_group": "phase16a8_visibility_aware_training",
+  "executed": ["C_visibility_weighted_classification", "D_sampling_plus_visibility_weighted_classification"],
+  "reused": ["A_matched_train400_control", "B_historical_train5000_sampling_reference"],
+  "unexecuted": ["E_mixed_occlusion_plus_visibility", "thermal_extension", "holdout1200"]
+}

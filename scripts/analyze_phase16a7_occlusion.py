@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analyze saved Phase 16A.7 predictions without new detector inference."""
+"""Analyze saved matched ForestPersons predictions without new detector inference."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ def main() -> None:
     parser.add_argument("--evaluation-summary", type=Path, required=True)
     parser.add_argument("--predictions-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--phase", default="16A.7")
     add_wandb_arguments(parser)
     args = parser.parse_args()
     if args.output.exists():
@@ -82,7 +83,7 @@ def main() -> None:
     tracker = ExperimentTracker.start(
         wandb_config_from_args(args),
         config={
-            "phase": "16A.7", "operation": "saved_prediction_error_analysis",
+            "phase": args.phase, "operation": "saved_prediction_error_analysis",
             "manifest": str(args.manifest.resolve()), "threshold_source": "calibration200",
         },
         job_type="evaluation",

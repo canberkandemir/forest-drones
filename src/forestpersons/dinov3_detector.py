@@ -1027,14 +1027,14 @@ def build_dense_targets(
     return objectness, box_targets, box_mask, collisions
 
 
-def build_fcos_targets(
+def _build_fcos_targets_with_visibility(
     ground_truth: list[dict[str, Any]],
     info: PreprocessInfo,
     center_sampling_radius: float = 1.5,
     stride: int = PATCH_SIZE,
     grid_height: int | None = None,
     grid_width: int | None = None,
-) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, dict[str, int]]:
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, dict[str, int]]:
     if stride <= 0:
         raise ValueError("stride must be positive")
     grid_height = grid_height if grid_height is not None else info.resized_height // stride
@@ -1044,6 +1044,7 @@ def build_fcos_targets(
     centerness = torch.zeros((grid_height, grid_width), dtype=torch.float32)
     positive_mask = torch.zeros((grid_height, grid_width), dtype=torch.bool)
     assigned_area = torch.full((grid_height, grid_width), float("inf"), dtype=torch.float32)
+    owner_visibility = torch.full((grid_height, grid_width), -1, dtype=torch.int16)
     stats = {
         "positive_cells": 0,
         "center_fallbacks": 0,
@@ -1107,10 +1108,53 @@ def build_fcos_targets(
         assigned_area[assign] = area
         box_targets[assign] = torch.stack([l, t, r, b], dim=1) / stride
         centerness[assign] = center_targets
+        visibility = gt.get("visibility_level")
+        owner_visibility[assign] = int(visibility) if visibility is not None else -1
         stats["annotations_with_positive"] += 1
 
     stats["positive_cells"] = int(positive_mask.sum().item())
-    return classification, box_targets, centerness, positive_mask, stats
+    return classification, box_targets, centerness, positive_mask, owner_visibility, stats
+
+
+def build_fcos_targets(
+    ground_truth: list[dict[str, Any]],
+    info: PreprocessInfo,
+    center_sampling_radius: float = 1.5,
+    stride: int = PATCH_SIZE,
+    grid_height: int | None = None,
+    grid_width: int | None = None,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, dict[str, int]]:
+    classification, boxes, centerness, positive, _visibility, stats = (
+        _build_fcos_targets_with_visibility(
+            ground_truth,
+            info,
+            center_sampling_radius=center_sampling_radius,
+            stride=stride,
+            grid_height=grid_height,
+            grid_width=grid_width,
+        )
+    )
+    return classification, boxes, centerness, positive, stats
+
+
+def build_fcos_targets_with_visibility(
+    ground_truth: list[dict[str, Any]],
+    info: PreprocessInfo,
+    center_sampling_radius: float = 1.5,
+    stride: int = PATCH_SIZE,
+    grid_height: int | None = None,
+    grid_width: int | None = None,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, dict[str, int]]:
+    """Build canonical FCOS targets plus the final owning GT visibility per cell."""
+
+    return _build_fcos_targets_with_visibility(
+        ground_truth,
+        info,
+        center_sampling_radius=center_sampling_radius,
+        stride=stride,
+        grid_height=grid_height,
+        grid_width=grid_width,
+    )
 
 
 def build_fcos_targets_with_regression_mask(

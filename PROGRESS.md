@@ -2,6 +2,24 @@
 
 ## Completed
 
+- Completed Phase 16A.8 visibility-aware training on 2026-11-27. Historical
+  train5000 visibility sampling was not repeated; the genuinely new train400
+  arms tested normalized positive-only visibility-weighted focal loss (C) and
+  its interaction with visibility sampling (D) against the exact Phase 13/
+  16A.7 control. All arms used 20 epochs/8,000 exposures, seed 20261012 and the
+  canonical Frozen DINOv3 ViT-S/16 + Full-MVR + shared FCOS architecture.
+- Val600 A/C/D AP was 0.1735/0.1926/0.2002, AP75
+  0.0547/0.0562/0.0858, recall 0.5461/0.5754/0.5207, R20
+  0.2471/0.2931/0.2529 and R40 0.4471/0.4882/0.4059. C met calibration FP
+  budget but narrowly overshot val at 0.4283; D met it at 0.3750 while losing
+  recall and R40/R100. C recovered/lost 51/29 baseline GT; D 53/72. Mixed
+  occlusion from Phase 16A.7 remains the strongest balanced budget-compliant
+  train400 result.
+- C/D training took 446.2/433.6 s at about 1.18 GiB peak MPS. W&B runs are
+  `u9up7xgj`, `sfkyyjvw`, `8j3aaiwz`, and `6bcenxib`, with zero media/artifact
+  uploads. holdout and thermal extensions were not run. See
+  `docs/reports/phase16a8_visibility_aware_training_2026-11-27.md`.
+
 - Completed the bounded Phase 16A.7 ForestPersons RGB occlusion-aware
   augmentation study on 2026-11-27. Historical object-aware cutout and the
   three-seed vegetation confirmation were not repeated. New matched train400

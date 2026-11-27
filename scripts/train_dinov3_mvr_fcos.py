@@ -25,6 +25,7 @@ from forestpersons.dinov3_detector import (
     DINOv3UNetMVRFCOSHead,
     annotations_to_ground_truth,
     build_fcos_targets,
+    build_fcos_targets_with_visibility,
     build_fcos_targets_with_regression_mask,
     cache_path_for_file,
     load_feature_cache,
@@ -33,7 +34,6 @@ from forestpersons.dinov3_detector import (
 from scripts.train_dinov3_detector_head import (
     fcos_box_loss,
     fcos_centerness_loss,
-    sigmoid_focal_loss,
 )
 from forestpersons.training_sampling import (
     deterministic_epoch_indices,
@@ -44,6 +44,10 @@ from forestpersons.experiment_tracking import (
     ExperimentTracker,
     add_wandb_arguments,
     wandb_config_from_args,
+)
+from forestpersons.visibility_training import (
+    load_visibility_loss_plan,
+    visibility_weighted_sigmoid_focal_loss,
 )
 
 
@@ -114,11 +118,14 @@ class CachedReadoutDataset:
         ground_truth = annotations_to_ground_truth(sample.annotations)
         if self.regression_assignment == "all":
             target_stride = 8 if self.arm in {"unet", "nnunet"} else 16
-            classification, boxes, centerness, positive, stats = build_fcos_targets(
+            classification, boxes, centerness, positive, owner_visibility, stats = build_fcos_targets_with_visibility(
                 ground_truth, info, stride=target_stride
             )
             regression_positive = positive
         elif self.regression_assignment == "central_topk":
+            _, _, _, _, owner_visibility, _ = build_fcos_targets_with_visibility(
+                ground_truth, info
+            )
             (
                 classification,
                 boxes,
@@ -140,6 +147,7 @@ class CachedReadoutDataset:
             "centerness": centerness,
             "positive": positive,
             "regression_positive": regression_positive,
+            "owner_visibility": owner_visibility,
             "stats": stats,
         }
 
@@ -367,6 +375,11 @@ def main() -> None:
         help="Optional visibility-aware or hard-example sampling JSON; omitted preserves baseline behavior",
     )
     parser.add_argument(
+        "--visibility-classification-config",
+        type=Path,
+        help="Optional normalized positive-only visibility weighting JSON",
+    )
+    parser.add_argument(
         "--artifact-root",
         type=Path,
         default=Path("."),
@@ -432,12 +445,39 @@ def main() -> None:
     validate_sample_count(len(dataset), args.expected_samples)
     manifest_sha = file_digest(args.manifest)
     sampling_plan = load_sampling_plan(args.sampling_config, dataset.samples, args.artifact_root)
+    visibility_loss_plan = load_visibility_loss_plan(args.visibility_classification_config)
+    visibility_positive_normalizer = 1.0
+    if visibility_loss_plan.enabled:
+        expected_raw_sum = 0.0
+        expected_positive_count = 0.0
+        for index in range(len(dataset)):
+            target = dataset[index]
+            positive = target["classification"] > 0.5
+            owner = target["owner_visibility"]
+            raw = torch.full_like(target["classification"], visibility_loss_plan.missing_weight)
+            for visibility, weight in visibility_loss_plan.weights.items():
+                raw = torch.where(owner == visibility, float(weight), raw)
+            sampling_weight = (
+                1.0
+                if sampling_plan.weights is None
+                else float(sampling_plan.weights[index])
+            )
+            expected_raw_sum += sampling_weight * float(raw[positive].sum())
+            expected_positive_count += sampling_weight * int(positive.sum())
+        if expected_positive_count == 0:
+            raise ValueError("Visibility weighting requires at least one positive FCOS location")
+        visibility_positive_normalizer = expected_raw_sum / expected_positive_count
     if sampling_plan.draws_per_epoch != len(dataset):
         raise ValueError(
             "Controlled comparison requires draws_per_epoch to equal the training-set size"
         )
     sampling_config_sha = (
         file_digest(args.sampling_config) if args.sampling_config is not None else None
+    )
+    visibility_loss_config_sha = (
+        file_digest(args.visibility_classification_config)
+        if args.visibility_classification_config is not None
+        else None
     )
     sampling_plan_sha = hashlib.sha256(
         json.dumps(sampling_plan.source, sort_keys=True).encode("utf-8")
@@ -465,6 +505,12 @@ def main() -> None:
             raise ValueError("Resume checkpoint training sample count differs")
         if checkpoint.get("sampling_config_sha256") != sampling_config_sha:
             raise ValueError("Resume checkpoint sampling configuration differs")
+        if checkpoint.get("visibility_loss_config_sha256") != visibility_loss_config_sha:
+            raise ValueError("Resume checkpoint visibility-loss configuration differs")
+        if float(
+            checkpoint.get("visibility_positive_normalizer", visibility_positive_normalizer)
+        ) != float(visibility_positive_normalizer):
+            raise ValueError("Resume checkpoint visibility-loss normalizer differs")
         if checkpoint.get("regression_loss", "smooth_l1_log") != args.regression_loss:
             raise ValueError("Resume checkpoint regression loss differs")
         if checkpoint.get("regression_assignment", "all") != args.regression_assignment:
@@ -553,6 +599,13 @@ def main() -> None:
                     ),
                     "sampling_config_sha256": sampling_config_sha,
                     "sampling_plan_sha256": sampling_plan_sha,
+                    "visibility_classification": visibility_loss_plan.source,
+                    "visibility_loss_config": (
+                        str(args.visibility_classification_config.resolve())
+                        if args.visibility_classification_config else None
+                    ),
+                    "visibility_loss_config_sha256": visibility_loss_config_sha,
+                    "visibility_positive_normalizer": visibility_positive_normalizer,
                     "final_cache_root": str(args.final_cache_root.resolve()),
                     "mvr_cache_root": str(args.mvr_cache_root.resolve()) if args.mvr_cache_root else None,
                     "fcos_initial_sha256": fcos_sha,
@@ -598,6 +651,8 @@ def main() -> None:
             "regression_loss": args.regression_loss,
             "regression_assignment": args.regression_assignment,
             "centerness_target": args.centerness_target,
+            "visibility_classification": visibility_loss_plan.source,
+            "visibility_positive_normalizer": visibility_positive_normalizer,
                 "mvr_layers": [3, 6, 9, 12] if args.arm != "baseline" else [12],
                 "feature_stride": 8 if args.arm in {"unet", "nnunet"} else 16,
             "device": str(device),
@@ -609,6 +664,7 @@ def main() -> None:
         totals = {
             "loss": 0.0,
             "classification": 0.0,
+            "classification_unweighted": 0.0,
             "box": 0.0,
             "weighted_box": 0.0,
             "centerness": 0.0,
@@ -618,6 +674,8 @@ def main() -> None:
         center_target_min = float("inf")
         center_target_max = float("-inf")
         positives = regression_positives = center_fallbacks = overwrites = 0
+        raw_weight_sum = effective_weight_sum = 0.0
+        weighted_positive_count = 0
         started = time.perf_counter()
         epoch_indices = deterministic_epoch_indices(
             len(dataset), config.seed, epoch, sampling_plan
@@ -631,12 +689,16 @@ def main() -> None:
             centerness = item["centerness"].to(device)
             positive = item["positive"].to(device)
             regression_positive = item["regression_positive"].to(device)
+            owner_visibility = item["owner_visibility"].to(device)
             class_logits, raw_box, center_logits = model(features)
-            classification_loss = sigmoid_focal_loss(
+            classification_loss, unweighted_classification_loss, weight_stats = visibility_weighted_sigmoid_focal_loss(
                 class_logits.reshape(-1),
                 classification.reshape(-1),
+                owner_visibility.reshape(-1),
+                visibility_loss_plan,
                 alpha=config.focal_alpha,
                 gamma=config.focal_gamma,
+                positive_normalizer=visibility_positive_normalizer,
             )
             box_loss = fcos_box_loss(
                 raw_box, box_targets, regression_positive, loss_type=args.regression_loss
@@ -659,6 +721,9 @@ def main() -> None:
             optimizer.step()
             totals["loss"] += float(loss.detach().cpu())
             totals["classification"] += float(classification_loss.detach().cpu())
+            totals["classification_unweighted"] += float(
+                unweighted_classification_loss.detach().cpu()
+            )
             totals["box"] += float(box_loss.detach().cpu())
             totals["weighted_box"] += float(weighted_box_loss.detach().cpu())
             totals["centerness"] += float(center_loss.detach().cpu())
@@ -672,6 +737,9 @@ def main() -> None:
             regression_positives += int(regression_positive.sum())
             center_fallbacks += int(item["stats"]["center_fallbacks"])
             overwrites += int(item["stats"]["multi_gt_overwrites"])
+            raw_weight_sum += weight_stats["raw_positive_sum"]
+            effective_weight_sum += weight_stats["effective_positive_sum"]
+            weighted_positive_count += int(weight_stats["positive_count"])
             if device.type == "mps":
                 peak_mps = max(peak_mps, int(torch.mps.driver_allocated_memory()))
         if device.type == "mps":
@@ -694,6 +762,12 @@ def main() -> None:
             "multi_gt_overwrites": overwrites,
             "sampling_strategy": sampling_plan.strategy,
             "sampling_exposure": exposure,
+            "visibility_loss_weighting": {
+                "enabled": visibility_loss_plan.enabled,
+                "dataset_positive_normalizer": visibility_positive_normalizer,
+                "raw_positive_weight_mean": raw_weight_sum / weighted_positive_count,
+                "effective_positive_weight_mean": effective_weight_sum / weighted_positive_count,
+            },
             "runtime_seconds": elapsed,
         }
         history.append(row)
@@ -739,6 +813,9 @@ def main() -> None:
             "manifest_sha256": manifest_sha,
             "training_samples": len(dataset),
             "sampling_config_sha256": sampling_config_sha,
+            "visibility_loss_config_sha256": visibility_loss_config_sha,
+            "visibility_classification": visibility_loss_plan.source,
+            "visibility_positive_normalizer": visibility_positive_normalizer,
             "sampling_plan_sha256": sampling_plan_sha,
             "sampling": sampling_plan.source,
             "runtime_seconds": runtime,

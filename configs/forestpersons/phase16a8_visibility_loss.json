@@ -1,0 +1,10 @@
+{
+  "visibility_weights": {
+    "20": 2.0,
+    "40": 1.5,
+    "70": 1.0,
+    "100": 1.0
+  },
+  "missing_visibility_weight": 1.0,
+  "normalization": "mean_positive_weight_per_image"
+}
