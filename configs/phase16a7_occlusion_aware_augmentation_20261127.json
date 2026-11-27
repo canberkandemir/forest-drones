@@ -1,0 +1,48 @@
+{
+  "phase": "16A.7",
+  "experiment": "occlusion_aware_augmentation",
+  "scope": "bounded single-seed ForestPersons RGB train400",
+  "model": "frozen_dinov3_vits16_full_mvr_fcos",
+  "architecture_changes": false,
+  "seed": 20261012,
+  "training": {
+    "images": 400,
+    "epochs": 20,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "short_side": 672,
+    "initialization": "canonical fresh Full-MVR FCOS initialization",
+    "checkpoint_selection": "final epoch"
+  },
+  "arms": {
+    "standard_control": "reuse matched Phase 13 Frozen-MVR B400",
+    "random_erasing": "configs/forestpersons/phase16a7_random_erasing.json",
+    "mixed_occlusion": "configs/forestpersons/phase16a7_mixed_occlusion.json",
+    "object_aware_cutout": "reuse historical train1000 controlled masking result; no repeat",
+    "vegetation_occlusion": "reuse historical three-seed confirmation; no repeat"
+  },
+  "splits": {
+    "train_manifest": "$LOGXY_ARTIFACT_ROOT/outputs/subsets/label_efficiency/forestpersons_train_nested_400_seed20261023_manifest.json",
+    "train_manifest_sha256": "f559d1d00126b451d95f0cd5a0c11ee328d0015066e4b4709ca6bded233e4ea4",
+    "calibration_manifest": "$LOGXY_ARTIFACT_ROOT/outputs/subsets/forestpersons_val_fusion_calibration_200_seed20261015_manifest.json",
+    "calibration_manifest_sha256": "6de112fb6c4013e95b4f931c88193c18cb25af7a034a97ee86241364cfc9091e",
+    "evaluation_manifest": "$LOGXY_ARTIFACT_ROOT/outputs/subsets/forestpersons_val_600_seed20261010_manifest.json",
+    "evaluation_manifest_sha256": "06a6d72d0895c4f1b8c254eed13123af5856d6d274966711b668beb3c84b5ed4"
+  },
+  "evaluation": {
+    "threshold_selection": "calibration200 only; maximize recall subject to FP/image <= 0.425",
+    "development_split": "val600 unmodified images",
+    "holdout1200": "not accessed",
+    "matching_iou": 0.5,
+    "nms_iou": 0.5,
+    "topk": 300
+  },
+  "wandb": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase16a7_occlusion_aware_augmentation",
+    "upload_media_or_artifacts": false,
+    "abort_on_initialization_failure": true
+  }
+}

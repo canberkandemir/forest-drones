@@ -222,3 +222,12 @@ missing thermal-trained YOLO11s baseline. train400/train1000 are completed
 not benchmarked. Calibration100-only thresholds, actual val/test FP-budget
 overshoots, historical DINO protocol differences, and strict POP zero-shot
 results are retained rather than normalized away.
+
+`phase16a7_occlusion_aware_augmentation_20261127.json` and its CSV companion
+record the matched single-seed train400 Frozen-MVR control, Random Erasing and
+mixed original/random/object-aware augmentation comparison. Synthetic mask
+coverage is kept separate from true visibility. Calibration200 selects fixed
+thresholds; val600 reports actual transfer, including Random Erasing's FP
+budget failure. Historical controlled/vegetation experiments are referenced
+but not mixed into the matched rows. holdout1200 is explicitly unavailable
+because its cleaned caches were not regenerated.

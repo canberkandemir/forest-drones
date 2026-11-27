@@ -2,6 +2,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+import pytest
 import torch
 from torch import nn
 from types import SimpleNamespace
@@ -89,6 +90,72 @@ def test_heavily_occluded_people_are_not_further_erased():
     )
     assert np.array_equal(image, output)
     assert record["augmented_annotation_count"] == 0
+
+
+def test_random_erasing_is_deterministic_and_respects_target_coverage():
+    image = Image.new("RGB", (160, 120), (30, 80, 40))
+    annotations = [annotation(bbox=(40, 20, 60, 80), visibility=20)]
+    config = OcclusionConfig(
+        "random_erasing",
+        probability=1.0,
+        random_min_image_fraction=0.08,
+        random_max_image_fraction=0.08,
+        maximum_target_coverage=0.25,
+        seed=41,
+    )
+    first, first_record = apply_occlusion(image, annotations, 7, "train/a.jpg", config)
+    second, second_record = apply_occlusion(image, annotations, 7, "train/a.jpg", config)
+    assert np.array_equal(first, second)
+    assert first_record == second_record
+    assert first_record["augmented"] is True
+    assert first_record["occlusions"][0]["image_area_fraction"] == pytest.approx(0.08, abs=0.01)
+    assert first_record["occlusions"][0]["maximum_target_coverage"] <= 0.25
+    assert annotations[0]["metadata"]["visibility_level"] == 20
+
+
+def test_mixed_augmentation_preserves_original_examples_and_reports_component():
+    pixels = np.zeros((128, 128, 3), dtype=np.uint8)
+    pixels[..., 0] = np.arange(128, dtype=np.uint8)[None, :]
+    pixels[..., 1] = np.arange(128, dtype=np.uint8)[:, None]
+    pixels[..., 2] = 30
+    image = Image.fromarray(pixels, mode="RGB")
+    annotations = [annotation(bbox=(32, 32, 48, 48), visibility=100)]
+    original, original_record = apply_occlusion(
+        image,
+        annotations,
+        2,
+        "train/original.jpg",
+        OcclusionConfig("mixed", probability=0.0, seed=3),
+    )
+    assert np.array_equal(image, original)
+    assert original_record["mixed_component"] == "original"
+    augmented, record = apply_occlusion(
+        image,
+        annotations,
+        2,
+        "train/augmented.jpg",
+        OcclusionConfig(
+            "mixed", probability=1.0, mixed_random_probability=1.0, seed=3
+        ),
+    )
+    assert record["mixed_component"] == "random_erasing"
+    assert record["augmented"] is True
+    assert not np.array_equal(image, augmented)
+
+
+def test_random_erasing_preserves_equal_channel_thermal_compatibility():
+    thermal = Image.fromarray(np.full((96, 128), 117, dtype=np.uint8), mode="L").convert("RGB")
+    output, record = apply_occlusion(
+        thermal,
+        [annotation(bbox=(20, 20, 20, 30), visibility=70)],
+        9,
+        "thermal/frame.jpg",
+        OcclusionConfig("random_erasing", probability=1.0, seed=17),
+    )
+    array = np.asarray(output)
+    assert record["augmented"] is True
+    assert np.array_equal(array[..., 0], array[..., 1])
+    assert np.array_equal(array[..., 1], array[..., 2])
 
 
 def test_invalid_visibility_bound_rejected():

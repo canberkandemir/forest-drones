@@ -1,0 +1,4 @@
+model,training_images,epochs,augmented_images,unmodified_images,threshold,AP,AP50,AP75,AR100,precision,recall,R20,R40,R70,R100,FP_per_image,raw_IoU75_coverage,post_NMS_IoU75_coverage,training_seconds,feature_seconds,cached_head_ms,peak_MPS_GiB,FP_budget_met,wandb_training_run
+standard_control,400,20,0,400,0.60,0.173466,0.528041,0.054653,0.338718,0.646130,0.546061,0.247126,0.447059,0.642487,0.783019,0.373333,0.534045,0.198932,612.412,0.000,12.345,1.099,true,historical_untracked
+random_erasing,400,20,194,206,0.58,0.182968,0.547480,0.056934,0.343124,0.603473,0.556742,0.293103,0.470588,0.658031,0.750000,0.456667,0.562083,0.208278,907.823,196.949,12.302,1.099,false,f7vdmqbe
+mixed_occlusion,400,20,129,271,0.64,0.193521,0.575039,0.065115,0.344192,0.636632,0.575434,0.281609,0.488235,0.694301,0.778302,0.410000,0.564753,0.212283,654.538,200.828,11.060,1.099,true,0v8aiklp

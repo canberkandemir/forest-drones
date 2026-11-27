@@ -22,6 +22,12 @@ from forestpersons.dinov3_detector import (
     save_feature_cache,
     save_mvr_feature_cache,
 )
+from forestpersons.experiment_tracking import (
+    ExperimentTracker,
+    WandbConfig,
+    add_wandb_arguments,
+    wandb_config_from_args,
+)
 from forestpersons.occlusion_augmentation import (
     OcclusionConfig,
     apply_occlusion,
@@ -50,6 +56,7 @@ def main() -> None:
         "--limit-per-visibility", type=int,
         help="Smoke-only deterministic prefix count from each 20/40/70/100 manifest stratum",
     )
+    add_wandb_arguments(parser)
     args = parser.parse_args()
 
     raw = json.loads(args.config.read_text(encoding="utf-8"))
@@ -101,6 +108,31 @@ def main() -> None:
     if config.strategy == "vegetation" and not donors:
         raise ValueError("No non-overlapping train-forest donor regions were found")
 
+    tracking = wandb_config_from_args(args)
+    tracking = WandbConfig(
+        mode=tracking.mode,
+        project=tracking.project,
+        entity=tracking.entity,
+        run_name=tracking.run_name,
+        group=tracking.group or "phase16a7_occlusion_aware_augmentation",
+        tags=(*tracking.tags, "phase16a7", "feature-extraction", config.strategy),
+        directory=tracking.directory,
+    )
+    tracker = ExperimentTracker.start(
+        tracking,
+        config={
+            "phase": "16A.7",
+            "operation": "augmented_feature_extraction",
+            "strategy": config.strategy,
+            "augmentation": asdict(config),
+            "manifest": str(args.manifest.resolve()),
+            "manifest_sha256": sha256(args.manifest),
+            "images": len(samples),
+            "short_side": args.short_side,
+            "split": "train_only",
+        },
+        job_type="inference",
+    )
     device = choose_device(args.device)
     processor, model = load_dinov3(device)
     args.final_cache_root.mkdir(parents=True, exist_ok=False)
@@ -167,8 +199,14 @@ def main() -> None:
         "manifest_sha256": sha256(args.manifest),
         "split": "train",
         "images": len(samples),
-        "augmented_images": sum(record["augmented_annotation_count"] > 0 for record in records),
+        "augmented_images": sum(bool(record.get("augmented")) for record in records),
+        "unmodified_images": sum(not bool(record.get("augmented")) for record in records),
+        "augmentation_operations": sum(int(record.get("augmentation_count", 0)) for record in records),
         "augmented_annotations": sum(record["augmented_annotation_count"] for record in records),
+        "mixed_components": {
+            name: sum(record.get("mixed_component") == name for record in records)
+            for name in ("original", "random_erasing", "controlled")
+        },
         "donor_regions": len(donors),
         "donor_candidates_before_color_filter": donor_candidates,
         "donor_scope": "same train manifest; official place=forest; no overlap with annotated boxes",
@@ -177,6 +215,8 @@ def main() -> None:
         "seconds": seconds,
         "seconds_per_image": seconds / max(1, len(samples)),
         "records": records,
+        "wandb_run_id": tracker.run_id,
+        "wandb_run_url": tracker.run_url,
     }
     for root in (args.final_cache_root, args.mvr_cache_root):
         (root / "cache_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -186,6 +226,18 @@ def main() -> None:
     (args.examples_dir / "selected_manifest.json").write_text(
         json.dumps(selected_manifest, indent=2) + "\n"
     )
+    tracker.log({
+        "feature_extraction": {
+            key: value for key, value in summary.items()
+            if key in {
+                "images", "augmented_images", "unmodified_images",
+                "augmentation_operations", "augmented_annotations", "seconds",
+                "seconds_per_image", "donor_regions",
+            }
+        }
+    })
+    tracker.update_summary({"feature_extraction": summary})
+    tracker.finish()
 
 
 if __name__ == "__main__":

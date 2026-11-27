@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import math
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Sequence
 
@@ -28,9 +28,13 @@ class OcclusionConfig:
     donor_alpha: float = 0.92
     seed: int = 20261012
     eligible_visibilities: tuple[int, ...] = (70, 100)
+    random_min_image_fraction: float = 0.02
+    random_max_image_fraction: float = 0.08
+    maximum_target_coverage: float = 0.30
+    mixed_random_probability: float = 0.50
 
     def validate(self) -> None:
-        if self.strategy not in {"controlled", "vegetation"}:
+        if self.strategy not in {"controlled", "vegetation", "random_erasing", "mixed"}:
             raise ValueError(f"Unsupported occlusion strategy: {self.strategy}")
         if not 0.0 <= self.probability <= 1.0:
             raise ValueError("probability must be in [0, 1]")
@@ -40,6 +44,12 @@ class OcclusionConfig:
             raise ValueError("max_fraction violates minimum_visible_fraction")
         if not 0.0 <= self.donor_alpha <= 1.0:
             raise ValueError("donor_alpha must be in [0, 1]")
+        if not 0.0 < self.random_min_image_fraction <= self.random_max_image_fraction < 1.0:
+            raise ValueError("random image fractions must satisfy 0 < min <= max < 1")
+        if not 0.0 < self.maximum_target_coverage < 1.0:
+            raise ValueError("maximum_target_coverage must be in (0, 1)")
+        if not 0.0 <= self.mixed_random_probability <= 1.0:
+            raise ValueError("mixed_random_probability must be in [0, 1]")
         if not self.eligible_visibilities or any(
             value not in {20, 40, 70, 100} for value in self.eligible_visibilities
         ):
@@ -121,6 +131,117 @@ def apply_occlusion(
 
     config.validate()
     output = image.convert("RGB").copy()
+    if config.strategy == "mixed":
+        rng = random.Random(stable_seed(config.seed, image_id, f"{file_name}#mixed"))
+        if rng.random() >= config.probability:
+            return output, {
+                "image_id": image_id,
+                "file_name": file_name,
+                "strategy": "mixed",
+                "mixed_component": "original",
+                "seed": stable_seed(config.seed, image_id, file_name),
+                "annotation_count": len(annotations),
+                "augmented": False,
+                "augmentation_count": 0,
+                "augmented_annotation_count": 0,
+                "occlusions": [],
+            }
+        component = (
+            "random_erasing" if rng.random() < config.mixed_random_probability else "controlled"
+        )
+        component_probability = 1.0 if component == "random_erasing" else 0.50
+        augmented, record = apply_occlusion(
+            output,
+            annotations,
+            image_id,
+            file_name,
+            replace(config, strategy=component, probability=component_probability),
+            donor_regions=donor_regions,
+            donor_loader=donor_loader,
+        )
+        record["strategy"] = "mixed"
+        record["mixed_component"] = component if record["augmented"] else "original"
+        return augmented, record
+
+    if config.strategy == "random_erasing":
+        rng = random.Random(stable_seed(config.seed, image_id, f"{file_name}#random-erasing"))
+        if rng.random() >= config.probability:
+            return output, {
+                "image_id": image_id,
+                "file_name": file_name,
+                "strategy": config.strategy,
+                "seed": stable_seed(config.seed, image_id, file_name),
+                "annotation_count": len(annotations),
+                "augmented": False,
+                "augmentation_count": 0,
+                "augmented_annotation_count": 0,
+                "occlusions": [],
+            }
+        image_box = (0, 0, image.width, image.height)
+        gt_boxes = [annotation_xyxy(annotation, image.size) for annotation in annotations]
+        box = None
+        image_fraction = None
+        for _ in range(64):
+            candidate_fraction = rng.uniform(
+                config.random_min_image_fraction, config.random_max_image_fraction
+            )
+            candidate = _occluder_box(image_box, candidate_fraction, rng)
+            coverages = [
+                _intersection_area(candidate, gt)
+                / max(1, (gt[2] - gt[0]) * (gt[3] - gt[1]))
+                for gt in gt_boxes
+            ]
+            if max(coverages, default=0.0) <= config.maximum_target_coverage + 1e-6:
+                box, image_fraction = candidate, candidate_fraction
+                break
+        if box is None:
+            return output, {
+                "image_id": image_id,
+                "file_name": file_name,
+                "strategy": config.strategy,
+                "seed": stable_seed(config.seed, image_id, file_name),
+                "annotation_count": len(annotations),
+                "augmented": False,
+                "augmentation_count": 0,
+                "augmented_annotation_count": 0,
+                "rejection_reason": "no_valid_mask_within_target_coverage_bound",
+                "occlusions": [],
+            }
+        fill = _ring_median(output, box)
+        ImageDraw.Draw(output).rectangle(box, fill=fill)
+        overlaps = []
+        for annotation, gt in zip(annotations, gt_boxes):
+            coverage = _intersection_area(box, gt) / max(
+                1, (gt[2] - gt[0]) * (gt[3] - gt[1])
+            )
+            if coverage > 0:
+                overlaps.append(
+                    {"annotation_id": annotation.get("id"), "synthetic_bbox_coverage": coverage}
+                )
+        record = {
+            "occluder_xyxy": list(box),
+            "image_area_fraction": (
+                (box[2] - box[0]) * (box[3] - box[1]) / (image.width * image.height)
+            ),
+            "sampled_image_area_fraction": image_fraction,
+            "fill_rgb": list(fill),
+            "target_overlaps": overlaps,
+            "maximum_target_coverage": max(
+                (item["synthetic_bbox_coverage"] for item in overlaps), default=0.0
+            ),
+        }
+        return output, {
+            "image_id": image_id,
+            "file_name": file_name,
+            "strategy": config.strategy,
+            "seed": stable_seed(config.seed, image_id, file_name),
+            "annotation_count": len(annotations),
+            "augmented": True,
+            "augmentation_count": 1,
+            "augmented_annotation_count": len(overlaps),
+            "occlusions": [record],
+        }
+
     records: list[dict[str, Any]] = []
     for annotation_index, annotation in enumerate(annotations):
         annotation_key = annotation.get("id", annotation_index)
@@ -195,6 +316,8 @@ def apply_occlusion(
         "strategy": config.strategy,
         "seed": stable_seed(config.seed, image_id, file_name),
         "annotation_count": len(annotations),
+        "augmented": bool(records),
+        "augmentation_count": len(records),
         "augmented_annotation_count": len(records),
         "occlusions": records,
     }

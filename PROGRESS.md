@@ -2,6 +2,28 @@
 
 ## Completed
 
+- Completed the bounded Phase 16A.7 ForestPersons RGB occlusion-aware
+  augmentation study on 2026-11-27. Historical object-aware cutout and the
+  three-seed vegetation confirmation were not repeated. New matched train400
+  arms tested deterministic global Random Erasing and a mixed original/random/
+  moderate-object-aware policy against the verified Phase 13 Frozen-MVR B400
+  control, using identical initialization, seed, 20 epochs and calibration200-
+  only threshold selection.
+- On val600, control/random/mixed AP was 0.1735/0.1830/0.1935, AP75
+  0.0547/0.0569/0.0651, recall 0.5461/0.5567/0.5754, R20
+  0.2471/0.2931/0.2816 and R40 0.4471/0.4706/0.4882. Random Erasing exceeded
+  the transferred FP budget at 0.4567 FP/image. Mixed remained within budget at
+  0.4100, improved raw IoU75 coverage 53.40%→56.48%, recovered/lost 59/37
+  control GT and nearly preserved R100 (0.7830→0.7783).
+- Random/mixed used 194/129 augmented images and 206/271 originals; mixed
+  contains 96 random-erased and 33 object-aware images. Synthetic bbox coverage
+  was never treated as visibility. New feature extraction took 196.9/200.8 s,
+  training 907.8/654.5 s, and peak training MPS was 1.10 GiB. All accepted W&B
+  runs uploaded zero media/artifacts. holdout1200 evaluation is blocked because
+  cleanup removed all 1,200 required final/MVR caches; no target result was
+  produced and large caches were not regenerated. See
+  `docs/reports/phase16a7_occlusion_aware_augmentation_2026-11-27.md`.
+
 - Completed the bounded Phase 16A.6 thermal-trained YOLO11s baseline on
   2026-11-26–27. Independent standard-pretrained train400/train1000 arms used
   20 epochs, final-epoch checkpoints, calibration100-only thresholds and

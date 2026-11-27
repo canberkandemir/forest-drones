@@ -1,0 +1,30 @@
+{
+  "experiment": "phase16a7_occlusion_aware_augmentation",
+  "status": "completed_bounded_single_seed_rgb",
+  "protocol": {
+    "model": "Frozen DINOv3 ViT-S/16 + Full-MVR + shared FCOS",
+    "train_images": 400,
+    "epochs": 20,
+    "seed": 20261012,
+    "calibration": "calibration200 only; maximum recall subject to FP/image <= 0.425",
+    "evaluation": "val600 unchanged images; IoU=0.50 one-to-one matching",
+    "holdout1200": "blocked because all 1200 final/MVR caches were absent after cleanup; no result produced",
+    "statistical_scope": "single-seed exploratory"
+  },
+  "results": [
+    {"model": "standard_control", "threshold": 0.60, "AP": 0.173466, "AP50": 0.528041, "AP75": 0.054653, "AR100": 0.338718, "precision": 0.646130, "recall": 0.546061, "R20": 0.247126, "R40": 0.447059, "R70": 0.642487, "R100": 0.783019, "FP_per_image": 0.373333, "raw_IoU75_coverage": 0.534045, "post_NMS_IoU75_coverage": 0.198932},
+    {"model": "random_erasing", "threshold": 0.58, "AP": 0.182968, "AP50": 0.547480, "AP75": 0.056934, "AR100": 0.343124, "precision": 0.603473, "recall": 0.556742, "R20": 0.293103, "R40": 0.470588, "R70": 0.658031, "R100": 0.750000, "FP_per_image": 0.456667, "raw_IoU75_coverage": 0.562083, "post_NMS_IoU75_coverage": 0.208278},
+    {"model": "mixed_occlusion", "threshold": 0.64, "AP": 0.193521, "AP50": 0.575039, "AP75": 0.065115, "AR100": 0.344192, "precision": 0.636632, "recall": 0.575434, "R20": 0.281609, "R40": 0.488235, "R70": 0.694301, "R100": 0.778302, "FP_per_image": 0.410000, "raw_IoU75_coverage": 0.564753, "post_NMS_IoU75_coverage": 0.212283}
+  ],
+  "augmentation_exposure": {
+    "random_erasing": {"augmented_images": 194, "unmodified_images": 206, "bbox_overlaps": 18, "maximum_bbox_coverage": 0.296795},
+    "mixed_occlusion": {"augmented_images": 129, "unmodified_images": 271, "random_erasing_images": 96, "object_aware_images": 33, "augmentation_operations": 138, "bbox_overlaps": 50, "maximum_bbox_coverage": 0.297213}
+  },
+  "wandb": {
+    "feature_runs": ["34k6jvhd", "elwezcqw"],
+    "training_runs": ["f7vdmqbe", "0v8aiklp"],
+    "evaluation_run": "0z6svbbu",
+    "valid_error_analysis_run": "a514lgmf",
+    "failed_or_invalid_runs": ["anfovh7j", "kdz3beto"]
+  }
+}
