@@ -48,6 +48,12 @@ from forestpersons.experiment_tracking import (
     wandb_config_from_args,
 )
 from forestpersons.domain_adaptation import MixedDomainDataset
+from forestpersons.scale_aware import (
+    CropConfig,
+    deterministic_scale_factor,
+    object_centric_crop,
+    patch_compatible_short_side,
+)
 
 
 MVR_LAYERS = (3, 6, 9, 12)
@@ -130,6 +136,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--vcpc-prototypes", type=Path)
     parser.add_argument("--vcpc-weight", type=float, default=0.0)
+    parser.add_argument(
+        "--target-scale-factors",
+        default="1.0",
+        help="Comma-separated deterministic target-domain short-side factors",
+    )
+    parser.add_argument(
+        "--target-object-crop",
+        action="store_true",
+        help="Apply deterministic tiny-person crops to target-domain images only",
+    )
     add_wandb_arguments(parser)
     return parser.parse_args()
 
@@ -253,6 +269,10 @@ def mps_driver_memory() -> int:
 
 def main() -> None:
     args = parse_args()
+    target_scale_factors = tuple(float(value) for value in args.target_scale_factors.split(","))
+    if not target_scale_factors or any(value <= 0 for value in target_scale_factors):
+        raise ValueError("target-scale-factors must be positive")
+    crop_config = CropConfig()
     initialization_count = sum((
         args.init_mvr_checkpoint is not None,
         args.init_online_checkpoint is not None,
@@ -391,6 +411,10 @@ def main() -> None:
             raise ValueError("Resume VCPC weight differs")
         if saved.get("vcpc_prototype_sha256") != prototype_sha:
             raise ValueError("Resume VCPC prototypes differ")
+        if tuple(saved.get("target_scale_factors", (1.0,))) != target_scale_factors:
+            raise ValueError("Resume target scale factors differ")
+        if bool(saved.get("target_object_crop", False)) != args.target_object_crop:
+            raise ValueError("Resume target object-crop setting differs")
         expected_lora = asdict(lora_config) if args.arm == "lora" else None
         if saved["lora_config"] != expected_lora:
             raise ValueError("Resume LoRA configuration differs")
@@ -457,6 +481,9 @@ def main() -> None:
             "vcpc_config": asdict(vcpc_config) if args.vcpc_weight > 0 else None,
             "vcpc_prototypes": str(args.vcpc_prototypes.resolve()) if args.vcpc_prototypes else None,
             "vcpc_prototype_sha256": prototype_sha,
+            "target_scale_factors": list(target_scale_factors),
+            "target_object_crop": args.target_object_crop,
+            "target_crop_config": asdict(crop_config) if args.target_object_crop else None,
             "initialization_mode": init_checkpoint.get(
                 "initialization_mode", "trained_checkpoint"
             ),
@@ -487,6 +514,8 @@ def main() -> None:
             "seed": config.seed,
             "lora": asdict(lora_config) if args.arm == "lora" else None,
             "device": str(device),
+            "target_scale_factors": list(target_scale_factors),
+            "target_object_crop": args.target_object_crop,
         },
         job_type="train",
     )
@@ -504,6 +533,8 @@ def main() -> None:
         sample_keys: list[str] = []
         gradient_snapshots: list[dict[str, Any]] = []
         processed_images = 0
+        scale_exposure: dict[str, int] = {}
+        crops_applied = crops_rejected = 0
         epoch_steps = 0
         max_grad_norm = 0.0
         clipped_steps = 0
@@ -512,17 +543,41 @@ def main() -> None:
         for position, index in enumerate(order, start=1):
             item = dataset[int(index)]
             domain = str(item.get("domain", "target"))
+            training_image = item["image"]
+            training_ground_truth = item["ground_truth"]
+            resolved_short_side = config.short_side
+            if domain == "target":
+                sample_key = f"{item['image_id']}|{item['file_name']}"
+                factor = deterministic_scale_factor(
+                    target_scale_factors,
+                    seed=config.seed,
+                    epoch=epoch,
+                    sample_key=sample_key,
+                )
+                resolved_short_side = patch_compatible_short_side(config.short_side, factor)
+                if args.target_object_crop:
+                    training_image, training_ground_truth, crop_stats = object_centric_crop(
+                        training_image,
+                        training_ground_truth,
+                        config=crop_config,
+                        seed=config.seed,
+                        epoch=epoch,
+                        sample_key=sample_key,
+                    )
+                    crops_applied += int(crop_stats["applied"])
+                    crops_rejected += int(not crop_stats["applied"])
+                scale_exposure[str(resolved_short_side)] = scale_exposure.get(str(resolved_short_side), 0) + 1
             processed_images += 1
             sample_keys.append(f"{item['image_id']}\t{item['file_name']}")
             context = torch.enable_grad() if args.arm == "lora" else torch.no_grad()
             with context:
                 features, info = extract_lora_multilayer_patch_features(
-                    item["image"], processor, backbone, device,
-                    short_side=config.short_side, layer_indices=MVR_LAYERS,
+                    training_image, processor, backbone, device,
+                    short_side=resolved_short_side, layer_indices=MVR_LAYERS,
                     canonical_final_layer=config.canonical_final_layer,
                 )
             classification, box_targets, centerness, positive, stats = build_fcos_targets(
-                item["ground_truth"], info
+                training_ground_truth, info
             )
             classification = classification.to(device)
             box_targets = box_targets.to(device)
@@ -628,11 +683,17 @@ def main() -> None:
             "clipped_steps": clipped_steps,
             "sample_order_sha256": hashlib.sha256("\n".join(sample_keys).encode()).hexdigest(),
             "runtime_seconds": elapsed,
+            "target_scale_exposure": scale_exposure,
+            "target_crops_applied": crops_applied,
+            "target_crops_not_applied": crops_rejected,
             "peak_mps_driver_bytes": peak_mps,
             "gradient_snapshots": gradient_snapshots,
             "vcpc_weight": args.vcpc_weight,
             "vcpc_config": asdict(vcpc_config) if args.vcpc_weight > 0 else None,
             "vcpc_prototype_sha256": prototype_sha,
+            "target_scale_factors": list(target_scale_factors),
+            "target_object_crop": args.target_object_crop,
+            "target_crop_config": asdict(crop_config) if args.target_object_crop else None,
             "initialization_mode": init_checkpoint.get(
                 "initialization_mode", "trained_checkpoint"
             ),
@@ -691,6 +752,9 @@ def main() -> None:
             "vcpc_weight": args.vcpc_weight,
             "vcpc_config": asdict(vcpc_config) if args.vcpc_weight > 0 else None,
             "vcpc_prototype_sha256": prototype_sha,
+            "target_scale_factors": list(target_scale_factors),
+            "target_object_crop": args.target_object_crop,
+            "target_crop_config": asdict(crop_config) if args.target_object_crop else None,
             "initialization_mode": init_checkpoint.get(
                 "initialization_mode", "trained_checkpoint"
             ),

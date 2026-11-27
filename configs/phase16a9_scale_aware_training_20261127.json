@@ -1,0 +1,53 @@
+{
+  "phase": "16A.9",
+  "status": "completed_bounded_single_seed",
+  "architecture": "Frozen DINOv3 ViT-S/16 + Full-MVR + FCOS",
+  "initialization_checkpoint_sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+  "size_groups": {
+    "tiny": "maximum GT box side < 32 px",
+    "small": "maximum GT box side >= 32 and < 64 px",
+    "large": "maximum GT box side >= 64 px"
+  },
+  "arms": {
+    "A": "historical Phase 16A.5.1 mixed source-target control",
+    "B": "target-only deterministic multi-scale short sides 512/672/832 plus unchanged source replay at 672",
+    "C": "target-only object-centric crops around <32 px GT plus unchanged source replay"
+  },
+  "training": {
+    "target_dataset": "Song et al. POP train100",
+    "source_replay": "ETRI ForestPersonsIR replay100",
+    "epochs": 2,
+    "gradient_accumulation": 8,
+    "optimizer_steps": 50,
+    "head_learning_rate": 0.0003,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "seed": 20261126,
+    "trainable_parameters": 923622
+  },
+  "evaluation": {
+    "pop_calibration": "F13/F14 calibration200",
+    "pop_development": "F15/F16 development200",
+    "pop_protected_test": "T1/T2/T3 test900, historically exposed",
+    "source_calibration": "sequence056 calibration100",
+    "source_test": "sequences055/076/084 test1376, historically exposed",
+    "candidate_floor": 0.001,
+    "nms_iou": 0.5,
+    "top_k": 300,
+    "matching_iou": 0.5,
+    "fp_budget": 0.425
+  },
+  "tracking": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase16a9_scale_aware_training",
+    "upload_media_or_artifacts": false
+  },
+  "unexecuted": [
+    "combined multi-scale plus object-centric crop arm",
+    "scale-aware loss weighting arm",
+    "LoRA extension",
+    "YOLO extension",
+    "RGB and thermal extensions"
+  ]
+}

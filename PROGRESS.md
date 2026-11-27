@@ -2,6 +2,25 @@
 
 ## Completed
 
+- Completed Phase 16A.9 scale-aware training on 2026-11-27. The bounded
+  single-seed POP experiment reused the exact Phase 16A.5.1 mixed source-target
+  control and tested target-only deterministic multi-scale training
+  (512/672/832) plus target-only `<32` px object-centric cropping. Both arms
+  preserved the frozen DINOv3 ViT-S/16 + Full-MVR + FCOS architecture, replay
+  manifests, 200 target/200 source exposures and 50 optimizer steps.
+- On historically exposed POP test900, A/B/C AP was
+  0.1193/0.1137/0.0972, AP75 0.0374/0.0335/0.0317, recall
+  0.4495/0.4293/0.3810 and tiny recall 0.035/0.035/0.025. Saved post-NMS
+  IoU75 coverage was 0.1440/0.1359/0.1293; no arm met the transferred FP
+  target (1.2211/1.1656/1.1489). B recovered/lost 14/51 control GT and C
+  7/133. POP has no compatible visibility annotations.
+- On historically examined ForestPersonsIR test1376, A/B/C AP was
+  0.3710/0.3678/0.3763, AP75 0.3141/0.3049/0.3048, recall
+  0.8681/0.8605/0.8802 and FP/image 0.5342/0.5814/0.5283. B/C training took
+  127.3/117.0 s at 2.28/1.82 GiB peak MPS. D/E/F, LoRA, YOLO and RGB/thermal
+  extensions remain unexecuted. W&B runs and limitations are documented in
+  `docs/reports/phase16a9_scale_aware_training_2026-11-27.md`.
+
 - Completed Phase 16A.8 visibility-aware training on 2026-11-27. Historical
   train5000 visibility sampling was not repeated; the genuinely new train400
   arms tested normalized positive-only visibility-weighted focal loss (C) and

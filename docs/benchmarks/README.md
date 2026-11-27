@@ -236,3 +236,10 @@ because its cleaned caches were not regenerated.
 record the matched train400 positive-only visibility-loss and combined
 visibility-sampling/loss study. Historical sampling-only train5000 results are
 retained as an explicitly unmatched reference.
+
+`phase16a9_scale_aware_training_20261127.json` and its CSV companion record the
+bounded POP mixed-replay control, target-only 512/672/832 multi-scale training,
+and target-only object-centric crop comparison. POP size bins use maximum GT
+side `<32`, `32–64`, and `>=64` pixels. Calibration-only thresholds, actual
+test900 FP-budget failures, saved post-NMS candidate coverage, and the
+historically examined ForestPersonsIR source-retention check are retained.

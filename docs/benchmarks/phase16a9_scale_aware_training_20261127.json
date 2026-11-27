@@ -1,0 +1,45 @@
+{
+  "phase": "16A.9",
+  "status": "completed_bounded_single_seed",
+  "date": "2026-11-27",
+  "architecture": "Frozen DINOv3 ViT-S/16 + Full-MVR + FCOS",
+  "size_definition": "maximum GT box side: tiny <32 px, small 32-64 px, large >=64 px",
+  "training": {
+    "target": "POP train100",
+    "source_replay": "ForestPersonsIR replay100",
+    "epochs": 2,
+    "optimizer_steps": 50,
+    "target_exposures": 200,
+    "source_exposures": 200,
+    "seed": 20261126,
+    "B_scale_exposure": {"512": 74, "672": 67, "832": 59},
+    "C_crop_exposure": {"applied": 66, "full_image": 134},
+    "B_runtime_seconds": 127.294416,
+    "C_runtime_seconds": 117.016429,
+    "B_peak_mps_bytes": 2444148736,
+    "C_peak_mps_bytes": 1954742272,
+    "feature_extraction": "online frozen-backbone extraction integrated into training; no persistent feature cache"
+  },
+  "pop_test900": {
+    "limitations": "historically exposed; POP has no compatible visibility labels; thresholds selected only on F13/F14 calibration200",
+    "ground_truth_by_size": {"tiny": 200, "small": 1499, "large": 141},
+    "A": {"threshold": 0.52, "AP": 0.119281, "AP50": 0.366650, "AP75": 0.037431, "AR100": 0.280652, "recall": 0.449457, "FP_per_image": 1.221111, "tiny_recall": 0.035000, "small_recall": 0.465644, "large_recall": 0.865248, "post_nms_IoU50_coverage": 0.730978, "post_nms_IoU75_coverage": 0.144022},
+    "B": {"threshold": 0.53, "AP": 0.113718, "AP50": 0.350527, "AP75": 0.033525, "AR100": 0.275217, "recall": 0.429348, "FP_per_image": 1.165556, "tiny_recall": 0.035000, "small_recall": 0.440294, "large_recall": 0.872340, "post_nms_IoU50_coverage": 0.722826, "post_nms_IoU75_coverage": 0.135870, "recovered_vs_A": 14, "lost_vs_A": 51},
+    "C": {"threshold": 0.52, "AP": 0.097235, "AP50": 0.307888, "AP75": 0.031687, "AR100": 0.255109, "recall": 0.380978, "FP_per_image": 1.148889, "tiny_recall": 0.025000, "small_recall": 0.386258, "large_recall": 0.829787, "post_nms_IoU50_coverage": 0.683152, "post_nms_IoU75_coverage": 0.129348, "recovered_vs_A": 7, "lost_vs_A": 133}
+  },
+  "source_test1376": {
+    "limitations": "historically exposed; thresholds selected only on ForestPersonsIR calibration100",
+    "A": {"threshold": 0.61, "AP": 0.371009, "AP75": 0.314088, "AR100": 0.479708, "recall": 0.868104, "R20": 0.926174, "R40": 0.932318, "FP_per_image": 0.534157},
+    "B": {"threshold": 0.61, "AP": 0.367843, "AP75": 0.304917, "AR100": 0.478503, "recall": 0.860495, "R20": 0.926174, "R40": 0.925550, "FP_per_image": 0.581395},
+    "C": {"threshold": 0.58, "AP": 0.376298, "AP75": 0.304820, "AR100": 0.481801, "recall": 0.880152, "R20": 0.929530, "R40": 0.930626, "FP_per_image": 0.528343}
+  },
+  "wandb_runs": {
+    "smoke_B": "5l4yfw2l", "smoke_C": "ytddxr5h",
+    "train_B": "neikczvo", "train_C": "0xeaxwgb",
+    "pop_B": "76w5qtoa", "pop_C": "1w0hw8hh",
+    "source_calibration_B": "3oz2mvc4", "source_calibration_C": "gzq4gi7g",
+    "source_test_B": "7uk6se0d", "source_test_C": "m81yxih4",
+    "size_analysis": "2xyf2e95"
+  },
+  "unexecuted": ["D size-aware sampling", "E scale-weighted classification", "F combined strategy", "LoRA", "YOLO", "RGB extension", "thermal extension"]
+}
