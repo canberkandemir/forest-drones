@@ -2,25 +2,29 @@
 
 ## Completed
 
-- Completed native W&B tracking and historical evidence recovery on
-  2026-11-28 without new training or inference. The centralized tracker now
-  logs step/epoch histories, evaluation summaries, aggregate tables, native
-  W&B plots, and atomic local JSON/CSV evidence. Actual experiments remain
+- Finalized native W&B tracking, historical evidence recovery, and the corrected
+  research presentation on 2026-11-28 without new training or inference. The
+  centralized tracker now logs step/epoch histories, evaluation summaries,
+  automatic native evaluation tables/charts, aggregate comparison tables, and
+  atomic local JSON/CSV evidence. Actual experiments remain
   online-by-default and fail closed; offline mode is explicit. Dataset images,
   predictions, annotations, caches, checkpoints, and credentials remain
   prohibited uploads.
-- Recovered 214 W&B runs from the authenticated Forge project: 204 finished,
-  7 failed, 2 killed, and 1 crashed. Registry/run-state/name filtering retained
-  75 finished non-smoke primary runs and exported 7,000 history rows. The 208
-  normalized benchmark rows produced zero directly comparable discrepancies.
-  Retrospective run `pujtf5dt` created nine aggregate tables and five native
-  plots with zero new training/inference. Native panel-image export is not
-  supported by the used API and is not fabricated.
-- Generated the 12-sheet local benchmark workbook and a 32-slide W&B evidence
-  presentation containing 19 genuine project images. See
+- Recovered 215 W&B runs from the authenticated Forge project: 204 finished,
+  8 failed, 2 killed, and 1 crashed. Registry/run-state/name filtering retained
+  75 finished non-smoke primary runs. The 208 normalized benchmark rows
+  produced zero directly comparable discrepancies. Final retrospective run
+  `ywqsor2o` records 484 verified scalar rows, 16 comparison tables, seven
+  supplemental tables and 61 native W&B chart logs with zero new
+  training/inference. Six authentic W&B browser captures were retained locally;
+  five are embedded in the final presentation. Direct native panel-image export
+  is not supported by the used API and was not fabricated.
+- Generated the expanded local benchmark workbook and a corrected 38-slide W&B
+  evidence presentation containing 36 unique raster assets (31 research
+  images/masks/predictions plus five authentic W&B captures). See
   `docs/reports/wandb_tracking_architecture_2026-11-28.md`; large exports remain
-  under `/Users/canberk/Desktop/LogXY/experiment_tracking/` and presentations
-  under `/Users/canberk/Desktop/LogXY/presentations/` outside Git.
+  under `/Users/canberk/Desktop/LogXY/experiment_tracking/`; final PPTX/PDF
+  outputs remain under repository-local `presentation_output/` and outside Git.
 
 - Completed Phase 16A.9 scale-aware training on 2026-11-27. The bounded
   single-seed POP experiment reused the exact Phase 16A.5.1 mixed source-target

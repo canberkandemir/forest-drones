@@ -13,6 +13,10 @@ const outputPath = path.resolve(outputArg);
 const trackingRoot = path.resolve(exportRoot, "../..");
 const version = path.basename(exportRoot);
 const fontFamily = "Arial";
+const provenance = JSON.parse(
+  await fs.readFile(path.join(exportRoot, "metric_provenance.json"), "utf8"),
+);
+const reportingRunId = provenance.retrospective_reporting?.run_id ?? "unavailable";
 
 async function csvMatrix(filePath) {
   const text = await fs.readFile(filePath, "utf8");
@@ -130,7 +134,7 @@ summary.getRange("A13:H13").merge();
 summary.getRange("A13").values = [["Retrospective W&B run"]];
 summary.getRange("A13").format = { fill: "#E2F0D9", font: { name: fontFamily, size: 10, bold: true, color: "#375623" } };
 summary.getRange("A14:H14").merge();
-summary.getRange("A14").values = [["pujtf5dt  |  aggregate tables and native W&B plots  |  no new training or inference"]];
+summary.getRange("A14").values = [[`${reportingRunId}  |  aggregate tables and native W&B plots  |  no new training or inference`]];
 summary.getRange("A14").format = { font: { name: fontFamily, size: 10, color: "#1F2937" } };
 summary.getRange("A:A").format.columnWidth = 34;
 summary.getRange("B:B").format.columnWidth = 15;
@@ -156,8 +160,16 @@ const comparisonNames = [
   ["RGB TTA", "rgb_tta"],
   ["Thermal TTA", "thermal_tta"],
   ["Domain Adaptation", "domain_adaptation"],
+  ["Mixed Replay", "mixed_domain_replay"],
   ["Thermal YOLO", "thermal_yolo"],
-  ["Training Strategies", "training_strategies"],
+  ["Occlusion Training", "occlusion_training"],
+  ["Visibility Training", "visibility_training"],
+  ["Scale Training", "scale_training"],
+  ["Hard Negatives", "hard_negative_training"],
+  ["Cross Dataset", "cross_dataset_generalization"],
+  ["Multiview Temporal", "multiview_temporal"],
+  ["Alt Detectors AD", "alternative_detectors_anomaly"],
+  ["RGB Thermal Fusion", "rgb_thermal_fusion"],
 ];
 for (const [sheetName, folder] of comparisonNames) {
   const file = path.join(trackingRoot, "comparisons", folder, `${folder}_${version}.csv`);

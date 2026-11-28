@@ -35,6 +35,11 @@ _SENSITIVE_KEY = re.compile(
     re.IGNORECASE,
 )
 _SCALAR_TYPES = (str, int, float, bool, type(None))
+_EVALUATION_METRIC = re.compile(
+    r"(?:^|/)(?:AP|AP50|AP75|AR100|AR@100|precision|recall|R20|R40|R70|R100|"
+    r"FP_per_image|FP/image|Dice|IoU|mIoU)$",
+    re.IGNORECASE,
+)
 
 
 DETECTION_BENCHMARK_COLUMNS = (
@@ -561,6 +566,38 @@ class ExperimentTracker:
     def finish(self) -> None:
         if self._run is None or self._finished:
             return
+        # Every completed run gets a native, aggregate evaluation table without
+        # requiring each entry point to duplicate W&B presentation code.  The
+        # values are the exact finite scalars already written to run.summary;
+        # no metrics are derived or fabricated here.
+        if self._summary and "evaluation_summary" not in self._tables:
+            summary_rows = [
+                (key, value) for key, value in sorted(self._summary.items())
+            ]
+            self.log_table(
+                "evaluation_summary",
+                columns=("metric", "value"),
+                rows=summary_rows,
+            )
+        evaluation_rows = [
+            (key, value)
+            for key, value in sorted(self._summary.items())
+            if _EVALUATION_METRIC.search(key)
+        ]
+        if evaluation_rows and "evaluation_metric_values" not in self._tables:
+            table = self.log_table(
+                "evaluation_metric_values",
+                columns=("metric", "value"),
+                rows=evaluation_rows,
+            )
+            if table is not None and hasattr(getattr(self._wandb, "plot", None), "bar"):
+                self.log_native_bar(
+                    "evaluation_metric_values",
+                    table,
+                    label="metric",
+                    value="value",
+                    title="Evaluation metrics",
+                )
         if self._local_dir is not None:
             history_columns: list[str] = []
             for row in self._history:

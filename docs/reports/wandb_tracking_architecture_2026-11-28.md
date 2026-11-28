@@ -21,6 +21,8 @@ local benchmark tables.
 - safe local JSON and CSV persistence using atomic replacement;
 - configuration credential redaction;
 - aggregate-only `wandb.Table` validation;
+- automatic native evaluation-summary and metric-value tables at finalization;
+- automatic native evaluation-metric bar charts when finite metrics exist;
 - native W&B bar and line plots;
 - local run metadata, summary, history, metrics, tables, and chart provenance.
 
@@ -40,8 +42,8 @@ credentials remain prohibited.
 - Server: `https://api.forge.coreweave.com`
 - Entity: `canberkandemir23-politecnico-di-torino`
 - Project: `logxy`
-- Catalogued runs: **214**
-- States: **204 finished, 7 failed, 2 killed, 1 crashed**
+- Catalogued runs: **215**
+- States: **204 finished, 8 failed, 2 killed, 1 crashed**
 - Registry-accepted finished non-smoke primary runs: **75**
 - Primary histories exported: **75 runs / 7,000 history rows**
 - Normalized local benchmark rows: **208**
@@ -49,48 +51,61 @@ credentials remain prohibited.
 
 Failed, crashed, killed, smoke, write-check, superseded, and unmapped runs remain
 in the catalog for provenance but are excluded from primary comparisons.
-The failed first table-upload attempt `3u5iq5pu` is preserved as a failed run and
-is not used as evidence.
+Failed table-schema attempts remain preserved as failed runs and are excluded
+from evidence. No failed run contributed a benchmark value.
 
-The successful retrospective run is `pujtf5dt`:
+The final successful retrospective run is `ywqsor2o`:
 
-<https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/pujtf5dt>
+<https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/ywqsor2o>
 
-It records 159 verified aggregate rows, zero new training, and zero new
-inference. It created eight benchmark tables plus one auxiliary few-shot curve
-table, and five native W&B charts (four AP75 bars and one few-shot line).
+It records 484 verified aggregate scalar rows, zero new training, and zero new
+inference. It created 16 protocol-specific comparison tables, seven
+supplemental JSON-derived tables, one few-shot curve table, 61 metric-specific
+native chart logs, and the tracker's automatic evaluation tables/chart. The
+W&B workspace showed 85 native table panels in total.
 
 ## Local exports
 
 The verified version is:
 
-`/Users/canberk/Desktop/LogXY/experiment_tracking/exports/20261128T131741Z/`
+`/Users/canberk/Desktop/LogXY/experiment_tracking/exports/20261128T202201Z/`
 
-It contains the run catalog, normalized metrics, discrepancy CSV/report,
-provenance JSON, and an editable 12-sheet Excel comparison workbook. Per-run
+It contains the 215-run catalog, 208 normalized metrics, zero-row discrepancy
+CSV/report, provenance JSON, and an editable expanded Excel comparison workbook.
+Per-run
 evidence is versioned under `runs/<phase>/<run_id>/historical_recovery/` so
 historical exports are not overwritten.
 
+- Workbook: `/Users/canberk/Desktop/LogXY/experiment_tracking/exports/20261128T202201Z/wandb_benchmark_comparisons.xlsx`
+- Authentic UI evidence: `/Users/canberk/Desktop/LogXY/experiment_tracking/presentation/native_wandb/`
+
 Native W&B dashboard panel images are not available through the supported
-public API used here. This limitation is explicit: nine native table payloads
-were exported locally as CSV, while chart imagery in the presentation is an
-editable API/local-data fallback and is not represented as a native W&B
-screenshot. No fabricated dashboard screenshot or historical learning curve
-was created.
+public API used here. Six authentic browser captures were therefore recorded
+from the logged-in Forge workspace; five are used in the final presentation.
+These are UI evidence, not recreated dashboard artwork. The presentation also
+contains 20 editable API/local-data charts derived from version-controlled
+benchmark values. No fabricated historical learning curve was created.
 
 ## Presentation
 
-The revised 32-slide W&B evidence edition includes 19 genuine local project
-images, editable PowerPoint tables/charts, explicit blocked/interrupted
-non-results, and W&B provenance. Original run IDs remain available per row in
-the workbook. It contains no personal names, meeting references, roadmap, or
-bibliography slides.
+The corrected final edition contains 38 slides and 36 unique raster assets:
+31 genuine research images, masks, heatmaps, augmentations, or predictions and
+five authentic W&B captures. It includes editable PowerPoint tables/charts,
+explicit blocked/interrupted non-results, and W&B provenance. Original run IDs
+remain available per row in the workbook. It contains no personal names,
+meeting references, roadmap, or bibliography slides.
+
+Final files:
+
+- `presentation_output/LogXY_Research_Progress_WandB_Final.pptx`
+- `presentation_output/LogXY_Research_Progress_WandB_Final.pdf`
 
 ## Validation
 
-- Focused tracking/export tests: `10 passed`.
-- Maintained repository suite: `582 passed, 3 skipped`.
+- Focused tracker tests: `8 passed` after the automatic evaluation-table change.
+- Maintained repository suite: `583 passed, 3 skipped`.
 - Presentation package and layout finalization: passed.
-- Workbook: 12 sheets visually inspected; zero formula-error matches.
-- Presentation: all 32 rendered slides visually inspected; no observed clipping
+- Workbook: expanded comparison sheets and rendered previews generated from the
+  final export; zero source metric discrepancies.
+- Presentation: all 38 rendered slides visually inspected; no observed clipping
   or overflow.

@@ -364,17 +364,81 @@ def retrospective_tables(normalized: list[dict[str, Any]]) -> dict[str, list[dic
             tables["rgb_tta"].append(row)
         elif "phase16a2_" in source:
             tables["thermal_tta"].append(row)
+        elif "phase16a5_1_" in source:
+            tables["mixed_domain_replay"].append(row)
         elif "phase16a5" in source:
             tables["domain_adaptation"].append(row)
         elif "phase16a6_" in source:
             tables["thermal_yolo"].append(row)
-        elif any(tag in source for tag in ("phase16a7_", "phase16a8_", "phase16a9_")):
-            tables["training_strategies"].append(row)
+        elif "phase16a7_" in source:
+            tables["occlusion_training"].append(row)
+        elif "phase16a8_" in source:
+            tables["visibility_training"].append(row)
+        elif "phase16a9_" in source:
+            tables["scale_training"].append(row)
+        elif "phase16a4_" in source:
+            tables["hard_negative_training"].append(row)
+        elif "phase16a3_" in source or "phase15_" in source:
+            tables["cross_dataset_generalization"].append(row)
+        elif "phase16a_multiview" in source:
+            tables["multiview_temporal"].append(row)
+        elif "phase14_" in source:
+            tables["alternative_detectors_anomaly"].append(row)
+        elif "phase9_" in source:
+            tables["rgb_thermal_fusion"].append(row)
         elif any(tag in source for tag in ("phase5_", "phase6_", "phase7_", "phase8_")):
             tables["thermal_detection"].append(row)
         elif "phase1_verified" in source:
             tables["rgb_detection"].append(row)
     return dict(tables)
+
+
+def supplemental_json_tables(repo_root: Path) -> dict[str, list[dict[str, Any]]]:
+    """Expose verified JSON-only phases as native scalar W&B tables.
+
+    These phases have no normalized benchmark CSV.  Flattening their existing
+    version-controlled JSON preserves exact provenance without inventing a
+    cross-protocol schema or pretending that every scalar is directly
+    comparable.
+    """
+
+    benchmark_dir = repo_root / "docs" / "benchmarks"
+    selected = {
+        "phase2_original_unet": "phase2_original_unet_results_20261116.json",
+        "phase2_thermal_nnunet": "phase2_thermal_nnunet_results_20261116.json",
+        "phase3b_original_unet_segmentation": "phase3b_isic2016_original_unet_20261116.json",
+        "phase3c_dino_unet_segmentation": "phase3c_isic2016_dino_unet_inspired_20261116.json",
+        "phase10e_silver_hard_negatives": "phase10e_forestbelongings_silver_filter_20261119.json",
+        "phase11_robustness": "phase11_pose_season_visibility_20261119.json",
+        "phase12_pretraining": "phase12_satellite_vs_web_dinov3_20261119.json",
+    }
+
+    def leaves(value: Any, prefix: str = "") -> Iterable[tuple[str, Any]]:
+        if isinstance(value, Mapping):
+            for key, child in value.items():
+                path = f"{prefix}/{key}" if prefix else str(key)
+                yield from leaves(child, path)
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                yield from leaves(child, f"{prefix}/{index}")
+        elif isinstance(value, (str, int, float, bool)) or value is None:
+            yield prefix, value
+
+    tables: dict[str, list[dict[str, Any]]] = {}
+    for table_name, filename in selected.items():
+        path = benchmark_dir / filename
+        if not path.is_file():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        tables[table_name] = [
+            {
+                "metric_path": metric_path,
+                "value": value,
+                "source_file": str(path.relative_to(repo_root)),
+            }
+            for metric_path, value in leaves(payload)
+        ]
+    return tables
 
 
 def publish_retrospective(
@@ -384,13 +448,14 @@ def publish_retrospective(
     entity: str,
     project: str,
     mode: str,
+    supplemental_tables: Mapping[str, list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     tracker = ExperimentTracker.start(
         WandbConfig(
             mode=mode,
             project=project,
             entity=entity,
-            run_name=f"historical-benchmark-report-{now_version()}",
+            run_name=f"historical-benchmark-report-final-{now_version()}",
             group="retrospective_reporting",
             tags=("retrospective", "aggregate-tables", "no-training", "no-inference"),
             local_root=output_root,
@@ -431,16 +496,35 @@ def publish_retrospective(
             for row in rows
         ]
         table_objects[name] = tracker.log_table(name, columns=table_columns, rows=values)
-    for name in ("rgb_detection", "thermal_detection", "thermal_yolo", "training_strategies"):
-        table = table_objects.get(name)
-        if table is not None:
-            tracker.log_native_bar(
-                f"{name}_ap75",
-                table,
-                label="model",
-                value="AP75",
-                title=f"{name.replace('_', ' ').title()} AP75",
+    chart_count = 0
+    for name, rows in tables.items():
+        for metric in ("AP", "AP75", "recall", "FP_per_image"):
+            chart_rows = []
+            for index, row in enumerate(rows):
+                value = row.get(metric)
+                if not isinstance(value, (int, float)):
+                    continue
+                label_parts = [str(row.get("model") or "model")]
+                if row.get("configuration"):
+                    label_parts.append(str(row["configuration"]))
+                if row.get("training_images") not in ("", None):
+                    label_parts.append(f"n={row['training_images']}")
+                chart_rows.append((f"{' | '.join(label_parts)} [{index + 1}]", value))
+            if len(chart_rows) < 2:
+                continue
+            metric_table = tracker.log_table(
+                f"{name}_{metric}_chart_data",
+                columns=("configuration", metric),
+                rows=chart_rows,
             )
+            tracker.log_native_bar(
+                f"{name}_{metric}",
+                metric_table,
+                label="configuration",
+                value=metric,
+                title=f"{name.replace('_', ' ').title()} {metric}",
+            )
+            chart_count += 1
     few_shot_rows = [
         row
         for row in tables.get("few_shot", [])
@@ -459,11 +543,33 @@ def publish_retrospective(
             y="AP",
             title="Frozen DINOv3 label efficiency",
         )
+        chart_count += 1
+    supplemental_count = 0
+    for name, rows in (supplemental_tables or {}).items():
+        tracker.log_table(
+            name,
+            columns=("metric_path", "value", "source_file"),
+            # A W&B Table column has one inferred type.  JSON-only phase files
+            # intentionally mix status text, booleans and numeric metrics, so
+            # preserve their exact scalar representation as text.
+            rows=[
+                (
+                    row["metric_path"],
+                    json.dumps(row["value"], ensure_ascii=False),
+                    row["source_file"],
+                )
+                for row in rows
+            ],
+        )
+        supplemental_count += 1
     tracker.update_summary(
         {
             "reporting": {
-                "table_count": len(table_objects),
-                "row_count": sum(len(rows) for rows in tables.values()),
+                "comparison_table_count": len(table_objects),
+                "supplemental_table_count": supplemental_count,
+                "native_chart_count": chart_count,
+                "row_count": sum(len(rows) for rows in tables.values())
+                + sum(len(rows) for rows in (supplemental_tables or {}).values()),
                 "new_training": 0,
                 "new_inference": 0,
             }
@@ -567,6 +673,7 @@ def main() -> None:
         discrepancies,
     )
     tables = retrospective_tables(normalized)
+    supplemental = supplemental_json_tables(args.repo_root)
     comparison_root = args.output_root / "comparisons"
     for name, rows in tables.items():
         atomic_write_csv(comparison_root / name / f"{name}_{version}.csv", NORMALIZED_COLUMNS, rows)
@@ -578,6 +685,7 @@ def main() -> None:
             entity=args.entity,
             project=args.project,
             mode=args.wandb_mode,
+            supplemental_tables=supplemental,
         )
     elif args.existing_retrospective_run_id or args.existing_retrospective_run_url:
         reporting = {
@@ -598,6 +706,7 @@ def main() -> None:
         "history_export_mode": args.history,
         "retrospective_reporting": reporting,
         "local_sources": sorted({row["source_file"] for row in normalized}),
+        "supplemental_json_tables": sorted(supplemental),
         "policy": {
             "permitted_upload": "aggregate scalar W&B tables and native plots derived from them",
             "prohibited_uploads": [

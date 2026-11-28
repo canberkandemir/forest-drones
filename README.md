@@ -254,8 +254,11 @@ untracked. Training/evaluation state is also written atomically under
 `/Users/canberk/Desktop/LogXY/experiment_tracking/` as JSON and CSV.
 
 LogXY records scalar histories, configuration, summaries, and explicitly
-approved aggregate benchmark tables. Aggregate scalar `wandb.Table` payloads
-are the only artifact-backed exception. Dataset images, raw annotations,
+approved aggregate benchmark tables. On finalization, calculated evaluation
+summary scalars are also written automatically to native `evaluation_summary`
+and `evaluation_metric_values` tables, with a native bar chart when W&B plot
+support is available. Missing metrics are never synthesized. Aggregate scalar
+`wandb.Table` payloads are the only artifact-backed exception. Dataset images, raw annotations,
 per-image predictions, source data, feature caches, credentials, and
 checkpoints are never uploaded automatically. Historical recovery and export
 commands are documented in

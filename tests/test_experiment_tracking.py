@@ -33,6 +33,18 @@ class FakeRun:
         return None
 
 
+class FakePlot:
+    @staticmethod
+    def bar(table, label, value, *, title):
+        return {
+            "kind": "bar",
+            "table": table,
+            "label": label,
+            "value": value,
+            "title": title,
+        }
+
+
 def test_tracking_cannot_be_disabled() -> None:
     try:
         WandbConfig(mode="disabled")
@@ -58,6 +70,7 @@ def test_offline_tracking_logs_only_finite_scalars(monkeypatch, tmp_path: Path) 
     fake_wandb.Settings = FakeSettings
     fake_wandb.init = fake_init
     fake_wandb.Table = lambda columns, data: {"columns": columns, "data": data}
+    fake_wandb.plot = FakePlot()
     monkeypatch.setitem(sys.modules, "wandb", fake_wandb)
 
     tracker = ExperimentTracker.start(
@@ -87,9 +100,12 @@ def test_offline_tracking_logs_only_finite_scalars(monkeypatch, tmp_path: Path) 
     assert captured["init"]["mode"] == "offline"
     assert captured["init"]["config"]["seed"] == 11
     assert captured["settings"] == {"disable_git": True, "save_code": False}
-    assert fake_run.logged == [
-        ({"train/loss": 0.25, "train/finite": 1, "validation/AP75": 0.4}, 2)
-    ]
+    assert fake_run.logged[0] == (
+        {"train/loss": 0.25, "train/finite": 1, "validation/AP75": 0.4},
+        2,
+    )
+    assert any("tables/evaluation_summary" in metrics for metrics, _ in fake_run.logged)
+    assert any("charts/evaluation_metric_values" in metrics for metrics, _ in fake_run.logged)
     assert fake_run.summary == {"evaluation/recall": 0.75}
     assert fake_run.finish_calls == 1
     local_dir = tmp_path / "tracking" / "runs" / "tests" / "testrun1"
@@ -164,6 +180,7 @@ def test_native_table_is_saved_locally(monkeypatch, tmp_path: Path) -> None:
     fake_wandb.Settings = lambda **_kwargs: object()
     fake_wandb.init = lambda **_kwargs: fake_run
     fake_wandb.Table = lambda columns, data: {"columns": columns, "data": data}
+    fake_wandb.plot = FakePlot()
     monkeypatch.setitem(sys.modules, "wandb", fake_wandb)
     tracker = ExperimentTracker.start(
         WandbConfig(mode="offline", local_root=tmp_path, phase="phase-test"),
@@ -179,3 +196,35 @@ def test_native_table_is_saved_locally(monkeypatch, tmp_path: Path) -> None:
     table = tmp_path / "runs" / "phase-test" / "testrun1" / "tables" / "benchmark.csv"
     assert table.is_file()
     assert "Frozen,0.4" in table.read_text(encoding="utf-8")
+
+
+def test_finish_builds_native_evaluation_table_from_different_metric_shapes(
+    monkeypatch, tmp_path: Path
+) -> None:
+    fake_run = FakeRun()
+    fake_wandb = types.ModuleType("wandb")
+    fake_wandb.Settings = lambda **_kwargs: object()
+    fake_wandb.init = lambda **_kwargs: fake_run
+    fake_wandb.Table = lambda columns, data: {"columns": columns, "data": data}
+    fake_wandb.plot = FakePlot()
+    monkeypatch.setitem(sys.modules, "wandb", fake_wandb)
+    tracker = ExperimentTracker.start(
+        WandbConfig(mode="offline", local_root=tmp_path, phase="phase-auto"),
+        config={"seed": 17},
+        job_type="evaluation",
+    )
+    tracker.update_summary(
+        {
+            "evaluation": {"AP": 0.41, "AP75": 0.28, "recall": 0.82},
+            "visibility": {"20": {"recall": 0.61}},
+            "runtime": {"seconds": 12.0},
+        }
+    )
+    tracker.finish()
+    tables = tmp_path / "runs" / "phase-auto" / "testrun1" / "tables"
+    summary = (tables / "evaluation_summary.csv").read_text(encoding="utf-8")
+    metrics = (tables / "evaluation_metric_values.csv").read_text(encoding="utf-8")
+    assert "evaluation/AP,0.41" in summary
+    assert "visibility/20/recall,0.61" in summary
+    assert "runtime/seconds" not in metrics
+    assert "evaluation/AP75,0.28" in metrics
