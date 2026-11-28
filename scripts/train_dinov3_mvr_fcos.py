@@ -368,6 +368,12 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=20261012)
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
     parser.add_argument("--expected-samples", type=int, default=5000)
+    parser.add_argument(
+        "--wandb-log-every-steps",
+        type=int,
+        default=25,
+        help="Log detailed optimizer-step metrics every N steps",
+    )
     parser.add_argument("--limit", type=int, help="Smoke-only deterministic manifest prefix")
     parser.add_argument(
         "--sampling-config",
@@ -659,6 +665,7 @@ def main() -> None:
         },
         job_type="train",
     )
+    globally_seen_indices: set[int] = set()
     for epoch in range(start_epoch, config.epochs + 1):
         model.train()
         totals = {
@@ -681,7 +688,8 @@ def main() -> None:
             len(dataset), config.seed, epoch, sampling_plan
         )
         exposure = exposure_statistics(dataset.samples, epoch_indices.tolist())
-        for index in epoch_indices:
+        for position, index in enumerate(epoch_indices, start=1):
+            globally_seen_indices.add(int(index))
             item = dataset[int(index)]
             features = item["features"].to(device)
             classification = item["classification"].to(device)
@@ -717,7 +725,9 @@ def main() -> None:
                 raise FloatingPointError(f"Non-finite loss at epoch {epoch}")
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), config.gradient_clip_norm)
+            gradient_norm = torch.nn.utils.clip_grad_norm_(
+                model.parameters(), config.gradient_clip_norm
+            )
             optimizer.step()
             totals["loss"] += float(loss.detach().cpu())
             totals["classification"] += float(classification_loss.detach().cpu())
@@ -740,6 +750,28 @@ def main() -> None:
             raw_weight_sum += weight_stats["raw_positive_sum"]
             effective_weight_sum += weight_stats["effective_positive_sum"]
             weighted_positive_count += int(weight_stats["positive_count"])
+            optimizer_step = (epoch - 1) * len(epoch_indices) + position
+            if (
+                optimizer_step % args.wandb_log_every_steps == 0
+                or position == len(epoch_indices)
+            ):
+                tracker.log_training_step(
+                    optimizer_step=optimizer_step,
+                    epoch=float(epoch),
+                    total_loss=float(loss.detach().cpu()),
+                    classification_loss=float(classification_loss.detach().cpu()),
+                    regression_loss=float(box_loss.detach().cpu()),
+                    centerness_loss=float(center_loss.detach().cpu()),
+                    learning_rate=float(optimizer.param_groups[0]["lr"]),
+                    gradient_norm=float(gradient_norm.detach().cpu()),
+                    training_exposure=optimizer_step,
+                    unique_image_exposure=len(globally_seen_indices),
+                    memory_bytes=(
+                        int(torch.mps.driver_allocated_memory())
+                        if device.type == "mps"
+                        else None
+                    ),
+                )
             if device.type == "mps":
                 peak_mps = max(peak_mps, int(torch.mps.driver_allocated_memory()))
         if device.type == "mps":

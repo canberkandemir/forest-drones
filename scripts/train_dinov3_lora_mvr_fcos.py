@@ -121,6 +121,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
     parser.add_argument("--expected-samples", type=int, default=5000)
     parser.add_argument(
+        "--wandb-log-every-steps",
+        type=int,
+        default=10,
+        help="Log detailed optimizer-step metrics every N steps",
+    )
+    parser.add_argument(
         "--allow-missing-visibility", action="store_true",
         help="Train on valid person boxes when the target dataset has no visibility labels.",
     )
@@ -643,6 +649,33 @@ def main() -> None:
                 optimizer.zero_grad(set_to_none=True)
                 global_step += 1
                 epoch_steps += 1
+                if (
+                    global_step % args.wandb_log_every_steps == 0
+                    or position == len(dataset)
+                ):
+                    tracker.log_training_step(
+                        optimizer_step=global_step,
+                        epoch=float(epoch),
+                        total_loss=float(loss.detach().cpu()),
+                        classification_loss=float(classification_loss.detach().cpu()),
+                        regression_loss=float(box_loss.detach().cpu()),
+                        centerness_loss=float(center_loss.detach().cpu()),
+                        learning_rate=float(optimizer.param_groups[-1]["lr"]),
+                        gradient_norm=norm_value,
+                        source_loss=(
+                            float(detection_loss.detach().cpu())
+                            if domain == "source"
+                            else None
+                        ),
+                        target_loss=(
+                            float(detection_loss.detach().cpu())
+                            if domain == "target"
+                            else None
+                        ),
+                        training_exposure=processed_images,
+                        unique_image_exposure=len(set(sample_keys)),
+                        memory_bytes=(mps_driver_memory() if device.type == "mps" else None),
+                    )
                 if config.max_optimizer_steps is not None and global_step >= config.max_optimizer_steps:
                     break
                 if (

@@ -248,10 +248,18 @@ wandb sync /path/to/offline-run
 
 The equivalent CLI flags are `--wandb-mode online|offline`,
 `--wandb-project`, `--wandb-entity`, `--wandb-run-name`, `--wandb-group`,
-`--wandb-tag`, and `--wandb-dir`. Initialization failure aborts before model
-work rather than silently running untracked. LogXY records scalar metrics and
-configuration only; it does not call W&B artifact, dataset, image, source-code,
-or checkpoint upload APIs.
+`--wandb-tag`, `--wandb-dir`, `--tracking-local-root`, and `--tracking-phase`.
+Initialization failure aborts before model work rather than silently running
+untracked. Training/evaluation state is also written atomically under
+`/Users/canberk/Desktop/LogXY/experiment_tracking/` as JSON and CSV.
+
+LogXY records scalar histories, configuration, summaries, and explicitly
+approved aggregate benchmark tables. Aggregate scalar `wandb.Table` payloads
+are the only artifact-backed exception. Dataset images, raw annotations,
+per-image predictions, source data, feature caches, credentials, and
+checkpoints are never uploaded automatically. Historical recovery and export
+commands are documented in
+[`docs/reports/wandb_tracking_architecture_2026-11-28.md`](docs/reports/wandb_tracking_architecture_2026-11-28.md).
 
 Run the maintained test suite:
 

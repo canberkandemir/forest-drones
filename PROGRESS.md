@@ -2,6 +2,26 @@
 
 ## Completed
 
+- Completed native W&B tracking and historical evidence recovery on
+  2026-11-28 without new training or inference. The centralized tracker now
+  logs step/epoch histories, evaluation summaries, aggregate tables, native
+  W&B plots, and atomic local JSON/CSV evidence. Actual experiments remain
+  online-by-default and fail closed; offline mode is explicit. Dataset images,
+  predictions, annotations, caches, checkpoints, and credentials remain
+  prohibited uploads.
+- Recovered 214 W&B runs from the authenticated Forge project: 204 finished,
+  7 failed, 2 killed, and 1 crashed. Registry/run-state/name filtering retained
+  75 finished non-smoke primary runs and exported 7,000 history rows. The 208
+  normalized benchmark rows produced zero directly comparable discrepancies.
+  Retrospective run `pujtf5dt` created nine aggregate tables and five native
+  plots with zero new training/inference. Native panel-image export is not
+  supported by the used API and is not fabricated.
+- Generated the 12-sheet local benchmark workbook and a 32-slide W&B evidence
+  presentation containing 19 genuine project images. See
+  `docs/reports/wandb_tracking_architecture_2026-11-28.md`; large exports remain
+  under `/Users/canberk/Desktop/LogXY/experiment_tracking/` and presentations
+  under `/Users/canberk/Desktop/LogXY/presentations/` outside Git.
+
 - Completed Phase 16A.9 scale-aware training on 2026-11-27. The bounded
   single-seed POP experiment reused the exact Phase 16A.5.1 mixed source-target
   control and tested target-only deterministic multi-scale training

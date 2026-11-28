@@ -7,7 +7,10 @@ from pathlib import Path
 from forestpersons.experiment_tracking import (
     ExperimentTracker,
     WandbConfig,
+    atomic_write_json,
     flatten_scalar_metrics,
+    redact_sensitive,
+    validate_aggregate_table,
 )
 
 
@@ -16,12 +19,18 @@ class FakeRun:
         self.logged = []
         self.summary = {}
         self.finish_calls = 0
+        self.id = "testrun1"
+        self.name = "unit-test"
+        self.url = "https://wandb.invalid/testrun1"
 
     def log(self, metrics, step=None) -> None:
         self.logged.append((metrics, step))
 
     def finish(self) -> None:
         self.finish_calls += 1
+
+    def define_metric(self, *_args, **_kwargs) -> None:
+        return None
 
 
 def test_tracking_cannot_be_disabled() -> None:
@@ -48,6 +57,7 @@ def test_offline_tracking_logs_only_finite_scalars(monkeypatch, tmp_path: Path) 
 
     fake_wandb.Settings = FakeSettings
     fake_wandb.init = fake_init
+    fake_wandb.Table = lambda columns, data: {"columns": columns, "data": data}
     monkeypatch.setitem(sys.modules, "wandb", fake_wandb)
 
     tracker = ExperimentTracker.start(
@@ -57,6 +67,8 @@ def test_offline_tracking_logs_only_finite_scalars(monkeypatch, tmp_path: Path) 
             run_name="smoke",
             tags=("unit",),
             directory=tmp_path,
+            local_root=tmp_path / "tracking",
+            phase="tests",
         ),
         config={"seed": 11, "dataset": "synthetic"},
         job_type="train",
@@ -80,6 +92,11 @@ def test_offline_tracking_logs_only_finite_scalars(monkeypatch, tmp_path: Path) 
     ]
     assert fake_run.summary == {"evaluation/recall": 0.75}
     assert fake_run.finish_calls == 1
+    local_dir = tmp_path / "tracking" / "runs" / "tests" / "testrun1"
+    assert (local_dir / "config.json").is_file()
+    assert (local_dir / "history.csv").is_file()
+    assert (local_dir / "metrics.csv").is_file()
+    assert (local_dir / "run_metadata.json").is_file()
 
 
 def test_initialization_failure_is_explicit(monkeypatch) -> None:
@@ -114,3 +131,51 @@ def test_flatten_scalar_metrics_handles_different_nested_shapes() -> None:
         "visibility/20/recall": 0.2,
         "visibility/40/recall": 0.4,
     }
+
+
+def test_sensitive_configuration_is_redacted(tmp_path: Path) -> None:
+    value = redact_sensitive(
+        {"seed": 1, "WANDB_API_KEY": "private", "nested": {"token": "private"}}
+    )
+    assert value == {
+        "seed": 1,
+        "WANDB_API_KEY": "<redacted>",
+        "nested": {"token": "<redacted>"},
+    }
+    path = tmp_path / "config.json"
+    atomic_write_json(path, value)
+    assert "private" not in path.read_text(encoding="utf-8")
+
+
+def test_aggregate_table_rejects_media_and_bad_shapes() -> None:
+    validate_aggregate_table(("model", "AP"), (("Frozen", 0.4),))
+    for rows in ((("Frozen",),), (("Frozen", object()),)):
+        try:
+            validate_aggregate_table(("model", "AP"), rows)
+        except (ValueError, TypeError):
+            pass
+        else:  # pragma: no cover
+            raise AssertionError("unsafe aggregate table must be rejected")
+
+
+def test_native_table_is_saved_locally(monkeypatch, tmp_path: Path) -> None:
+    fake_run = FakeRun()
+    fake_wandb = types.ModuleType("wandb")
+    fake_wandb.Settings = lambda **_kwargs: object()
+    fake_wandb.init = lambda **_kwargs: fake_run
+    fake_wandb.Table = lambda columns, data: {"columns": columns, "data": data}
+    monkeypatch.setitem(sys.modules, "wandb", fake_wandb)
+    tracker = ExperimentTracker.start(
+        WandbConfig(mode="offline", local_root=tmp_path, phase="phase-test"),
+        config={"seed": 3},
+        job_type="evaluation",
+    )
+    tracker.log_table(
+        "benchmark",
+        columns=("model", "AP"),
+        rows=(("Frozen", 0.4), ("LoRA", 0.41)),
+    )
+    tracker.finish()
+    table = tmp_path / "runs" / "phase-test" / "testrun1" / "tables" / "benchmark.csv"
+    assert table.is_file()
+    assert "Frozen,0.4" in table.read_text(encoding="utf-8")
