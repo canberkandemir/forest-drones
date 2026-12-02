@@ -243,3 +243,13 @@ and target-only object-centric crop comparison. POP size bins use maximum GT
 side `<32`, `32–64`, and `>=64` pixels. Calibration-only thresholds, actual
 test900 FP-budget failures, saved post-NMS candidate coverage, and the
 historically examined ForestPersonsIR source-retention check are retained.
+
+`phase16a10_multi_dataset_training_20261130.json` and its CSV companion record
+the nested B200 target-only and balanced ForestPersonsIR/POP replay comparison.
+Target exposure and optimizer steps are matched, while total exposure is
+explicitly larger for mixed replay. Domain-specific and shared calibration,
+actual protected-evaluation FP-budget failures, source retention, visibility,
+size-specific saved post-NMS coverage and paired recovered/lost detections are
+retained. Raw/pre-NMS coverage and POP visibility are unavailable rather than
+fabricated. B400, fresh-head, alternative-ratio, LoRA and third-dataset arms are
+listed as unexecuted or blocked.

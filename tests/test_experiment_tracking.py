@@ -228,3 +228,16 @@ def test_finish_builds_native_evaluation_table_from_different_metric_shapes(
     assert "visibility/20/recall,0.61" in summary
     assert "runtime/seconds" not in metrics
     assert "evaluation/AP75,0.28" in metrics
+
+
+def test_training_and_epoch_summaries_can_share_monotonic_optimizer_steps() -> None:
+    fake_run = FakeRun()
+    tracker = ExperimentTracker(run=fake_run)
+    tracker.log_training_step(
+        optimizer_step=10,
+        epoch=1.0,
+        total_loss=0.5,
+        learning_rate=3e-4,
+    )
+    tracker.log({"train": {"epoch_loss": 0.4}}, step=10)
+    assert [step for _, step in fake_run.logged] == [10, 10]

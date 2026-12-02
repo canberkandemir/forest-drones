@@ -1,0 +1,11 @@
+dataset,split,model,training_budget,threshold,threshold_type,AP,AP50,AP75,AR100,precision,recall,R20,R40,R70,R100,FP_per_image,post_nms_iou50_coverage,post_nms_iou75_coverage,run_id
+POP,test900,zero_shot,source_only,0.61,source_domain,0.0122,,0.0117,,0.0845,0.0538,,,,,1.1756,,,historical
+POP,test900,target_only_b100,100_target_x2,0.55,target_domain,0.114507,0.371733,0.033798,0.277446,0.433900,0.429891,,,,,1.146667,,,historical
+POP,test900,mixed_b100,100_target_plus_100_source_x2,0.52,target_domain,0.119281,0.366650,0.037431,0.280652,0.429387,0.449457,,,,,1.221111,0.730978,0.144022,historical
+POP,test900,target_only_b200,200_target_x2,0.50,target_domain,0.121109,0.424800,0.029011,0.272663,0.498562,0.471196,,,,,0.968889,0.757609,0.129891,pnwzyvv2
+POP,test900,mixed_b200,200_target_plus_200_source_x2,0.49,target_domain,0.111845,0.369777,0.030684,0.268207,0.406906,0.473913,,,,,1.412222,0.744565,0.125000,whg5squ9
+ForestPersonsIR,test1376,original_source,train1000,0.61,source_domain,0.367806,0.823109,0.281316,0.479835,0.693826,0.869372,0.946309,0.932318,0.877637,0.731707,0.439680,,,historical
+ForestPersonsIR,test1376,target_only_b100,100_target_x2,0.61,source_domain,0.263688,0.643259,0.178375,0.381420,0.453292,0.750793,0.741611,0.901861,,,1.037791,,,historical
+ForestPersonsIR,test1376,mixed_b100,100_target_plus_100_source_x2,0.61,source_domain,0.371009,0.809888,0.314088,0.479708,0.650665,0.868104,0.926174,0.932318,0.860759,0.749446,0.534157,0.896639,0.482562,historical
+ForestPersonsIR,test1376,target_only_b200,200_target_x2,0.60,source_domain,0.258214,0.631032,0.164488,0.358022,0.474322,0.720355,0.728188,0.879865,0.637131,0.549889,0.914971,0.746988,0.307546,h0c4hfbv
+ForestPersonsIR,test1376,mixed_b200,200_target_plus_200_source_x2,0.59,source_domain,0.347207,0.751297,0.282935,0.459670,0.577232,0.819911,0.852349,0.923858,0.776371,0.685144,0.688227,0.849715,0.455295,gpyuse2n

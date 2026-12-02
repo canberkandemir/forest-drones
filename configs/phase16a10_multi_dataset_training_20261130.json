@@ -1,0 +1,52 @@
+{
+  "phase": "16A.10",
+  "status": "completed_bounded_b200_target_only_and_balanced_mixed",
+  "execution_date": "2026-11-30",
+  "architecture": "Frozen DINOv3 ViT-S/16 + Full-MVR + FCOS",
+  "seed": 20261126,
+  "initialization": "continued adaptation from the preserved ForestPersonsIR train1000 Frozen Full-MVR FCOS checkpoint",
+  "training": {
+    "epochs": 2,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "target_only": {
+      "unique_target_images": 200,
+      "target_exposures": 400,
+      "source_exposures": 0,
+      "gradient_accumulation": 4,
+      "optimizer_steps": 100
+    },
+    "mixed_1to1": {
+      "unique_target_images": 200,
+      "unique_source_images": 200,
+      "target_exposures": 400,
+      "source_exposures": 400,
+      "gradient_accumulation": 8,
+      "optimizer_steps": 100
+    }
+  },
+  "manifests": {
+    "target_train200": "$LOGXY_ARTIFACT_ROOT/data/pop_song_2024/phase16a10_multi_dataset_20261130/target_train200.json",
+    "source_replay200": "$LOGXY_ARTIFACT_ROOT/data/pop_song_2024/phase16a10_multi_dataset_20261130/source_replay200.json",
+    "audit": "$LOGXY_ARTIFACT_ROOT/data/pop_song_2024/phase16a10_multi_dataset_20261130/audit.json"
+  },
+  "protected_evaluation": {
+    "pop": "calibration200 F13/F14; development200 F15/F16; historically exposed test900 T1/T2/T3",
+    "forestpersons_ir": "calibration100 sequence056; historically exposed test1376 sequences055/076/084"
+  },
+  "operating_target": "FP/image <= 0.425 on calibration data",
+  "wandb": {
+    "project": "logxy",
+    "group": "phase16a10_multi_dataset_training",
+    "mode": "online",
+    "media_uploads": false
+  },
+  "unexecuted": {
+    "B400": "not run: B200 was the smallest genuinely new nested budget and was already conclusive for the bounded comparison",
+    "new_head_joint_training": "not run",
+    "alternative_domain_ratio": "not run",
+    "LoRA": "not run",
+    "thermal_YOLO_multi_dataset": "not run",
+    "third_dataset_generalization": "blocked: no independently accessible compatible third thermal person-detection dataset"
+  }
+}

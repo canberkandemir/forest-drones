@@ -757,7 +757,10 @@ def main() -> None:
                 },
                 "system": {"peak_mps_driver_bytes": peak_mps},
             },
-            step=epoch,
+            # Optimizer-step metrics and epoch summaries share one W&B step
+            # axis.  Using the epoch number here can move backwards after
+            # detailed optimizer logging and W&B will discard the summary.
+            step=global_step,
         )
         payload = {
             "format_version": 1,

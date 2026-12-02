@@ -1,0 +1,70 @@
+{
+  "phase": "16A.10",
+  "status": "completed_bounded_b200_target_only_and_balanced_mixed",
+  "execution_date": "2026-11-30",
+  "protocol": {
+    "architecture": "Frozen DINOv3 ViT-S/16 + Full-MVR + FCOS",
+    "seed": 20261126,
+    "matching_iou": 0.5,
+    "fp_budget": 0.425,
+    "pop_visibility": null,
+    "candidate_diagnostics": "saved post-NMS=0.50, top-300 exports; raw/pre-NMS candidates unavailable",
+    "test_status": "POP test900 and ForestPersonsIR test1376 were historically exposed before Phase 16A.10"
+  },
+  "training_data": {
+    "target_train200": {"images": 200, "persons": 671, "scenes": 12, "exposures": 400},
+    "source_replay200": {"images": 200, "persons": 428, "sequences": 12, "exposures": 400},
+    "source_visibility": {"20": 76, "40": 254, "70": 43, "100": 55},
+    "source_pose": {"lying": 97, "standing": 331}
+  },
+  "training": {
+    "target_only_b200": {
+      "optimizer_steps": 100,
+      "epochs": 2,
+      "total_exposures": 400,
+      "runtime_seconds": 106.6445,
+      "peak_mps_bytes": 1527611392,
+      "checkpoint_sha256": "6d36eb04c6c61d3ba19d67fdef35d0f94ec80dbfc1167b26fd1c2cd1fd554a5f",
+      "wandb_run_id": "cqjt8ci1"
+    },
+    "mixed_b200": {
+      "optimizer_steps": 100,
+      "epochs": 2,
+      "target_exposures": 400,
+      "source_exposures": 400,
+      "total_exposures": 800,
+      "runtime_seconds": 217.2151,
+      "peak_mps_bytes": 1800962048,
+      "checkpoint_sha256": "c0d03eb26713ed8cfc37abd57248947ee98454c546f6090e1a5d451eb097e9c3",
+      "wandb_run_id": "o40ugurf"
+    }
+  },
+  "pop_test900": {
+    "target_only_b100": {"AP": 0.1145067358, "AP50": 0.3717325819, "AP75": 0.0337983870, "AR100": 0.2774456522, "threshold": 0.55, "precision": 0.4339001646, "recall": 0.4298913043, "FP_per_image": 1.1466666667},
+    "target_only_b200": {"AP": 0.1211087809, "AP50": 0.4247999140, "AP75": 0.0290105241, "AR100": 0.2726630435, "threshold": 0.50, "precision": 0.4985623922, "recall": 0.4711956522, "FP_per_image": 0.9688888889, "post_nms_iou50_coverage": 0.7576086957, "post_nms_iou75_coverage": 0.1298913043, "tiny_recall": 0.04, "run_id": "pnwzyvv2"},
+    "mixed_b200": {"AP": 0.1118449624, "AP50": 0.3697771217, "AP75": 0.0306836783, "AR100": 0.2682065217, "threshold": 0.49, "precision": 0.4069062063, "recall": 0.4739130435, "FP_per_image": 1.4122222222, "post_nms_iou50_coverage": 0.7445652174, "post_nms_iou75_coverage": 0.125, "tiny_recall": 0.035, "run_id": "whg5squ9"},
+    "mixed_b100": {"AP": 0.1192811300, "AP50": 0.3666500570, "AP75": 0.0374313917, "AR100": 0.2806521739, "threshold": 0.52, "precision": 0.4293873313, "recall": 0.4494565217, "FP_per_image": 1.2211111111, "post_nms_iou50_coverage": 0.7309782609, "post_nms_iou75_coverage": 0.1440217391, "tiny_recall": 0.035}
+  },
+  "source_test1376": {
+    "target_only_b100": {"AP": 0.2636875475, "AP50": 0.643259, "AP75": 0.1783746141, "AR100": 0.3814204185, "threshold": 0.61, "precision": 0.453292, "recall": 0.7507926443, "R20": 0.7416107383, "R40": 0.9018612521, "FP_per_image": 1.0377906977},
+    "target_only_b200": {"AP": 0.2582135299, "AP50": 0.6310316296, "AP75": 0.1644875809, "AR100": 0.3580215599, "threshold": 0.60, "precision": 0.4743215031, "recall": 0.7203551046, "R20": 0.7281879195, "R40": 0.8798646362, "R70": 0.6371308017, "R100": 0.5498891353, "FP_per_image": 0.9149709302, "post_nms_iou50_coverage": 0.7469879518, "post_nms_iou75_coverage": 0.3075459734, "run_id": "h0c4hfbv"},
+    "mixed_b200": {"AP": 0.3472068068, "AP50": 0.7512973681, "AP75": 0.2829345697, "AR100": 0.4596702600, "threshold": 0.59, "precision": 0.5772321429, "recall": 0.8199112238, "R20": 0.8523489933, "R40": 0.9238578680, "R70": 0.7763713080, "R100": 0.6851441242, "FP_per_image": 0.6882267442, "post_nms_iou50_coverage": 0.8497146481, "post_nms_iou75_coverage": 0.4552948637, "run_id": "gpyuse2n"},
+    "mixed_b100": {"AP": 0.3710088058, "AP50": 0.8098876564, "AP75": 0.3140883723, "AR100": 0.4797083069, "threshold": 0.61, "precision": 0.6506653992, "recall": 0.8681039949, "R20": 0.9261744966, "R40": 0.9323181049, "R70": 0.8607594937, "R100": 0.7494456763, "FP_per_image": 0.5341569767, "post_nms_iou50_coverage": 0.8966391883, "post_nms_iou75_coverage": 0.4825618263},
+    "original_source": {"AP": 0.3678056252, "AP50": 0.8231091234, "AP75": 0.2813164673, "AR100": 0.4798351300, "threshold": 0.61, "precision": 0.6938259109, "recall": 0.8693722257, "R20": 0.9463087248, "R40": 0.9323181049, "R70": 0.8776371308, "R100": 0.7317073171, "FP_per_image": 0.4396802326}
+  },
+  "paired_changes": {
+    "pop_mixed_b200_vs_mixed_b100": {"recovered_gt": 95, "lost_gt": 50, "shared_gt": 777, "net_gt": 45},
+    "source_mixed_b200_vs_mixed_b100": {"recovered_gt": 8, "lost_gt": 84, "shared_gt": 1285, "net_gt": -76}
+  },
+  "shared_calibration": {
+    "target_only_b200": {"threshold": 0.56, "combined_calibration_FP_per_image": 0.3866666667, "combined_calibration_recall": 0.6149289100, "pop_test_recall": 0.3809782609, "pop_test_FP_per_image": 0.5077777778, "source_test_recall": 0.7285986049, "source_test_FP_per_image": 1.2143895349},
+    "mixed_b200": {"threshold": 0.53, "combined_calibration_FP_per_image": 0.3866666667, "combined_calibration_recall": 0.6161137441, "pop_test_recall": 0.4168478261, "pop_test_FP_per_image": 1.0288888889, "source_test_recall": 0.8256182625, "source_test_FP_per_image": 0.9970930233}
+  },
+  "limitations": [
+    "Neither B200 model met FP/image <= 0.425 on both protected evaluations at its calibration-selected threshold.",
+    "POP has no compatible visibility annotations; R20/R40 are unavailable rather than zero.",
+    "Raw dense-head candidate coverage and direct NMS loss are unavailable from post-NMS top-300 exports.",
+    "The protected POP and source tests were historically exposed before this phase.",
+    "No compatible independent third thermal dataset was available for genuine unseen-domain evaluation."
+  ]
+}

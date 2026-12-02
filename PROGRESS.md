@@ -2,6 +2,32 @@
 
 ## Completed
 
+- Completed Phase 16A.10 multi-dataset training on 2026-11-30. Frozen nested
+  B200 manifests contain 200 POP target images/671 persons across 12 scenes and
+  200 ForestPersonsIR source images/428 persons across 12 sequences, with zero
+  protected-role overlap. Target-only and balanced 1:1 mixed arms used the
+  preserved source checkpoint, two epochs and exactly 100 optimizer steps;
+  target exposure was 400 in both arms. Training took 106.6/217.2 s at
+  1.42/1.68 GiB peak MPS.
+- On historically exposed POP test900, target-only/mixed B200 reached
+  AP 0.1211/0.1118, AP75 0.0290/0.0307, recall 0.4712/0.4739 and FP/image
+  0.9689/1.4122. Mixed B200 recovered/lost 95/50 GT versus mixed B100 but did
+  not improve AP/AP75, tiny recall (0.035) or FP control. Target-only B200 was
+  the better POP trade-off but still exceeded the 0.425 target.
+- On historically examined ForestPersonsIR test1376, target-only/mixed B200
+  reached AP 0.2582/0.3472, AP75 0.1645/0.2829, recall 0.7204/0.8199,
+  R20 0.7282/0.8523, R40 0.8799/0.9239 and FP/image 0.9150/0.6882. Mixed B200
+  mitigated target-only forgetting but was weaker than mixed B100 and lost 76
+  net source GT. Shared calibration thresholds met 0.3867 FP/image on the
+  combined calibration sets but failed budget transfer on both tests. No
+  compatible third thermal dataset was available; raw/pre-NMS coverage is not
+  recoverable from saved post-NMS exports.
+- Accepted online W&B runs are `sjc1xs08`, `cqjt8ci1`, `o40ugurf`,
+  `pnwzyvv2`, `whg5squ9`, `vo0byy70`, `x0tfu1sd`, `h0c4hfbv`, `gpyuse2n`
+  and aggregate evidence run `imk49pxw`; no project media or model/data
+  artifacts were uploaded. See
+  `docs/reports/phase16a10_multi_dataset_training_2026-11-30.md`.
+
 - Finalized native W&B tracking, historical evidence recovery, and the corrected
   research presentation on 2026-11-28 without new training or inference. The
   centralized tracker now logs step/epoch histories, evaluation summaries,
