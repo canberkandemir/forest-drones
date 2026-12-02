@@ -2,6 +2,30 @@
 
 ## Completed
 
+- Completed Phase 16A.11 thermal preprocessing on 2026-12-02 without changing
+  frozen DINOv3 ViT-S/16 + Full-MVR + FCOS. Training-side audits confirmed
+  that ForestPersonsIR and POP are rendered 8-bit equal-channel grayscale,
+  not radiometric temperature. Six deterministic methods were screened on
+  ForestPersonsIR calibration100 and POP calibration200; percentile+CLAHE was
+  not executed because CLAHE degraded both calibration domains. Gaussian
+  radius 1.0 was frozen by summed AP75 rank before protected evaluation.
+- Inference-only Gaussian was effectively neutral on ForestPersonsIR val600:
+  AP/AP75 changed 0.5435/0.5622→0.5473/0.5637. Recalibration raised FP/image
+  0.2250→0.3217; the historical 0.61 threshold gave recall0.9917 and
+  FP/image0.2283. On historically examined test1376 Gaussian reached
+  AP0.3781, AP750.2970 and recall0.8763 at fixed0.61 versus identity
+  0.3678/0.2813/0.8694, but FP/image was borderline0.42515 and sequence076
+  remained weak. POP test900 worsened AP/AP75/recall
+  0.1193/0.0374/0.4495→0.1134/0.0362/0.4408; FP/image remained 1.2100.
+- A matched one-epoch train400 continuation used identical initialization,
+  seed, manifest and 100 optimizer steps. Gaussian versus identity val600
+  AP75 fell 0.6112→0.5792, AR100 0.6535→0.6485, post-NMS IoU75 coverage
+  458→446/600 and FP/image rose 0.2400→0.3367. Canonical identity
+  preprocessing is retained. The final aggregate W&B run `0dpg62ak` contains
+  nine native tables and 17 charts; no datasets, images, predictions or
+  checkpoints were uploaded. See
+  `docs/reports/phase16a11_thermal_preprocessing_2026-12-02.md`.
+
 - Completed Phase 16A.10 multi-dataset training on 2026-11-30. Frozen nested
   B200 manifests contain 200 POP target images/671 persons across 12 scenes and
   200 ForestPersonsIR source images/428 persons across 12 sequences, with zero

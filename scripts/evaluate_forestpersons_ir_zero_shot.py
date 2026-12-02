@@ -26,7 +26,12 @@ from forestpersons.evaluation import (
     predictions_to_coco_results,
 )
 from forestpersons.experiment_tracking import ExperimentTracker, add_wandb_arguments, wandb_config_from_args
-from forestpersons.forestpersons_ir import thermal_to_rgb
+from forestpersons.thermal_preprocessing import (
+    add_thermal_preprocessing_arguments,
+    config_dict as thermal_preprocessing_dict,
+    config_from_args as thermal_preprocessing_from_args,
+    preprocess_thermal,
+)
 from forestpersons.thermal_generalization import (
     evaluate_per_sequence,
     macro_operating_summary,
@@ -165,8 +170,14 @@ def main() -> None:
         action="store_true",
         help="Evaluate calibration100 only for development checkpoint selection.",
     )
+    parser.add_argument(
+        "--historical-threshold", type=float,
+        help="Optional preserved threshold reported alongside recalibration on val.",
+    )
+    add_thermal_preprocessing_arguments(parser)
     add_wandb_arguments(parser)
     args = parser.parse_args()
+    thermal_preprocessing = thermal_preprocessing_from_args(args)
     phase_protocol = protocol_metadata(args.protocol_id, args.protocol_sha256)
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
@@ -221,7 +232,7 @@ def main() -> None:
         "checkpoint": str(args.checkpoint.resolve()),
         "checkpoint_sha256": digest(args.checkpoint),
         "seed": args.seed,
-        "preprocessing": "decode intensity; repeat L to RGB; no contrast enhancement",
+        "preprocessing": thermal_preprocessing_dict(thermal_preprocessing),
         "short_side": args.short_side,
         "yolo_imgsz": args.yolo_imgsz,
         "candidate_floor": 0.001,
@@ -333,11 +344,14 @@ def main() -> None:
         raw_valid_masks: list[np.ndarray] = []
         raw_nms_boxes: list[np.ndarray] = []
         timings = []
+        preprocessing_timings = []
         with torch.inference_mode():
             for index, image_record in enumerate(images, 1):
                 started = time.perf_counter()
                 with Image.open(args.dataset_root / "images" / image_record["file_name"]) as opened:
-                    thermal = thermal_to_rgb(opened)
+                    preprocessing_started = time.perf_counter()
+                    thermal = preprocess_thermal(opened, thermal_preprocessing)
+                    preprocessing_timings.append(time.perf_counter() - preprocessing_started)
                 if args.detector == "yolo11s":
                     result = model.predict(
                         source=np.asarray(thermal), conf=0.001, iou=0.50,
@@ -393,6 +407,8 @@ def main() -> None:
             "AR100": coco["AR_by_max_dets"]["100"],
             "latency_median_seconds": statistics.median(timings),
             "latency_p95_seconds": float(np.quantile(timings, 0.95)),
+            "preprocessing_latency_median_seconds": statistics.median(preprocessing_timings),
+            "preprocessing_latency_p95_seconds": float(np.quantile(preprocessing_timings, 0.95)),
         }
         split_predictions[split] = flat_predictions
         if split == "calibration":
@@ -407,6 +423,12 @@ def main() -> None:
             operating = evaluate_custom_metrics(gt, predictions, image_ids, threshold, 0.50)
             add_recall_intervals(operating)
             all_results[split]["locked_operating_point"] = operating
+            if args.historical_threshold is not None:
+                historical = evaluate_custom_metrics(
+                    gt, predictions, image_ids, args.historical_threshold, 0.50
+                )
+                add_recall_intervals(historical)
+                all_results[split]["historical_threshold_operating"] = historical
             all_results[split]["recall_by_pose"] = pose_metrics(gt, predictions, threshold)
             all_results[split]["per_sequence"] = evaluate_per_sequence(
                 images, gt, predictions, threshold,
@@ -440,7 +462,7 @@ def main() -> None:
         "checkpoint": str(args.checkpoint.resolve()),
         "checkpoint_sha256": digest(args.checkpoint),
         "dataset_audit": str((args.dataset_root / "audit.json").resolve()),
-        "preprocessing": "PIL L intensity repeated to RGB; native model normalization; no enhancement",
+        "preprocessing": thermal_preprocessing_dict(thermal_preprocessing),
         "device": str(device), "seed": args.seed,
         "threshold_from_calibration100": threshold,
         "test_only": args.test_only,

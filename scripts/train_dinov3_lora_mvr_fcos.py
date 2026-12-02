@@ -54,6 +54,13 @@ from forestpersons.scale_aware import (
     object_centric_crop,
     patch_compatible_short_side,
 )
+from forestpersons.thermal_preprocessing import (
+    ThermalPreprocessingConfig,
+    add_thermal_preprocessing_arguments,
+    config_dict as thermal_preprocessing_dict,
+    config_from_args as thermal_preprocessing_from_args,
+    preprocess_thermal,
+)
 
 
 MVR_LAYERS = (3, 6, 9, 12)
@@ -152,6 +159,9 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Apply deterministic tiny-person crops to target-domain images only",
     )
+    # This trainer is shared by RGB and thermal experiments. Preserve historical
+    # RGB behavior unless a thermal transform is selected explicitly.
+    add_thermal_preprocessing_arguments(parser, default="none")
     add_wandb_arguments(parser)
     return parser.parse_args()
 
@@ -275,6 +285,7 @@ def mps_driver_memory() -> int:
 
 def main() -> None:
     args = parse_args()
+    thermal_preprocessing = thermal_preprocessing_from_args(args)
     target_scale_factors = tuple(float(value) for value in args.target_scale_factors.split(","))
     if not target_scale_factors or any(value <= 0 for value in target_scale_factors):
         raise ValueError("target-scale-factors must be positive")
@@ -417,6 +428,11 @@ def main() -> None:
             raise ValueError("Resume VCPC weight differs")
         if saved.get("vcpc_prototype_sha256") != prototype_sha:
             raise ValueError("Resume VCPC prototypes differ")
+        if saved.get(
+            "thermal_preprocessing",
+            thermal_preprocessing_dict(ThermalPreprocessingConfig()),
+        ) != thermal_preprocessing_dict(thermal_preprocessing):
+            raise ValueError("Resume thermal preprocessing differs")
         if tuple(saved.get("target_scale_factors", (1.0,))) != target_scale_factors:
             raise ValueError("Resume target scale factors differ")
         if bool(saved.get("target_object_crop", False)) != args.target_object_crop:
@@ -490,6 +506,7 @@ def main() -> None:
             "target_scale_factors": list(target_scale_factors),
             "target_object_crop": args.target_object_crop,
             "target_crop_config": asdict(crop_config) if args.target_object_crop else None,
+            "thermal_preprocessing": thermal_preprocessing_dict(thermal_preprocessing),
             "initialization_mode": init_checkpoint.get(
                 "initialization_mode", "trained_checkpoint"
             ),
@@ -522,6 +539,7 @@ def main() -> None:
             "device": str(device),
             "target_scale_factors": list(target_scale_factors),
             "target_object_crop": args.target_object_crop,
+            "thermal_preprocessing": thermal_preprocessing_dict(thermal_preprocessing),
         },
         job_type="train",
     )
@@ -551,6 +569,7 @@ def main() -> None:
             domain = str(item.get("domain", "target"))
             training_image = item["image"]
             training_ground_truth = item["ground_truth"]
+            training_image = preprocess_thermal(training_image, thermal_preprocessing)
             resolved_short_side = config.short_side
             if domain == "target":
                 sample_key = f"{item['image_id']}|{item['file_name']}"
@@ -727,6 +746,7 @@ def main() -> None:
             "target_scale_factors": list(target_scale_factors),
             "target_object_crop": args.target_object_crop,
             "target_crop_config": asdict(crop_config) if args.target_object_crop else None,
+            "thermal_preprocessing": thermal_preprocessing_dict(thermal_preprocessing),
             "initialization_mode": init_checkpoint.get(
                 "initialization_mode", "trained_checkpoint"
             ),
@@ -791,6 +811,7 @@ def main() -> None:
             "target_scale_factors": list(target_scale_factors),
             "target_object_crop": args.target_object_crop,
             "target_crop_config": asdict(crop_config) if args.target_object_crop else None,
+            "thermal_preprocessing": thermal_preprocessing_dict(thermal_preprocessing),
             "initialization_mode": init_checkpoint.get(
                 "initialization_mode", "trained_checkpoint"
             ),

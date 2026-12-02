@@ -253,3 +253,11 @@ size-specific saved post-NMS coverage and paired recovered/lost detections are
 retained. Raw/pre-NMS coverage and POP visibility are unavailable rather than
 fabricated. B400, fresh-head, alternative-ratio, LoRA and third-dataset arms are
 listed as unexecuted or blocked.
+
+`phase16a11_thermal_preprocessing_2026-12-02.json` and its CSV companion record
+the calibration-only six-method thermal preprocessing screen, the frozen
+Gaussian inference evaluation, and the matched one-epoch train400 identity
+versus Gaussian continuation. ForestPersonsIR and POP remain separate domains;
+POP visibility is unavailable. The files distinguish fixed from recalibrated
+thresholds, retain actual FP-budget transfer failures, and report only saved
+post-NMS candidate coverage. Raw/pre-NMS coverage was not regenerated.

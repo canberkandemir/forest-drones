@@ -1,0 +1,2032 @@
+{
+  "phase": "16A.11",
+  "date": "2026-12-02",
+  "status": "completed",
+  "architecture": "frozen DINOv3 ViT-S/16 + Full-MVR + FCOS",
+  "image_audit": {
+    "forestpersons_ir": {
+      "root": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2",
+      "manifest": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/manifests/train1000.json",
+      "manifest_rows": 1000,
+      "sample": {
+        "images": 50,
+        "unique_dimensions": [
+          [
+            640,
+            480
+          ]
+        ],
+        "all_channels_equal": true,
+        "rendered_intensity": {
+          "dtype": "uint8",
+          "minimum": 35,
+          "maximum": 251,
+          "mean": 109.66293489583333,
+          "standard_deviation": 21.360396568009627,
+          "percentiles": {
+            "0": 35.0,
+            "1": 65.0,
+            "5": 76.0,
+            "50": 109.0,
+            "95": 145.0,
+            "99": 171.0,
+            "100": 251.0
+          },
+          "fraction_at_0": 0.0,
+          "fraction_at_255": 0.0
+        },
+        "per_image": [
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00025.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 53,
+            "maximum": 247,
+            "mean": 95.31983072916667,
+            "standard_deviation": 19.81708789473361
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00031.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 53,
+            "maximum": 248,
+            "mean": 95.73226888020834,
+            "standard_deviation": 19.79501750021842
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00032.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 52,
+            "maximum": 245,
+            "mean": 95.05777994791667,
+            "standard_deviation": 19.83651052375061
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00044.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 52,
+            "maximum": 247,
+            "mean": 96.111611328125,
+            "standard_deviation": 19.83143467767715
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00061.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 51,
+            "maximum": 244,
+            "mean": 95.224814453125,
+            "standard_deviation": 20.396011711805926
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00069.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 48,
+            "maximum": 245,
+            "mean": 95.40263671875,
+            "standard_deviation": 20.32905910487204
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00082.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 45,
+            "maximum": 247,
+            "mean": 92.37005208333333,
+            "standard_deviation": 22.749233079962366
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00096.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 54,
+            "maximum": 251,
+            "mean": 102.997763671875,
+            "standard_deviation": 19.12908890995277
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00102.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 54,
+            "maximum": 246,
+            "mean": 105.1341796875,
+            "standard_deviation": 19.312870741560207
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00105.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 55,
+            "maximum": 247,
+            "mean": 107.65647786458334,
+            "standard_deviation": 19.93214907533126
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00135.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 52,
+            "maximum": 246,
+            "mean": 108.985458984375,
+            "standard_deviation": 21.063457573225556
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00138.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 51,
+            "maximum": 247,
+            "mean": 108.06768880208334,
+            "standard_deviation": 20.955230403097598
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00142.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 52,
+            "maximum": 249,
+            "mean": 108.12430989583333,
+            "standard_deviation": 20.930715540549045
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00148.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 76,
+            "maximum": 244,
+            "mean": 123.15346028645833,
+            "standard_deviation": 12.993042562025458
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00150.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 53,
+            "maximum": 246,
+            "mean": 111.20915364583334,
+            "standard_deviation": 21.34657035568832
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00155.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 77,
+            "maximum": 245,
+            "mean": 124.05289713541667,
+            "standard_deviation": 13.140003629476215
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00159.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 55,
+            "maximum": 245,
+            "mean": 111.67260416666667,
+            "standard_deviation": 22.5597828347626
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00167.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 52,
+            "maximum": 245,
+            "mean": 98.27381184895833,
+            "standard_deviation": 19.743773190698505
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00170.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 51,
+            "maximum": 248,
+            "mean": 99.399150390625,
+            "standard_deviation": 19.84514279710627
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00206.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 53,
+            "maximum": 246,
+            "mean": 111.36704427083333,
+            "standard_deviation": 24.207595385262486
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00229.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 53,
+            "maximum": 244,
+            "mean": 120.740693359375,
+            "standard_deviation": 25.87961430350962
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00231.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 57,
+            "maximum": 245,
+            "mean": 121.8430859375,
+            "standard_deviation": 25.99776533581601
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00237.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 55,
+            "maximum": 244,
+            "mean": 121.77792643229166,
+            "standard_deviation": 26.29979026220045
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00240.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 66,
+            "maximum": 246,
+            "mean": 111.06985677083334,
+            "standard_deviation": 15.108234603820156
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00257.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 72,
+            "maximum": 246,
+            "mean": 122.05179361979167,
+            "standard_deviation": 15.064770847117364
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00290.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 77,
+            "maximum": 249,
+            "mean": 125.38028971354167,
+            "standard_deviation": 14.459775345456308
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00297.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 35,
+            "maximum": 245,
+            "mean": 72.66550130208333,
+            "standard_deviation": 21.802998287368844
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00299.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 77,
+            "maximum": 244,
+            "mean": 124.88120442708333,
+            "standard_deviation": 14.417910893709212
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00300.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 76,
+            "maximum": 244,
+            "mean": 124.840283203125,
+            "standard_deviation": 14.570210817938463
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00308.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 72,
+            "maximum": 244,
+            "mean": 120.39298177083333,
+            "standard_deviation": 16.87396984400952
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00323.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 68,
+            "maximum": 245,
+            "mean": 115.061572265625,
+            "standard_deviation": 15.708945579697493
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00339.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 69,
+            "maximum": 246,
+            "mean": 120.216298828125,
+            "standard_deviation": 16.604038966445586
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00371.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 64,
+            "maximum": 245,
+            "mean": 109.4029296875,
+            "standard_deviation": 15.7724890454159
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00372.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 64,
+            "maximum": 244,
+            "mean": 107.18794270833334,
+            "standard_deviation": 16.462000409619147
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00396.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 67,
+            "maximum": 245,
+            "mean": 113.92122395833333,
+            "standard_deviation": 13.469442608326794
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00440.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 62,
+            "maximum": 250,
+            "mean": 112.80833658854166,
+            "standard_deviation": 16.013108445577743
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00449.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 74,
+            "maximum": 248,
+            "mean": 111.83291666666666,
+            "standard_deviation": 12.91348439629956
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00454.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 64,
+            "maximum": 247,
+            "mean": 110.64791341145833,
+            "standard_deviation": 15.912966918647218
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00459.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 65,
+            "maximum": 245,
+            "mean": 111.21378580729167,
+            "standard_deviation": 15.676356913240683
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00463.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 65,
+            "maximum": 251,
+            "mean": 111.152236328125,
+            "standard_deviation": 15.615794096755822
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00480.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 62,
+            "maximum": 247,
+            "mean": 107.97278971354167,
+            "standard_deviation": 15.954306043983943
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00482.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 58,
+            "maximum": 244,
+            "mean": 106.52579427083333,
+            "standard_deviation": 16.150830772922863
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00489.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 59,
+            "maximum": 245,
+            "mean": 106.85009114583333,
+            "standard_deviation": 16.723152885733274
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00495.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 59,
+            "maximum": 248,
+            "mean": 104.209052734375,
+            "standard_deviation": 16.61101026995725
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00528.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 76,
+            "maximum": 243,
+            "mean": 112.04433268229167,
+            "standard_deviation": 12.441420188466795
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00540.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 59,
+            "maximum": 246,
+            "mean": 111.06064127604166,
+            "standard_deviation": 16.831802475931244
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00542.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 62,
+            "maximum": 246,
+            "mean": 113.78624348958333,
+            "standard_deviation": 17.353258041781984
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00563.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 59,
+            "maximum": 248,
+            "mean": 116.522529296875,
+            "standard_deviation": 20.105161035000002
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00567.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 60,
+            "maximum": 245,
+            "mean": 116.59307942708334,
+            "standard_deviation": 20.00139582424613
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/images/045_FPV_Person_summer_forest/045_FPV_Person_summer_forest-00612.jpg",
+            "format": ".jpg",
+            "width": 640,
+            "height": 480,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 55,
+            "maximum": 246,
+            "mean": 113.18042317708333,
+            "standard_deviation": 22.961726382542636
+          }
+        ]
+      }
+    },
+    "pop": {
+      "root": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2",
+      "manifest": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a10_multi_dataset_20261130/target_train200.json",
+      "manifest_rows": 200,
+      "sample": {
+        "images": 50,
+        "unique_dimensions": [
+          [
+            1280,
+            1024
+          ]
+        ],
+        "all_channels_equal": true,
+        "rendered_intensity": {
+          "dtype": "uint8",
+          "minimum": 0,
+          "maximum": 255,
+          "mean": 110.4689514465332,
+          "standard_deviation": 48.9244327986684,
+          "percentiles": {
+            "0": 0.0,
+            "1": 19.0,
+            "5": 33.0,
+            "50": 111.0,
+            "95": 187.0,
+            "99": 201.0,
+            "100": 255.0
+          },
+          "fraction_at_0": 2.532958984375e-06,
+          "fraction_at_255": 3.5247802734375e-06
+        },
+        "per_image": [
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F1_0155_28.726.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 2,
+            "maximum": 255,
+            "mean": 106.21404495239258,
+            "standard_deviation": 56.067770100928996
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F10_0402_69.955.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 120.51523284912109,
+            "standard_deviation": 45.192233884086114
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F11_0164_49.997.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 125.4892692565918,
+            "standard_deviation": 53.55065357562431
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F12_0165_30.226.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 126.4179786682129,
+            "standard_deviation": 37.09751955087165
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F2_0266_30.941.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 3,
+            "maximum": 255,
+            "mean": 100.31577682495117,
+            "standard_deviation": 55.149047371260245
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F3_0505_50.411.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 5,
+            "maximum": 253,
+            "mean": 103.13660888671875,
+            "standard_deviation": 52.26574203671838
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F4_0226_30.033.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 11,
+            "maximum": 246,
+            "mean": 90.01169662475586,
+            "standard_deviation": 37.52647309462528
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F5_0406_50.099.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 11,
+            "maximum": 255,
+            "mean": 89.75855560302735,
+            "standard_deviation": 40.0934942039123
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F6_0189_70.187.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 10,
+            "maximum": 250,
+            "mean": 92.20919723510742,
+            "standard_deviation": 44.70053279591037
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F7_0043_70.024.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 252,
+            "mean": 115.23980026245117,
+            "standard_deviation": 45.87201985038588
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F8_0523_50.077.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 2,
+            "maximum": 252,
+            "mean": 118.33275833129883,
+            "standard_deviation": 40.917863844729865
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F9_0125_30.275.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 3,
+            "maximum": 251,
+            "mean": 114.69567108154297,
+            "standard_deviation": 37.17971188058294
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F1_0127_69.533.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 252,
+            "mean": 103.67353591918945,
+            "standard_deviation": 51.13841946704536
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F10_0363_30.192.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 5,
+            "maximum": 255,
+            "mean": 117.89029464721679,
+            "standard_deviation": 34.90470882159577
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F11_0261_30.462.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 1,
+            "maximum": 255,
+            "mean": 90.73333969116212,
+            "standard_deviation": 57.46828257758908
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F12_0197_30.202.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 121.30345230102539,
+            "standard_deviation": 35.9437775764853
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F2_0144_49.967.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 2,
+            "maximum": 254,
+            "mean": 100.27641220092774,
+            "standard_deviation": 54.17320011133501
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F3_0412_30.201.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 115.57978668212891,
+            "standard_deviation": 55.31211366382472
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F4_0060_30.054.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 12,
+            "maximum": 244,
+            "mean": 105.16166076660156,
+            "standard_deviation": 39.92907292942179
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F5_0140_50.101.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 11,
+            "maximum": 255,
+            "mean": 92.91135711669922,
+            "standard_deviation": 37.87077577848441
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F6_0371_50.052.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 89.4548225402832,
+            "standard_deviation": 49.36553243771846
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F7_0094_70.051.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 254,
+            "mean": 113.7590446472168,
+            "standard_deviation": 46.71713747866856
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F8_0571_30.023.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 132.99125900268555,
+            "standard_deviation": 41.888157502976135
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F9_0321_30.34.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 248,
+            "mean": 126.37943496704102,
+            "standard_deviation": 40.091221908532724
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F1_0162_69.604.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 4,
+            "maximum": 255,
+            "mean": 102.09965133666992,
+            "standard_deviation": 51.57594046123582
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F10_0130_30.142.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 121.47733535766602,
+            "standard_deviation": 33.02974480181272
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F11_0090_69.963.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 3,
+            "maximum": 249,
+            "mean": 124.63577194213867,
+            "standard_deviation": 51.70553996702843
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F12_0004_49.86.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 252,
+            "mean": 123.42235641479492,
+            "standard_deviation": 52.16165175427653
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F2_0028_69.855.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 252,
+            "mean": 107.39991836547851,
+            "standard_deviation": 49.601309363643
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F3_0042_30.22.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 119.29850540161132,
+            "standard_deviation": 54.278404223065586
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F4_0124_49.884.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 95.40459289550782,
+            "standard_deviation": 39.78620920871631
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F5_0226_50.101.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 90.36825180053711,
+            "standard_deviation": 42.35845131761976
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F6_0193_50.107.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 3,
+            "maximum": 255,
+            "mean": 90.94528198242188,
+            "standard_deviation": 41.02810144712456
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F7_0028_70.041.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 252,
+            "mean": 113.79791030883788,
+            "standard_deviation": 46.302581498259535
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F8_0483_50.068.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 125.01926193237304,
+            "standard_deviation": 45.36786325783616
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F9_0448_70.096.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 5,
+            "maximum": 255,
+            "mean": 115.52133636474609,
+            "standard_deviation": 43.02069529983017
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F1_0092_28.74.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 2,
+            "maximum": 255,
+            "mean": 104.04854583740234,
+            "standard_deviation": 56.878555441782765
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F10_0418_69.726.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 119.16117935180664,
+            "standard_deviation": 50.0914620172284
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F11_0574_69.944.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 1,
+            "maximum": 254,
+            "mean": 124.79458770751953,
+            "standard_deviation": 52.01467602725946
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F12_0160_49.84.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 1,
+            "maximum": 255,
+            "mean": 135.2570999145508,
+            "standard_deviation": 46.720370109739825
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F2_0092_30.927.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 2,
+            "maximum": 255,
+            "mean": 118.4135971069336,
+            "standard_deviation": 61.22763090807333
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F3_0362_30.185.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 109.82645874023437,
+            "standard_deviation": 53.660159090831336
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F4_0247_49.87.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 92.16347122192383,
+            "standard_deviation": 40.5688892366332
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F5_0490_29.996.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 5,
+            "maximum": 255,
+            "mean": 83.84375305175782,
+            "standard_deviation": 34.52418302139783
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F6_0501_30.19.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 1,
+            "maximum": 255,
+            "mean": 99.16912078857422,
+            "standard_deviation": 55.1473763651602
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F7_0313_31.132.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 2,
+            "maximum": 255,
+            "mean": 116.95579147338867,
+            "standard_deviation": 41.02578006109161
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F8_0168_71.031.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 254,
+            "mean": 134.0193832397461,
+            "standard_deviation": 46.08327272301468
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F9_0062_49.614.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 10,
+            "maximum": 251,
+            "mean": 110.92009811401367,
+            "standard_deviation": 33.97216313631706
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F1_0179_49.792.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 0,
+            "maximum": 255,
+            "mean": 107.25036544799805,
+            "standard_deviation": 54.38921618532051
+          },
+          {
+            "file": "/Users/canberk/Desktop/LogXY/data/pop_song_2024/phase16a5_adaptation_20261126_v2/images/F10_0362_50.024.JPG",
+            "format": ".jpg",
+            "width": 1280,
+            "height": 1024,
+            "mode_after_decode": "RGB",
+            "channels_equal": true,
+            "minimum": 2,
+            "maximum": 252,
+            "mean": 125.78295516967773,
+            "standard_deviation": 53.83782533894206
+          }
+        ]
+      }
+    },
+    "interpretation": "Both corpora contain rendered 8-bit intensities, not calibrated radiometric temperature. All transforms preserve geometry and are evaluated as model-input preprocessing only."
+  },
+  "screening": {
+    "ForestPersonsIR_calibration100": {
+      "identity": {
+        "AP": 0.40514207965976634,
+        "AP50": 0.847379920415809,
+        "AP75": 0.28539947280409517,
+        "AR100": 0.5109947643979058,
+        "threshold": 0.61,
+        "precision": 0.8131313131313131,
+        "recall": 0.8429319371727748,
+        "R20": 0.7674418604651163,
+        "R40": 0.9310344827586207,
+        "FP_per_image": 0.37,
+        "preprocessing_latency_ms": 1.917083514854312,
+        "total_latency_ms": 299.8249374795705,
+        "peak_mps_bytes": 1538129920,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/2n1tyqql"
+      },
+      "clahe": {
+        "AP": 0.32156817125644355,
+        "AP50": 0.7676549215587094,
+        "AP75": 0.16820033394187386,
+        "AR100": 0.44764397905759157,
+        "threshold": 0.65,
+        "precision": 0.7864583333333334,
+        "recall": 0.7905759162303665,
+        "R20": 0.7209302325581395,
+        "R40": 0.896551724137931,
+        "FP_per_image": 0.41,
+        "preprocessing_latency_ms": 13.461562455631793,
+        "total_latency_ms": 280.4899165057577,
+        "peak_mps_bytes": 1538146304,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/p0qscqgg"
+      },
+      "percentile": {
+        "AP": 0.3679013125234888,
+        "AP50": 0.8112396631009016,
+        "AP75": 0.23448194741775094,
+        "AR100": 0.4722513089005235,
+        "threshold": 0.62,
+        "precision": 0.8144329896907216,
+        "recall": 0.8272251308900523,
+        "R20": 0.7674418604651163,
+        "R40": 0.9051724137931034,
+        "FP_per_image": 0.36,
+        "preprocessing_latency_ms": 3.942978975828737,
+        "total_latency_ms": 276.2670415104367,
+        "peak_mps_bytes": 1538146304,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/h8gw0vn5"
+      },
+      "gamma": {
+        "AP": 0.4150183822558679,
+        "AP50": 0.8484671390399982,
+        "AP75": 0.327037505982738,
+        "AR100": 0.5198952879581152,
+        "threshold": 0.61,
+        "precision": 0.7951219512195122,
+        "recall": 0.8534031413612565,
+        "R20": 0.7906976744186046,
+        "R40": 0.9310344827586207,
+        "FP_per_image": 0.42,
+        "preprocessing_latency_ms": 3.1460420577786863,
+        "total_latency_ms": 290.1294795447029,
+        "peak_mps_bytes": 1538146304,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/nhvq8zh2"
+      },
+      "gaussian": {
+        "AP": 0.42405440549898216,
+        "AP50": 0.8438875350723872,
+        "AP75": 0.364240067598886,
+        "AR100": 0.5345549738219896,
+        "threshold": 0.58,
+        "precision": 0.7951219512195122,
+        "recall": 0.8534031413612565,
+        "R20": 0.7441860465116279,
+        "R40": 0.9396551724137931,
+        "FP_per_image": 0.42,
+        "preprocessing_latency_ms": 3.2626245520077646,
+        "total_latency_ms": 274.1672085248865,
+        "peak_mps_bytes": 1538146304,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/eymmtsoh"
+      },
+      "bilateral": {
+        "AP": 0.42483902172493204,
+        "AP50": 0.8656344140524621,
+        "AP75": 0.34046828173136656,
+        "AR100": 0.5261780104712042,
+        "threshold": 0.6,
+        "precision": 0.7971014492753623,
+        "recall": 0.8638743455497382,
+        "R20": 0.7674418604651163,
+        "R40": 0.9482758620689655,
+        "FP_per_image": 0.42,
+        "preprocessing_latency_ms": 44.112312549259514,
+        "total_latency_ms": 310.2928749867715,
+        "peak_mps_bytes": 1538146304,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/duc5d1ud"
+      }
+    },
+    "POP_calibration200": {
+      "identity": {
+        "AP": 0.23895365621500186,
+        "AP50": 0.6522426120542845,
+        "AP75": 0.11730632700282004,
+        "AR100": 0.36278713629402753,
+        "threshold": 0.52,
+        "precision": 0.7980769230769231,
+        "recall": 0.5084226646248086,
+        "FP_per_image": 0.42,
+        "preprocessing_latency_ms": 6.581604480743408,
+        "total_latency_ms": 254.50433348305523,
+        "peak_mps_bytes": 1500397568,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/c4s5502d"
+      },
+      "clahe": {
+        "AP": 0.19374510598250536,
+        "AP50": 0.4578120169304706,
+        "AP75": 0.11096782531255578,
+        "AR100": 0.3632465543644717,
+        "threshold": 0.61,
+        "precision": 0.7025089605734767,
+        "recall": 0.3001531393568147,
+        "FP_per_image": 0.415,
+        "preprocessing_latency_ms": 55.347333021927625,
+        "total_latency_ms": 292.49722900567576,
+        "peak_mps_bytes": 1500397568,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/brkruzpr"
+      },
+      "percentile": {
+        "AP": 0.24465763524925083,
+        "AP50": 0.6382993619665129,
+        "AP75": 0.12171480222062388,
+        "AR100": 0.36431852986217456,
+        "threshold": 0.53,
+        "precision": 0.8039702233250621,
+        "recall": 0.49617151607963245,
+        "FP_per_image": 0.395,
+        "preprocessing_latency_ms": 11.416374472901225,
+        "total_latency_ms": 247.76074948022142,
+        "peak_mps_bytes": 1500397568,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/svub13wj"
+      },
+      "gamma": {
+        "AP": 0.23770571612600894,
+        "AP50": 0.6519992197314349,
+        "AP75": 0.11474369297679983,
+        "AR100": 0.3603369065849923,
+        "threshold": 0.52,
+        "precision": 0.8004807692307693,
+        "recall": 0.5099540581929556,
+        "FP_per_image": 0.415,
+        "preprocessing_latency_ms": 12.467708031181246,
+        "total_latency_ms": 254.01366653386503,
+        "peak_mps_bytes": 1500397568,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/qxw74cij"
+      },
+      "gaussian": {
+        "AP": 0.24075781165926133,
+        "AP50": 0.6392641434478061,
+        "AP75": 0.12662868608766084,
+        "AR100": 0.36248085758039816,
+        "threshold": 0.52,
+        "precision": 0.8029197080291971,
+        "recall": 0.5053598774885145,
+        "FP_per_image": 0.405,
+        "preprocessing_latency_ms": 12.881375034339726,
+        "total_latency_ms": 250.3562289639376,
+        "peak_mps_bytes": 1500413952,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/zzx1h65i"
+      },
+      "bilateral": {
+        "AP": 0.24173036657673533,
+        "AP50": 0.6301161419099816,
+        "AP75": 0.1273879881903803,
+        "AR100": 0.3675344563552833,
+        "threshold": 0.54,
+        "precision": 0.7974683544303798,
+        "recall": 0.48238897396630936,
+        "FP_per_image": 0.4,
+        "preprocessing_latency_ms": 196.95943751139566,
+        "total_latency_ms": 447.3010000656359,
+        "peak_mps_bytes": 1500381184,
+        "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/413da9yg"
+      }
+    }
+  },
+  "selected_preprocessing": {
+    "method": "gaussian",
+    "radius": 1.0,
+    "rule": "lowest summed AP75 rank over source and POP calibration; tie broken by summed AP75",
+    "combined_skipped": "CLAHE degraded both calibration domains, so combined percentile+CLAHE was not justified"
+  },
+  "inference_and_matched_training": [
+    {
+      "dataset": "ForestPersonsIR val600",
+      "experiment": "historical_identity",
+      "AP": 0.5435421930980303,
+      "AP50": 0.9698412095992351,
+      "AP75": 0.5622425529251943,
+      "AR100": 0.6371666666666667,
+      "threshold": 0.61,
+      "precision": 0.8153214774281806,
+      "recall": 0.9933333333333333,
+      "R20": 1.0,
+      "R40": 1.0,
+      "R70": 0.9142857142857143,
+      "R100": 0.9795918367346939,
+      "FP_per_image": 0.225,
+      "latency_ms": 278.6750004888745,
+      "preprocessing_latency_ms": 0.0,
+      "peak_mps_bytes": 1538146304,
+      "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/habc9xr5"
+    },
+    {
+      "dataset": "ForestPersonsIR val600",
+      "experiment": "inference_gaussian",
+      "AP": 0.5472690648909855,
+      "AP50": 0.9694057674504497,
+      "AP75": 0.5637361181211871,
+      "AR100": 0.6375,
+      "threshold": 0.58,
+      "precision": 0.7556962025316456,
+      "recall": 0.995,
+      "R20": 1.0,
+      "R40": 1.0,
+      "R70": 0.9714285714285714,
+      "R100": 0.9591836734693877,
+      "FP_per_image": 0.32166666666666666,
+      "latency_ms": 274.0618330426514,
+      "preprocessing_latency_ms": 3.430708486121148,
+      "peak_mps_bytes": 1538129920,
+      "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/3i3zybvg"
+    },
+    {
+      "dataset": "ForestPersonsIR val600",
+      "experiment": "matched_identity",
+      "AP": 0.5667081112068653,
+      "AP50": 0.9764462205892859,
+      "AP75": 0.6111801579563826,
+      "AR100": 0.6535,
+      "threshold": 0.6,
+      "precision": 0.8061911170928667,
+      "recall": 0.9983333333333333,
+      "R20": 1.0,
+      "R40": 1.0,
+      "R70": 0.9714285714285714,
+      "R100": 1.0,
+      "FP_per_image": 0.24,
+      "latency_ms": 272.64112496050075,
+      "preprocessing_latency_ms": 2.113936992827803,
+      "peak_mps_bytes": 1538146304,
+      "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/y1ts66v9"
+    },
+    {
+      "dataset": "ForestPersonsIR val600",
+      "experiment": "matched_gaussian",
+      "AP": 0.5641563158537137,
+      "AP50": 0.9738215991758984,
+      "AP75": 0.579181884009681,
+      "AR100": 0.6485,
+      "threshold": 0.56,
+      "precision": 0.7475,
+      "recall": 0.9966666666666667,
+      "R20": 1.0,
+      "R40": 1.0,
+      "R70": 0.9428571428571428,
+      "R100": 1.0,
+      "FP_per_image": 0.33666666666666667,
+      "latency_ms": 278.47143745748326,
+      "preprocessing_latency_ms": 3.568478918168694,
+      "peak_mps_bytes": 1538146304,
+      "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/htoaibpa"
+    }
+  ],
+  "diagnostics": {
+    "historical_identity": {
+      "threshold": 0.61,
+      "operating_iou50_matches": 596,
+      "operating_iou75_matches": 438,
+      "post_nms_candidate_iou50_coverage": 1.0,
+      "post_nms_candidate_iou75_coverage": 0.7366666666666667,
+      "best_candidate_iou_median": 0.8071040187304771,
+      "size_recall_coco_area": {
+        "small": {
+          "ground_truth": 84,
+          "matched": 81,
+          "recall": 0.9642857142857143
+        },
+        "medium": {
+          "ground_truth": 509,
+          "matched": 508,
+          "recall": 0.9980353634577603
+        },
+        "large": {
+          "ground_truth": 7,
+          "matched": 7,
+          "recall": 1.0
+        }
+      },
+      "visibility_recall": {
+        "20": {
+          "ground_truth": 213,
+          "matched": 213,
+          "recall": 1.0
+        },
+        "40": {
+          "ground_truth": 303,
+          "matched": 303,
+          "recall": 1.0
+        },
+        "70": {
+          "ground_truth": 35,
+          "matched": 32,
+          "recall": 0.9142857142857143
+        },
+        "100": {
+          "ground_truth": 49,
+          "matched": 48,
+          "recall": 0.9795918367346939
+        }
+      }
+    },
+    "inference_gaussian": {
+      "threshold": 0.58,
+      "operating_iou50_matches": 597,
+      "operating_iou75_matches": 442,
+      "post_nms_candidate_iou50_coverage": 0.9966666666666667,
+      "post_nms_candidate_iou75_coverage": 0.7366666666666667,
+      "best_candidate_iou_median": 0.8092784836498836,
+      "size_recall_coco_area": {
+        "small": {
+          "ground_truth": 84,
+          "matched": 82,
+          "recall": 0.9761904761904762
+        },
+        "medium": {
+          "ground_truth": 509,
+          "matched": 508,
+          "recall": 0.9980353634577603
+        },
+        "large": {
+          "ground_truth": 7,
+          "matched": 7,
+          "recall": 1.0
+        }
+      },
+      "visibility_recall": {
+        "20": {
+          "ground_truth": 213,
+          "matched": 213,
+          "recall": 1.0
+        },
+        "40": {
+          "ground_truth": 303,
+          "matched": 303,
+          "recall": 1.0
+        },
+        "70": {
+          "ground_truth": 35,
+          "matched": 34,
+          "recall": 0.9714285714285714
+        },
+        "100": {
+          "ground_truth": 49,
+          "matched": 47,
+          "recall": 0.9591836734693877
+        }
+      }
+    },
+    "matched_identity": {
+      "threshold": 0.6,
+      "operating_iou50_matches": 599,
+      "operating_iou75_matches": 458,
+      "post_nms_candidate_iou50_coverage": 1.0,
+      "post_nms_candidate_iou75_coverage": 0.7633333333333333,
+      "best_candidate_iou_median": 0.812371395920625,
+      "size_recall_coco_area": {
+        "small": {
+          "ground_truth": 84,
+          "matched": 83,
+          "recall": 0.9880952380952381
+        },
+        "medium": {
+          "ground_truth": 509,
+          "matched": 509,
+          "recall": 1.0
+        },
+        "large": {
+          "ground_truth": 7,
+          "matched": 7,
+          "recall": 1.0
+        }
+      },
+      "visibility_recall": {
+        "20": {
+          "ground_truth": 213,
+          "matched": 213,
+          "recall": 1.0
+        },
+        "40": {
+          "ground_truth": 303,
+          "matched": 303,
+          "recall": 1.0
+        },
+        "70": {
+          "ground_truth": 35,
+          "matched": 34,
+          "recall": 0.9714285714285714
+        },
+        "100": {
+          "ground_truth": 49,
+          "matched": 49,
+          "recall": 1.0
+        }
+      }
+    },
+    "matched_gaussian": {
+      "threshold": 0.56,
+      "operating_iou50_matches": 598,
+      "operating_iou75_matches": 446,
+      "post_nms_candidate_iou50_coverage": 0.9983333333333333,
+      "post_nms_candidate_iou75_coverage": 0.7433333333333333,
+      "best_candidate_iou_median": 0.812151372807965,
+      "size_recall_coco_area": {
+        "small": {
+          "ground_truth": 84,
+          "matched": 83,
+          "recall": 0.9880952380952381
+        },
+        "medium": {
+          "ground_truth": 509,
+          "matched": 509,
+          "recall": 1.0
+        },
+        "large": {
+          "ground_truth": 7,
+          "matched": 6,
+          "recall": 0.8571428571428571
+        }
+      },
+      "visibility_recall": {
+        "20": {
+          "ground_truth": 213,
+          "matched": 213,
+          "recall": 1.0
+        },
+        "40": {
+          "ground_truth": 303,
+          "matched": 303,
+          "recall": 1.0
+        },
+        "70": {
+          "ground_truth": 35,
+          "matched": 33,
+          "recall": 0.9428571428571428
+        },
+        "100": {
+          "ground_truth": 49,
+          "matched": 49,
+          "recall": 1.0
+        }
+      }
+    },
+    "inference_identity_fixed_0.61": {
+      "threshold": 0.61,
+      "operating_iou50_matches": 596,
+      "operating_iou75_matches": 438,
+      "post_nms_candidate_iou50_coverage": 1.0,
+      "post_nms_candidate_iou75_coverage": 0.7366666666666667,
+      "best_candidate_iou_median": 0.8071040187304771,
+      "size_recall_coco_area": {
+        "small": {
+          "ground_truth": 84,
+          "matched": 81,
+          "recall": 0.9642857142857143
+        },
+        "medium": {
+          "ground_truth": 509,
+          "matched": 508,
+          "recall": 0.9980353634577603
+        },
+        "large": {
+          "ground_truth": 7,
+          "matched": 7,
+          "recall": 1.0
+        }
+      },
+      "visibility_recall": {
+        "20": {
+          "ground_truth": 213,
+          "matched": 213,
+          "recall": 1.0
+        },
+        "40": {
+          "ground_truth": 303,
+          "matched": 303,
+          "recall": 1.0
+        },
+        "70": {
+          "ground_truth": 35,
+          "matched": 32,
+          "recall": 0.9142857142857143
+        },
+        "100": {
+          "ground_truth": 49,
+          "matched": 48,
+          "recall": 0.9795918367346939
+        }
+      }
+    },
+    "inference_gaussian_fixed_0.61": {
+      "threshold": 0.61,
+      "operating_iou50_matches": 595,
+      "operating_iou75_matches": 441,
+      "post_nms_candidate_iou50_coverage": 0.9966666666666667,
+      "post_nms_candidate_iou75_coverage": 0.7366666666666667,
+      "best_candidate_iou_median": 0.8092784836498836,
+      "size_recall_coco_area": {
+        "small": {
+          "ground_truth": 84,
+          "matched": 81,
+          "recall": 0.9642857142857143
+        },
+        "medium": {
+          "ground_truth": 509,
+          "matched": 507,
+          "recall": 0.9960707269155207
+        },
+        "large": {
+          "ground_truth": 7,
+          "matched": 7,
+          "recall": 1.0
+        }
+      },
+      "visibility_recall": {
+        "20": {
+          "ground_truth": 213,
+          "matched": 213,
+          "recall": 1.0
+        },
+        "40": {
+          "ground_truth": 303,
+          "matched": 303,
+          "recall": 1.0
+        },
+        "70": {
+          "ground_truth": 35,
+          "matched": 33,
+          "recall": 0.9428571428571428
+        },
+        "100": {
+          "ground_truth": 49,
+          "matched": 46,
+          "recall": 0.9387755102040817
+        }
+      }
+    }
+  },
+  "POP_calibration_development_test": [
+    {
+      "dataset": "POP calibration",
+      "experiment": "identity_mixed_b100",
+      "AP": 0.23895365621500186,
+      "AP50": 0.6522426120542845,
+      "AP75": 0.11730632700282004,
+      "AR100": 0.36278713629402753,
+      "threshold": 0.52,
+      "precision": 0.7980769230769231,
+      "recall": 0.5084226646248086,
+      "FP_per_image": 0.42
+    },
+    {
+      "dataset": "POP development",
+      "experiment": "identity_mixed_b100",
+      "AP": 0.24972005540289288,
+      "AP50": 0.6029938714187081,
+      "AP75": 0.14774945802516903,
+      "AR100": 0.39243542435424356,
+      "threshold": 0.52,
+      "precision": 0.7027649769585254,
+      "recall": 0.5627306273062731,
+      "FP_per_image": 0.645
+    },
+    {
+      "dataset": "POP test",
+      "experiment": "identity_mixed_b100",
+      "AP": 0.11928113003526855,
+      "AP50": 0.3666500569527555,
+      "AP75": 0.03743139167448364,
+      "AR100": 0.2806521739130435,
+      "threshold": 0.52,
+      "precision": 0.42938733125649015,
+      "recall": 0.4494565217391304,
+      "FP_per_image": 1.221111111111111
+    },
+    {
+      "dataset": "POP calibration",
+      "experiment": "gaussian_mixed_b100",
+      "AP": 0.24075781165926133,
+      "AP50": 0.6392641434478061,
+      "AP75": 0.12662868608766084,
+      "AR100": 0.36248085758039816,
+      "threshold": 0.52,
+      "precision": 0.8029197080291971,
+      "recall": 0.5053598774885145,
+      "FP_per_image": 0.405
+    },
+    {
+      "dataset": "POP development",
+      "experiment": "gaussian_mixed_b100",
+      "AP": 0.25349615771881767,
+      "AP50": 0.5989252682321802,
+      "AP75": 0.17048866864315027,
+      "AR100": 0.3922509225092251,
+      "threshold": 0.52,
+      "precision": 0.691609977324263,
+      "recall": 0.5627306273062731,
+      "FP_per_image": 0.68
+    },
+    {
+      "dataset": "POP test",
+      "experiment": "gaussian_mixed_b100",
+      "AP": 0.113370618973804,
+      "AP50": 0.35368552103565654,
+      "AP75": 0.036243808454390784,
+      "AR100": 0.27125,
+      "threshold": 0.52,
+      "precision": 0.4268421052631579,
+      "recall": 0.4407608695652174,
+      "FP_per_image": 1.21
+    }
+  ],
+  "ForestPersonsIR_test1376": [
+    {
+      "dataset": "ForestPersonsIR test1376",
+      "experiment": "identity_fixed_0.61",
+      "AP": 0.3678056252015711,
+      "AP50": 0.8231091233988771,
+      "AP75": 0.28131646734219407,
+      "AR100": 0.47983512999365885,
+      "threshold": 0.61,
+      "precision": 0.6938259109311741,
+      "recall": 0.8693722257450857,
+      "R20": 0.9463087248322147,
+      "R40": 0.9323181049069373,
+      "R70": 0.8776371308016878,
+      "R100": 0.7317073170731707,
+      "FP_per_image": 0.43968023255813954,
+      "latency_ms": 254.52554199728183,
+      "preprocessing_latency_ms": 0.0,
+      "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/1tj2ilc4"
+    },
+    {
+      "dataset": "ForestPersonsIR test1376",
+      "experiment": "gaussian_calibrated_0.58",
+      "AP": 0.3781486637825344,
+      "AP50": 0.8300501002010304,
+      "AP75": 0.29698573514143994,
+      "AR100": 0.4859226379201015,
+      "threshold": 0.58,
+      "precision": 0.654245283018868,
+      "recall": 0.8795180722891566,
+      "R20": 0.9496644295302014,
+      "R40": 0.9407783417935702,
+      "R70": 0.8776371308016878,
+      "R100": 0.753880266075388,
+      "FP_per_image": 0.532703488372093,
+      "latency_ms": 275.4971460090019,
+      "preprocessing_latency_ms": 3.4662079997360706,
+      "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/snuq8p7w"
+    },
+    {
+      "dataset": "ForestPersonsIR test1376",
+      "experiment": "gaussian_fixed_0.61",
+      "AP": 0.3781486637825344,
+      "AP50": 0.8300501002010304,
+      "AP75": 0.29698573514143994,
+      "AR100": 0.4859226379201015,
+      "threshold": 0.61,
+      "precision": 0.7025927808845959,
+      "recall": 0.8763474952441345,
+      "R20": 0.9429530201342282,
+      "R40": 0.9407783417935702,
+      "R70": 0.8734177215189873,
+      "R100": 0.7494456762749445,
+      "FP_per_image": 0.4251453488372093,
+      "latency_ms": 275.4971460090019,
+      "preprocessing_latency_ms": 3.4662079997360706,
+      "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/snuq8p7w"
+    }
+  ],
+  "training": {
+    "identity": {
+      "images": 400,
+      "epochs": 1,
+      "optimizer_steps": 100,
+      "average_loss": 0.6973940478265286,
+      "runtime_seconds": 136.4105612919666,
+      "peak_mps_bytes": 1565360128,
+      "wandb_run_id": "7pyfi2mp",
+      "wandb_run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/7pyfi2mp"
+    },
+    "gaussian": {
+      "images": 400,
+      "epochs": 1,
+      "optimizer_steps": 100,
+      "average_loss": 0.7040849424898624,
+      "runtime_seconds": 131.45941545907408,
+      "peak_mps_bytes": 1565360128,
+      "wandb_run_id": "67iv25c8",
+      "wandb_run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/67iv25c8"
+    }
+  },
+  "gallery": {
+    "counts": {
+      "recovered": 1,
+      "lost": 2,
+      "retained_low_visibility": 516
+    },
+    "files": [
+      {
+        "category": "recovered",
+        "image_id": 51435,
+        "path": "/Users/canberk/Desktop/LogXY/outputs/phase16a11_thermal_preprocessing_20261202/analysis/gallery/recovered_51435.png"
+      },
+      {
+        "category": "lost",
+        "image_id": 51333,
+        "path": "/Users/canberk/Desktop/LogXY/outputs/phase16a11_thermal_preprocessing_20261202/analysis/gallery/lost_51333.png"
+      },
+      {
+        "category": "lost",
+        "image_id": 51555,
+        "path": "/Users/canberk/Desktop/LogXY/outputs/phase16a11_thermal_preprocessing_20261202/analysis/gallery/lost_51555.png"
+      },
+      {
+        "category": "retained_low_visibility",
+        "image_id": 39012,
+        "path": "/Users/canberk/Desktop/LogXY/outputs/phase16a11_thermal_preprocessing_20261202/analysis/gallery/retained_low_visibility_39012.png"
+      },
+      {
+        "category": "retained_low_visibility",
+        "image_id": 39016,
+        "path": "/Users/canberk/Desktop/LogXY/outputs/phase16a11_thermal_preprocessing_20261202/analysis/gallery/retained_low_visibility_39016.png"
+      }
+    ],
+    "legend": "green=ground truth; red=prediction at fixed threshold; local files only"
+  },
+  "limitations": [
+    "Saved predictions are post-NMS; raw pre-NMS coverage was not regenerated.",
+    "POP has no visibility annotations, so R20/R40 are unsupported.",
+    "Thermal pixels are rendered 8-bit intensities, not radiometric temperatures."
+  ]
+}

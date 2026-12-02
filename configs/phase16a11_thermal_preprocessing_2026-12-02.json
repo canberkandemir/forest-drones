@@ -1,0 +1,77 @@
+{
+  "phase": "16A.11",
+  "date": "2026-12-02",
+  "architecture": "frozen DINOv3 ViT-S/16 + Full-MVR + FCOS",
+  "wandb": {
+    "project": "logxy",
+    "group": "phase16a11_thermal_preprocessing",
+    "mode": "online",
+    "upload_policy": "aggregate scalar tables only; no datasets, images, annotations, predictions, checkpoints or feature caches"
+  },
+  "image_representation": {
+    "interpretation": "rendered 8-bit thermal intensity; not radiometric temperature",
+    "channel_conversion": "decode, convert to L, apply deterministic transform, repeat to RGB",
+    "geometry_changes": false,
+    "dinov3_normalization": "native processor normalization after transform"
+  },
+  "preprocessing_matrix": {
+    "identity": {},
+    "clahe": {"clip_limit": 0.02, "tiles": 8},
+    "percentile": {"low": 1.0, "high": 99.0, "scope": "per image"},
+    "gamma": {"gamma": 0.8},
+    "gaussian": {"radius": 1.0},
+    "bilateral": {"sigma_color": 0.05, "sigma_spatial": 1.0},
+    "combined": {
+      "definition": "percentile then CLAHE",
+      "status": "unexecuted",
+      "reason": "CLAHE degraded AP, AP75 and recall on both calibration domains"
+    }
+  },
+  "selection": {
+    "data": ["ForestPersonsIR calibration100 sequence056", "POP calibration200 scenes F13/F14"],
+    "rule": "lowest summed AP75 rank across the two calibration domains; break ties by summed AP75",
+    "selected": "gaussian",
+    "protected_evaluation_not_used_for_selection": [
+      "ForestPersonsIR val600 sequences052/073/077",
+      "ForestPersonsIR test1376 sequences055/076/084",
+      "POP development200 scenes F15/F16",
+      "POP test900 scenes T1/T2/T3"
+    ]
+  },
+  "models": {
+    "source_frozen_train1000": {
+      "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train1000_frozen_steps750/final.pt",
+      "sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+      "historical_threshold": 0.61
+    },
+    "mixed_b100": {
+      "checkpoint": "$LOGXY_ARTIFACT_ROOT/outputs/phase16a5_1_mixed_domain_adaptation_20261126/mixed_1to1_train100_source100/final.pt",
+      "sha256": "0dd192abcb742bf8be770ab3e1ac4f427aee43c478c82f3e3e000a2253db5a94",
+      "historical_shared_threshold": 0.61
+    }
+  },
+  "matched_training": {
+    "manifest": "$LOGXY_ARTIFACT_ROOT/data/forestpersons_ir/phase5_scaling_400_1000_3000_20261116_v2/manifests/train400.json",
+    "initialization": "source_frozen_train1000",
+    "arms": ["identity", "gaussian"],
+    "epochs": 1,
+    "optimizer_steps": 100,
+    "image_exposures": 400,
+    "gradient_accumulation": 4,
+    "head_learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "seed": 20261116,
+    "backbone_frozen": true,
+    "canonical_final_layer": true
+  },
+  "evaluation": {
+    "confidence_floor": 0.001,
+    "nms_iou": 0.5,
+    "topk": 300,
+    "operating_iou": 0.5,
+    "false_positives_per_image_budget": 0.425,
+    "threshold_selection": "calibration only",
+    "raw_candidate_export": false,
+    "reason_raw_candidates_not_exported": "low disk headroom and no uncontrolled persistent cache generation"
+  }
+}
