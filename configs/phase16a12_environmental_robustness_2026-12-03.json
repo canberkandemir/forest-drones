@@ -1,0 +1,59 @@
+{
+  "phase": "16A.12",
+  "date": "2026-12-03",
+  "seed": 20261203,
+  "execution": {
+    "streaming_in_memory": true,
+    "persistent_corruption_cache": false,
+    "device": "mps",
+    "representative_severity_only": true
+  },
+  "corruptions": {
+    "rgb": [
+      {"family": "clean", "severity": "clean"},
+      {"family": "gaussian_blur", "radius": 1.0},
+      {"family": "motion_blur", "kernel_length": 7, "angle_degrees": 0},
+      {"family": "sensor_noise", "sigma": 0.03},
+      {"family": "reduced_resolution", "scale": 0.5},
+      {"family": "jpeg", "quality": 40},
+      {"family": "contrast_brightness", "contrast": 0.65, "brightness": 0.85},
+      {"family": "rgb_haze", "strength": 0.35}
+    ],
+    "thermal": [
+      {"family": "clean", "severity": "clean"},
+      {"family": "gaussian_blur", "radius": 1.0},
+      {"family": "motion_blur", "kernel_length": 7, "angle_degrees": 0},
+      {"family": "sensor_noise", "sigma": 0.03},
+      {"family": "reduced_resolution", "scale": 0.5},
+      {"family": "jpeg", "quality": 40},
+      {"family": "contrast_brightness", "contrast": 0.65, "brightness": 0.85}
+    ]
+  },
+  "models": {
+    "rgb_yolo11s": {"fixed_threshold": 0.04, "checkpoint_role": "canonical train5000 best"},
+    "rgb_frozen_mvr": {"fixed_threshold": 0.565, "checkpoint_role": "canonical frozen Full-MVR"},
+    "thermal_yolo11s": {"fixed_threshold": 0.02, "checkpoint_role": "canonical train1000 final epoch last.pt"},
+    "thermal_frozen_mvr": {"fixed_threshold": 0.61, "checkpoint_role": "canonical train1000 Frozen Full-MVR"}
+  },
+  "splits": {
+    "rgb_calibration": "ForestPersons calibration200",
+    "rgb_evaluation": "ForestPersons val600",
+    "thermal_calibration": "ForestPersonsIR calibration100",
+    "thermal_evaluation": "ForestPersonsIR val600"
+  },
+  "protocol": {
+    "primary": "unchanged clean-domain calibrated threshold",
+    "secondary": "same corruption independently calibrated on calibration split",
+    "target_fp_per_image": 0.425,
+    "iou_matching": 0.5,
+    "max_detections": 100
+  },
+  "wandb": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase16a12_environmental_robustness",
+    "upload_media": false,
+    "upload_predictions": false,
+    "upload_checkpoints": false
+  }
+}

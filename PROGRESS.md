@@ -2,6 +2,34 @@
 
 ## Completed
 
+- Completed Phase 16A.12 controlled environmental-robustness evaluation on
+  2026-12-03 without retraining or changing canonical checkpoints. The bounded
+  primary matrix streamed one predeclared severity for Gaussian blur, motion
+  blur, additive noise, 0.50 resolution loss, JPEG40 and contrast/brightness
+  over ForestPersons RGB val600 and ForestPersonsIR thermal val600; RGB also
+  included bounded synthetic haze. Primary metrics use unchanged clean-domain
+  thresholds, with independently corrupted calibration splits reported
+  separately. Synthetic transformations are stress tests, not physical sensor
+  or atmospheric models.
+- Across the six matched corruptions, RGB YOLO/Frozen mean AP retention was
+  0.9841/1.0022 and AP75 retention 0.9690/1.0564; the latter reflects Frozen's
+  low clean AP75 rather than superiority. RGB YOLO synthetic haze was the
+  largest loss (AP 0.5547→0.4658, AP75 0.5751→0.4566, R20
+  0.7989→0.6437). RGB Frozen remained above the 0.425 val FP budget on clean
+  and every corruption.
+- Thermal YOLO/Frozen mean AP retention was 0.9843/0.9775 and AP75 retention
+  0.9866/0.9309. Thermal Frozen was most sensitive to noise: AP75
+  0.5622→0.4331, post-NMS IoU75 coverage 0.7367→0.6450 and FP/image
+  0.2250→0.3717. Thermal YOLO retained AP75 0.9169–0.9454 across the bounded
+  corruptions, although its clean and JPEG fixed-threshold FP rates exceeded
+  0.425. Raw candidate diagnostics are available only for DINOv3; YOLO's
+  adapter exposes post-NMS outputs.
+- Accepted W&B runs are `o0bz7enq`, `lzmfboxl`, `vbl78i99`, `9mchhe8e`, and
+  aggregate `y1mcipjb` (seven native tables, 16 charts; no media/model/data
+  uploads). Additional severities, LoRA matrices, protected tests and optional
+  corruption-aware training remain unexecuted. See
+  `docs/reports/phase16a12_environmental_robustness_2026-12-03.md`.
+
 - Completed Phase 16A.11 thermal preprocessing on 2026-12-02 without changing
   frozen DINOv3 ViT-S/16 + Full-MVR + FCOS. Training-side audits confirmed
   that ForestPersonsIR and POP are rendered 8-bit equal-channel grayscale,

@@ -261,3 +261,14 @@ versus Gaussian continuation. ForestPersonsIR and POP remain separate domains;
 POP visibility is unavailable. The files distinguish fixed from recalibrated
 thresholds, retain actual FP-budget transfer failures, and report only saved
 post-NMS candidate coverage. Raw/pre-NMS coverage was not regenerated.
+
+`phase16a12_environmental_robustness_2026-12-03.json` and its CSV companion
+record the bounded clean plus representative-severity corruption matrix for
+RGB and thermal YOLO11s/Frozen Full-MVR detectors. Primary rows retain the
+clean-domain threshold; secondary rows use independently corrupted calibration
+splits and preserve actual val600 FP-budget transfer failures. The six-family
+mean excludes clean and RGB-only haze so RGB/thermal means use identical
+families. Raw candidate coverage is available for DINOv3 only; YOLO raw values
+are blank rather than inferred. Synthetic corruptions are not physical sensor,
+motion or atmospheric models. LoRA, additional severities and protected-test
+matrices are explicitly unexecuted.
