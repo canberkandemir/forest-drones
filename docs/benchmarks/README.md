@@ -280,3 +280,8 @@ families. Raw candidate coverage is available for DINOv3 only; YOLO raw values
 are blank rather than inferred. Synthetic corruptions are not physical sensor,
 motion or atmospheric models. LoRA, additional severities and protected-test
 matrices are explicitly unexecuted.
+
+`phase16a14_uncertainty_estimation_2026-12-07.json` and its CSV companion
+record the saved-prediction confidence, TTA-disagreement and Frozen–LoRA
+uncertainty study, including calibration-locked FP filtering and error-ranking
+metrics. Protected holdout/test splits were not accessed.

@@ -1,0 +1,10 @@
+{
+  "phase": "16A.14",
+  "date": "2026-12-07",
+  "status": "completed_saved_prediction_analysis",
+  "primary_output": "/Users/canberk/Desktop/LogXY/outputs/phase16a14_uncertainty_estimation_20261207_tiefixed/summary.json",
+  "corruption_output": "/Users/canberk/Desktop/LogXY/outputs/phase16a14_uncertainty_estimation_20261207_tiefixed/corruption_summary.json",
+  "wandb_runs": {"primary": "ac37ued2", "corruption": "lsxlv1vs", "aggregate": "s2p8qujj"},
+  "key_findings": {"confidence_best_fp_ranker": true, "tta_box_adds_localization_signal": true, "combined_calibration_supported_models": 0, "corruption_uncertainty_ap_loss_pearson": 0.29306471316817934, "protected_holdout_or_test_used": false},
+  "limitations": ["post-NMS saved candidates rather than detector logits", "no separate classification/centerness outputs", "no eligible training-reference feature cache", "val600 is development evidence and not scene-disjoint", "TTA and dual-model disagreement require additional inference"]
+}

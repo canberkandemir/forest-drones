@@ -1,0 +1,19 @@
+{
+  "phase": "16A.14",
+  "date": "2026-12-07",
+  "architecture_changes": false,
+  "training": false,
+  "saved_predictions_only": true,
+  "datasets": {"rgb": ["calibration200", "val600"], "thermal": ["calibration100", "val600"]},
+  "models": ["rgb_frozen_full_mvr_fcos", "rgb_lora_full_mvr_fcos", "rgb_yolo11s", "thermal_frozen_train1000_full_mvr_fcos", "thermal_lora_train3000_full_mvr_fcos", "thermal_yolo11s_reference"],
+  "methods": {
+    "executed": ["confidence", "tta_score_disagreement", "tta_box_disagreement", "frozen_lora_disagreement"],
+    "calibration_screened_not_deployed": ["unweighted_combined_uncertainty"],
+    "blocked_missing_artifacts": ["separate_classification_centerness_uncertainty", "training_reference_feature_distance"]
+  },
+  "association": {"canonical_view": "scale100_original", "views": ["scale075_original", "scale125_original", "scale100_flip"], "minimum_iou": 0.5, "missing_view_score": 0.0, "missing_view_iou": 0.0},
+  "errors": {"false_positive": "not a one-to-one IoU>=0.50 true positive", "duplicate": "unmatched prediction with GT IoU>=0.50", "localization": "one-to-one IoU>=0.50 match with IoU<0.75"},
+  "fp_budget": 0.425,
+  "threshold_selection": "calibration split only",
+  "wandb": {"project": "logxy", "group": "phase16a14_uncertainty_estimation", "online_required": true, "upload_images_predictions_checkpoints": false}
+}

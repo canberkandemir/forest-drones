@@ -2,6 +2,34 @@
 
 ## Completed
 
+- Completed Phase 16A.14 post-hoc uncertainty estimation on 2026-12-07 using
+  preserved Phase 16A.1/16A.2 per-view predictions; no model training,
+  inference, checkpoint or architecture changes occurred. RGB used
+  calibration200/val600 and thermal used calibration100/val600. Protected
+  holdout/test and ForestBelongings review labels were not accessed.
+- Confidence was the strongest general false-positive ranker (FP AUROC
+  0.9684–0.9989). TTA box disagreement supplied complementary localization
+  signal, raising localization-error AUROC from 0.7013 to 0.7080 for RGB
+  Frozen, 0.7784 to 0.7924 for RGB YOLO, 0.5508 to 0.6054 for thermal Frozen,
+  and 0.5720 to 0.6366 for thermal LoRA. TTA score and Frozen–LoRA disagreement
+  were weaker FP rankers. An unweighted combined score failed the calibration
+  AURC gate for all six models and was not deployed.
+- Calibration-locked confidence filtering brought RGB Frozen from 0.4933 to
+  0.4050 FP/image while losing 11 TP and lowering R20 0.6667 to 0.6207. It
+  removed 50 thermal LoRA FP with zero TP loss (0.3650 to 0.2817 FP/image).
+  RGB LoRA and thermal YOLO still exceeded 0.425 on val600, demonstrating
+  threshold-transfer failure. RGB YOLO TTA-box filtering removed 27 FP with
+  no TP loss, but requires multi-pass inference. Prediction uncertainty cannot
+  recover the 45/47 RGB Frozen/LoRA GT with no IoU50 candidate.
+- Phase 16A.12 corruption reuse found weak pooled association between mean
+  confidence uncertainty and AP loss (Pearson r=0.2931); it is not a reliable
+  universal shift alarm. Final tie-safe accepted W&B runs are `ac37ued2`,
+  `lsxlv1vs`, and aggregate `s2p8qujj` (nine native tables and nine charts; no raw predictions,
+  images, datasets or checkpoints uploaded). The new cumulative workbook
+  records 290 W&B runs and 305 normalized rows with zero discrepancies while
+  preserving the Phase 16A.13 snapshot. See
+  `docs/reports/phase16a14_uncertainty_estimation_2026-12-07.md`.
+
 - Completed Phase 16A.13 DINOv3 feature-representation ablation on 2026-12-04
   using existing cached blocks 3/6/9/12. Five capacity-matched heads (923,622
   trainable parameters each) compared individual blocks against Full MVR.

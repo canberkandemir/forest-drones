@@ -166,6 +166,7 @@ const comparisonNames = [
   ["Visibility Training", "visibility_training"],
   ["Scale Training", "scale_training"],
   ["Feature Representation", "feature_representation"],
+  ["Uncertainty", "uncertainty_estimation"],
   ["Hard Negatives", "hard_negative_training"],
   ["Cross Dataset", "cross_dataset_generalization"],
   ["Multiview Temporal", "multiview_temporal"],
@@ -189,6 +190,14 @@ const featureRepresentationCheck = await workbook.inspect({
   tableMaxCols: 24,
   maxChars: 12000,
 });
+const uncertaintyCheck = await workbook.inspect({
+  kind: "table",
+  range: "'Uncertainty'!A1:X23",
+  include: "values,formulas",
+  tableMaxRows: 24,
+  tableMaxCols: 24,
+  maxChars: 16000,
+});
 const formulaErrorCheck = await workbook.inspect({
   kind: "match",
   searchTerm: "#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!",
@@ -209,5 +218,6 @@ console.log(JSON.stringify({
   previewDir,
   sheets: workbook.worksheets.items.map((sheet) => sheet.name),
   featureRepresentationCheck: featureRepresentationCheck.ndjson,
+  uncertaintyCheck: uncertaintyCheck.ndjson,
   formulaErrorCheck: formulaErrorCheck.ndjson,
 }, null, 2));
