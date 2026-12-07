@@ -124,3 +124,14 @@ metrics are in the benchmark JSON/CSV. Local checkpoints, predictions, logs,
 PCA maps and galleries remain under the Phase 16A.13 output directory. The
 training CLI now accepts explicit cached MVR layers and a matched aggregate
 channel budget while preserving the historical 3/6/9/12 defaults.
+
+## Validation
+
+- Maintained repository suite: **637 passed, 3 skipped**.
+- Python compilation, benchmark JSON/CSV consistency, registry parsing,
+  checkpoint hashes, whitespace and credential scans passed.
+- The refreshed local W&B workbook contains 281 catalogued runs, 283 normalized
+  benchmark rows and the Phase 16A.13 comparison sheet. Artifact Tool rendering
+  passed and the workbook formula-error scan returned zero matches. The workbook
+  is stored at
+  `/Users/canberk/Desktop/LogXY/experiment_tracking/exports/20261204T195205Z/wandb_benchmark_comparisons.xlsx`.
