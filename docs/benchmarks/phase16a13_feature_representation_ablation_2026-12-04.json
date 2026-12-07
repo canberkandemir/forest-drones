@@ -1,0 +1,58 @@
+{
+  "phase": "16A.13",
+  "date": "2026-12-04",
+  "status": "completed_bounded_primary_matrix",
+  "protocol": {
+    "rgb": "train400 for 20 epochs; calibration200 threshold selection; val600 evaluation",
+    "thermal": "matched RGB initialization; train400 adaptation for 2 epochs; calibration100 threshold selection; val600 evaluation",
+    "fp_budget": 0.425,
+    "matched_trainable_parameters": 923622,
+    "candidate_budget": 300
+  },
+  "results_csv": "docs/benchmarks/phase16a13_feature_representation_ablation_2026-12-04.csv",
+  "primary_findings": {
+    "rgb": {
+      "strongest_ranked_arm": "block9",
+      "AP": 0.2162842014,
+      "AP75": 0.0731869039,
+      "recall": 0.6114819760,
+      "R20": 0.3448275862,
+      "R40": 0.5647058824,
+      "FP_per_image": 0.3666666667,
+      "raw_IoU75_coverage": 0.5367156208,
+      "post_IoU75_coverage": 0.2256341789
+    },
+    "thermal": {
+      "strongest_ranked_arm": "block9",
+      "AP": 0.3737020539,
+      "AP75": 0.1899429125,
+      "recall": 0.9433333333,
+      "R20": 0.9765258216,
+      "R40": 0.9900990099,
+      "FP_per_image": 0.4783333333,
+      "fp_budget_met": false,
+      "strongest_budget_compliant_arm": "block12",
+      "budget_compliant_AP": 0.2810351978,
+      "budget_compliant_AP75": 0.1222588017,
+      "budget_compliant_FP_per_image": 0.415
+    }
+  },
+  "paired_block9_vs_full_mvr": {
+    "rgb": {"both": 360, "block9_only": 98, "full_mvr_only": 46},
+    "thermal": {"both": 555, "block9_only": 11, "full_mvr_only": 17}
+  },
+  "feature_diagnostics": {
+    "rgb_person_background_centroid_l2": {"3": 0.1532294, "6": 0.2266330, "9": 0.3233733, "12": 0.3288243},
+    "thermal_person_background_centroid_l2": {"3": 0.4085963, "6": 0.4938309, "9": 0.5927150, "12": 0.4557584},
+    "rgb_pairwise_cosine_9_12": 0.2844977,
+    "thermal_pairwise_cosine_9_12": 0.3144069,
+    "interpretation": "descriptive representation separation and redundancy diagnostics; not causal feature importance"
+  },
+  "unexecuted": ["blocks3_6", "blocks9_12", "learned_layer_weights"],
+  "wandb": {
+    "aggregate_run_id": "jwksl265",
+    "aggregate_run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/jwksl265",
+    "rgb_evaluation_run_id": "wb60uiz6",
+    "thermal_evaluation_run_id": "zx6lafgp"
+  }
+}

@@ -2,6 +2,33 @@
 
 ## Completed
 
+- Completed Phase 16A.13 DINOv3 feature-representation ablation on 2026-12-04
+  using existing cached blocks 3/6/9/12. Five capacity-matched heads (923,622
+  trainable parameters each) compared individual blocks against Full MVR.
+  RGB used the nested train400 control for 20 epochs with calibration200-only
+  threshold selection and val600 evaluation. Thermal used matched RGB
+  initialization followed by two epochs on ForestPersonsIR train400, with
+  calibration100-only threshold selection and thermal val600 evaluation.
+- RGB block 9 was strongest: AP 0.2163, AP75 0.0732, AR@100 0.3575, recall
+  0.6115, R20 0.3448, R40 0.5647 and FP/image 0.3667. Full MVR retained
+  slightly higher raw IoU>=0.75 coverage (0.5527 versus 0.5367), but block 9
+  produced higher post-NMS IoU>=0.75 coverage (0.2256 versus 0.2163) and 98
+  block9-only GT versus 46 Full-MVR-only GT.
+- Thermal block 9 was strongest by AP/AP75/AR and localization coverage
+  (0.3737/0.1899/0.4965; raw/post-NMS IoU75 0.7283/0.4383), but its
+  calibration-selected operating point transferred to 0.4783 FP/image on
+  val600. Full MVR reached the highest recall (0.9533) but also overshot at
+  0.4817 FP/image. Block 12 was the strongest budget-compliant arm at AP
+  0.2810, AP75 0.1223 and FP/image 0.4150. Pairwise 3+6, 9+12 and learnable
+  layer weighting remain unexecuted rather than inferred.
+- Evenly sampled feature diagnostics found block 9 had the highest channel
+  variance and strongest person/background-proxy centroid separation in both
+  modalities. These are descriptive diagnostics; patches outside annotated
+  person boxes are not verified vegetation. Accepted aggregate W&B run
+  `jwksl265` contains scalar tables and native charts only. No datasets,
+  images, annotations, predictions, caches or checkpoints were uploaded. See
+  `docs/reports/phase16a13_feature_representation_ablation_2026-12-04.md`.
+
 - Completed Phase 16A.12 controlled environmental-robustness evaluation on
   2026-12-03 without retraining or changing canonical checkpoints. The bounded
   primary matrix streamed one predeclared severity for Gaussian blur, motion

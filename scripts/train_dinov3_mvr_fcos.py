@@ -28,8 +28,10 @@ from forestpersons.dinov3_detector import (
     build_fcos_targets_with_visibility,
     build_fcos_targets_with_regression_mask,
     cache_path_for_file,
+    balanced_mvr_branch_dim,
     load_feature_cache,
     load_mvr_feature_cache,
+    select_cached_mvr_layers,
 )
 from scripts.train_dinov3_detector_head import (
     fcos_box_loss,
@@ -75,6 +77,7 @@ class CachedReadoutDataset:
         limit: int | None = None,
         regression_assignment: str = "all",
         regression_topk_per_gt: int = 4,
+        mvr_layers: tuple[int, ...] = (3, 6, 9, 12),
     ) -> None:
         dataset = ForestPersonsDataset(root, split=split)
         by_id = {int(sample.image_id): sample for sample in dataset.samples}
@@ -95,6 +98,7 @@ class CachedReadoutDataset:
         self.arm = arm
         self.regression_assignment = regression_assignment
         self.regression_topk_per_gt = regression_topk_per_gt
+        self.mvr_layers = mvr_layers
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -114,7 +118,9 @@ class CachedReadoutDataset:
             )
             if layers != (3, 6, 9) or mvr_info != info:
                 raise ValueError(f"MVR cache mismatch for {sample.file_name}")
-            features = torch.cat((intermediate, final.unsqueeze(0)), dim=0)
+            features = select_cached_mvr_layers(
+                intermediate, final, layers, self.mvr_layers
+            )
         ground_truth = annotations_to_ground_truth(sample.annotations)
         if self.regression_assignment == "all":
             target_stride = 8 if self.arm in {"unet", "nnunet"} else 16
@@ -227,6 +233,8 @@ def make_model(
     arm: str,
     fcos_state: dict[str, torch.Tensor],
     tower_mode: str = "shared",
+    mvr_layers: tuple[int, ...] = (3, 6, 9, 12),
+    mvr_branch_dim: int = 64,
 ) -> torch.nn.Module:
     if arm == "baseline":
         model = DINOv3FCOSHead(tower_mode=tower_mode)
@@ -243,9 +251,14 @@ def make_model(
     if arm == "mvr_native":
         if tower_mode != "shared":
             raise ValueError("Decoupled towers are supported only for baseline/full MVR")
-        model = DINOv3MVRNativeFCOSHead()
+        model = DINOv3MVRNativeFCOSHead(
+            layer_count=len(mvr_layers), branch_dim=mvr_branch_dim
+        )
     elif arm == "mvr":
-        model = DINOv3MVRFCOSHead(tower_mode=tower_mode)
+        model = DINOv3MVRFCOSHead(
+            layer_count=len(mvr_layers), branch_dim=mvr_branch_dim,
+            tower_mode=tower_mode,
+        )
     elif arm == "unet":
         if tower_mode != "shared":
             raise ValueError("The U-Net pilot preserves the canonical shared FCOS tower")
@@ -321,6 +334,15 @@ def main() -> None:
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--final-cache-root", type=Path, required=True)
     parser.add_argument("--mvr-cache-root", type=Path)
+    parser.add_argument(
+        "--mvr-layers",
+        default="3,6,9,12",
+        help="Ordered cached DINOv3 blocks for MVR; available blocks are 3,6,9,12",
+    )
+    parser.add_argument(
+        "--mvr-aggregate-channels", type=int, default=256,
+        help="Fixed total projected width divided evenly across selected layers",
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--lr", type=float, default=3e-4)
@@ -395,6 +417,18 @@ def main() -> None:
     add_wandb_arguments(parser)
     args = parser.parse_args()
 
+    try:
+        mvr_layers = tuple(int(value) for value in args.mvr_layers.split(","))
+    except ValueError as error:
+        raise ValueError("--mvr-layers must be a comma-separated integer list") from error
+    if not mvr_layers or len(set(mvr_layers)) != len(mvr_layers):
+        raise ValueError("--mvr-layers must be non-empty and contain no duplicates")
+    if any(layer not in {3, 6, 9, 12} for layer in mvr_layers):
+        raise ValueError("--mvr-layers supports only blocks 3,6,9,12")
+    mvr_branch_dim = balanced_mvr_branch_dim(
+        len(mvr_layers), args.mvr_aggregate_channels
+    )
+
     if args.arm != "baseline" and args.mvr_cache_root is None:
         raise ValueError(f"--mvr-cache-root is required for --arm {args.arm}")
     if args.tower_mode == "decoupled" and args.arm in {"mvr_native", "unet", "nnunet"}:
@@ -418,7 +452,9 @@ def main() -> None:
     canonical_fcos = DINOv3FCOSHead()
     fcos_state = copy.deepcopy(canonical_fcos.state_dict())
     fcos_sha = state_digest(fcos_state)
-    model = make_model(args.arm, fcos_state, args.tower_mode)
+    model = make_model(
+        args.arm, fcos_state, args.tower_mode, mvr_layers, mvr_branch_dim
+    )
     source_checkpoint = None
     initial_checkpoint_sha = None
     if args.initial_checkpoint is not None:
@@ -447,6 +483,7 @@ def main() -> None:
         args.limit,
         args.regression_assignment,
         args.regression_topk_per_gt,
+        mvr_layers,
     )
     validate_sample_count(len(dataset), args.expected_samples)
     manifest_sha = file_digest(args.manifest)
@@ -628,7 +665,11 @@ def main() -> None:
                         else None
                     ),
                     "parameter_counts": parameter_counts,
-                    "mvr_layers": [3, 6, 9, 12] if args.arm != "baseline" else [12],
+                    "mvr_layers": list(mvr_layers) if args.arm != "baseline" else [12],
+                    "mvr_branch_dim": mvr_branch_dim if args.arm != "baseline" else None,
+                    "mvr_aggregate_channels": (
+                        args.mvr_aggregate_channels if args.arm != "baseline" else None
+                    ),
                     "readout": {
                         "baseline": "final_layer_only",
                         "mvr_native": "selected_layers_native_only",
@@ -659,8 +700,9 @@ def main() -> None:
             "centerness_target": args.centerness_target,
             "visibility_classification": visibility_loss_plan.source,
             "visibility_positive_normalizer": visibility_positive_normalizer,
-                "mvr_layers": [3, 6, 9, 12] if args.arm != "baseline" else [12],
-                "feature_stride": 8 if args.arm in {"unet", "nnunet"} else 16,
+            "mvr_layers": list(mvr_layers) if args.arm != "baseline" else [12],
+            "mvr_branch_dim": mvr_branch_dim if args.arm != "baseline" else None,
+            "feature_stride": 8 if args.arm in {"unet", "nnunet"} else 16,
             "device": str(device),
         },
         job_type="train",
@@ -842,6 +884,11 @@ def main() -> None:
             ),
             "initial_checkpoint_sha256": initial_checkpoint_sha,
             "parameter_counts": parameter_counts,
+            "mvr_layers": list(mvr_layers) if args.arm != "baseline" else [12],
+            "mvr_branch_dim": mvr_branch_dim if args.arm != "baseline" else None,
+            "mvr_aggregate_channels": (
+                args.mvr_aggregate_channels if args.arm != "baseline" else None
+            ),
             "manifest_sha256": manifest_sha,
             "training_samples": len(dataset),
             "sampling_config_sha256": sampling_config_sha,

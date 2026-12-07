@@ -165,6 +165,7 @@ const comparisonNames = [
   ["Occlusion Training", "occlusion_training"],
   ["Visibility Training", "visibility_training"],
   ["Scale Training", "scale_training"],
+  ["Feature Representation", "feature_representation"],
   ["Hard Negatives", "hard_negative_training"],
   ["Cross Dataset", "cross_dataset_generalization"],
   ["Multiview Temporal", "multiview_temporal"],
@@ -180,6 +181,20 @@ for (const [sheetName, folder] of comparisonNames) {
 }
 
 workbook.recalculate();
+const featureRepresentationCheck = await workbook.inspect({
+  kind: "table",
+  range: "'Feature Representation'!A1:X11",
+  include: "values,formulas",
+  tableMaxRows: 12,
+  tableMaxCols: 24,
+  maxChars: 12000,
+});
+const formulaErrorCheck = await workbook.inspect({
+  kind: "match",
+  searchTerm: "#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!",
+  options: { useRegex: true, maxResults: 300 },
+  summary: "final formula error scan",
+});
 await fs.mkdir(path.dirname(outputPath), { recursive: true });
 const previewDir = path.join(exportRoot, "workbook_previews");
 await fs.mkdir(previewDir, { recursive: true });
@@ -189,4 +204,10 @@ for (const sheet of workbook.worksheets.items) {
 }
 const output = await SpreadsheetFile.exportXlsx(workbook);
 await output.save(outputPath);
-console.log(JSON.stringify({ outputPath, previewDir, sheets: workbook.worksheets.items.map((sheet) => sheet.name) }, null, 2));
+console.log(JSON.stringify({
+  outputPath,
+  previewDir,
+  sheets: workbook.worksheets.items.map((sheet) => sheet.name),
+  featureRepresentationCheck: featureRepresentationCheck.ndjson,
+  formulaErrorCheck: formulaErrorCheck.ndjson,
+}, null, 2));

@@ -15,6 +15,14 @@ artifact paths.
 The literal value `unavailable` means the source did not report a metric or the
 metric was not applicable. It must not be interpreted as zero.
 
+`phase16a13_feature_representation_ablation_2026-12-04.json` and its CSV
+companion record the capacity-matched block 3/6/9/12 and Full-MVR comparison on
+ForestPersons RGB and ForestPersonsIR thermal development splits. RGB arms use
+train400/20 epochs; thermal arms use matched RGB initialization plus two
+adaptation epochs. Thresholds come only from calibration200/calibration100.
+Thermal val FP-budget overshoots are retained rather than hidden, and the
+unexecuted pairwise/learned-weight arms are not represented as zero-valued rows.
+
 Rebuild the index without model inference or W&B activity:
 
 ```bash

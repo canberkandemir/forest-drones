@@ -1,0 +1,49 @@
+{
+  "phase": "16A.13",
+  "date": "2026-12-04",
+  "seed": 20261204,
+  "backbone": {
+    "model": "facebook/dinov3-vits16-pretrain-lvd1689m",
+    "patch_size": 16,
+    "feature_dim": 384,
+    "frozen": true,
+    "cached_layers": [3, 6, 9, 12],
+    "short_side": 672,
+    "token_normalization": "per-layer L2"
+  },
+  "arms": [
+    {"name": "block3", "layers": [3], "branch_dim": 256, "aggregate_channels": 256},
+    {"name": "block6", "layers": [6], "branch_dim": 256, "aggregate_channels": 256},
+    {"name": "block9", "layers": [9], "branch_dim": 256, "aggregate_channels": 256},
+    {"name": "block12", "layers": [12], "branch_dim": 256, "aggregate_channels": 256},
+    {"name": "full_mvr", "layers": [3, 6, 9, 12], "branch_dim": 64, "aggregate_channels": 256}
+  ],
+  "unexecuted_arms": [
+    {"name": "blocks3_6", "layers": [3, 6], "reason": "bounded primary matrix already isolated the dominant block9 representation"},
+    {"name": "blocks9_12", "layers": [9, 12], "reason": "bounded primary matrix already isolated the dominant block9 representation"},
+    {"name": "learned_layer_weights", "layers": [3, 6, 9, 12], "reason": "would add a second fusion hypothesis after the primary layer audit"}
+  ],
+  "training": {
+    "rgb": {"manifest": "nested ForestPersons train400", "epochs": 20, "optimizer": "AdamW"},
+    "thermal": {"manifest": "ForestPersonsIR train400", "epochs": 2, "initialization": "matched RGB arm epoch20"},
+    "trainable_parameter_count": 923622,
+    "device": "mps"
+  },
+  "evaluation": {
+    "rgb": {"calibration": "ForestPersons calibration200", "evaluation": "ForestPersons val600"},
+    "thermal": {"calibration": "ForestPersonsIR calibration100", "evaluation": "ForestPersonsIR val600"},
+    "target_fp_per_image": 0.425,
+    "iou_matching": 0.5,
+    "max_detections": 100,
+    "raw_candidate_budget": 300
+  },
+  "wandb": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase16a13_feature_representation_ablation",
+    "aggregate_run_id": "jwksl265",
+    "upload_images": false,
+    "upload_predictions": false,
+    "upload_checkpoints": false
+  }
+}

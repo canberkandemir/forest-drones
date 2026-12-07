@@ -172,6 +172,7 @@ def normalize_benchmarks(benchmark_dir: Path) -> list[dict[str, Any]]:
                 "run_id": first(source, "wandb_run_id", "wandb_run", "run_id"),
                 "protocol_notes": first(
                     source,
+                    "protocol_notes",
                     "comparability_note",
                     "comparison_role",
                     "threshold_protocol",
@@ -376,6 +377,8 @@ def retrospective_tables(normalized: list[dict[str, Any]]) -> dict[str, list[dic
             tables["visibility_training"].append(row)
         elif "phase16a9_" in source:
             tables["scale_training"].append(row)
+        elif "phase16a13_" in source:
+            tables["feature_representation"].append(row)
         elif "phase16a4_" in source:
             tables["hard_negative_training"].append(row)
         elif "phase16a3_" in source or "phase15_" in source:

@@ -255,6 +255,45 @@ def load_mvr_feature_cache(path: Path) -> tuple[torch.Tensor, PreprocessInfo, tu
     return features, info, layer_indices
 
 
+def select_cached_mvr_layers(
+    intermediate: torch.Tensor,
+    final: torch.Tensor,
+    cached_layers: tuple[int, ...],
+    selected_layers: tuple[int, ...],
+) -> torch.Tensor:
+    """Select an ordered layer subset from canonical intermediate/final caches.
+
+    ``cached_layers`` names only the intermediate tensor planes.  Block 12 is
+    represented by the separately cached, post-final-norm feature grid so that
+    historical Full-MVR semantics remain unchanged.
+    """
+
+    if intermediate.ndim != 4 or final.ndim != 3:
+        raise ValueError("Expected intermediate [L,H,W,C] and final [H,W,C] features")
+    if intermediate.shape[0] != len(cached_layers):
+        raise ValueError("Cached layer metadata does not match the intermediate tensor")
+    if tuple(intermediate.shape[1:]) != tuple(final.shape):
+        raise ValueError("Intermediate and final feature grids do not align")
+    if not selected_layers or len(set(selected_layers)) != len(selected_layers):
+        raise ValueError("Selected layers must be non-empty and unique")
+    bank = {layer: intermediate[index] for index, layer in enumerate(cached_layers)}
+    bank[12] = final
+    missing = [layer for layer in selected_layers if layer not in bank]
+    if missing:
+        raise ValueError(f"Selected layers are unavailable in the cache: {missing}")
+    return torch.stack([bank[layer] for layer in selected_layers], dim=0)
+
+
+def balanced_mvr_branch_dim(layer_count: int, aggregate_channels: int = 256) -> int:
+    """Keep the pre-readout aggregate width fixed across layer subsets."""
+
+    if layer_count <= 0 or aggregate_channels <= 0:
+        raise ValueError("Layer count and aggregate channels must be positive")
+    if aggregate_channels % layer_count:
+        raise ValueError("Aggregate channels must be divisible by the layer count")
+    return aggregate_channels // layer_count
+
+
 class DINOv3MVRReadout(nn.Module):
     """Residual multi-layer/multi-resolution readout over frozen patch grids.
 
