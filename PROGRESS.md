@@ -2,6 +2,29 @@
 
 ## Completed
 
+- Completed Phase 16A.15 scene-disjoint evaluation on 2026-12-07 with two
+  fresh, initialization-matched Frozen DINOv3 ViT-S/16 + Full-MVR + shared
+  FCOS heads. Both arms used 400 images, 445 persons, 20 epochs, 8,000 optimizer
+  steps and seed 20261207. The image-disjoint diagnostic shared 40/40 released
+  sequence folders with locked evaluation200; the primary arm had zero folder
+  overlap. Calibration100 was group-isolated from both training arms and the
+  evaluation. Exact SHA duplicate and dHash near-duplicate screens found zero
+  candidates among the selected scope.
+- On the same 200 images/219 GT, image-disjoint versus scene-disjoint reached
+  AP .2276/.1453, AP75 .1100/.0491, AR@100 .3959/.3110, recall .6256/.5251,
+  R20 .3594/.2188, R40 .5797/.6232 and FP/image .560/.605. The paired
+  group-bootstrap recall gap was −.1011 with 95% interval [−.1818, −.0258].
+  Raw IoU75 coverage fell 131→100 and post-NMS IoU75 coverage 59→42. Both
+  calibration-selected thresholds failed FP-budget transfer on evaluation.
+- W&B runs are `r83w7j5y`, `0zcyqu5a`, `u2xn00ip`, and aggregate `cv2v60h4`
+  (ten native tables, nine charts; no dataset/model/prediction media uploaded).
+  The refreshed cumulative export has 296 W&B runs, 95 finished accepted
+  primary runs, 307 normalized benchmark rows, zero discrepancies and a
+  verified 23-sheet workbook with a dedicated `Scene Disjoint` sheet.
+  The released folder is not asserted to be a physical scene, flight or person
+  identity; all images were historically available within train5000. See
+  `docs/reports/phase16a15_scene_disjoint_evaluation_2026-12-07.md`.
+
 - Completed Phase 16A.14 post-hoc uncertainty estimation on 2026-12-07 using
   preserved Phase 16A.1/16A.2 per-view predictions; no model training,
   inference, checkpoint or architecture changes occurred. RGB used

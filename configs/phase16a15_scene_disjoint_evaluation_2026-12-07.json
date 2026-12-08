@@ -1,0 +1,49 @@
+{
+  "phase": "16A.15",
+  "date": "2026-12-07",
+  "seed": 20261207,
+  "architecture": "Frozen DINOv3 ViT-S/16 + Full-MVR layers 3/6/9/12 + shared FCOS",
+  "group_definition": "first released file_name path component (sequence folder)",
+  "source_manifest": "/Users/canberk/Desktop/LogXY/outputs/subsets/forestpersons_train_5000_seed20261012_manifest_proposal.json",
+  "source_manifest_images": 5000,
+  "eligible_cached_images": 3000,
+  "partition_digest": "7e37a97cccd565212705c09fdef5d15e76fb83d9145a11637e78a5e755c86e1a",
+  "partitions": {
+    "image_disjoint_train400": {"images": 400, "persons": 445, "groups": 40, "evaluation_group_overlap": 40},
+    "scene_disjoint_train400": {"images": 400, "persons": 445, "groups": 40, "evaluation_group_overlap": 0},
+    "calibration100": {"images": 100, "persons": 119, "groups": 10, "training_or_evaluation_group_overlap": 0},
+    "locked_evaluation200": {"images": 200, "persons": 219, "groups": 40}
+  },
+  "training": {
+    "epochs": 20,
+    "optimizer_steps": 8000,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "box_loss_weight": 2.0,
+    "focal_alpha": 0.75,
+    "focal_gamma": 2.0,
+    "gradient_clip_norm": 5.0,
+    "initial_model_sha256": "88ae94af418c17e3f0e0ae9c52204701c95873c43ff984b95f7ceb2b71e8db9f",
+    "initial_fcos_sha256": "eed02348b06365b5c17ac1d80245806a11a1f374199c0c87bd055f0d6ae05359"
+  },
+  "evaluation": {
+    "threshold_selection": "calibration100 only",
+    "target_fp_per_image": 0.425,
+    "matching_iou": 0.5,
+    "nms_iou": 0.5,
+    "candidate_floor": 0.001,
+    "topk": 300
+  },
+  "checkpoints": {
+    "image_disjoint_sha256": "220523e96d18ac6ee1ca37cdf5f7665c50ec1d957e90b8d86f47e23fa1eb21b5",
+    "scene_disjoint_sha256": "ad98ff18ba98bfb61ce321a6765f3d8b7418b37998caf0be1d93418d567d2e52"
+  },
+  "wandb": {
+    "project": "logxy",
+    "group": "phase16a15_scene_disjoint_evaluation",
+    "image_training_run": "r83w7j5y",
+    "scene_training_run": "0zcyqu5a",
+    "matched_evaluation_run": "u2xn00ip",
+    "aggregate_run": "cv2v60h4"
+  }
+}

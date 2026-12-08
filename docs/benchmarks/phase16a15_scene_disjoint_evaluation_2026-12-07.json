@@ -1,0 +1,70 @@
+{
+  "phase": "16A.15",
+  "date": "2026-12-07",
+  "status": "completed_bounded_single_seed",
+  "metric_provenance": "ranked COCO-style metrics plus calibration100-selected one-to-one IoU=0.50 operating metrics on identical locked evaluation200 images",
+  "group_definition": "first released file_name path component (sequence folder); not a verified person identity, flight or physical location",
+  "models": {
+    "image_disjoint": {
+      "threshold": 0.62,
+      "AP": 0.22759084098634363,
+      "AP50": 0.5684554998497626,
+      "AP75": 0.11003325263794697,
+      "AR100": 0.3958904109589041,
+      "precision": 0.5502008032128514,
+      "recall": 0.6255707762557078,
+      "R20": 0.359375,
+      "R40": 0.5797101449275363,
+      "R70": 0.8108108108108109,
+      "R100": 0.8979591836734694,
+      "FP_per_image": 0.56,
+      "raw_IoU50_coverage": 206,
+      "raw_IoU75_coverage": 131,
+      "post_NMS_IoU50_coverage": 186,
+      "post_NMS_IoU75_coverage": 59
+    },
+    "scene_disjoint": {
+      "threshold": 0.6,
+      "AP": 0.14533560640262028,
+      "AP50": 0.4557502454719576,
+      "AP75": 0.04911812183469342,
+      "AR100": 0.31095890410958904,
+      "precision": 0.4872881355932203,
+      "recall": 0.5251141552511416,
+      "R20": 0.21875,
+      "R40": 0.6231884057971014,
+      "R70": 0.6756756756756757,
+      "R100": 0.673469387755102,
+      "FP_per_image": 0.605,
+      "raw_IoU50_coverage": 189,
+      "raw_IoU75_coverage": 100,
+      "post_NMS_IoU50_coverage": 167,
+      "post_NMS_IoU75_coverage": 42
+    }
+  },
+  "scene_minus_image_gap": {
+    "AP": -0.08225523458372336,
+    "AP75": -0.06091513080325355,
+    "recall": -0.1004566210045662,
+    "R20": -0.140625,
+    "R40": 0.04347826086956519,
+    "FP_per_image": 0.04499999999999993
+  },
+  "paired_group_bootstrap": {
+    "unit": "verified sequence folder",
+    "iterations": 2000,
+    "recall_gap_ci95": [-0.18181818181818182, -0.025834329122567577],
+    "fp_per_image_gap_ci95": [-0.09499999999999997, 0.19]
+  },
+  "calibration_transfer": {
+    "image_disjoint": {"calibration_FP_per_image": 0.42, "evaluation_FP_per_image": 0.56},
+    "scene_disjoint": {"calibration_FP_per_image": 0.37, "evaluation_FP_per_image": 0.605}
+  },
+  "limitations": [
+    "The released sequence folder is the strongest verified grouping unit, not a guaranteed physical scene.",
+    "All selected images were historically available inside train5000; evaluation200 is newly frozen for this experiment but not globally unseen research data.",
+    "Single-seed train400 heads limit causal attribution and precision.",
+    "The one COCO-small GT makes small-person conclusions unsupported.",
+    "Cached-head timing excludes DINOv3 preprocessing and backbone inference."
+  ]
+}

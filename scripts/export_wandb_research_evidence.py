@@ -361,6 +361,8 @@ def retrospective_tables(normalized: list[dict[str, Any]]) -> dict[str, list[dic
         source = row["source_file"]
         if "phase13_" in source:
             tables["few_shot"].append(row)
+        elif "phase16a15_" in source:
+            tables["scene_disjoint_evaluation"].append(row)
         elif "phase16a14_" in source:
             tables["uncertainty_estimation"].append(row)
         elif "phase16a1_" in source and "phase16a2_" not in source:

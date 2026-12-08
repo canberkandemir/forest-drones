@@ -167,6 +167,7 @@ const comparisonNames = [
   ["Scale Training", "scale_training"],
   ["Feature Representation", "feature_representation"],
   ["Uncertainty", "uncertainty_estimation"],
+  ["Scene Disjoint", "scene_disjoint_evaluation"],
   ["Hard Negatives", "hard_negative_training"],
   ["Cross Dataset", "cross_dataset_generalization"],
   ["Multiview Temporal", "multiview_temporal"],
@@ -179,6 +180,20 @@ for (const [sheetName, folder] of comparisonNames) {
   const sheet = workbook.worksheets.add(sheetName);
   if (matrix.length) sheet.getRange("A1").write(matrix);
   styleDataSheet(sheet, matrix);
+  if (sheetName === "Scene Disjoint" && matrix.length > 1) {
+    sheet.getRange("A:A").format.columnWidth = 45;
+    sheet.getRange("C:C").format.columnWidth = 38;
+    sheet.getRange("D:D").format.columnWidth = 34;
+    sheet.getRange("E:E").format.columnWidth = 20;
+    sheet.getRange("F:F").format.columnWidth = 24;
+    sheet.getRange("G:G").format.columnWidth = 20;
+    sheet.getRange("H:H").format.columnWidth = 48;
+    sheet.getRange("X:X").format.columnWidth = 52;
+    sheet.getRange(`A2:X${matrix.length}`).format.rowHeight = 32;
+    sheet.getRange(`A2:A${matrix.length}`).format.wrapText = true;
+    sheet.getRange(`H2:H${matrix.length}`).format.wrapText = true;
+    sheet.getRange(`X2:X${matrix.length}`).format.wrapText = true;
+  }
 }
 
 workbook.recalculate();
@@ -197,6 +212,14 @@ const uncertaintyCheck = await workbook.inspect({
   tableMaxRows: 24,
   tableMaxCols: 24,
   maxChars: 16000,
+});
+const sceneDisjointCheck = await workbook.inspect({
+  kind: "table",
+  range: "'Scene Disjoint'!A1:X10",
+  include: "values,formulas",
+  tableMaxRows: 10,
+  tableMaxCols: 24,
+  maxChars: 12000,
 });
 const formulaErrorCheck = await workbook.inspect({
   kind: "match",
@@ -219,5 +242,6 @@ console.log(JSON.stringify({
   sheets: workbook.worksheets.items.map((sheet) => sheet.name),
   featureRepresentationCheck: featureRepresentationCheck.ndjson,
   uncertaintyCheck: uncertaintyCheck.ndjson,
+  sceneDisjointCheck: sceneDisjointCheck.ndjson,
   formulaErrorCheck: formulaErrorCheck.ndjson,
 }, null, 2));

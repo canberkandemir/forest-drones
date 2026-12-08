@@ -15,6 +15,14 @@ artifact paths.
 The literal value `unavailable` means the source did not report a metric or the
 metric was not applicable. It must not be interpreted as zero.
 
+`phase16a15_scene_disjoint_evaluation_2026-12-07.json` and its CSV companion
+record the matched fresh-head train400 comparison between an image-disjoint
+diagnostic that shares all 40 released sequence folders with evaluation and a
+primary arm with zero released-folder overlap. Calibration100 is group-isolated
+from both arms and evaluation200. The released folder is the strongest verified
+grouping unit, not a guaranteed physical scene or identity. Both calibration
+thresholds exceeded 0.425 FP/image after transfer; this failure is retained.
+
 `phase16a13_feature_representation_ablation_2026-12-04.json` and its CSV
 companion record the capacity-matched block 3/6/9/12 and Full-MVR comparison on
 ForestPersons RGB and ForestPersonsIR thermal development splits. RGB arms use
