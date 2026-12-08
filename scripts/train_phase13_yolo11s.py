@@ -21,13 +21,17 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verified_dataset(yaml_path: Path, expected_budget: int) -> dict[str, Any]:
+def verified_dataset(
+    yaml_path: Path, expected_budget: int, expected_val_images: int = 200
+) -> dict[str, Any]:
     summary_path = yaml_path.parent / "conversion_summary.json"
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     if int(summary["train"]["images"]) != expected_budget:
         raise ValueError("YOLO training set does not match requested label budget")
-    if int(summary["val"]["images"]) != 200:
-        raise ValueError("Phase 13 YOLO validation must be calibration200")
+    if int(summary["val"]["images"]) != expected_val_images:
+        raise ValueError(
+            f"YOLO validation/monitor set must contain {expected_val_images} images"
+        )
     return summary
 
 
@@ -43,11 +47,12 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=20261012)
     parser.add_argument("--device", default="mps")
     parser.add_argument("--workers", type=int, default=0)
+    parser.add_argument("--expected-val-images", type=int, default=200)
     add_wandb_arguments(parser)
     args = parser.parse_args()
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
-    dataset = verified_dataset(args.data_yaml, args.budget)
+    dataset = verified_dataset(args.data_yaml, args.budget, args.expected_val_images)
     tracker = ExperimentTracker.start(
         wandb_config_from_args(args),
         config={

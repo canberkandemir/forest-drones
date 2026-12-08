@@ -1,0 +1,91 @@
+{
+  "phase": "16A.16",
+  "status": "completed_bounded_with_lora_resource_interruption",
+  "execution_date": "2026-12-08",
+  "protocol": {
+    "training": "protected-partition-clean train400, seed 20261012, 20 epochs, 8000 image exposures",
+    "calibration": "calibration200; maximum recall subject to FP/image <= 0.425",
+    "evaluation": "val600; 749 canonical GT; threshold fixed before evaluation",
+    "statistical_scope": "single seed; limited-label training, not episodic few-shot learning",
+    "scene_scope": "image-level isolation only; not scene-disjoint",
+    "historical_compatibility": "Phase 13 cells retain their original manifests and are not matched to this clean B400 protocol"
+  },
+  "manifest": {
+    "images": 400,
+    "people": 528,
+    "sha256": "e67d9d599e90f2db4e8015ff34f4e0d31876104607679d22e279ca3fee1a9a5e",
+    "protected_overlap": 0
+  },
+  "results": [
+    {
+      "model": "Frozen DINOv3 ViT-S/16 Full-MVR FCOS",
+      "status": "completed",
+      "AP": 0.2088180950,
+      "AP50": 0.6036030495,
+      "AP75": 0.0633072370,
+      "AR100": 0.3493991989,
+      "precision": 0.6604850214,
+      "recall": 0.6181575434,
+      "R20": 0.3103448276,
+      "R40": 0.5588235294,
+      "R70": 0.7202072539,
+      "R100": 0.8254716981,
+      "FP_per_image": 0.3966666667,
+      "threshold": 0.64,
+      "calibration_FP_per_image": 0.42,
+      "post_nms_IoU50_coverage": 0.8317757009,
+      "post_nms_IoU75_coverage": 0.2069425901,
+      "training_seconds": 4162.0966475,
+      "inference_seconds_per_image": 0.4560140667,
+      "peak_mps_bytes": 2473623552,
+      "trainable_parameters": 923622,
+      "training_wandb": "bn57l3yr",
+      "evaluation_wandb": "r860njgn"
+    },
+    {
+      "model": "YOLO11s",
+      "status": "completed_evaluation_fp_budget_overshoot",
+      "AP": 0.4171411238,
+      "AP50": 0.7880100171,
+      "AP75": 0.3828817540,
+      "AR100": 0.5489986649,
+      "precision": 0.6977829638,
+      "recall": 0.7983978638,
+      "R20": 0.6091954023,
+      "R40": 0.7411764706,
+      "R70": 0.8652849741,
+      "R100": 0.9386792453,
+      "FP_per_image": 0.4316666667,
+      "threshold": 0.15,
+      "calibration_FP_per_image": 0.425,
+      "post_nms_IoU50_coverage": 0.9399198932,
+      "post_nms_IoU75_coverage": 0.5313751669,
+      "training_seconds": 1065.7098493,
+      "inference_seconds_per_image": 0.0405489230,
+      "peak_mps_bytes": null,
+      "trainable_parameters": null,
+      "training_wandb": "q3y7yock",
+      "evaluation_wandb": "2dx16zri"
+    },
+    {
+      "model": "LoRA DINOv3 ViT-S/16 Full-MVR FCOS",
+      "status": "interrupted_resource_safety",
+      "completed_epochs": 6,
+      "planned_epochs": 20,
+      "optimizer_steps": 600,
+      "planned_optimizer_steps": 2000,
+      "training_seconds": 3287.7647823,
+      "peak_mps_bytes": 12756680704,
+      "trainable_parameters": 997350,
+      "metrics": null,
+      "training_wandb": "3xlzs789"
+    }
+  ],
+  "diagnostic_limitations": {
+    "raw_pre_nms_candidates": "unavailable from saved exporters",
+    "post_nms_candidates": "saved score>=0.001 top-300 predictions",
+    "small_object_denominator": 1,
+    "small_object_claim": "unsupported"
+  },
+  "aggregate_wandb": "77ej5kn1"
+}

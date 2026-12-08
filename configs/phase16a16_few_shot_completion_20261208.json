@@ -1,0 +1,69 @@
+{
+  "phase": "16A.16",
+  "experiment": "few_shot_label_efficiency_completion",
+  "execution_date": "2026-12-08",
+  "scope": "bounded matched clean-B400 completion plus historical inventory",
+  "seed": 20261012,
+  "clean_training_manifest": {
+    "path": "${LOGXY_ARTIFACT_ROOT}/outputs/phase16a16_few_shot_completion_20261208/protocol/clean_train400.json",
+    "sha256": "e67d9d599e90f2db4e8015ff34f4e0d31876104607679d22e279ca3fee1a9a5e",
+    "images": 400,
+    "selection": "stable train5000 order after exact exclusion of all protected manifest images"
+  },
+  "matched_arms": {
+    "frozen_full_mvr_fcos": {
+      "backbone": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "backbone_trainable": false,
+      "fresh_canonical_head": true,
+      "epochs": 20,
+      "gradient_accumulation": 4,
+      "optimizer_steps": 2000,
+      "image_exposures": 8000,
+      "head_lr": 0.0003
+    },
+    "lora_full_mvr_fcos": {
+      "backbone": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "lora": {"rank": 4, "alpha": 16.0, "dropout": 0.05, "targets": ["q_proj", "v_proj"]},
+      "fresh_canonical_head": true,
+      "epochs": 20,
+      "gradient_accumulation": 4,
+      "optimizer_steps": 2000,
+      "image_exposures": 8000,
+      "lora_lr": 0.0001,
+      "head_lr": 0.0003
+    },
+    "yolo11s": {
+      "pretrained_initialization": "official local YOLO11s checkpoint",
+      "epochs": 20,
+      "batch": 8,
+      "imgsz": 640,
+      "fixed_final_epoch": true,
+      "early_stopping": false,
+      "image_exposures": 8000,
+      "architecture_specific_optimizer": true
+    }
+  },
+  "calibration": {
+    "manifest": "${LOGXY_ARTIFACT_ROOT}/outputs/subsets/forestpersons_val_fusion_calibration_200_seed20261015_manifest.json",
+    "threshold_rule": "maximum recall subject to FP/image <= 0.425"
+  },
+  "evaluation": {
+    "manifest": "${LOGXY_ARTIFACT_ROOT}/outputs/subsets/forestpersons_val_600_seed20261010_manifest.json",
+    "threshold_tuning": false,
+    "matching_iou": 0.5,
+    "nms_iou": 0.5,
+    "topk": 300
+  },
+  "wandb": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase16a16_few_shot_completion",
+    "upload_datasets_images_predictions_features_or_checkpoints": false
+  },
+  "claims": {
+    "formal_episodic_few_shot": false,
+    "single_seed": true,
+    "historical_phase13_cells_are_not_matched_to_clean_b400": true,
+    "scene_disjoint_generalization": false
+  }
+}

@@ -157,6 +157,7 @@ const comparisonNames = [
   ["RGB Detection", "rgb_detection"],
   ["Thermal Detection", "thermal_detection"],
   ["Few Shot", "few_shot"],
+  ["Few Shot Completion", "few_shot_completion"],
   ["RGB TTA", "rgb_tta"],
   ["Thermal TTA", "thermal_tta"],
   ["Domain Adaptation", "domain_adaptation"],
@@ -194,6 +195,17 @@ for (const [sheetName, folder] of comparisonNames) {
     sheet.getRange(`H2:H${matrix.length}`).format.wrapText = true;
     sheet.getRange(`X2:X${matrix.length}`).format.wrapText = true;
   }
+  if (sheetName === "Few Shot Completion" && matrix.length > 1) {
+    sheet.getRange("A:A").format.columnWidth = 45;
+    sheet.getRange("C:C").format.columnWidth = 38;
+    sheet.getRange("D:D").format.columnWidth = 42;
+    sheet.getRange("G:G").format.columnWidth = 34;
+    sheet.getRange("X:X").format.columnWidth = 50;
+    sheet.getRange(`A2:X${matrix.length}`).format.rowHeight = 32;
+    for (const column of ["A", "C", "D", "G", "X"]) {
+      sheet.getRange(`${column}2:${column}${matrix.length}`).format.wrapText = true;
+    }
+  }
 }
 
 workbook.recalculate();
@@ -221,6 +233,14 @@ const sceneDisjointCheck = await workbook.inspect({
   tableMaxCols: 24,
   maxChars: 12000,
 });
+const fewShotCompletionCheck = await workbook.inspect({
+  kind: "table",
+  range: "'Few Shot Completion'!A1:X10",
+  include: "values,formulas",
+  tableMaxRows: 10,
+  tableMaxCols: 24,
+  maxChars: 12000,
+});
 const formulaErrorCheck = await workbook.inspect({
   kind: "match",
   searchTerm: "#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!",
@@ -243,5 +263,6 @@ console.log(JSON.stringify({
   featureRepresentationCheck: featureRepresentationCheck.ndjson,
   uncertaintyCheck: uncertaintyCheck.ndjson,
   sceneDisjointCheck: sceneDisjointCheck.ndjson,
+  fewShotCompletionCheck: fewShotCompletionCheck.ndjson,
   formulaErrorCheck: formulaErrorCheck.ndjson,
 }, null, 2));

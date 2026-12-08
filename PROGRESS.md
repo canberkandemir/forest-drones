@@ -2,6 +2,34 @@
 
 ## Completed
 
+- Completed bounded Phase 16A.16 few-shot/label-efficiency completion on
+  2026-12-08. A protected-partition-clean train400 manifest contains 400
+  images/528 people, SHA-256 `e67d9d59...a5e`, and zero overlap with every
+  named calibration/evaluation manifest. Historical Phase 13 rows remain
+  historical because their nested subsets overlap newly protected images.
+- On calibration200-locked val600, clean-B400 Frozen Full-MVR reached AP
+  0.2088, AP75 0.0633, AR@100 0.3494, recall 0.6182, R20 0.3103, R40 0.5588
+  and 0.3967 FP/image. YOLO11s reached AP 0.4171, AP75 0.3829, AR@100 0.5490,
+  recall 0.7984, R20 0.6092 and R40 0.7412, but its calibration-selected
+  threshold transferred from 0.4250 to 0.4317 FP/image and was not retuned.
+  Frozen/YOLO post-NMS IoU>=0.75 GT coverage was 0.2069/0.5314.
+- The matched LoRA B400 arm completed six of 20 epochs (600/2,000 optimizer
+  steps), then was deliberately interrupted for resource safety at 12.76 GB
+  peak MPS driver allocation and near-exhausted swap. Its W&B run `3xlzs789`
+  is preserved but not evaluated as a final benchmark. Completed train/eval
+  runs are `bn57l3yr`/`r860njgn` (Frozen) and `q3y7yock`/`2dx16zri` (YOLO);
+  aggregate `77ej5kn1` has seven tables and 13 native charts. See
+  `docs/reports/phase16a16_few_shot_completion_20261208.md`.
+- The refreshed cumulative export is
+  `/Users/canberk/Desktop/LogXY/experiment_tracking/exports/20261208T161942Z/`:
+  306 catalogued W&B runs, 177 registry-accepted primary runs, 310 normalized
+  benchmark rows, zero metric discrepancies and a verified 24-sheet workbook
+  with a dedicated `Few Shot Completion` sheet.
+- Phase 16A.16 focused validation passed 23 tests; the maintained repository
+  suite passed 648 tests with three skips. Unbounded root collection remains
+  unsupported because preserved third-party/legacy smoke tests require optional
+  `tensorboard` or `ultralytics` in a different environment.
+
 - Completed Phase 16A.15 scene-disjoint evaluation on 2026-12-07 with two
   fresh, initialization-matched Frozen DINOv3 ViT-S/16 + Full-MVR + shared
   FCOS heads. Both arms used 400 images, 445 persons, 20 epochs, 8,000 optimizer

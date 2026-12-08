@@ -4,6 +4,14 @@ The benchmark index is an additive reporting layer over the experiment
 registry. The registry remains the source of truth for execution status and
 artifact paths.
 
+`phase16a16_few_shot_completion_20261208.json` and its CSV companion contain
+the protected-partition-clean B400 Frozen/YOLO comparison and the
+resource-safety interruption record for LoRA. Calibration200 selects the fixed
+operating threshold and val600 is evaluation-only. Historical Phase 13 curves
+remain under their original manifests and are referenced rather than merged;
+the new protocol is image-isolated but not scene-disjoint. Saved diagnostic
+coverage is post-NMS/top-300 only because raw-head candidates were not exported.
+
 - `phase1_experiment_inventory_20261112.csv` contains every registry row and
   preserves the original status, paths, dataset description and metric notes.
 - `phase1_verified_results_20261112.csv` contains only results whose metrics

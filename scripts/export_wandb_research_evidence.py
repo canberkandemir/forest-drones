@@ -359,7 +359,9 @@ def retrospective_tables(normalized: list[dict[str, Any]]) -> dict[str, list[dic
     tables: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in normalized:
         source = row["source_file"]
-        if "phase13_" in source:
+        if "phase16a16_" in source:
+            tables["few_shot_completion"].append(row)
+        elif "phase13_" in source:
             tables["few_shot"].append(row)
         elif "phase16a15_" in source:
             tables["scene_disjoint_evaluation"].append(row)

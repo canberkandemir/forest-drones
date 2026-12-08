@@ -27,6 +27,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--train-manifest", type=Path, required=True)
     parser.add_argument("--val-manifest", type=Path, required=True)
     parser.add_argument(
+        "--val-source-split",
+        choices=("train", "val"),
+        default="val",
+        help="Annotation split containing validation/monitor images (default: val).",
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
         default=Path("outputs/yolo11_finetune/forestpersons_yolo_dataset"),
@@ -85,13 +91,14 @@ def main() -> None:
         raise ValueError(f"Train/val manifest overlap: {len(overlap)} files, e.g. {overlap[:3]}")
 
     train_dataset = ForestPersonsDataset(args.root, split="train")
-    val_dataset = ForestPersonsDataset(args.root, split="val")
+    val_dataset = ForestPersonsDataset(args.root, split=args.val_source_split)
     summary = {
         "train": write_split(args, "train", train_dataset, train_files),
         "val": write_split(args, "val", val_dataset, val_files),
         "overlap_images": 0,
         "class_mapping": {"0": "person"},
         "copy_images": bool(args.copy_images),
+        "val_source_split": args.val_source_split,
     }
 
     yaml_path = args.output_dir / "forestpersons_yolo.yaml"

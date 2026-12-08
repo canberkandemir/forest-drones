@@ -99,16 +99,19 @@ def main() -> None:
     if {item.file_name for item in calibration} & {item.file_name for item in evaluation}:
         raise ValueError("Calibration and evaluation images overlap")
     tracking = wandb_config_from_args(args)
+    is_phase16a16 = tracking.group == "phase16a16_few_shot_completion"
+    phase_name = "16A.16" if is_phase16a16 else 13
+    phase_tag = "phase16a16" if is_phase16a16 else "phase13"
     tracker = ExperimentTracker.start(
         WandbConfig(
             mode=tracking.mode, project=tracking.project, entity=tracking.entity,
-            run_name=f"phase13_yolo11s_b{args.budget}_evaluation",
+            run_name=tracking.run_name or f"phase13_yolo11s_b{args.budget}_evaluation",
             group=tracking.group or "phase13_few_shot_label_efficiency",
-            tags=(*tracking.tags, "phase13", "evaluation", "yolo11s"),
+            tags=(*tracking.tags, phase_tag, "evaluation", "yolo11s"),
             directory=tracking.directory,
         ),
         config={
-            "phase": 13, "model_family": "yolo11s", "training_images": args.budget,
+            "phase": phase_name, "model_family": "yolo11s", "training_images": args.budget,
             "checkpoint": str(args.checkpoint.resolve()), "fp_budget": args.fp_budget,
             "threshold_selection": "calibration200 only",
         },

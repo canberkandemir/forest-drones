@@ -1,5 +1,17 @@
 # Native W&B tracking, historical recovery, and local evidence
 
+## Phase 16A.16 update (2026-12-08)
+
+The final few-shot aggregate run is `77ej5kn1`. It records seven explicit
+aggregate tables and 13 native charts for historical RGB, clean B400, thermal
+label efficiency, schedule compatibility, visibility, FP-budget compliance and
+compute. Frozen and YOLO training/evaluation runs are `bn57l3yr`/`r860njgn`
+and `q3y7yock`/`2dx16zri`. LoRA run `3xlzs789` is retained as an interrupted
+resource-safety record and contributes no evaluation metric. Failed aggregate
+attempt `boqk8ipj` and superseded aggregate `hwny7z99` remain provenance only;
+neither is accepted primary evidence. No raw predictions, images, datasets,
+weights or feature caches were uploaded.
+
 ## Outcome
 
 LogXY now uses one centralized tracking implementation for W&B initialization,
