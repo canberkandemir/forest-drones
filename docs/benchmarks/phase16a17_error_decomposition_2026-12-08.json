@@ -1,0 +1,33 @@
+{
+  "phase": "16A.17",
+  "status": "completed_saved_prediction_diagnostic",
+  "execution_date": "2026-12-08",
+  "wandb_run_id": "mezj9z6y",
+  "wandb_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/mezj9z6y",
+  "models_analyzed": 7,
+  "protocols": 3,
+  "method": {
+    "prediction_taxonomy": "score-ranked one-to-one person matching at IoU 0.50; unmatched IoU 0.10-0.50 localization; lower overlap background; duplicate if an already-owned GT has IoU >= 0.50",
+    "coverage": "best saved candidate per GT",
+    "oracle": "ground-truth-informed diagnostic only",
+    "pre_nms_policy": "reported only for preserved raw-candidate artifacts"
+  },
+  "headline": {
+    "holdout1200_yolo_iou75": 1012,
+    "holdout1200_frozen_iou75": 657,
+    "holdout1200_lora_iou75": 648,
+    "ground_truth": 1461,
+    "frozen_raw_miss_stages": {"removed_by_nms": 115, "removed_by_topk": 40, "retained_below_final_threshold": 34, "localization_below_iou50": 33},
+    "lora_raw_miss_stages": {"removed_by_nms": 117, "removed_by_topk": 35, "retained_below_final_threshold": 24, "localization_below_iou50": 38},
+    "scene_minus_image_AP75": -0.0609151308,
+    "scene_minus_image_recall": -0.1004566210
+  },
+  "artifact_root": "$LOGXY_ARTIFACT_ROOT/outputs/phase16a17_error_decomposition_20261208_final",
+  "limitations": [
+    "Only the preserved Frozen/LoRA holdout artifacts support raw-stage attribution.",
+    "Most selected artifacts begin after top-300/NMS and cannot identify raw proposal loss.",
+    "The custom decomposition is TIDE-style but is not the official TIDE implementation.",
+    "Oracle interventions are non-deployable upper bounds.",
+    "Historical protocols are not pooled into one ranking."
+  ]
+}

@@ -193,7 +193,12 @@ def accepted_run_map(registry_path: Path) -> tuple[set[str], dict[str, str]]:
         status = row.get("status", "")
         text = " ".join(str(value) for value in row.values())
         candidates = re.findall(r"(?<![A-Za-z0-9])[a-z0-9]{8}(?![A-Za-z0-9])", text)
-        for run_id in (candidate for candidate in candidates if any(ch.isdigit() for ch in candidate)):
+        for run_id in (
+            candidate
+            for candidate in candidates
+            if any(ch.isdigit() for ch in candidate)
+            and not re.fullmatch(r"20\d{6}", candidate)
+        ):
             phase_by_run.setdefault(run_id, phase)
             if status.startswith("completed") and "smoke" not in text.lower():
                 accepted.add(run_id)
@@ -359,7 +364,9 @@ def retrospective_tables(normalized: list[dict[str, Any]]) -> dict[str, list[dic
     tables: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in normalized:
         source = row["source_file"]
-        if "phase16a16_" in source:
+        if "phase16a17_" in source:
+            tables["error_decomposition"].append(row)
+        elif "phase16a16_" in source:
             tables["few_shot_completion"].append(row)
         elif "phase13_" in source:
             tables["few_shot"].append(row)
@@ -710,7 +717,10 @@ def main() -> None:
         "entity": args.entity,
         "project": args.project,
         "run_count": len(catalog),
-        "accepted_registry_run_count": len(accepted),
+        "registry_referenced_run_id_count": len(accepted),
+        "finished_accepted_primary_run_count": sum(
+            bool(row["accepted_primary"]) for row in catalog
+        ),
         "normalized_benchmark_rows": len(normalized),
         "history_export_mode": args.history,
         "retrospective_reporting": reporting,

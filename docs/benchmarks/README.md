@@ -4,6 +4,12 @@ The benchmark index is an additive reporting layer over the experiment
 registry. The registry remains the source of truth for execution status and
 artifact paths.
 
+`phase16a17_error_decomposition_2026-12-08.json` and its CSV companion contain
+the saved-prediction-only single-class error decomposition for seven compatible
+model/protocol pairs. Raw proposal-stage attribution is limited to the
+preserved Frozen/LoRA holdout artifacts; all other rows explicitly begin after
+top-300/NMS. Oracle rows are diagnostic and non-deployable.
+
 `phase16a16_few_shot_completion_20261208.json` and its CSV companion contain
 the protected-partition-clean B400 Frozen/YOLO comparison and the
 resource-safety interruption record for LoRA. Calibration200 selects the fixed

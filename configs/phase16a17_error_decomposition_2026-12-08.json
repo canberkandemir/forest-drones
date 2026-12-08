@@ -1,0 +1,26 @@
+{
+  "phase": "16A.17",
+  "execution_date": "2026-12-08",
+  "mode": "saved_prediction_diagnostic_only",
+  "training": false,
+  "inference": false,
+  "match_iou": 0.5,
+  "localization_floor_iou": 0.1,
+  "operating_fp_budget": 0.425,
+  "protocols": [
+    "rgb_holdout1200_image_disjoint",
+    "rgb_val600_unet_matched_2ep",
+    "rgb_val600_clean_b400"
+  ],
+  "raw_candidate_source": "$LOGXY_ARTIFACT_ROOT/outputs/dinov3_mvr/postprocessing_20261025/calibration200_holdout1200_analysis_canonical",
+  "output": "$LOGXY_ARTIFACT_ROOT/outputs/phase16a17_error_decomposition_20261208_final",
+  "wandb": {
+    "project": "logxy",
+    "group": "phase16a17_error_decomposition",
+    "mode": "online",
+    "run_id": "mezj9z6y",
+    "tables": 12,
+    "native_charts": 12,
+    "upload_policy": "aggregate scalar tables only; no images, predictions, annotations, features, checkpoints, or datasets"
+  }
+}

@@ -77,6 +77,31 @@ def test_registry_acceptance_excludes_smoke_and_incomplete(tmp_path: Path) -> No
     assert phase_by_run["deadbee1"] == "phase2"
 
 
+def test_registry_acceptance_does_not_count_iso_compact_dates_as_run_ids(
+    tmp_path: Path,
+) -> None:
+    registry = tmp_path / "experiments.csv"
+    write_csv(
+        registry,
+        [
+            {
+                "phase": "phase16a17",
+                "experiment": "dated result",
+                "status": "completed",
+                "metrics": "executed 20261208; W&B mezj9z6y",
+            }
+        ],
+    )
+    accepted, _ = MODULE.accepted_run_map(registry)
+    assert accepted == {"mezj9z6y"}
+
+
+def test_error_decomposition_has_dedicated_comparison_table() -> None:
+    row = {"source_file": "docs/benchmarks/phase16a17_error_decomposition.csv"}
+    tables = MODULE.retrospective_tables([row])
+    assert tables == {"error_decomposition": [row]}
+
+
 def test_discrepancy_requires_comparable_run_metric() -> None:
     rows = [
         {

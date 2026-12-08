@@ -158,6 +158,7 @@ const comparisonNames = [
   ["Thermal Detection", "thermal_detection"],
   ["Few Shot", "few_shot"],
   ["Few Shot Completion", "few_shot_completion"],
+  ["Error Decomposition", "error_decomposition"],
   ["RGB TTA", "rgb_tta"],
   ["Thermal TTA", "thermal_tta"],
   ["Domain Adaptation", "domain_adaptation"],
@@ -206,6 +207,17 @@ for (const [sheetName, folder] of comparisonNames) {
       sheet.getRange(`${column}2:${column}${matrix.length}`).format.wrapText = true;
     }
   }
+  if (sheetName === "Error Decomposition" && matrix.length > 1) {
+    sheet.getRange("A:A").format.columnWidth = 44;
+    sheet.getRange("C:C").format.columnWidth = 36;
+    sheet.getRange("D:D").format.columnWidth = 32;
+    sheet.getRange("G:G").format.columnWidth = 28;
+    sheet.getRange("X:X").format.columnWidth = 52;
+    sheet.getRange(`A2:X${matrix.length}`).format.rowHeight = 32;
+    for (const column of ["A", "C", "D", "G", "X"]) {
+      sheet.getRange(`${column}2:${column}${matrix.length}`).format.wrapText = true;
+    }
+  }
 }
 
 workbook.recalculate();
@@ -241,6 +253,14 @@ const fewShotCompletionCheck = await workbook.inspect({
   tableMaxCols: 24,
   maxChars: 12000,
 });
+const errorDecompositionCheck = await workbook.inspect({
+  kind: "table",
+  range: "'Error Decomposition'!A1:X10",
+  include: "values,formulas",
+  tableMaxRows: 10,
+  tableMaxCols: 24,
+  maxChars: 12000,
+});
 const formulaErrorCheck = await workbook.inspect({
   kind: "match",
   searchTerm: "#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!",
@@ -264,5 +284,6 @@ console.log(JSON.stringify({
   uncertaintyCheck: uncertaintyCheck.ndjson,
   sceneDisjointCheck: sceneDisjointCheck.ndjson,
   fewShotCompletionCheck: fewShotCompletionCheck.ndjson,
+  errorDecompositionCheck: errorDecompositionCheck.ndjson,
   formulaErrorCheck: formulaErrorCheck.ndjson,
 }, null, 2));

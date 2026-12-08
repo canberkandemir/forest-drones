@@ -2,6 +2,35 @@
 
 ## Completed
 
+- Completed Phase 16A.17 comprehensive saved-prediction error decomposition on
+  2026-12-08 with no training or new model inference. Seven model/protocol
+  pairs were analyzed. On matched holdout1200, YOLO/Frozen/LoRA post-NMS
+  IoU>=0.75 coverage was 1012/657/648 of 1461 GT; AP75 was
+  .6247/.2741/.2657. Frozen covered 1356 GT at IoU>=0.50, showing that the
+  dominant YOLO gap is accurate box localization rather than total proposal
+  absence. GT-informed background/duplicate removal changed Frozen AP75 only
+  .2741→.2795 and cannot close the gap.
+- Preserved raw Frozen/LoRA candidates attribute final misses to NMS
+  115/117, top-k 40/35, threshold 34/24 and localization 33/38. V20 post-NMS
+  IoU75 coverage was 137/79/83 for YOLO/Frozen/LoRA. The RGB U-Net decoder
+  reduced IoU50/75 coverage 702/316→682/262 and increased missed GT 131→230.
+  POP adaptation improved coverage but tiny recall remained .035; mixed replay
+  mitigated source forgetting without solving tiny-person detection.
+- The Phase 16A.14 AUROC audit found its .9684–.9989 headline depends on
+  candidate pools with .727–.987 FP prevalence and score-ranked matching.
+  Fresh score-independent geometry labels produced .867–.953 AUROC on the
+  selected RGB artifacts; this remains a diagnostic, not a deployable recovery
+  method. ForestBelongings silver-label filters remain unsupported by protected
+  evaluation gains.
+- Definitive W&B aggregate `mezj9z6y` contains 12 native tables and 12 native
+  charts with aggregate metrics only. The 16A.15→16A.16 tracking change was
+  296→306 catalogued runs and 95→98 finished accepted primaries, not 95→177.
+  The earlier 171→177 values were registry token counts contaminated by date
+  strings. The corrected Phase 16A.17 export contains 308 catalogued runs, 99
+  finished accepted primaries, 143 registry-referenced run IDs and 317
+  normalized rows. See
+  `docs/reports/phase16a17_error_decomposition_2026-12-08.md`.
+
 - Completed bounded Phase 16A.16 few-shot/label-efficiency completion on
   2026-12-08. A protected-partition-clean train400 manifest contains 400
   images/528 people, SHA-256 `e67d9d59...a5e`, and zero overlap with every
