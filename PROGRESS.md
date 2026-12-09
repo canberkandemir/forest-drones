@@ -1,5 +1,7 @@
 # Progress
 
+Phase 16C.2 AIResQ benchmark acquisition awaits authorization. The official archive metadata and three local source checkpoint hashes are verified. See the [acquisition record](docs/reports/phase16c2_airesq_acquisition.md).
+
 ## Completed
 
 - Phase 16C.1 completed 10,000 paired folder resamples. YOLO11s exceeded Frozen MVR by 0.3506 AP75 (simultaneous interval 0.2717–0.4207). See [paired statistical validation](docs/reports/phase16c1_paired_statistical_validation_2026-12-09.md).

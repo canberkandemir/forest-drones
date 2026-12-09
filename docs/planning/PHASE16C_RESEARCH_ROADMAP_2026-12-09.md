@@ -6,6 +6,8 @@ roadmap; it does not rewrite historical experiment status.
 
 ## Ordered roadmap
 
+Execution phase 16C.2 is the AIResQ benchmark listed under 16C.4 in the original planning CSV.
+
 | Order | Work item | Scope | Gate before execution | Expected output |
 |---:|---|---|---|---|
 | 1 | Canonical paired statistical validation (completed) | Minimal | Saved prediction/GT hashes and folder IDs matched | 10,000 paired folder resamples and matched-budget FROC |
