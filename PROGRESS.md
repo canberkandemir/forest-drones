@@ -2,6 +2,25 @@
 
 ## Completed
 
+- Completed Phase 16C.0 research-gap audit on 2026-12-09 without model
+  training, inference, downloads or checkpoint changes. The audit reconciled
+  187 registry rows, the original internship workplan, completed localization,
+  detector, cross-dataset, temporal and representation studies, prepared CUDA
+  workflows and primary literature through the audit date. It retires repeated
+  FCOS loss/assignment/NMS/scaling, generic box-refinement, U-Net/FPN/stride-8,
+  anomaly-proposal and action-free temporal variants from the immediate plan.
+- The first proposed experiment is canonical saved-prediction statistical
+  validation: paired released-folder bootstrap and FROC for matched
+  YOLO/Frozen/LoRA holdout1200 predictions at fixed FP budgets. No new model
+  compute is required, and the historically exposed holdout plus proxy nature
+  of folder grouping must remain explicit. The next evidence priorities are a
+  locked AIResQ thermal transfer benchmark, clean-B400 LoRA completion on
+  external CUDA, one capacity-matched block9+12 feature pilot and conditional
+  DEIMv2-L ViT-S training after license/weight/CUDA gates. See
+  `docs/reports/phase16c0_research_gap_audit_2026-12-09.md`,
+  `docs/benchmarks/phase16c0_remaining_experiments_2026-12-09.csv` and
+  `docs/planning/PHASE16C_RESEARCH_ROADMAP_2026-12-09.md`.
+
 - Prepared the repository for external CUDA reproduction on 2026-12-09 without
   changing historical models, metrics, splits or experiment status. A local
   annotated recovery tag `pre-cuda-repro-20261209` points to pre-change commit
