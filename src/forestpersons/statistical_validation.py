@@ -6,8 +6,22 @@ import hashlib
 import json
 import os
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+import numpy as np
+
+from .detection import box_iou
+from .evaluation import DEFAULT_RECALL_THRESHOLDS, EvaluationGroundTruth, EvaluationPrediction
+
+
+@dataclass(frozen=True)
+class RankedOutcome:
+    score: float
+    folder_index: int
+    true_positive: int
+    visibility: int | None
 
 
 def sha256_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
@@ -118,3 +132,146 @@ def verify_inputs(config_path: Path, artifact_root: Path) -> dict[str, Any]:
         "models": models,
         "integrity": "PASS",
     }
+
+
+def paired_folder_samples(folder_count: int, resamples: int, seed: int) -> np.ndarray:
+    """Return multinomial folder multiplicities shared by every model."""
+    if folder_count <= 0 or resamples <= 0:
+        raise ValueError("folder_count and resamples must be positive")
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, folder_count, size=(resamples, folder_count))
+    counts = np.zeros((resamples, folder_count), dtype=np.int16)
+    rows = np.repeat(np.arange(resamples), folder_count)
+    np.add.at(counts, (rows, draws.ravel()), 1)
+    return counts
+
+
+def bootstrap_copy_ids(image_ids: list[int], folder_indices: list[int], counts: np.ndarray) -> list[str]:
+    """Create collision-free IDs for a repeated-folder synthetic bootstrap sample."""
+    result: list[str] = []
+    copy_number = Counter()
+    for folder_index, multiplicity in enumerate(counts.tolist()):
+        for _ in range(int(multiplicity)):
+            copy_number[folder_index] += 1
+            copy_id = copy_number[folder_index]
+            result.extend(
+                f"f{folder_index}:c{copy_id}:i{image_id}"
+                for image_id, item_folder in zip(image_ids, folder_indices)
+                if item_folder == folder_index
+            )
+    if len(result) != len(set(result)):
+        raise AssertionError("Bootstrap copy IDs are not unique")
+    return result
+
+
+def match_ranked_outcomes(
+    ground_truth_by_image: dict[int, list[EvaluationGroundTruth]],
+    predictions_by_image: dict[int, list[EvaluationPrediction]],
+    image_ids: list[int],
+    image_folder_indices: dict[int, int],
+    iou_threshold: float,
+    max_detections: int = 100,
+) -> list[RankedOutcome]:
+    outcomes: list[RankedOutcome] = []
+    for image_id in image_ids:
+        ground_truth = ground_truth_by_image.get(image_id, [])
+        predictions = sorted(
+            predictions_by_image.get(image_id, []),
+            key=lambda item: item.confidence,
+            reverse=True,
+        )[:max_detections]
+        unmatched = set(range(len(ground_truth)))
+        for prediction in predictions:
+            best_index = max(
+                unmatched,
+                key=lambda index: box_iou(prediction.box, ground_truth[index].box),
+                default=None,
+            )
+            is_tp = int(
+                best_index is not None
+                and box_iou(prediction.box, ground_truth[best_index].box) >= iou_threshold
+            )
+            visibility = None
+            if is_tp and best_index is not None:
+                visibility = ground_truth[best_index].visibility_level
+                unmatched.remove(best_index)
+            outcomes.append(
+                RankedOutcome(
+                    float(prediction.confidence),
+                    int(image_folder_indices[image_id]),
+                    is_tp,
+                    visibility,
+                )
+            )
+    return sorted(outcomes, key=lambda item: item.score, reverse=True)
+
+
+def weighted_ap(
+    outcomes: list[RankedOutcome],
+    folder_multiplicities: np.ndarray,
+    ground_truth_by_folder: np.ndarray,
+    recall_thresholds: tuple[float, ...] = DEFAULT_RECALL_THRESHOLDS,
+) -> tuple[float, float]:
+    total_gt = float(np.dot(folder_multiplicities, ground_truth_by_folder))
+    if total_gt <= 0 or not outcomes:
+        return 0.0, 0.0
+    folder = np.fromiter((item.folder_index for item in outcomes), dtype=np.int16)
+    true_positive = np.fromiter((item.true_positive for item in outcomes), dtype=np.float64)
+    weight = folder_multiplicities[folder].astype(np.float64)
+    tp = np.cumsum(weight * true_positive)
+    fp = np.cumsum(weight * (1.0 - true_positive))
+    recall = tp / total_gt
+    precision = tp / np.maximum(tp + fp, np.finfo(np.float64).eps)
+    envelope = np.maximum.accumulate(precision[::-1])[::-1]
+    indices = np.searchsorted(recall, np.asarray(recall_thresholds), side="left")
+    sampled = np.where(indices < len(envelope), envelope[np.minimum(indices, len(envelope) - 1)], 0.0)
+    return float(np.mean(sampled)), float(recall[-1])
+
+
+def froc_operating_point(
+    outcomes: list[RankedOutcome],
+    folder_multiplicities: np.ndarray,
+    images_by_folder: np.ndarray,
+    ground_truth_by_folder: np.ndarray,
+    visibility_ground_truth_by_folder: dict[int, np.ndarray],
+    fp_budget: float,
+) -> dict[str, Any] | None:
+    total_images = float(np.dot(folder_multiplicities, images_by_folder))
+    total_gt = float(np.dot(folder_multiplicities, ground_truth_by_folder))
+    if total_images <= 0 or total_gt <= 0 or not outcomes:
+        return None
+    folder = np.fromiter((item.folder_index for item in outcomes), dtype=np.int16)
+    tp_flag = np.fromiter((item.true_positive for item in outcomes), dtype=np.float64)
+    score = np.fromiter((item.score for item in outcomes), dtype=np.float64)
+    weight = folder_multiplicities[folder].astype(np.float64)
+    group_ends = np.r_[np.flatnonzero(score[1:] != score[:-1]), len(score) - 1]
+    cumulative_tp = np.cumsum(weight * tp_flag)[group_ends]
+    cumulative_fp = np.cumsum(weight * (1.0 - tp_flag))[group_ends]
+    fp_per_image = cumulative_fp / total_images
+    supported = np.flatnonzero(fp_per_image <= fp_budget + 1e-12)
+    if supported.size == 0:
+        return {"threshold": float("inf"), "recall": 0.0, "fp_per_image": 0.0, "visibility_recall": {str(k): 0.0 for k in visibility_ground_truth_by_folder}}
+    selected_group = int(supported[-1])
+    selected_end = int(group_ends[selected_group])
+    visibility_recall = {}
+    selected = outcomes[: selected_end + 1]
+    for visibility, denominator_by_folder in visibility_ground_truth_by_folder.items():
+        denominator = float(np.dot(folder_multiplicities, denominator_by_folder))
+        numerator = sum(
+            float(folder_multiplicities[item.folder_index])
+            for item in selected
+            if item.true_positive and item.visibility == visibility
+        )
+        visibility_recall[str(visibility)] = numerator / denominator if denominator else None
+    return {
+        "threshold": float(score[selected_end]),
+        "recall": float(cumulative_tp[selected_group] / total_gt),
+        "fp_per_image": float(fp_per_image[selected_group]),
+        "visibility_recall": visibility_recall,
+    }
+
+
+def percentile_interval(values: np.ndarray, confidence_level: float = 0.95) -> tuple[float, float]:
+    alpha = 1.0 - confidence_level
+    low, high = np.quantile(np.asarray(values, dtype=float), [alpha / 2.0, 1.0 - alpha / 2.0])
+    return float(low), float(high)

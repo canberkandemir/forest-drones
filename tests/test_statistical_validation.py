@@ -5,10 +5,16 @@ from pathlib import Path
 import pytest
 
 from forestpersons.statistical_validation import (
+    RankedOutcome,
+    bootstrap_copy_ids,
+    froc_operating_point,
     manifest_inventory,
+    paired_folder_samples,
+    percentile_interval,
     prediction_inventory,
     sha256_file,
     verify_inputs,
+    weighted_ap,
 )
 
 
@@ -77,3 +83,53 @@ def test_verify_inputs_checks_hashes_population_and_prediction_coverage(tmp_path
     assert result["integrity"] == "PASS"
     assert result["models"]["model"]["maximum_score"] == 0.5
     assert sha256_file(tmp_path / "manifest.json") == manifest_sha
+
+
+def test_paired_folder_sampling_is_reproducible_and_paired() -> None:
+    first = paired_folder_samples(3, 5, 17)
+    second = paired_folder_samples(3, 5, 17)
+    assert (first == second).all()
+    assert (first.sum(axis=1) == 3).all()
+
+
+def test_repeated_folders_receive_unique_bootstrap_ids() -> None:
+    ids = bootstrap_copy_ids([10, 11, 12], [0, 0, 1], __import__("numpy").array([2, 1]))
+    assert len(ids) == 5
+    assert len(set(ids)) == 5
+
+
+def test_weighted_ap_repeated_folder_matches_explicit_replication() -> None:
+    np = __import__("numpy")
+    outcomes = [
+        RankedOutcome(0.9, 0, 1, 20),
+        RankedOutcome(0.8, 1, 0, None),
+        RankedOutcome(0.7, 0, 1, 40),
+    ]
+    ap, recall = weighted_ap(outcomes, np.array([2, 1]), np.array([2, 1]))
+    explicit = [outcomes[0], outcomes[0], outcomes[1], outcomes[2], outcomes[2]]
+    explicit = [RankedOutcome(x.score, 0, x.true_positive, x.visibility) for x in explicit]
+    explicit_ap, explicit_recall = weighted_ap(explicit, np.array([1]), np.array([5]))
+    assert ap == pytest.approx(explicit_ap)
+    assert recall == pytest.approx(explicit_recall)
+
+
+def test_froc_ties_are_included_as_complete_score_groups() -> None:
+    np = __import__("numpy")
+    outcomes = [
+        RankedOutcome(0.9, 0, 1, 20),
+        RankedOutcome(0.8, 0, 0, None),
+        RankedOutcome(0.8, 0, 1, 40),
+    ]
+    point = froc_operating_point(
+        outcomes, np.array([1]), np.array([2]), np.array([2]),
+        {20: np.array([1]), 40: np.array([1])}, 0.25,
+    )
+    assert point["threshold"] == pytest.approx(0.9)
+    assert point["recall"] == pytest.approx(0.5)
+    assert point["fp_per_image"] == 0.0
+
+
+def test_froc_empty_predictions_and_percentile_interval() -> None:
+    np = __import__("numpy")
+    assert froc_operating_point([], np.array([1]), np.array([1]), np.array([1]), {}, 0.425) is None
+    assert percentile_interval(np.arange(100), 0.95) == pytest.approx((2.475, 96.525))
