@@ -24,6 +24,10 @@ Normalized partial FROC area through .425 at IoU75 was .5756, .2380 and .2274 re
 
 ## Reproducibility and interpretation
 
+LoRA gained three locked detections over Frozen (recall difference +.0021, paired 95% interval −.0060 to +.0099). The FROC intervals condition on the observed score cutoffs. Achieved FP/image can therefore vary across folder draws.
+
+The [historical pose and season analysis](phase11_pose_season_visibility_robustness_2026-11-19.md) used the same population. Frozen and LoRA each recalled .8543 of 247 lying people and .8026 of 228 standing people. Their sitting recalls were .8408 and .8438 among 986 people. YOLO led both on summer images (1,063 GT), while its fall recall (.7688 across 186 GT) fell below Frozen (.8333) and LoRA (.8441). Winter contributed 212 GT. These subgroup differences also reflect acquisition conditions.
+
 Intervals describe variation across released folders on a previously examined holdout. Physical scene independence and training-seed variation remain unverified. Wall time was 1,415 seconds with 557.4 MiB maximum resident memory.
 
 The analysis directory under `outputs/phase16c1_statistical_validation_20261209/analysis_v2` contains the complete operating points, paired intervals, folder sensitivities, eight figures in PNG and PDF, and cumulative workbook. The repository benchmark directory contains the aggregate numerical tables. The corrected online run was [zrvtirsz](https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/zrvtirsz), followed by [aggregate charts and tables](https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/l8549m36). The failed run leb2xox2 is excluded.
