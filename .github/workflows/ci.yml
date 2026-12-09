@@ -43,3 +43,7 @@ jobs:
           python scripts/train_dinov3_lora_mvr_fcos.py --help
           python scripts/evaluate_dinov3_mvr_fcos.py --help
           python scripts/evaluate_forestpersons_ir_zero_shot.py --help
+          python scripts/prepare_forestpersons_multiview_benchmark.py --help
+          python scripts/evaluate_dinov3_multiview_benchmark.py --help
+          python scripts/train_dinov3_learnable_multiview_fusion.py --help
+          python scripts/evaluate_dinov3_mvr_ann2snn.py --help
