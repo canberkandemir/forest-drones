@@ -1,0 +1,63 @@
+{
+  "phase": "16C.1",
+  "mode": "saved_predictions_only",
+  "artifact_root": "$LOGXY_ARTIFACT_ROOT",
+  "manifest": "outputs/subsets/forestpersons_val_fusion_independent_1200_seed20261015_manifest.json",
+  "manifest_sha256": "9278dc1f0f873fb3bc3392513831cc0d038b72eeb8445604705d9598ff9dd615",
+  "annotation_file": "data/annotations/val.json",
+  "expected_images": 1200,
+  "expected_ground_truth": 1461,
+  "expected_folders": 50,
+  "bootstrap": {
+    "unit": "released_sequence_folder",
+    "resamples": 10000,
+    "seed": 20261209,
+    "confidence_level": 0.95,
+    "primary_endpoint": "AP75",
+    "primary_comparisons": 3,
+    "multiplicity": "bonferroni_simultaneous_interval"
+  },
+  "froc": {
+    "iou_thresholds": [0.5, 0.75],
+    "fp_budgets": [0.15, 0.25, 0.35, 0.425],
+    "tie_policy": "include_complete_equal_score_group_if_budget_remains_satisfied",
+    "partial_area_common_range": [0.0, 0.425]
+  },
+  "models": {
+    "yolo11s": {
+      "display_name": "YOLO11s",
+      "predictions": "outputs/fusion/yolo_dino_selective_independent1200_20261015/yolo/coco_results.json",
+      "prediction_sha256": "80b6acae9d4f2dbbbce3a27bffe883cbaf6893d086c227d6f2e08e2ed8d3ffa5",
+      "checkpoint_sha256": "cf30fae2...cf896",
+      "locked_threshold": 0.04,
+      "expected_saved_predictions": 4948,
+      "expected_minimum_score": 0.0010000241454690695,
+      "historical": {"AP": 0.5709521719238035, "AP50": 0.9027037428381541, "AP75": 0.624670697117573, "AR100": 0.637303216974675, "recall": 0.9062286105407256, "FP_per_image": 0.33666666666666667}
+    },
+    "frozen_mvr": {
+      "display_name": "Frozen DINOv3",
+      "predictions": "outputs/dinov3_mvr/postprocessing_20261025/calibration200_holdout1200_analysis_canonical/frozen_baseline_holdout_predictions_coco.json",
+      "prediction_sha256": "91ed44a446ab60085dfdfece98cfb4000cbb6c9eb3d6424ea39f47aa9c116be6",
+      "checkpoint_sha256": "6843d1d5...6796",
+      "locked_threshold": 0.59,
+      "expected_saved_predictions": 103288,
+      "expected_minimum_score": 0.09792926907539368,
+      "historical": {"AP": 0.3627856496087737, "AP50": 0.8132940591999245, "AP75": 0.2740599096124795, "AR100": 0.48227241615331956, "recall": 0.83709787816564, "FP_per_image": 0.375}
+    },
+    "lora_mvr": {
+      "display_name": "LoRA DINOv3",
+      "predictions": "outputs/dinov3_mvr/postprocessing_20261025/calibration200_holdout1200_analysis_canonical/lora_baseline_holdout_predictions_coco.json",
+      "prediction_sha256": "b5930375ded445055e8356b5c1dfd482543cb72c571ba702430e1c857b0fa1b3",
+      "checkpoint_sha256": "67cca34f...7400",
+      "locked_threshold": 0.59,
+      "expected_saved_predictions": 106067,
+      "expected_minimum_score": 0.09424075484275818,
+      "historical": {"AP": 0.3659529213453472, "AP50": 0.819877777690925, "AP75": 0.2657368816126528, "AR100": 0.48377823408624226, "recall": 0.839151266255989, "FP_per_image": 0.3933333333333333}
+    }
+  },
+  "limitations": [
+    "holdout1200 has been examined historically and is not a pristine independent test",
+    "released folders are grouping proxies and are not verified independent physical scenes people or flights",
+    "bootstrap intervals quantify evaluation-folder uncertainty and not training-seed variability"
+  ]
+}
