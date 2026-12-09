@@ -1,5 +1,7 @@
 # LogXY benchmark index
 
+[Phase 16C.1](../reports/phase16c1_paired_statistical_validation_2026-12-09.md) provides paired folder-bootstrap intervals and matched-budget FROC. Full aggregate tables are in `phase16c1/`.
+
 `phase16b_dino_wm_2026-12-08.json` and its CSV companion record the bounded
 AOS raw-thermal action-free DINO-WM-inspired feature forecast. Official
 scene-disjoint train/validation/test splits and timestamp-verified windows are

@@ -2,6 +2,8 @@
 
 ## Completed
 
+- Phase 16C.1 completed 10,000 paired folder resamples. YOLO11s exceeded Frozen MVR by 0.3506 AP75 (simultaneous interval 0.2717–0.4207). See [paired statistical validation](docs/reports/phase16c1_paired_statistical_validation_2026-12-09.md).
+
 - Completed Phase 16C.0 research-gap audit on 2026-12-09 without model
   training, inference, downloads or checkpoint changes. The audit reconciled
   187 registry rows, the original internship workplan, completed localization,

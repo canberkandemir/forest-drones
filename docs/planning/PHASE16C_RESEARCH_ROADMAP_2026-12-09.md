@@ -8,7 +8,7 @@ roadmap; it does not rewrite historical experiment status.
 
 | Order | Work item | Scope | Gate before execution | Expected output |
 |---:|---|---|---|---|
-| 1 | Canonical paired statistical validation | Minimal | Saved prediction/GT hashes and folder IDs match | Paired folder-bootstrap intervals and FROC for YOLO/Frozen/LoRA |
+| 1 | Canonical paired statistical validation (completed) | Minimal | Saved prediction/GT hashes and folder IDs matched | 10,000 paired folder resamples and matched-budget FROC |
 | 2 | AIResQ Benchmark locked thermal transfer | Minimal | Acquisition authorization, checksum and annotation audit | Independent no-retuning thermal benchmark |
 | 3 | Clean-B400 LoRA completion | Minimal | CUDA allocation and exact resume-state validation | Completed matched few-shot LoRA arm |
 | 4 | Block9 + block12 capacity-matched fusion | Recommended | Existing caches readable; implementation tests pass | One clean train400 representation pilot |
