@@ -103,3 +103,39 @@ them working, but put new reusable implementation in `src/` or `scripts/`.
   work. Prefer adding registry entries or README notes first.
 - For published baselines, do not claim reproduction unless the architecture,
   weights, environment, and evaluation protocol match the documented setup.
+
+## Incremental Git Workflow
+
+Apply this policy to every remaining research, development, optimization,
+deployment, documentation, and repository-maintenance task.
+
+- Commit meaningful, independently validated changes incrementally. Do not wait
+  for an entire research phase to finish when an implementation, test set,
+  configuration, verified result, report, or bug fix is already a coherent and
+  stable milestone.
+- Separate implementation, tests, configurations, verified experimental
+  results, documentation, and bug fixes into logical commits whenever that
+  improves reviewability or allows each milestone to be validated on its own.
+- Use clear, descriptive English commit messages that state the purpose of the
+  change. Never create empty, artificial, checkpoint-only, or misleading
+  commits merely to show activity.
+- Before every commit, review the complete staged diff, run the relevant tests
+  and consistency checks, scan for credentials and excluded/generated
+  artifacts, and confirm that the repository remains stable. Do not commit
+  datasets, model weights, secrets, personal credentials, or other ignored
+  research artifacts.
+- After each meaningful validated milestone, commit the change and push it to
+  `origin/main` when doing so is safe. Verify the resulting GitHub Actions run
+  and fix failures before continuing dependent work.
+- Update `PROGRESS.md` and `docs/experiment_registry/experiments.csv` in the
+  same milestone, or in a directly associated documentation commit, whenever
+  the change alters experiment status, verified results, reproducibility, or
+  the project roadmap. Do not add registry results before they are verified.
+- Use a separate working branch when an implementation is incomplete,
+  unvalidated, disruptive, or unsafe for `main`. Merge or otherwise land it on
+  `main` only after review and validation.
+- Never force-push shared branches, knowingly break `main`, overwrite
+  historical experiment artifacts, or rewrite published research history.
+- If a task explicitly prohibits commits, pushes, or GitHub operations, that
+  task-specific restriction takes precedence. Preserve the validated changes
+  locally and commit them only after authorization is restored.
