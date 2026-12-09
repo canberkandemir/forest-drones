@@ -35,8 +35,8 @@
       "benchmark": "ForestPersonsIR val600"
     },
     {
-      "id": "thermal_lora_full_mvr_train1000",
-      "path": "thermal/lora_r4_qv_full_mvr_train1000.pt",
+      "id": "thermal_lora_full_mvr_train3000",
+      "path": "thermal/lora_r4_qv_full_mvr_train3000.pt",
       "sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
       "architecture": "DINOv3 ViT-S/16 rank-4 q/v LoRA + thermal Full-MVR FCOS",
       "threshold": 0.58,
