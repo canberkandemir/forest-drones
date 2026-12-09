@@ -56,7 +56,8 @@ def main() -> None:
             point={"AP":coco["AP"],"AP50":coco["AP50"],"AP75":coco["AP75"],"AR100":coco["AR_by_max_dets"]["100"],"recall":op["overall"]["recall"],"FP_per_image":op["false_positives_per_image"],**{f"R{v}":op["by_visibility"][str(v)]["recall"] for v in (20,40,70,100)}}
             for key,val in spec["historical"].items():
                 observed=point[key]; assert abs(observed-float(val))<1e-10,(model,key,observed,val)
-            outcomes={iou:match_ranked_outcomes(gt_by_image,pred,image_ids,folder_of,iou) for iou in np.arange(.5,.951,.05)}
+            iou_thresholds=tuple(round(float(value),2) for value in np.arange(.5,.951,.05))
+            outcomes={iou:match_ranked_outcomes(gt_by_image,pred,image_ids,folder_of,iou) for iou in iou_thresholds}
             arr={k:np.empty(len(samples_matrix)) for k in ("AP","AP50","AP75","AR100")}
             for j,count in enumerate(samples_matrix):
                 vals=[weighted_ap(outcomes[iou],count,gt_by) for iou in outcomes]
