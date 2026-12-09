@@ -8,6 +8,9 @@ from forestpersons.statistical_validation import (
     RankedOutcome,
     bootstrap_copy_ids,
     froc_operating_point,
+    froc_curve,
+    partial_froc_area,
+    folder_counts_at_threshold,
     manifest_inventory,
     paired_folder_samples,
     percentile_interval,
@@ -140,3 +143,35 @@ def test_canonical_iou_grid_has_exact_lookup_keys() -> None:
     thresholds = tuple(round(float(value), 2) for value in np.arange(0.5, 0.951, 0.05))
     assert thresholds == (0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95)
     assert thresholds[5] == 0.75
+
+
+def test_froc_curve_is_monotonic_and_partial_area_is_bounded() -> None:
+    np = __import__("numpy")
+    outcomes = [
+        RankedOutcome(0.9, 0, 1, 20),
+        RankedOutcome(0.8, 0, 0, None),
+        RankedOutcome(0.8, 0, 1, 40),
+        RankedOutcome(0.7, 0, 0, None),
+    ]
+    rows = froc_curve(
+        outcomes, np.array([1]), np.array([2]), np.array([2]),
+        {20: np.array([1]), 40: np.array([1])},
+    )
+    assert all(a["fp_per_image"] <= b["fp_per_image"] for a, b in zip(rows, rows[1:]))
+    assert all(a["recall"] <= b["recall"] for a, b in zip(rows, rows[1:]))
+    area = partial_froc_area(rows, 0.425)
+    assert 0.0 <= area["normalized_area"] <= 1.0
+
+
+def test_folder_counts_at_threshold_respects_ties_and_visibility() -> None:
+    outcomes = [
+        RankedOutcome(0.9, 0, 1, 20),
+        RankedOutcome(0.8, 1, 0, None),
+        RankedOutcome(0.8, 1, 1, 40),
+        RankedOutcome(0.7, 0, 0, None),
+    ]
+    tp, fp, visibility = folder_counts_at_threshold(outcomes, 0.8, 2)
+    assert tp.tolist() == [1, 1]
+    assert fp.tolist() == [0, 1]
+    assert visibility[20].tolist() == [1, 0]
+    assert visibility[40].tolist() == [0, 1]

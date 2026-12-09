@@ -271,6 +271,115 @@ def froc_operating_point(
     }
 
 
+def froc_curve(
+    outcomes: list[RankedOutcome],
+    folder_multiplicities: np.ndarray,
+    images_by_folder: np.ndarray,
+    ground_truth_by_folder: np.ndarray,
+    visibility_ground_truth_by_folder: dict[int, np.ndarray],
+) -> list[dict[str, Any]]:
+    """Return tie-safe empirical FROC points, including the empty origin."""
+    total_images = float(np.dot(folder_multiplicities, images_by_folder))
+    total_gt = float(np.dot(folder_multiplicities, ground_truth_by_folder))
+    if total_images <= 0 or total_gt <= 0:
+        return []
+    initial = {
+        "threshold": float("inf"),
+        "fp_per_image": 0.0,
+        "recall": 0.0,
+        **{f"R{visibility}": 0.0 for visibility in visibility_ground_truth_by_folder},
+    }
+    if not outcomes:
+        return [initial]
+    folder = np.fromiter((item.folder_index for item in outcomes), dtype=np.int16)
+    score = np.fromiter((item.score for item in outcomes), dtype=np.float64)
+    tp = np.fromiter((item.true_positive for item in outcomes), dtype=np.float64)
+    weight = folder_multiplicities[folder].astype(np.float64)
+    group_ends = np.r_[np.flatnonzero(score[1:] != score[:-1]), len(score) - 1]
+    cumulative_tp = np.cumsum(weight * tp)[group_ends]
+    cumulative_fp = np.cumsum(weight * (1.0 - tp))[group_ends]
+    visibility_cumulative: dict[int, np.ndarray] = {}
+    for visibility in visibility_ground_truth_by_folder:
+        indicator = np.fromiter(
+            (int(item.true_positive and item.visibility == visibility) for item in outcomes),
+            dtype=np.float64,
+        )
+        visibility_cumulative[visibility] = np.cumsum(weight * indicator)[group_ends]
+    rows = [initial]
+    for index, end in enumerate(group_ends):
+        row: dict[str, Any] = {
+            "threshold": float(score[int(end)]),
+            "fp_per_image": float(cumulative_fp[index] / total_images),
+            "recall": float(cumulative_tp[index] / total_gt),
+        }
+        for visibility, denominator_by_folder in visibility_ground_truth_by_folder.items():
+            denominator = float(np.dot(folder_multiplicities, denominator_by_folder))
+            row[f"R{visibility}"] = (
+                float(visibility_cumulative[visibility][index] / denominator)
+                if denominator
+                else None
+            )
+        rows.append(row)
+    return rows
+
+
+def partial_froc_area(
+    rows: list[dict[str, Any]],
+    max_fp_per_image: float,
+    recall_key: str = "recall",
+) -> dict[str, float] | None:
+    """Trapezoidal partial FROC area with interpolation at the upper boundary."""
+    valid = [
+        (float(row["fp_per_image"]), float(row[recall_key]))
+        for row in rows
+        if row.get(recall_key) is not None
+    ]
+    if not valid or max_fp_per_image <= 0:
+        return None
+    points: list[tuple[float, float]] = []
+    for x, y in valid:
+        if x <= max_fp_per_image:
+            if points and x == points[-1][0]:
+                points[-1] = (x, max(y, points[-1][1]))
+            else:
+                points.append((x, y))
+        else:
+            if points:
+                x0, y0 = points[-1]
+                fraction = (max_fp_per_image - x0) / (x - x0) if x > x0 else 0.0
+                points.append((max_fp_per_image, y0 + fraction * (y - y0)))
+            break
+    if not points:
+        return None
+    if points[-1][0] < max_fp_per_image:
+        points.append((max_fp_per_image, points[-1][1]))
+    x = np.asarray([item[0] for item in points], dtype=float)
+    y = np.asarray([item[1] for item in points], dtype=float)
+    area = float(np.trapezoid(y, x))
+    return {"area": area, "normalized_area": area / max_fp_per_image}
+
+
+def folder_counts_at_threshold(
+    outcomes: list[RankedOutcome],
+    threshold: float,
+    folder_count: int,
+    visibilities: tuple[int, ...] = (20, 40, 70, 100),
+) -> tuple[np.ndarray, np.ndarray, dict[int, np.ndarray]]:
+    tp = np.zeros(folder_count, dtype=np.int64)
+    fp = np.zeros(folder_count, dtype=np.int64)
+    visibility_tp = {value: np.zeros(folder_count, dtype=np.int64) for value in visibilities}
+    for item in outcomes:
+        if item.score < threshold:
+            break
+        if item.true_positive:
+            tp[item.folder_index] += 1
+            if item.visibility in visibility_tp:
+                visibility_tp[int(item.visibility)][item.folder_index] += 1
+        else:
+            fp[item.folder_index] += 1
+    return tp, fp, visibility_tp
+
+
 def percentile_interval(values: np.ndarray, confidence_level: float = 0.95) -> tuple[float, float]:
     alpha = 1.0 - confidence_level
     low, high = np.quantile(np.asarray(values, dtype=float), [alpha / 2.0, 1.0 - alpha / 2.0])
