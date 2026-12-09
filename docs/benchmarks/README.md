@@ -1,5 +1,12 @@
 # LogXY benchmark index
 
+`phase16b_dino_wm_2026-12-08.json` and its CSV companion record the bounded
+AOS raw-thermal action-free DINO-WM-inspired feature forecast. Official
+scene-disjoint train/validation/test splits and timestamp-verified windows are
+used. The learned predictor is compared with persistence and history averaging.
+Detection metrics are explicitly unavailable because raw AOS person boxes are
+not released; these rows must not be ranked with detector benchmarks.
+
 The benchmark index is an additive reporting layer over the experiment
 registry. The registry remains the source of truth for execution status and
 artifact paths.

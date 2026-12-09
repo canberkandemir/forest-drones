@@ -1,0 +1,52 @@
+{
+  "phase": "16B",
+  "research_branch": "B_action_free_dino_wm_inspired",
+  "dataset": "AOS_raw_thermal",
+  "dataset_root": "/Users/canberk/Desktop/LogXY/data/aos/raw_lowres/RAW_lowresRGB",
+  "official_split": {
+    "train": ["F8", "F10", "O1", "O2", "O3", "O4", "O5"],
+    "validation": ["O6"],
+    "test": ["F0", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F9", "F11"]
+  },
+  "modality": "thermal_rect_meanAdj_16bit",
+  "preprocessing": "per-frame 1st/99th percentile linear mapping to uint8, RGB channel repeat, DINOv3 normalization",
+  "backbone": "facebook/dinov3-vits16-pretrain-lvd1689m",
+  "backbone_local_files_only": true,
+  "backbone_frozen": true,
+  "short_side": 256,
+  "context_length": 3,
+  "prediction_horizon_frames": 1,
+  "maximum_interframe_gap_seconds": 2,
+  "non_overlapping_windows": true,
+  "window_limits_per_scene": {
+    "train": 12,
+    "validation": 24,
+    "test": 4
+  },
+  "predictor": {
+    "type": "frame_causal_spatiotemporal_transformer",
+    "model_dim": 96,
+    "heads": 4,
+    "layers": 1,
+    "dropout": 0.0
+  },
+  "training": {
+    "seed": 20261208,
+    "epochs": 12,
+    "batch_size": 2,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "loss": "mean_patch_cosine_distance",
+    "selection": "lowest validation cosine distance"
+  },
+  "references": ["feature_persistence", "history_average"],
+  "person_detection_evaluation": "unavailable_raw_AOS_person_boxes_not_released",
+  "action_conditioning": "unavailable_no_drone_actions",
+  "wandb": {
+    "project": "logxy",
+    "group": "phase16b_dino_wm",
+    "mode": "online",
+    "upload_media_or_models": false
+  }
+}

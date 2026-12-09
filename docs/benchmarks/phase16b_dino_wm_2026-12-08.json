@@ -1,0 +1,52 @@
+{
+  "phase": "16B",
+  "date": "2026-12-08",
+  "status": "completed_bounded_action_free_feature_prediction",
+  "selected_branch": "B_DINO_WM_inspired_action_free",
+  "faithful_original_dino_wm": false,
+  "dataset": "AOS raw thermal",
+  "official_split": {
+    "train": ["F8", "F10", "O1", "O2", "O3", "O4", "O5"],
+    "validation": ["O6"],
+    "test": ["F0", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F9", "F11"]
+  },
+  "windows": {"train": 84, "validation": 24, "test": 37},
+  "unique_frames": 580,
+  "feature_shape": [16, 16, 384],
+  "predictor_parameters": 173856,
+  "metrics": {
+    "validation": {
+      "persistence": {"mse": 0.0002809914700871256, "cosine_similarity": 0.9460496480266253},
+      "average": {"mse": 0.00024831573985769256, "cosine_similarity": 0.9523233970006307},
+      "predictor": {"mse": 0.0006384230703891566, "cosine_similarity": 0.8774227797985077}
+    },
+    "test": {
+      "persistence": {"mse": 0.0005902184761047514, "cosine_similarity": 0.886678033583873},
+      "average": {"mse": 0.0004861512849881389, "cosine_similarity": 0.9066589684099764},
+      "predictor": {"mse": 0.0012756817222170128, "cosine_similarity": 0.75506910923365}
+    }
+  },
+  "resources": {
+    "feature_extraction_seconds": 46.37390224984847,
+    "training_seconds": 6.920488167088479,
+    "total_seconds": 54.09764179191552,
+    "mps_driver_bytes_end_sample": 1197473792,
+    "peak_mps_memory": "unavailable_not_continuously_sampled",
+    "swap_behavior": "unavailable_not_recorded"
+  },
+  "sha256": {
+    "predictor_checkpoint": "4c994fa453343f349985c96f857624001b41483a7cefc8d481367aed51254616",
+    "window_manifest": "53f6ed6f6ecbe76d5da68c2d0b9e7a6703f9d008a627e898bb6fd0f0402c3d04",
+    "configuration": "2d7c682dcbd010f9126a90510edd546326e18d6624b6952bf6df84dcf283b692"
+  },
+  "wandb": {
+    "smoke_run_id": "bzx0c0h3",
+    "primary_run_id": "vjbg3zj2",
+    "primary_run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/vjbg3zj2",
+    "aggregate_tables": 5,
+    "native_charts": 4
+  },
+  "unavailable_metrics": ["AP", "AP50", "AP75", "AR100", "precision", "recall", "R20", "R40", "R70", "R100", "FP_per_image"],
+  "unavailable_reason": "The released AOS raw frames have no raw-frame person boxes or identity tracks; labels exist only in the integral-image coordinate system.",
+  "conclusion": "The learned predictor underperformed feature persistence and history averaging on validation and every aggregate test metric. This is negative feature-forecast evidence, not a person-detection result."
+}

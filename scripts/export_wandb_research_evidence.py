@@ -53,6 +53,9 @@ METRIC_ALIASES = {
     ),
     "threshold": ("threshold", "confidence_threshold", "calibration_threshold"),
     "latency_ms": ("latency_ms", "median_latency_ms", "inference_latency_ms"),
+    "feature_mse": ("feature_mse",),
+    "feature_cosine_similarity": ("feature_cosine_similarity",),
+    "spatial_cosine_std": ("spatial_cosine_std",),
 }
 NORMALIZED_COLUMNS = (
     "source_file",
@@ -77,6 +80,9 @@ NORMALIZED_COLUMNS = (
     "FP_per_image",
     "threshold",
     "latency_ms",
+    "feature_mse",
+    "feature_cosine_similarity",
+    "spatial_cosine_std",
     "run_id",
     "protocol_notes",
 )
@@ -364,7 +370,9 @@ def retrospective_tables(normalized: list[dict[str, Any]]) -> dict[str, list[dic
     tables: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in normalized:
         source = row["source_file"]
-        if "phase16a17_" in source:
+        if "phase16b_dino_wm" in source:
+            tables["dino_wm_temporal"].append(row)
+        elif "phase16a17_" in source:
             tables["error_decomposition"].append(row)
         elif "phase16a16_" in source:
             tables["few_shot_completion"].append(row)

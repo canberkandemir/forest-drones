@@ -159,6 +159,7 @@ const comparisonNames = [
   ["Few Shot", "few_shot"],
   ["Few Shot Completion", "few_shot_completion"],
   ["Error Decomposition", "error_decomposition"],
+  ["DINO-WM", "dino_wm_temporal"],
   ["RGB TTA", "rgb_tta"],
   ["Thermal TTA", "thermal_tta"],
   ["Domain Adaptation", "domain_adaptation"],

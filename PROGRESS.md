@@ -2,6 +2,29 @@
 
 ## Completed
 
+- Completed Phase 16B DINO-WM audit and bounded action-free temporal feature
+  prediction on 2026-12-08. The original action-conditioned DINO-WM is not
+  reproducible with local data because no candidate dataset provides drone
+  actions/proprioception. AOS raw thermal supplies timestamped flights, camera
+  poses and the official 7/1/10 scene split, so Branch B used 84/24/37
+  non-overlapping context3→future1 windows with 1–2 s verified gaps and zero
+  partition overlap. Frozen DINOv3 grids were 16×16×384; the causal predictor
+  had 173,856 trainable parameters.
+- On official AOS test scenes, persistence/history-average/learned-predictor
+  MSE was .0005902/.0004862/.0012757 and cosine similarity was
+  .8867/.9067/.7551. The learned predictor was worse than both references and
+  below history averaging in all ten scenes despite decreasing training loss.
+  Raw AOS frames lack person boxes/tracks, so AP, recall, visibility,
+  localization and FP/image were not computed or inferred. Online W&B smoke
+  `bzx0c0h3` and primary `vjbg3zj2` completed; the primary has five aggregate
+  tables and four native charts with no media/model/data upload. See
+  `docs/reports/phase16b_dino_wm_2026-12-08.md`.
+- The refreshed local evidence export is
+  `/Users/canberk/Desktop/LogXY/experiment_tracking/exports/20261208T225440Z/`:
+  310 catalogued W&B runs, 100 finished accepted primaries, 145
+  registry-referenced run IDs, 323 normalized benchmark rows and a verified
+  26-sheet workbook with a dedicated `DINO-WM` sheet.
+
 - Completed Phase 16A.17 comprehensive saved-prediction error decomposition on
   2026-12-08 with no training or new model inference. Seven model/protocol
   pairs were analyzed. On matched holdout1200, YOLO/Frozen/LoRA post-NMS
