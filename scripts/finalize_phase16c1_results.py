@@ -204,7 +204,7 @@ def main() -> None:
     try:
         pair_table=tracker.log_table("paired_all_metrics",columns=list(pairwise_rows[0]),rows=[[row.get(k) for k in pairwise_rows[0]] for row in pairwise_rows]); tracker.log_native_bar("paired_differences",pair_table,label="metric",value="point_difference",title="Paired detector differences")
         curve_table=tracker.log_table("froc_curves",columns=["model","iou","budget","fp_per_image","recall"],rows=[[r[k] for k in ["model","iou","budget","fp_per_image","recall"]] for r in curve_rows]); tracker.log_native_line("froc_recall",curve_table,x="fp_per_image",y="recall",title="FROC recall")
-        tracker.log_table("candidate_coverage",columns=list(coverage_rows[0]),rows=[[r[k] for k in coverage_rows[0]] for r in coverage_rows]); tracker.update_summary({"bootstrap_resamples":10000,"accepted_source_run":1,"figures":7})
+        tracker.log_table("candidate_coverage",columns=list(coverage_rows[0]),rows=[[r[k] for k in coverage_rows[0]] for r in coverage_rows]); tracker.update_summary({"bootstrap_resamples":10000,"accepted_source_run":1,"figures":len(list(figures.glob("*.png")))})
     finally:
         final["aggregate_wandb"]={"run_id":tracker.run_id,"url":tracker.run_url}; tracker.finish(); (args.analysis_dir/"final_statistics.json").write_text(json.dumps(final,indent=2)+"\n",encoding="utf-8")
 
