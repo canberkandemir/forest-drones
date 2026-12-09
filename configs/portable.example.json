@@ -1,0 +1,21 @@
+{
+  "paths": {
+    "data_root": "${LOGXY_DATA_ROOT}",
+    "output_root": "${LOGXY_OUTPUT_ROOT}",
+    "checkpoint_root": "${LOGXY_CHECKPOINT_ROOT}",
+    "feature_cache_root": "${LOGXY_FEATURE_CACHE_ROOT}",
+    "tracking_root": "${LOGXY_EXPERIMENT_TRACKING_ROOT}"
+  },
+  "runtime": {
+    "device": "auto",
+    "precision": "fp32",
+    "seed": 20261012,
+    "workers": 4,
+    "deterministic": true
+  },
+  "tracking": {
+    "mode": "online",
+    "project": "${WANDB_PROJECT}",
+    "entity": "${WANDB_ENTITY}"
+  }
+}

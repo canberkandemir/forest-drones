@@ -1,0 +1,2 @@
+# Reproduces the verified Apple environment; Python 3.13 was used locally.
+-r requirements.txt

@@ -1,0 +1,2 @@
+# Install CPU PyTorch/torchvision first using the official PyTorch CPU index.
+-r requirements-core.txt

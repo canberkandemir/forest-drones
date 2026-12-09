@@ -25,10 +25,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 WANDB_MODES = ("online", "offline")
 DEFAULT_LOCAL_TRACKING_ROOT = Path(
-    os.environ.get(
-        "LOGXY_EXPERIMENT_TRACKING_ROOT",
-        "/Users/canberk/Desktop/LogXY/experiment_tracking",
-    )
+    os.environ.get("LOGXY_EXPERIMENT_TRACKING_ROOT", "outputs/experiment_tracking")
 )
 _SENSITIVE_KEY = re.compile(
     r"(?:api[_-]?key|token|password|passwd|secret|credential|authorization|cookie)",

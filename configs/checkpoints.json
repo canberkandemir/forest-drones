@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "notes": "Weights are not distributed in Git. Paths are relative to LOGXY_CHECKPOINT_ROOT.",
+  "checkpoints": [
+    {
+      "id": "rgb_frozen_full_mvr",
+      "path": "rgb/frozen_full_mvr_fcos.pt",
+      "sha256": "6843d1d519adb2fc26fd13827774c3b8c5c06a3ac6516ac4b394e1edc3f46796",
+      "architecture": "DINOv3 ViT-S/16 frozen + Full-MVR + shared FCOS",
+      "threshold": 0.59,
+      "benchmark": "ForestPersons holdout1200"
+    },
+    {
+      "id": "rgb_lora_full_mvr",
+      "path": "rgb/lora_r4_qv_full_mvr_fcos.pt",
+      "sha256": "67cca34f29ae99d11a6b945203a4820d33e942442aa4502d961875a211807400",
+      "architecture": "DINOv3 ViT-S/16 rank-4 q/v LoRA + Full-MVR + shared FCOS",
+      "threshold": 0.59,
+      "benchmark": "ForestPersons holdout1200"
+    },
+    {
+      "id": "rgb_yolo11s_train5000",
+      "path": "rgb/yolo11s_train5000_best.pt",
+      "sha256": "cf30fae2b6fc08c84a26c9310114fb15fe60e844b6e510d09003372f785cf896",
+      "architecture": "YOLO11s",
+      "threshold": 0.04,
+      "benchmark": "ForestPersons holdout1200"
+    },
+    {
+      "id": "thermal_frozen_full_mvr_train1000",
+      "path": "thermal/frozen_full_mvr_train1000.pt",
+      "sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+      "architecture": "DINOv3 ViT-S/16 frozen + thermal Full-MVR FCOS",
+      "threshold": 0.61,
+      "benchmark": "ForestPersonsIR val600"
+    },
+    {
+      "id": "thermal_lora_full_mvr_train1000",
+      "path": "thermal/lora_r4_qv_full_mvr_train1000.pt",
+      "sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
+      "architecture": "DINOv3 ViT-S/16 rank-4 q/v LoRA + thermal Full-MVR FCOS",
+      "threshold": 0.58,
+      "benchmark": "ForestPersonsIR val600"
+    },
+    {
+      "id": "thermal_yolo11s_train1000",
+      "path": "thermal/yolo11s_train1000_last.pt",
+      "sha256": "92258ecd8701c4f252e780ad55cfac4513cfab0d573dc6081b981b298f2e9245",
+      "architecture": "YOLO11s thermal train1000",
+      "threshold": 0.02,
+      "benchmark": "ForestPersonsIR val600"
+    },
+    {
+      "id": "thermal_pop_adapted_full_mvr",
+      "path": "domain_adaptation/pop_adapted_full_mvr.pt",
+      "sha256": "4d1061b0e1b29969832e6866c138d43b40da99de143cf2a977e5b6ea96165d62",
+      "architecture": "Thermal Full-MVR FCOS, POP target adaptation",
+      "threshold": null,
+      "benchmark": "Phase 16A.5 cross-domain adaptation"
+    }
+  ]
+}

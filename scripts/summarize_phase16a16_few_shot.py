@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -185,7 +186,7 @@ def main() -> None:
     (args.output_dir / "diagnostics.json").write_text(json.dumps(benchmark["diagnostics"], indent=2) + "\n", encoding="utf-8")
     write_csv(args.output_dir / "gallery_manifest.csv", gallery_manifest)
 
-    tracker = ExperimentTracker.start(WandbConfig(mode="online", project="logxy", entity="canberkandemir23-politecnico-di-torino", run_name="phase16a16_few_shot_completion_aggregate", group="phase16a16_few_shot_completion", tags=("phase16a16", "aggregate", "few-shot"), phase="phase16a16_few_shot_completion"), config={"phase": "16A.16", "source": "verified local aggregate metrics only", "media_upload": False}, job_type="report")
+    tracker = ExperimentTracker.start(WandbConfig(mode="online", project=os.environ.get("WANDB_PROJECT", "logxy"), entity=os.environ.get("WANDB_ENTITY"), run_name="phase16a16_few_shot_completion_aggregate", group="phase16a16_few_shot_completion", tags=("phase16a16", "aggregate", "few-shot"), phase="phase16a16_few_shot_completion"), config={"phase": "16A.16", "source": "verified local aggregate metrics only", "media_upload": False}, job_type="report")
     try:
         historical_rows = [[row["model_family"], row["training_images"], row["AP"], row["AP75"], row["recall"], row["R20"], row["R40"], row["false_positives_per_image"], row.get("training_seconds", 0)] for row in historical["results"]]
         hist_table = tracker.log_table("historical_rgb_label_efficiency", columns=("model", "images", "AP", "AP75", "recall", "R20", "R40", "FP_per_image", "training_seconds"), rows=historical_rows)

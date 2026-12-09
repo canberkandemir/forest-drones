@@ -1,0 +1,4 @@
+# PyTorch is intentionally installed separately from the official selector for
+# the researcher's NVIDIA driver/platform. This file contains portable project
+# dependencies only.
+-r requirements-core.txt

@@ -42,17 +42,9 @@ class PreprocessInfo:
 
 
 def choose_device(preferred: str = "auto") -> torch.device:
-    if preferred == "auto":
-        if torch.backends.mps.is_available():
-            return torch.device("mps")
-        if torch.cuda.is_available():
-            return torch.device("cuda")
-        return torch.device("cpu")
-    if preferred == "mps" and not torch.backends.mps.is_available():
-        return torch.device("cpu")
-    if preferred == "cuda" and not torch.cuda.is_available():
-        return torch.device("cpu")
-    return torch.device(preferred)
+    from .runtime import select_device
+
+    return select_device(preferred)
 
 
 def resize_to_patch_grid(image: Image.Image, short_side: int = 672) -> tuple[Image.Image, PreprocessInfo]:

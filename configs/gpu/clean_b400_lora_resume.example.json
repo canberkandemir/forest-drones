@@ -1,0 +1,9 @@
+{
+  "status": "interrupted_external_gpu_candidate",
+  "entry_point": "scripts/train_dinov3_lora_mvr_fcos.py",
+  "device": "cuda:0",
+  "precision": "fp32",
+  "historical_budget": {"epochs": 20, "completed_epochs": 6, "seed": 20261208},
+  "requirements": ["clean B400 manifest", "verified resume checkpoint", "ForestPersons images", "online W&B"],
+  "warning": "Resume only after checkpoint optimizer/RNG compatibility is verified; do not reinterpret an interrupted run as completed."
+}

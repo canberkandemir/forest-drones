@@ -1,0 +1,8 @@
+{
+  "status": "interrupted_external_gpu_candidate",
+  "entry_point": "See Phase 16A.6 registry row and report",
+  "device": "cuda:0",
+  "precision": "fp32",
+  "requirements": ["ForestPersonsIR train3000", "calibration100", "isolated YOLO environment", "online W&B"],
+  "warning": "Preserve the Phase 16A.6 budget and split. CUDA does not validate annotation or threshold-transfer assumptions."
+}

@@ -2,6 +2,27 @@
 
 ## Completed
 
+- Prepared the repository for external CUDA reproduction on 2026-12-09 without
+  changing historical models, metrics, splits or experiment status. A local
+  annotated recovery tag `pre-cuda-repro-20261209` points to pre-change commit
+  `5c54ee8`. Canonical Frozen/LoRA train and RGB/thermal evaluation entry points
+  now support strict `auto|cpu|mps|cuda|cuda:N` selection with CUDA preferred;
+  explicit unavailable devices no longer silently fall back. FP32 remains the
+  historical default and real CUDA execution is pending external verification.
+- Added portable path/config/runtime helpers, environment/dataset/checkpoint
+  validation, RGB/thermal single-image or folder inference, selected checkpoint
+  SHA manifest, platform-separated requirements, GPU-limited examples, CPU CI
+  and focused portability tests. W&B local evidence now has a repository-
+  relative default while entity/project/server remain externally configurable.
+- Rewrote the root README and added installation, architecture, dataset,
+  checkpoint, training, evaluation, GPU reproduction, experiment index,
+  repository map and troubleshooting guides. Historical personal paths remain
+  only in preserved provenance/configuration artifacts and are documented, not
+  used by portable defaults. Local and clean-clone validation both passed 670
+  tests with three skips, Python compilation, config checks and maintained CLI
+  help checks. See
+  `docs/reports/github_cuda_reproducibility_preparation_2026-12-09.md`.
+
 - Completed Phase 16B DINO-WM audit and bounded action-free temporal feature
   prediction on 2026-12-08. The original action-conditioned DINO-WM is not
   reproducible with local data because no candidate dataset provides drone

@@ -15,6 +15,7 @@ from forestpersons.experiment_tracking import (
     add_wandb_arguments,
     wandb_config_from_args,
 )
+from forestpersons.runtime import DEVICE_HELP, select_device
 
 
 def sha256_file(path: Path) -> str:
@@ -45,11 +46,12 @@ def main() -> None:
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--seed", type=int, default=20261012)
-    parser.add_argument("--device", default="mps")
+    parser.add_argument("--device", default="auto", help=DEVICE_HELP)
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--expected-val-images", type=int, default=200)
     add_wandb_arguments(parser)
     args = parser.parse_args()
+    device = select_device(args.device)
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
     dataset = verified_dataset(args.data_yaml, args.budget, args.expected_val_images)
@@ -67,7 +69,7 @@ def main() -> None:
             "batch": args.batch,
             "imgsz": args.imgsz,
             "seed": args.seed,
-            "device": args.device,
+            "device": str(device),
             "checkpoint_selection": "final epoch; fixed schedule; no evaluation-set selection",
         },
         job_type="train",
@@ -114,7 +116,7 @@ def main() -> None:
             imgsz=args.imgsz,
             seed=args.seed,
             deterministic=True,
-            device=args.device,
+            device=str(device),
             workers=args.workers,
             patience=0,
             pretrained=True,

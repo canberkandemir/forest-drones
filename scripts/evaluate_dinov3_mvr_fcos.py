@@ -29,6 +29,12 @@ from forestpersons.evaluation import (
     evaluate_confidence_sweep,
     predictions_to_coco_results,
 )
+from forestpersons.experiment_tracking import (
+    ExperimentTracker,
+    add_wandb_arguments,
+    wandb_config_from_args,
+)
+from forestpersons.runtime import DEVICE_HELP, select_device
 
 
 THRESHOLDS = (0.001, 0.005) + tuple(value / 100 for value in range(1, 101))
@@ -285,13 +291,24 @@ def main() -> None:
     parser.add_argument("--mvr-native-checkpoint", type=Path)
     parser.add_argument("--mvr-checkpoint", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
+    parser.add_argument("--device", default="auto", help=DEVICE_HELP)
+    add_wandb_arguments(parser)
     args = parser.parse_args()
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
     args.output_dir.mkdir(parents=True)
-    device = torch.device(
-        "mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu"
+    device = select_device(args.device)
+    tracker = ExperimentTracker.start(
+        wandb_config_from_args(args),
+        config={
+            "dataset": "ForestPersons val600",
+            "manifest": str(args.manifest.resolve()),
+            "device": str(device),
+            "arms": ["baseline", "mvr_native", "mvr"],
+            "media_upload": False,
+            "checkpoint_upload": False,
+        },
+        job_type="evaluation",
     )
     samples = collect_samples(args.root, args.manifest)
     results = []
@@ -320,6 +337,27 @@ def main() -> None:
     (args.output_dir / "comparison_report.md").write_text(
         comparison_report(results, matched_rows), encoding="utf-8"
     )
+    summary = {}
+    for result in results:
+        arm = result["arm"]
+        summary[arm] = {
+            key: result[key] for key in ("AP", "AP50", "AP75", "AR100")
+        }
+        locked = result["matched_fp_budgets"].get("0.425")
+        if locked is not None:
+            summary[arm]["operating"] = {
+                "precision": locked["overall"]["precision"],
+                "recall": locked["overall"]["recall"],
+                "FP_per_image": locked["false_positives_per_image"],
+                **{
+                    f"R{visibility}": locked["by_visibility"]
+                    .get(str(visibility), {})
+                    .get("recall", 0.0)
+                    for visibility in (20, 40, 70, 100)
+                },
+            }
+    tracker.update_summary(summary)
+    tracker.finish()
     print(json.dumps(matched_rows, indent=2))
 
 

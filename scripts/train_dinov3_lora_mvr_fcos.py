@@ -47,6 +47,7 @@ from forestpersons.experiment_tracking import (
     add_wandb_arguments,
     wandb_config_from_args,
 )
+from forestpersons.runtime import DEVICE_HELP, select_device
 from forestpersons.domain_adaptation import MixedDomainDataset
 from forestpersons.scale_aware import (
     CropConfig,
@@ -125,7 +126,7 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Use last_hidden_state for the final MVR scale, matching frozen caches.",
     )
-    parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
+    parser.add_argument("--device", default="auto", help=DEVICE_HELP)
     parser.add_argument("--expected-samples", type=int, default=5000)
     parser.add_argument(
         "--wandb-log-every-steps",
@@ -336,9 +337,7 @@ def main() -> None:
     random.seed(config.seed)
     np.random.seed(config.seed)
     torch.manual_seed(config.seed)
-    device = torch.device(
-        "mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu"
-    )
+    device = select_device(args.device)
     lora_config = LoRAConfig(
         rank=args.lora_rank,
         alpha=args.lora_alpha,

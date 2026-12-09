@@ -47,6 +47,7 @@ from forestpersons.experiment_tracking import (
     add_wandb_arguments,
     wandb_config_from_args,
 )
+from forestpersons.runtime import DEVICE_HELP, select_device
 from forestpersons.visibility_training import (
     load_visibility_loss_plan,
     visibility_weighted_sigmoid_focal_loss,
@@ -388,7 +389,7 @@ def main() -> None:
     parser.add_argument("--focal-gamma", type=float, default=2.0)
     parser.add_argument("--gradient-clip", type=float, default=5.0)
     parser.add_argument("--seed", type=int, default=20261012)
-    parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
+    parser.add_argument("--device", default="auto", help=DEVICE_HELP)
     parser.add_argument("--expected-samples", type=int, default=5000)
     parser.add_argument(
         "--wandb-log-every-steps",
@@ -433,9 +434,7 @@ def main() -> None:
         raise ValueError(f"--mvr-cache-root is required for --arm {args.arm}")
     if args.tower_mode == "decoupled" and args.arm in {"mvr_native", "unet", "nnunet"}:
         raise ValueError("Decoupled towers are not implemented for mvr_native")
-    device = torch.device(
-        "mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu"
-    )
+    device = select_device(args.device)
     config = TrainingConfig(
         epochs=args.epochs,
         learning_rate=args.lr,

@@ -37,6 +37,7 @@ from forestpersons.thermal_generalization import (
     macro_operating_summary,
     protocol_metadata,
 )
+from forestpersons.runtime import DEVICE_HELP, select_device, synchronize
 
 
 THRESHOLDS = (0.001, 0.005) + tuple(value / 100 for value in range(1, 101))
@@ -112,11 +113,6 @@ def pose_metrics(
     }
 
 
-def synchronize(device: torch.device) -> None:
-    if device.type == "mps":
-        torch.mps.synchronize()
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -139,7 +135,7 @@ def main() -> None:
         help="SHA-256 of the immutable protocol document",
     )
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
+    parser.add_argument("--device", default="auto", help=DEVICE_HELP)
     parser.add_argument("--seed", type=int, default=20261110)
     parser.add_argument(
         "--evaluation-label", default="rgb_to_thermal_zero_shot",
@@ -198,7 +194,7 @@ def main() -> None:
         args.export_raw_candidates = True
     if args.export_raw_candidates_all_grid and args.detector == "yolo11s":
         raise ValueError("all-grid raw FCOS candidate export is unavailable for YOLO")
-    device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
+    device = select_device(args.device)
     online_checkpoint_metadata: dict[str, Any] = {}
     if args.detector == "dinov3_online_mvr":
         checkpoint_metadata = torch.load(args.checkpoint, map_location="cpu", weights_only=False)

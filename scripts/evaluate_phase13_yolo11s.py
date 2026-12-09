@@ -24,6 +24,7 @@ from forestpersons.experiment_tracking import (
     add_wandb_arguments,
     wandb_config_from_args,
 )
+from forestpersons.runtime import DEVICE_HELP, select_device
 
 
 THRESHOLDS = (0.001, 0.005) + tuple(value / 100 for value in range(1, 101))
@@ -89,9 +90,10 @@ def main() -> None:
     parser.add_argument("--budget", type=int, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--fp-budget", type=float, default=0.425)
-    parser.add_argument("--device", default="mps")
+    parser.add_argument("--device", default="auto", help=DEVICE_HELP)
     add_wandb_arguments(parser)
     args = parser.parse_args()
+    device = select_device(args.device)
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
     calibration = collect_manifest_samples(args.root, args.calibration_manifest)
@@ -122,7 +124,7 @@ def main() -> None:
 
         settings.update({"wandb": False})
         model = YOLO(str(args.checkpoint))
-        cal_predictions, cal_seconds = infer(model, calibration, args.device)
+        cal_predictions, cal_seconds = infer(model, calibration, str(device))
         cal_gt, cal_pred, cal_ids = maps(calibration, cal_predictions)
         sweep = evaluate_confidence_sweep(
             cal_gt, cal_pred, cal_ids, THRESHOLDS, 0.50, FP_BUDGETS
@@ -130,7 +132,7 @@ def main() -> None:
         selected = sweep["matched_false_positive_budgets"].get(str(args.fp_budget))
         if selected is None:
             raise RuntimeError("No calibration threshold satisfies the FP budget")
-        eval_predictions, eval_seconds = infer(model, evaluation, args.device)
+        eval_predictions, eval_seconds = infer(model, evaluation, str(device))
         eval_gt, eval_pred, eval_ids = maps(evaluation, eval_predictions)
         flat_gt = [item for rows in eval_gt.values() for item in rows]
         coco = evaluate_coco_style(flat_gt, eval_predictions, eval_ids)

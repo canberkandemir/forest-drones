@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -29,9 +30,9 @@ from forestpersons.experiment_tracking import (
 )
 
 
-ENTITY = "canberkandemir23-politecnico-di-torino"
-PROJECT = "logxy"
-EXPECTED_BASE_URL = "https://api.forge.coreweave.com"
+ENTITY = os.environ.get("WANDB_ENTITY")
+PROJECT = os.environ.get("WANDB_PROJECT", "logxy")
+EXPECTED_BASE_URL = os.environ.get("WANDB_BASE_URL", "https://api.wandb.ai")
 METRIC_ALIASES = {
     "AP": ("AP", "ap"),
     "AP50": ("AP50", "ap50"),

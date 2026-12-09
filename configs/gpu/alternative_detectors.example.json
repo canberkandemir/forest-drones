@@ -1,0 +1,15 @@
+{
+  "status": "prepared_or_blocked",
+  "experiments": [
+    {
+      "name": "DEIMv2",
+      "entry_point": "experiments/deimv2_local/",
+      "blocker": "Separate official implementation/dependency validation and matched protocol are required"
+    },
+    {
+      "name": "DETR R50 and Deformable Faster R-CNN",
+      "entry_point": "experiments/published_baselines_cuda/",
+      "blocker": "CUDA/MMDetection version and custom-operator compatibility; prepared workflows are not reproduced results"
+    }
+  ]
+}

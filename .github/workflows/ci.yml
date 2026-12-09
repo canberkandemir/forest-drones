@@ -1,0 +1,45 @@
+name: lightweight-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU PyTorch and project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements-dev.txt
+      - name: Compile
+        run: python -m compileall -q src scripts
+      - name: Portable smoke tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src:${{ github.workspace }}
+          LOGXY_DATA_ROOT: /tmp/logxy-data
+          LOGXY_OUTPUT_ROOT: /tmp/logxy-outputs
+          LOGXY_CHECKPOINT_ROOT: /tmp/logxy-checkpoints
+          LOGXY_FEATURE_CACHE_ROOT: /tmp/logxy-cache
+          LOGXY_EXPERIMENT_TRACKING_ROOT: /tmp/logxy-tracking
+          WANDB_PROJECT: logxy-ci
+          WANDB_ENTITY: ci-placeholder
+        run: |
+          pytest -q tests/test_runtime_portability.py tests/test_logxy_validation.py tests/test_experiment_tracking.py
+          python scripts/logxy_validate.py environment --device cpu
+          python scripts/logxy_validate.py config --config configs/portable.example.json
+          python scripts/infer_logxy.py --help
+          python scripts/train_dinov3_mvr_fcos.py --help
+          python scripts/train_dinov3_lora_mvr_fcos.py --help
+          python scripts/evaluate_dinov3_mvr_fcos.py --help
+          python scripts/evaluate_forestpersons_ir_zero_shot.py --help

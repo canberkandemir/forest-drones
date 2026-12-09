@@ -13,6 +13,7 @@ from typing import Any
 import torch
 
 from forestpersons.experiment_tracking import ExperimentTracker, add_wandb_arguments, wandb_config_from_args
+from forestpersons.runtime import DEVICE_HELP, select_device
 
 
 def sha256_file(path: Path) -> str:
@@ -38,10 +39,11 @@ def main() -> None:
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--seed", type=int, default=20261116)
-    parser.add_argument("--device", default="mps")
+    parser.add_argument("--device", default="auto", help=DEVICE_HELP)
     parser.add_argument("--workers", type=int, default=0)
     add_wandb_arguments(parser)
     args = parser.parse_args()
+    device = select_device(args.device)
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
     dataset = verify_dataset(args.data_yaml, args.budget)
@@ -54,7 +56,7 @@ def main() -> None:
             "initialization": "standard pretrained YOLO11s",
             "pretrained_checkpoint_sha256": sha256_file(args.model),
             "epochs": args.epochs, "batch": args.batch, "imgsz": args.imgsz,
-            "seed": args.seed, "device": args.device,
+            "seed": args.seed, "device": str(device),
             "checkpoint_selection": "predeclared final epoch (last.pt)",
             "thermal_augmentation": "Ultralytics geometric defaults; hsv_h/s/v all disabled",
             "uploads": "scalar/config only; no datasets, images, predictions, or checkpoints",
@@ -91,7 +93,7 @@ def main() -> None:
         results = model.train(
             data=str(args.data_yaml), project=str(args.output_dir.parent), name=args.output_dir.name,
             exist_ok=False, epochs=args.epochs, batch=args.batch, imgsz=args.imgsz,
-            seed=args.seed, deterministic=True, device=args.device, workers=args.workers,
+            seed=args.seed, deterministic=True, device=str(device), workers=args.workers,
             patience=0, pretrained=True, save=True, save_period=-1, plots=False,
             hsv_h=0.0, hsv_s=0.0, hsv_v=0.0, verbose=True,
         )

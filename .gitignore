@@ -128,6 +128,9 @@ docs/specs/*.pdf
 
 # Personal exports and Codex-local state
 .codex-finalizer/
+.codex-presentation-build*/
+.chart-data-*/
+/tmp/
 Motivation Letter*
 *_files/
 

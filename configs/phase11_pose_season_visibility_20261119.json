@@ -10,7 +10,7 @@
   },
   "wandb": {
     "project": "logxy",
-    "entity": "canberkandemir23-politecnico-di-torino",
+    "entity": "${WANDB_ENTITY}",
     "run_name": "phase11_pose_season_visibility_saved_predictions",
     "group": "phase11_robustness",
     "tags": ["phase11", "robustness", "saved-predictions", "no-training"]
