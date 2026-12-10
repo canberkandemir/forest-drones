@@ -535,6 +535,18 @@ def main() -> None:
         checkpoint = torch.load(latest, map_location=device, weights_only=False)
         if checkpoint["arm"] != args.arm or checkpoint["fcos_initial_sha256"] != fcos_sha:
             raise ValueError("Resume checkpoint arm or matched FCOS initialization differs")
+        expected_layers = list(mvr_layers) if args.arm != "baseline" else [12]
+        saved_layers = checkpoint.get("mvr_layers")
+        if saved_layers is not None and list(saved_layers) != expected_layers:
+            raise ValueError(
+                f"Resume checkpoint mvr_layers differs: saved={saved_layers} expected={expected_layers}"
+            )
+        expected_branch_dim = mvr_branch_dim if args.arm != "baseline" else None
+        saved_branch_dim = checkpoint.get("mvr_branch_dim")
+        if saved_branch_dim is not None and saved_branch_dim != expected_branch_dim:
+            raise ValueError(
+                f"Resume checkpoint mvr_branch_dim differs: saved={saved_branch_dim} expected={expected_branch_dim}"
+            )
         if checkpoint.get("tower_mode", "shared") != args.tower_mode:
             raise ValueError("Resume checkpoint tower mode differs")
         if checkpoint.get("initial_checkpoint_sha256") != initial_checkpoint_sha:

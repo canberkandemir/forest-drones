@@ -1,0 +1,84 @@
+{
+  "phase": "16C.3",
+  "historical_planning_item": "16C.5",
+  "experiment": "capacity_matched_block9_block12_fusion",
+  "date": "2026-12-10",
+  "seed": 20261210,
+  "backbone": {
+    "model": "facebook/dinov3-vits16-pretrain-lvd1689m",
+    "patch_size": 16,
+    "feature_dim": 384,
+    "frozen": true,
+    "cached_layers": [3, 6, 9, 12],
+    "short_side": 672,
+    "token_normalization": "per-layer L2",
+    "new_backbone_cache_required": false
+  },
+  "arms": [
+    {
+      "name": "block9",
+      "layers": [9],
+      "branch_dim": 256,
+      "aggregate_channels": 256,
+      "role": "matched_single_layer_control"
+    },
+    {
+      "name": "blocks9_12",
+      "layers": [9, 12],
+      "branch_dim": 128,
+      "aggregate_channels": 256,
+      "role": "capacity_matched_mid_late_fusion"
+    },
+    {
+      "name": "full_mvr",
+      "layers": [3, 6, 9, 12],
+      "branch_dim": 64,
+      "aggregate_channels": 256,
+      "role": "matched_canonical_full_mvr_control"
+    }
+  ],
+  "training": {
+    "manifest": "${LOGXY_ARTIFACT_ROOT}/outputs/phase16a16_few_shot_completion_20261208/protocol_v2/clean_train400.json",
+    "manifest_sha256": "e67d9d599e90f2db4e8015ff34f4e0d31876104607679d22e279ca3fee1a9a5e",
+    "expected_samples": 400,
+    "epochs": 20,
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "box_loss_weight": 2.0,
+    "regression_loss": "smooth_l1_log",
+    "regression_assignment": "all",
+    "centerness_target": "geometry",
+    "tower_mode": "shared",
+    "expected_trainable_parameters": 923622,
+    "device": "auto"
+  },
+  "evaluation": {
+    "calibration_manifest": "${LOGXY_ARTIFACT_ROOT}/outputs/subsets/forestpersons_val_fusion_calibration_200_seed20261015_manifest.json",
+    "calibration_manifest_sha256": "6de112fb6c4013e95b4f931c88193c18cb25af7a034a97ee86241364cfc9091e",
+    "evaluation_manifest": "${LOGXY_ARTIFACT_ROOT}/outputs/subsets/forestpersons_val_600_seed20261010_manifest.json",
+    "evaluation_manifest_sha256": "06a6d72d0895c4f1b8c254eed13123af5856d6d274966711b668beb3c84b5ed4",
+    "target_fp_per_image": 0.425,
+    "iou_matching": 0.5,
+    "nms_iou": 0.5,
+    "max_detections": 100,
+    "raw_candidate_budget": 300,
+    "froc_budgets": [0.15, 0.25, 0.35, 0.425],
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261210,
+    "holdout1200_touched": false
+  },
+  "wandb": {
+    "mode": "online",
+    "project": "logxy",
+    "group": "phase16c3_block9_12_fusion",
+    "tags": ["phase16c3", "block9_12", "clean_b400", "feature-representation"],
+    "upload_datasets_images_predictions_features_or_checkpoints": false
+  },
+  "scope_notes": {
+    "single_seed": true,
+    "scene_disjoint": false,
+    "learned_layer_weighting_executed": false,
+    "conditional_next_step": "Learned layer weighting remains conditional on a clear capacity-matched 9+12 gain"
+  }
+}
