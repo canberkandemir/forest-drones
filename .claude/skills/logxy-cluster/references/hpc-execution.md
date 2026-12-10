@@ -1,0 +1,112 @@
+# CPU, CUDA GPU & Multi-Node HPC Cluster Execution
+
+Never assume the cluster's hardware, GPU count, VRAM, CUDA driver, or job
+scheduler. A 20-node cluster does **not** guarantee 20 GPUs or SLURM.
+
+## 1. Mandatory Cluster Discovery Checklist
+
+Before preparing or running any cluster job, discover and report all items below:
+
+```bash
+# OS, kernel, CPU cores, and system RAM
+uname -a
+lscpu 2>/dev/null || sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
+free -h 2>/dev/null || vm_stat
+
+# NVIDIA GPUs, count, VRAM, driver, and CUDA runtime
+nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv,noheader 2>/dev/null || echo "NO_NVIDIA_SMI"
+
+# Job scheduler detection (do NOT assume SLURM)
+for cmd in sinfo sbatch qsub bsub condor_status kubectl; do
+  command -v "$cmd" >/dev/null 2>&1 && echo "SCHEDULER_TOOL: $cmd ($(command -v $cmd))"
+done
+sinfo -o "%P %a %l %D %t %G %m %c" 2>/dev/null || true
+
+# Environment modules / containers
+command -v module >/dev/null 2>&1 && module avail 2>&1 | head -n 40
+for rt in apptainer singularity docker podman; do
+  command -v "$rt" >/dev/null 2>&1 && echo "CONTAINER_RUNTIME: $rt"
+done
+
+# Shared vs. node-local scratch storage and free space
+df -h "$PWD" "${LOGXY_DATA_ROOT:-$PWD}" "${LOGXY_OUTPUT_ROOT:-$PWD}" "${TMPDIR:-/tmp}" 2>/dev/null
+
+# Outbound network check for mandatory online W&B & Hugging Face (never print tokens)
+python3 -c "import urllib.request; print('WANDB_REACHABLE:', urllib.request.urlopen('https://api.wandb.ai', timeout=5).status)" 2>&1 || echo "WANDB_NETWORK_BLOCKED"
+
+# LogXY runtime & PyTorch CUDA verification
+PYTHONPATH="$PWD/src:$PWD" python scripts/logxy_validate.py environment --device auto
+```
+
+Report plainly whether:
+- Compute nodes have direct outbound HTTPS access to `api.wandb.ai` (if compute
+  nodes are air-gapped, check whether a cluster HTTP proxy is required before
+  running mandatory online W&B tracking).
+- Datasets and checkpoints sit on shared POSIX storage (NFS/Lustre/GPFS) or must
+  be staged to node-local scratch (`$SLURM_TMPDIR` / `$TMPDIR`).
+
+## 2. Supported Execution Modes
+
+| Execution Pattern | Implementation Status | Recommended Use Case |
+|---|---|---|
+| **CPU-only (`--device cpu`)** | Implemented & tested | Validation (`logxy_validate.py`), manifest generation, `Phase 16C.1` / `16C.4` statistical/calibration analysis, lightweight inference smoke tests |
+| **Single-GPU CUDA (`--device cuda` or `cuda:0`)** | Implemented & CPU/MPS-tested; **NVIDIA hardware execution pending external verification** | Full-dataset Frozen/LoRA Full-MVR training, `DinoUNetInspired` RGB/thermal training, `YOLO11s` training, SAHI & AIResQ inference |
+| **Parallel independent GPU jobs / job arrays** | Supported natively via separate `--output-dir` and `--device cuda:0` per job/task | **Primary multi-node scaling strategy:** run independent models, seeds, modalities, ablations, or dataset evaluations concurrently across nodes/GPUs |
+| **Parallel CPU data preprocessing** | Supported (`--workers` in download/prep scripts; `--num-workers` in `DataLoader`) | Fast verified image download, YOLO dataset conversion, on-the-fly thermal Otsu pseudo-mask loading |
+| **PyTorch DDP / multi-node distributed training** | **NOT implemented or verified** | **Do not claim DDP or multi-node model-parallel support.** Only Ultralytics YOLO accepts multi-GPU device lists (`--device 0,1`), and even that is unverified in LogXY's wrapper (`select_device` enforces single-device indices) |
+
+## 3. Separate Python Environments
+
+Keep environments separated per `docs/INSTALLATION.md`:
+- **Core DINOv3 / Dino U-Net CUDA environment:** Install PyTorch matching the
+  verified `nvidia-smi` CUDA driver version from the official PyTorch index,
+  then `pip install -r requirements-cuda.txt -r requirements-dev.txt`.
+- **YOLO11s environment:** Separate venv using `requirements-yolo.txt` (prevents
+  Ultralytics/OpenCV version drift against DINOv3/Transformers).
+- **CPU-only / MPS environments:** `requirements-cpu.txt` or `requirements-mps.txt`.
+- **Optional external detectors** (e.g., MMDetection / DEIMv2): Keep isolated in
+  their own venvs under `experiments/`; never assume CUDA availability validates
+  third-party detectors.
+
+## 4. Precision & Memory Policy
+
+- **Default:** `--precision fp32` everywhere (exact numerical reference).
+- **Optional CUDA reduced precision:** `--precision bf16` (Ampere/Hopper+ GPUs)
+  or `--precision fp16` may be enabled explicitly on CUDA after establishing an
+  FP32 baseline. Historical MPS FP16 was unstable and is explicitly blocked.
+- **Allocator tuning (optional):** Export `LOGXY_CUDA_ALLOC_CONF=expandable_segments:True`
+  if long online LoRA runs fragment VRAM.
+- **Recommended VRAM tiers:**
+  - `>= 12–16 GB`: Frozen Full-MVR, `YOLO11s`, `DinoUNetInspired` (`256×320` or `384×512`), inference, SAHI.
+  - `>= 24 GB`: Long online LoRA Full-MVR (`short_side=672`, including resuming clean-B400 LoRA epoch 6/20) and full-dataset high-res `DinoUNetInspired`.
+
+## 5. Ready-to-Use HPC Templates (`configs/hpc/`)
+
+Never hardcode cluster partition names or account IDs into repository defaults.
+Customize the templates in `configs/hpc/`:
+
+- `configs/hpc/slurm_single_gpu.sh`: Configurable single-GPU SLURM batch job
+  (sets `LOGXY_*`, validates environment & W&B reachability, executes one
+  command with explicit `--output-dir`).
+- `configs/hpc/slurm_cpu_eval.sh`: Configurable CPU-only SLURM job for dataset
+  preparation, manifest building, validation, or statistical evaluation.
+- `configs/hpc/slurm_array_independent.sh`: SLURM job array (`--array=0-N`)
+  running independent experiments in parallel from a command manifest file (one
+  experiment per line, isolated output directories).
+- `configs/hpc/run_portable_job.sh`: **Scheduler-agnostic wrapper** for PBS
+  (`qsub`), LSF (`bsub`), HTCondor, Kubernetes, or bare-metal SSH nodes when
+  SLURM is absent.
+
+See `configs/hpc/README.md` for exact customization and adaptation rules for
+non-SLURM schedulers (PBS `#PBS`, LSF `#BSUB`).
+
+## 6. Wall-Time & Checkpointing Strategy
+
+- Always pass `--resume` compatible output directories (`latest.pt` / `last.pt`
+  written atomically every epoch by `train_dinov3_mvr_fcos.py`,
+  `train_dinov3_lora_mvr_fcos.py`, and `train_dino_unet.py`) when wall-time
+  limits may interrupt full-dataset training.
+- On clusters with fast node-local scratch (`$SLURM_TMPDIR`), copy read-only
+  datasets/caches to scratch at job start, but write checkpoints and final
+  outputs directly to durable shared `$LOGXY_OUTPUT_ROOT` so wall-time eviction
+  never loses progress.

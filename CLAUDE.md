@@ -1,0 +1,46 @@
+# Claude Code Repository Instructions (LogXY)
+
+This repository investigates aerial person detection under dense vegetation
+across RGB and thermal modalities (LogXY computer vision research).
+
+## Authoritative Instructions
+
+1. **Read and obey [`AGENTS.md`](AGENTS.md) first.** Nothing in this file
+   overrides `AGENTS.md`. Do not introduce conflicting rules or duplicate
+   policy prose.
+2. **Read repository state before acting:** check [`PROGRESS.md`](PROGRESS.md),
+   [`docs/EXPERIMENT_INDEX.md`](docs/EXPERIMENT_INDEX.md), and
+   [`docs/experiment_registry/experiments.csv`](docs/experiment_registry/experiments.csv)
+   to distinguish completed experiments, prepared tooling, and unexecuted work.
+3. **Use the repository-native skill** at
+   [`.claude/skills/logxy-cluster/SKILL.md`](.claude/skills/logxy-cluster/SKILL.md)
+   for autonomous cluster auditing, dataset preparation (historical subsets and
+   full official splits), training, inference, evaluation, and CPU/GPU job
+   preparation.
+
+## Non-Negotiable Operational Rules
+
+- **Portable paths only:** Never hardcode personal laptop directories. Resolve
+  external artifacts via `LOGXY_DATA_ROOT`, `LOGXY_OUTPUT_ROOT`,
+  `LOGXY_CHECKPOINT_ROOT`, `LOGXY_FEATURE_CACHE_ROOT`, and
+  `LOGXY_EXPERIMENT_TRACKING_ROOT` (see `.env.example` and
+  `configs/portable.example.json`).
+- **Strict split & protocol integrity:** Preserve official `train`, `val`, and
+  `test` splits. Never merge training, calibration, validation, and test
+  partitions into a single training set. Never select thresholds on validation
+  or test sets. Never treat `ForestBelongings` as verified person-free negative
+  training data, and never train on the independent `AIResQ` benchmark.
+- **Mandatory online Weights & Biases tracking:** Every actual training,
+  research inference, or evaluation run must initialize online W&B tracking
+  before execution and abort on failure. Never silently fall back to offline
+  mode. Never upload datasets, images, annotations, raw predictions, feature
+  caches, model checkpoints, or API keys.
+- **No fabricated claims:** Report NVIDIA CUDA execution as verified only after
+  it has actually run on NVIDIA hardware. Do not claim PyTorch DDP or
+  multi-node distributed training support unless implemented and validated.
+- **Scope boundary:** Keep this repository focused on the LogXY computer vision
+  detection/segmentation pipeline. Do not introduce unrelated research stacks
+  (such as MALA) unless explicitly requested.
+- **Incremental Git discipline:** Follow the Incremental Git Workflow in
+  `AGENTS.md` (review diffs, run tests, commit coherent milestones in English,
+  keep weights/datasets/secrets outside Git, and verify GitHub Actions CI).
