@@ -1,0 +1,116 @@
+# LogXY Master Research Roadmap (Canonical — December 10, 2026)
+
+**Date:** 2026-12-10  
+**Authority:** Canonical active research roadmap for LogXY aerial person detection under dense vegetation. Supersedes future-action priorities in [`PHASE16C_RESEARCH_ROADMAP_2026-12-09.md`](PHASE16C_RESEARCH_ROADMAP_2026-12-09.md), which is preserved verbatim as historical evidence.  
+**Machine-readable planning table:** [`docs/benchmarks/master_research_roadmap_2026-12-10.csv`](../benchmarks/master_research_roadmap_2026-12-10.csv)  
+**Companion technical audits:**
+- MALA & HPO audit: [`docs/reports/mala_hyperopt_feasibility_audit_2026-12-10.md`](../reports/mala_hyperopt_feasibility_audit_2026-12-10.md)
+- WiSARD & Oliver Bimber / AOS audit: [`docs/reports/wisard_and_aos_literature_audit_2026-12-10.md`](../reports/wisard_and_aos_literature_audit_2026-12-10.md)
+- Checkpoint transfer inventory: [`docs/CHECKPOINT_TRANSFER_INVENTORY.md`](../CHECKPOINT_TRANSFER_INVENTORY.md)
+
+---
+
+## 1. Provenance Separation (Supervisor vs. Student vs. Evidence-Inferred)
+
+1. **Explicit supervisor instructions (Dr. Davide Baroli, 2026-12-10):**
+   - Provide the GitHub repository link, a Claude Code Markdown agent skill, data preparation, training/inference for best architectures, and CPU/GPU cluster job preparation for his 20-node cluster (exact GPU/VRAM/scheduler unconfirmed).
+   - Investigate **MALA (Materials Learning Algorithms)** specifically for *"Inference hyper parmameter"* and *"Finevtuning"*; Davide also offered to send *"some hige case"* over the weekend (exact scope/meaning unconfirmed — do not invent contents).
+   - Investigate the **WiSARD** visual–thermal dataset (`https://sites.google.com/uw.edu/wisard/`).
+   - Review **Search and Rescue with Airborne Optical Sectioning** (`https://zenodo.org/records/4024677`) and Prof. **Oliver Bimber's** publication/AOS portfolio (`https://scholar.google.com/citations?hl=en&user=nmSh5i8AAAAJ&view_op=list_works&sortby=pubdate`).
+2. **Student requirements (2026-12-10):**
+   - Remove historical small-subset MacBook limitations by supporting **full official dataset execution** alongside historical subset reproduction across RGB, thermal, U-Net (`DinoUNetInspired`), Frozen DINOv3, LoRA, and YOLO11s.
+   - Maintain incremental GitHub commits/CI, mandatory online W&B tracking/dashboards, and one coherent roadmap.
+3. **Evidence-inferred priorities from Phases 1–16C.6:**
+   - Fix `DinoUNetInspired` thermal pseudo-mask calibration transfer (`2.77` FP/img on `val600` despite `AP 0.6809 / AP75 0.8119`) via calibration-only post-processing before locked `test1376` evaluation (Phase 16C.7 — immediate next experiment).
+   - Use **native Optuna + deterministic grid search** for CV HPO instead of forcing a DFT-coupled MALA wrapper (keep MALA isolated in a conditional materials/weekend track).
+   - Gate WiSARD multimodal fusion on verified spatial alignment, and gate AOS raw-view multi-view detection on the 4 missing geometry/contour prerequisites.
+   - Keep retired FCOS localization tweaks (GIoU/CIoU/DFL, generic NMS/FPN/box-refinement, TOOD, legacy stride-8 U-Net FCOS, confidence re-ranking, action-free DINO-WM) closed.
+
+---
+
+## 2. Reconciled Research History & Authoritative Baseline Snapshot
+
+Phase-number reconciliation note: Phase 16C execution ran as **16C.1** (paired statistical validation, originally planning CSV 16C.6), **16C.2** (AIResQ locked thermal transfer, originally 16C.4), **16C.3** (capacity-matched block9+12 fusion, originally 16C.5), **16C.4** (unsupervised calibration across 10 shift cases), **16C.5** (POP thermal 2×2 SAHI tiled inference), and **16C.6** (causal `DinoUNetInspired` box-mask vs. Otsu thermal pseudo-mask). Never reuse these execution IDs.
+
+### Verified Benchmark Summary (Protocols Kept Strictly Separate)
+
+- **ForestPersons RGB `holdout1200` (1,200 imgs / 1,461 people; 10,000 paired folder bootstraps, Phase 16C.1):**
+  - `YOLO11s train5000` (`0.04`): `AP 0.5710`, `AP75 0.6247 [0.5693, 0.6846]`, `Recall 0.9062`, `FP/img 0.3367`
+  - `Frozen Full-MVR FCOS` (`0.59`): `AP 0.3628`, `AP75 0.2741 [0.2195, 0.3421]`, `Recall 0.8371`, `FP/img 0.3750`
+  - `LoRA Full-MVR FCOS` (`0.59`): `AP 0.3660`, `AP75 0.2657 [0.2059, 0.3340]`, `Recall 0.8392`, `FP/img 0.3933`
+  - *Conclusion:* Dominant DINOv3 gap is high-IoU localization (`YOLO − Frozen ΔAP75 = +0.3506`); RGB LoRA vs. Frozen difference is statistically uncertain. Released folders are proxy groups, not proven physical-scene isolation.
+- **ForestPersonsIR Thermal `val600` & historically exposed `test1376` (Phases 5, 6, 16A.6):**
+  - `val600`: `Thermal YOLO11s train1000` (`AP 0.7796 / AP75 0.9435 / Recall 0.9933 / FP 0.4817`), `LoRA train3000` (`AP 0.5780 / AP75 0.6095 / Recall 0.9983 / FP 0.3650`), `Frozen train1000` (`AP 0.5435 / AP75 0.5622 / Recall 0.9933 / FP 0.2250`).
+  - `test1376` (1,376 imgs / 1,577 people; none met `<=0.425` FP/img): `Thermal YOLO11s train1000` (`AP 0.6172 / AP75 0.7147 / Recall 0.9594 / FP 0.7253`), `Frozen train1000` (`AP 0.3678 / AP75 0.2813 / Recall 0.8694 / FP 0.4397`), `LoRA train3000` (`AP 0.3769 / AP75 0.3335 / Recall 0.8662 / FP 0.5756`).
+- **ForestPersonsIR `val600` `DinoUNetInspired` Causal Pilot (`train400`, `256×320`, Phase 16C.6, `test1376` untouched):**
+  - `box_mask` (`fill=1.000`): `AP 0.4610`, `AP75 0.3449`, `AR@100 0.5365`, `Recall 0.9783`, `FP/img 1.0267`, `FROC IoU75@0.425 0.4917`, `24.3 ms/img`.
+  - `thermal_pseudo_mask` (`fill=0.409`, box-constrained Otsu): **`AP 0.6809`**, **`AP75 0.8119`**, **`AR@100 0.7585`**, `Recall 0.9550`, `FP/img 2.7700`, **`FROC IoU75@0.425 0.8667`**, **`24.0 ms/img`** (~41.7 FPS). **Experimental pilot — NOT deployment-ready** until FP calibration transfer is solved.
+- **POP High-Altitude Thermal `dev200` SAHI 2×2 Pilot (Phase 16C.5, `protected_test900` untouched):**
+  - Strict zero-shot Frozen (`full → full+2x2`): `AP 0.0498 → 0.1591`, `AP75 0.0162 → 0.0967`, IoU50 coverage `34.3% → 80.1%`, tiny `<32px` cov50 `0.0% → 35.5%`.
+  - Mixed 1:1 replay (`full → full+2x2`): `AP 0.2497 → 0.2791`, `AP75 0.1477 → 0.1990`, tiny `<32px` cov50 `61.3% → 96.8%`, tiny cov75 `3.2% → 32.3%`, cal-locked FP `0.645 → 0.455`, latency `0.25s → 1.28s/img`.
+- **AIResQ Independent Thermal Benchmark (1,988 imgs / 2,643 people, median box `8.66×11.26 px`, Phase 16C.2):**
+  - Locked source thresholds: `Thermal YOLO11s` (`0.02`: `Recall 0.02876` [76/2643], `AP 0.00722`, `FP 1.9125`), `Frozen` (`0.61`: `Recall 0.00757` [20/2643], `AP 0.00715`, `FP 1.3607`), `LoRA` (`0.58`: `Recall 0.00757` [20/2643], `AP 0.00267`, `FP 1.4874`). Extreme tiny-target/domain-shift failure.
+- **Clean-B400 `block9` vs `blocks9_12` vs `full_mvr` (Phase 16C.3):** `block9` (`AP 0.2061`, `AP75 0.0729`, `FP 0.3117`) outperformed `blocks9_12` (`AP 0.1836`, `AP75 0.0589`); learned layer weighting retired.
+- **Unsupervised Per-Sequence Calibration (Phase 16C.4):** Restored prevalence-matched RGB `eval200` arms into `<=0.425` FP/img; failed under thermal prevalence shift.
+- **Interrupted / Blocked Items Retained:**
+  - `clean-B400 LoRA` (interrupted at epoch 6/20 on 16 GB M4 MPS; resume candidate `4787ce97...` ready for ≥24 GB CUDA GPU).
+  - `Thermal YOLO train3000` (interrupted epoch 1–2 on M4; CUDA candidate).
+  - `NOMAD` zero-shot (manifests prepared; official Google Drive image quota blocked).
+  - `AOS raw-view geometric multi-view` (local Stage-1 data verified; blocked on 4 missing terrain/virtual-camera/3D-contour items).
+  - `DETR-R50` / `Deformable Faster R-CNN` / `DEIMv2-L` / `D-FINE-S` / `RF-DETR-S` (CUDA-dependent / license-gated / lower priority than supervisor-requested workstreams).
+
+---
+
+## 3. Master Ordered Research Roadmap (Priorities 0–9)
+
+Full per-item specifications (15 fields each) live in [`docs/benchmarks/master_research_roadmap_2026-12-10.csv`](../benchmarks/master_research_roadmap_2026-12-10.csv).
+
+| Priority | ID | Workstream / Work Item | Current Status | Hardware | Primary Gate / Stop Condition |
+|---:|---|---|---|---|---|
+| **0** | `MR-00` | Claude Code skill (`logxy-cluster`), HPC templates, full-dataset tooling, checkpoint transfer inventory & CI | **COMPLETED** (extended in this milestone) | Local CPU/GitHub | Verify all docs/scripts/CI green; real NVIDIA CUDA & Claude CLI runtime unverified locally |
+| **1A** | `MR-01` | MALA technical feasibility audit & general-purpose HPO design | **COMPLETED** (read-only audit) | None (audit) | Direct MALA CV reuse rejected (DFT-coupled); native Optuna + deterministic grid adopted; separate conditional MALA track reserved for Davide's weekend cases |
+| **1B** | `MR-02` | **IMMEDIATE NEXT:** Phase 16C.7 `DinoUNetInspired` thermal pseudo-mask calibration-only inference optimization | **READY TO EXECUTE** | Local M4 MPS or CPU (~3–5 min) | Zero retraining; reuse cached probability maps & existing checkpoint `2fede9b9...`; `test1376` untouched; document `cal100`/`val600` historical exposure; preserve negative result if `<=0.425` FP fails |
+| **2A** | `MR-03` | WiSARD official dataset documentation audit & Stage-W0 structural sample plan | **AUDIT COMPLETE / DOWNLOAD GATED** | Local / Cluster storage | Require explicit approval before downloading 971.6 MB sample or 40.54 GB full `WiSARDv1`; audit spatial alignment before any fusion claim |
+| **2B** | `MR-04` | Oliver Bimber 2020–2026 literature-to-experiment mapping & AOS Zenodo/JKU-ICG geometry audit | **AUDIT COMPLETE / GEOMETRY GATED** | None (audit) | Preserve local `4024677` + `6382373` archives; do not attempt raw-to-integral evaluation until 4 missing geometry items are received from JKU-ICG |
+| **3A** | `MR-05` | WiSARD locked RGB & thermal zero-shot cross-dataset benchmark | **PLANNED (DATA-GATED)** | Single CUDA GPU | Acquire & audit flight-disjoint `WiSARDv1`; evaluate source-locked checkpoints without target tuning; no fabricated visibility labels |
+| **3B** | `MR-06` | WiSARD target calibration, bounded inference HPO (Optuna/Grid) & progressive fine-tuning (Frozen → LoRA → Dino U-Net → YOLO11s → mixed replay) | **PLANNED (DATA-GATED)** | External CUDA GPU(s) | Strict flight-disjoint calibration/val/test; always report source retention on ForestPersons/ForestPersonsIR |
+| **4A** | `MR-07` | WiSARD 15,453 synchronized-pair RGB–thermal alignment audit & gated multimodal fusion | **PLANNED (ALIGNMENT-GATED)** | External CUDA GPU | Must pass `src/forestpersons/rgb_thermal_feasibility.py` registration gate; must beat strongest single modality on matched pairs |
+| **4B** | `MR-08` | AOS integral published-YOLO baseline (`YOLO.zip`) + conditional single-vs-integral & geometric multi-view detection | **CONDITIONALLY BLOCKED** | Local / CUDA GPU | Integral YOLO comparison requires `YOLO.zip` license check; raw-view & single+integral fusion strictly blocked until 4 JKU-ICG metadata items arrive |
+| **5A** | `MR-09` | External cluster intake & full-dataset ForestPersons RGB training (Frozen MVR, LoRA MVR, YOLO11s, Dino U-Net RGB) | **PREPARED (CLUSTER-GATED)** | External CUDA GPU(s) (≥24 GB for LoRA) | Run `/logxy-cluster audit` first; preserve official train/cal/val/test separation via `prepare_full_dataset_manifests.py`; FP32 reference first |
+| **5B** | `MR-10` | External cluster full-dataset ForestPersonsIR thermal training (Frozen MVR, LoRA MVR, YOLO11s, Dino U-Net box & thermal pseudo-mask) | **PREPARED (CLUSTER-GATED)** | External CUDA GPU(s) | Strict sequence-disjoint multi-sequence calibration split; test `DinoUNetInspired` on locked `test1376` only after calibration gate passes |
+| **5C** | `MR-11` | Interrupted `clean-B400 LoRA` completion (resume epoch 6/20 or clean restart) + parallel fine-tuning HPO (Optuna/Sobol job array) | **PREPARED (CLUSTER-GATED)** | External CUDA GPU (≥24 GB VRAM) | Verify optimizer/manifest/config digests of `4787ce97...` before `--resume`; otherwise restart clean-B400 LoRA arm under exact frozen protocol |
+| **6** | `MR-12` | Retained original architecture baselines (DEIMv2-L DINOv3 ViT-S, RT-DETR-L 2-seed replication, D-FINE-S, Thermal YOLO `train3000`, DETR-R50 / DCN Faster R-CNN, RF-DETR-S, NOMAD) | **DEFERRED BEHIND P1–P5** | External CUDA GPU(s) | Lower priority than supervisor-requested HPO, WiSARD, AOS, and full-dataset core models; license/quota gates remain enforced |
+| **7** | `MR-13` | Phase 17 — Research Consolidation (cross-dataset statistics, acquisition-group generalization, visibility/pose/season/size synthesis, final reference selection) | **PLANNED** | CPU / Local | Consolidate all comparable benchmark families without mixing incompatible protocols; report both positive and negative outcomes |
+| **8** | `MR-14` | Phase 18 — Optimization & Deployment (CUDA/edge profiling, FP16/BF16, INT8 quantization, distillation/pruning, ONNX/TensorRT, Jetson if available) | **PLANNED** | External CUDA / Edge | Measure actual accuracy, FP/img, latency, memory, and energy on real target hardware; never extrapolate theoretical speedups |
+| **9** | `MR-15` | Final Deliverables (reproducible repo, final checkpoint inventory, technical report, cumulative W&B workbook, slides, supervisor handover) | **PLANNED** | Local | Full auditability, verified W&B dashboards, clean GitHub history |
+| **Cond.** | `MR-16` | Conditional MALA / Weekend Large-Scale Test Cases (*"hige case"*) | **ON HOLD (AWAITING SUPERVISOR INPUT)** | TBD | Keep isolated from CV pipeline until Davide specifies exact files, domain, and objective |
+
+---
+
+## 4. Exact Immediate Next Experiment Specification — Phase 16C.7
+
+**Goal:** Determine whether calibration-only connected-component post-processing (`mask_threshold`, `min_area`, component score aggregation) on the **unchanged** Phase 16C.6 `thermal_dino_unet_pseudo_mask` checkpoint (`2fede9b9...`) reduces transferred `val600` false positives from `2.77` FP/image toward `<= 0.425` FP/image while preserving `AP 0.6809 / AP75 0.8119`.
+
+- **Constraints & Integrity:**
+  - **Zero retraining** — reuse `thermal_dino_unet_pseudo_mask` (`2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161`) and `thermal_dino_unet_box_mask` (`4810e3633e019fa84ba8d9c1e01309258080520439a8d1ef6374d1d3ccc92b15`) unchanged.
+  - **Protected `test1376` remains untouched.**
+  - **Explicit exposure caveat:** Both `calibration100` (`seq 056`) and `val600` (`seqs 052/073/077`) were previously observed in Phase 16C.6; report results strictly as a *development calibration diagnostic* (requiring multi-sequence full-dataset calibration before any locked `test1376` deployment claim).
+- **Exact Prespecified Protocol:**
+  1. Extract and cache `256×320` FP32 sigmoid probability maps once for `calibration100` (100 imgs) and `val600` (600 imgs) (~17 seconds total on M4 MPS).
+  2. Run exact deterministic grid search **strictly on `calibration100`**:
+     - `mask_threshold ∈ {0.30, 0.40, 0.50, 0.60, 0.70, 0.80}`
+     - `min_area ∈ {8, 16, 24, 32, 48, 64}` (pixels at `256×320`)
+     - `score_aggregation ∈ {"mean", "p90", "max"}`
+     - `calibration_fp_cap ∈ {0.425, 0.30}` (recording standard `0.425` and conservative-margin `0.30` transfer separately)
+  3. Select the top configuration strictly by calibration objective (`maximize calibration IoU50 Recall` subject to `cal FP/img <= cap`, tie-break: lower `cal FP/img` → higher `cal IoU75 Recall` → larger `min_area`), freeze it, and evaluate once on `val600` (COCO `AP/AP50/AP75/AR@100`, locked `Recall/Precision/F1/R20/R40/FP/img`, descriptive `FROC@0.425`, and post-processing latency).
+  4. Log all trial configs, calibration/val comparison table, and native W&B bar charts to online W&B (`project=logxy`, `group=phase16c7_dino_unet_calibration`), export local JSON/CSV, and preserve negative results if `<=0.425` FP/img is not stably achieved.
+- **Proposed execution command (once `scripts/run_phase16c7_dino_unet_calibration.py` is implemented and approved):**
+  ```bash
+  PYTHONPATH="$PWD/src:$PWD" python scripts/run_phase16c7_dino_unet_calibration.py \
+    --dataset-root "$LOGXY_DATA_ROOT/forestpersons_ir/pilot_400_100_600_20261110" \
+    --pseudo-checkpoint "$LOGXY_CHECKPOINT_ROOT/thermal/dino_unet_pseudo_mask_ir400.pt" \
+    --box-checkpoint "$LOGXY_CHECKPOINT_ROOT/thermal/dino_unet_box_mask_ir400.pt" \
+    --output-dir "$LOGXY_OUTPUT_ROOT/phase16c7_dino_unet_calibration" \
+    --device auto --wandb-mode online
+  ```
+- **Estimated compute:** ~2–4 minutes total on local Apple M4 MPS (<1.5 GiB memory; zero training; zero dataset downloads).
