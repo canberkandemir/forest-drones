@@ -1,0 +1,105 @@
+{
+  "phase": "16C.6",
+  "initial_trainable_sha256": "1ebc4a2755e735e00eb84078de70f0d8d27527bc23ce0a071c1dea6e574a5082",
+  "split_sequences": {
+    "train": [
+      "060_FPV_Person_summer_forest"
+    ],
+    "calibration": [
+      "056_FPV_Person_summer_forest"
+    ],
+    "val": [
+      "052_FPV_Person_summer_forest",
+      "073_FPV_Person_summer_forest",
+      "077_FPV_Person_summer_forest"
+    ]
+  },
+  "wandb": {
+    "run_id": "ldycbl9d",
+    "run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/ldycbl9d"
+  },
+  "results": [
+    {
+      "arm": "dino_unet_box_mask",
+      "mask_mode": "box_mask",
+      "mean_train_box_fill_ratio": 1.0,
+      "pseudo_mask_fallbacks": 0,
+      "train_gt_boxes": 1109,
+      "trainable_parameters": 2924281,
+      "epochs": 10,
+      "train_seconds": 177.059011249803,
+      "peak_train_mps_bytes": 1353465856,
+      "eval_ms_per_image": 24.276644789691392,
+      "peak_eval_mps_bytes": 1311522816,
+      "selected_mask_threshold": 0.7,
+      "selected_score_threshold": 0.05,
+      "calibration_recall": 0.7277486910994765,
+      "calibration_fp_per_image": 0.3,
+      "AP": 0.46098887287176626,
+      "AP50": 0.9633424809881944,
+      "AP75": 0.34494154905399205,
+      "AR100": 0.5365,
+      "recall": 0.9783333333333334,
+      "precision": 0.48794679966749793,
+      "F1": 0.6511369938990572,
+      "R20": 0.971830985915493,
+      "R40": 0.9933993399339934,
+      "R70": 0.9428571428571428,
+      "R100": 0.9387755102040817,
+      "fp_per_image": 1.0266666666666666,
+      "true_positives": 587,
+      "false_positives": 616,
+      "false_negatives": 13
+    },
+    {
+      "arm": "dino_unet_pseudo_mask",
+      "mask_mode": "thermal_pseudo_mask",
+      "mean_train_box_fill_ratio": 0.4089197322890593,
+      "pseudo_mask_fallbacks": 2,
+      "train_gt_boxes": 1109,
+      "trainable_parameters": 2924281,
+      "epochs": 10,
+      "train_seconds": 172.72790075000376,
+      "peak_train_mps_bytes": 1361854464,
+      "eval_ms_per_image": 23.98177111366143,
+      "peak_eval_mps_bytes": 1361854464,
+      "selected_mask_threshold": 0.3,
+      "selected_score_threshold": 0.6,
+      "calibration_recall": 0.93717277486911,
+      "calibration_fp_per_image": 0.42,
+      "AP": 0.6808875026657903,
+      "AP50": 0.9202932705729843,
+      "AP75": 0.8119481417014561,
+      "AR100": 0.7585,
+      "recall": 0.955,
+      "precision": 0.2563758389261745,
+      "F1": 0.4042328042328042,
+      "R20": 0.971830985915493,
+      "R40": 0.9702970297029703,
+      "R70": 0.8571428571428571,
+      "R100": 0.8571428571428571,
+      "fp_per_image": 2.77,
+      "true_positives": 573,
+      "false_positives": 1662,
+      "false_negatives": 27
+    }
+  ],
+  "pycocotools_froc_at_0425": {
+    "dino_unet_box_mask": {
+      "AP": 0.461,
+      "AP50": 0.9633,
+      "AP75": 0.3449,
+      "AR100": 0.5365,
+      "froc_iou50_at_0425": 0.9783,
+      "froc_iou75_at_0425": 0.4917
+    },
+    "dino_unet_pseudo_mask": {
+      "AP": 0.6809,
+      "AP50": 0.9203,
+      "AP75": 0.8119,
+      "AR100": 0.7585,
+      "froc_iou50_at_0425": 0.9517,
+      "froc_iou75_at_0425": 0.8667
+    }
+  }
+}
