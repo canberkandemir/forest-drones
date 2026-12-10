@@ -9,6 +9,9 @@ with zero dependency on the original author's MacBook or prior chat history.
 - **Repository:** `https://github.com/canberkandemir/forest-drones`
 - **Repository instructions:** [`CLAUDE.md`](../CLAUDE.md) and [`AGENTS.md`](../AGENTS.md)
 - **Claude Code skill:** [`.claude/skills/logxy-cluster/SKILL.md`](../.claude/skills/logxy-cluster/SKILL.md)
+- **Canonical Master Research Roadmap (2026-12-10):** [`docs/planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md`](planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md)
+- **Checkpoint transfer inventory (exact sizes & hashes):** [`docs/CHECKPOINT_TRANSFER_INVENTORY.md`](CHECKPOINT_TRANSFER_INVENTORY.md)
+- **MALA / HPO & WiSARD / AOS audits:** [`mala_hyperopt_feasibility_audit_2026-12-10.md`](reports/mala_hyperopt_feasibility_audit_2026-12-10.md) · [`wisard_and_aos_literature_audit_2026-12-10.md`](reports/wisard_and_aos_literature_audit_2026-12-10.md)
 
 ---
 
@@ -201,10 +204,14 @@ separate — see [`architecture-selection.md`](../.claude/skills/logxy-cluster/r
 - **Best verified RGB reference (`ForestPersons holdout1200`):**
   `rgb_yolo11s_train5000` (`AP 0.5710`, `AP75 0.6247`, `Recall 0.9062`, `FP 0.3367`)
   alongside canonical `rgb_frozen_full_mvr` (`AP 0.3628`) and `rgb_lora_full_mvr` (`AP 0.3660`).
-- **Best verified thermal recall & FP control (`ForestPersonsIR test1376`):**
-  `thermal_lora_full_mvr_train3000` (`Recall 0.9901`, `FP 0.2733`),
-  `thermal_frozen_full_mvr_train1000` (`Recall 0.9786`, `FP 0.2115`), and
-  `thermal_yolo11s_train1000` (`AP 0.5067`, `AP75 0.5349`, `FP 0.1977`).
+- **Best verified thermal references (`ForestPersonsIR val600` & exposed `test1376`):**
+  - `val600`: `thermal_lora_full_mvr_train3000` (`Recall 0.9983`, `FP 0.3650`),
+    `thermal_frozen_full_mvr_train1000` (`Recall 0.9933`, `FP 0.2250`), and
+    `thermal_yolo11s_train1000` (`AP 0.7796`, `AP75 0.9435`, `Recall 0.9933`, `FP 0.4817`).
+  - `test1376` (none met `<=0.425` FP/img): `thermal_yolo11s_train1000`
+    (`AP 0.6172`, `AP75 0.7147`, `Recall 0.9594`, `FP 0.7253`),
+    `thermal_frozen_full_mvr_train1000` (`AP 0.3678`, `Recall 0.8694`, `FP 0.4397`),
+    and `thermal_lora_full_mvr_train3000` (`AP 0.3769`, `Recall 0.8662`, `FP 0.5756`).
 - **Best thermal localization research pilot (`ForestPersonsIR val600`):**
   `thermal_dino_unet_pseudo_mask` (`AP 0.6809`, `AP75 0.8119`,
   `FROC IoU75@0.425 0.8667`; calibration FP transfer `2.77/img` remains open —

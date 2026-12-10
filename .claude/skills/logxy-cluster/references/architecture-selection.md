@@ -50,12 +50,15 @@ winner.
   `R20 0.7859`, `R40 0.8818`, `FP/image 0.3367`. Retains localization lead at
   all tested FP budgets (Phase 16C.1).
 - **Thermal `train1000` (`thermal_yolo11s_train1000`, threshold `0.02`, HSV
-  disabled):** Strongest verified thermal localization and FP control on locked
-  `ForestPersonsIR test1376`: `AP 0.5067`, `AP50 0.9617`, `AP75 0.5349`,
-  `Recall 0.9690`, `FP/image 0.1977`; and strongest zero-shot precision/FP
-  control on independent `AIResQ` (1,988 images, `Recall 0.4536`,
-  `FP/image 0.3883`, `AP 0.2738` — though recall is lower than DINOv3 LoRA on
-  `test1376` and below operational targets on `AIResQ`).
+  disabled):** Strongest verified thermal ranked `AP`/`AP75` and `test1376`
+  recall (`ForestPersonsIR val600`: `AP 0.7796`, `AP75 0.9435`, `Recall 0.9933`,
+  `FP/image 0.4817`; historically exposed `test1376`: `AP 0.6172`,
+  `AP75 0.7147`, `AR@100 0.6937`, `Recall 0.9594`, `FP/image 0.7253`, median
+  latency `20.7–22.5 ms/img`). On independent `AIResQ` (1,988 images, median box
+  `8.66×11.26 px`), all source-locked detectors suffered severe tiny-target
+  transfer collapse: YOLO recalled `76/2,643` (`Recall 0.02876`, `AP 0.00722`,
+  `FP 1.9125`) vs. Frozen `20/2,643` (`Recall 0.00757`, `AP 0.00715`, `FP 1.3607`)
+  and LoRA `20/2,643` (`Recall 0.00757`, `AP 0.00267`, `FP 1.4874`).
 
 ## 3. DinoUNetInspired Architecture (Experimental Research Pilot)
 
@@ -86,8 +89,8 @@ full-dataset trainer in `scripts/train_dino_unet.py`.
 
 | Arm | Train Fill Ratio | AP | AP50 | AP75 | AR@100 | FROC IoU75@0.425 | Cal-Locked Recall | Cal-Locked FP/img | Latency |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `dino_unet_box_mask` | 1.000 | 0.4610 | 0.9633 | 0.3449 | 0.5365 | 0.4917 | 0.9467 | 1.0267 | ~24 ms/img |
-| `dino_unet_pseudo_mask` | 0.409 | **0.6809** | 0.9203 | **0.8119** | **0.7585** | **0.8667** | 0.9450 | **2.7700** | **24.0 ms/img** (~41.7 FPS) |
+| `dino_unet_box_mask` | 1.000 | 0.4610 | 0.9633 | 0.3449 | 0.5365 | 0.4917 | 0.9783 | 1.0267 | 24.3 ms/img |
+| `dino_unet_pseudo_mask` | 0.409 | **0.6809** | 0.9203 | **0.8119** | **0.7585** | **0.8667** | 0.9550 | **2.7700** | **24.0 ms/img** (~41.7 FPS) |
 
 - **Current limitations (NOT deployment-ready):**
   - Calibration on single-sequence `cal100` (`056`) selected `mask_threshold=0.30,
@@ -133,9 +136,21 @@ across different benchmarks.
 | Research / Operational Objective | Recommended Model / Checkpoint ID | Status | Benchmark & Verified Evidence | Key Caveat |
 |---|---|---|---|---|
 | **Best RGB detection (overall AP, AP75, Recall, FP)** | `YOLO11s` (`rgb_yolo11s_train5000`, thr `0.04`) | Validated reference | `ForestPersons holdout1200`: `AP 0.5710`, `AP75 0.6247`, `Recall 0.9062`, `FP 0.3367` | Image-disjoint selected split, not official full benchmark |
-| **Best thermal recall (validated reference)** | `Thermal LoRA Full-MVR` (`thermal_lora_full_mvr_train3000`, thr `0.58`) | Validated reference | `ForestPersonsIR test1376`: `Recall 0.9901`, `FP 0.2733` (`val600`: `Recall 0.9850`) | Provenance is `train3000`; degrades sharply zero-shot on `AIResQ` |
-| **Best thermal FP control (validated reference)** | `Thermal YOLO11s` (`thermal_yolo11s_train1000`, thr `0.02`) | Validated reference | `ForestPersonsIR test1376`: `FP 0.1977` (`Recall 0.9690`, `AP 0.5067`); `AIResQ 1988`: `FP 0.3883` (`AP 0.2738`) | Lower recall than DINOv3 LoRA on `test1376` (`0.9690` vs `0.9901`) |
-| **Best thermal localization (`AP` / `AP75` / FROC IoU75)** | `DinoUNetInspired` pseudo-mask (`thermal_dino_unet_pseudo_mask`) | **Experimental pilot** | `ForestPersonsIR val600`: `AP 0.6809`, `AP75 0.8119`, `FROC IoU75@0.425 0.8667` | **Not deployment-ready:** cal-transferred `FP 2.77/img` on `val600`; `test1376` untouched |
+| **Best thermal recall (development `val600` / exposed `test1376`)** | `Thermal LoRA Full-MVR` (`val600`: `0.9983`) / `Thermal YOLO11s` (`test1376`: `0.9594`) | Validated references | `val600`: LoRA `0.9983` (FP `0.3650`), Frozen `0.9933` (FP `0.2250`), YOLO `0.9933` (FP `0.4817`); `test1376`: YOLO `0.9594` (FP `0.7253`), Frozen `0.8694` (FP `0.4397`), LoRA `0.8662` (FP `0.5756`) | None met `<=0.425` FP/img on `test1376`; severe collapse on tiny-target `AIResQ` |
+| **Best thermal FP control (validated reference)** | `Thermal Frozen Full-MVR` (`thermal_frozen_full_mvr_train1000`, thr `0.61`) | Validated reference | `ForestPersonsIR val600`: `FP 0.2250` (`Recall 0.9933`); `test1376`: lowest `FP 0.4397` (`Recall 0.8694`); `AIResQ`: lowest `FP 1.3607` | Lower `AP`/`AP75` than `Thermal YOLO11s train1000` (`0.3678` vs `0.6172` on `test1376`) |
+| **Best thermal localization (`AP` / `AP75` / FROC IoU75)** | `Thermal YOLO11s` (validated) / `DinoUNetInspired` pseudo-mask (experimental DINOv3 pilot) | Validated vs. **Experimental pilot** | `val600`: `Thermal YOLO11s train1000` `AP 0.7796 / AP75 0.9435` (`train400`: `0.6986 / 0.8352`); `DinoUNetInspired` pseudo-mask (`train400`) `AP 0.6809 / AP75 0.8119 / FROC IoU75@0.425 0.8667` | `DinoUNetInspired` is **not deployment-ready** (`FP 2.77/img` on `val600`; `test1376` untouched; Phase 16C.7 calibration next) |
 | **Best high-altitude tiny-person thermal coverage** | `Thermal Mixed 1:1 Replay` (`thermal_mixed_replay_1to1`) + `full+2x2` SAHI | Validated adaptation + pilot tiling | `POP dev200`: tiny (`<32px`) IoU50 cov `96.8%`, `AP75 0.1990` (+34.7%), `FP 0.455` | 5.1× inference latency (`1.28s/img` on M4 MPS); `test900` untouched in SAHI pilot |
-| **Best measured inference speed** | `DinoUNetInspired` (`256×320`) / `YOLO11s` (`640×640`) | Measured on M4 MPS | `DinoUNetInspired`: `24.0 ms/img` (~41.7 FPS); `YOLO11s` RGB/IR: fast single-pass CNN; `Full-MVR` (`672`): ~`250 ms/img` | NVIDIA CUDA latency remains unmeasured until verified on cluster GPU |
-| **Best reference architecture for further DINOv3 research** | Frozen/LoRA `Full-MVR FCOS` (baseline reference) + `DinoUNetInspired` (localization research) + `block9` ablation | Reference + active research | Canonical baseline (`holdout1200`, `test1376`, `AIResQ`) plus high-IoU U-Net pseudo-mask pathway | Keep retired FCOS loss/head variants closed; prioritize full-dataset CUDA runs and calibration |
+| **Best measured inference speed** | `YOLO11s` (`640×640`) / `DinoUNetInspired` (`256×320`) | Measured on M4 MPS | `Thermal YOLO11s`: `20.7–22.5 ms/img`; `DinoUNetInspired`: `24.0 ms/img` (~41.7 FPS); `Full-MVR` (`672`): `~255 ms/img` | NVIDIA CUDA latency remains unmeasured until verified on cluster GPU |
+| **Best reference architecture for further DINOv3 research** | Frozen/LoRA `Full-MVR FCOS` (baseline reference) + `DinoUNetInspired` (localization research) + `block9` ablation | Reference + active research | Canonical baseline (`holdout1200`, `test1376`, `AIResQ`) plus high-IoU U-Net pseudo-mask pathway | Keep retired FCOS loss/head variants closed; prioritize Phase 16C.7 calibration, WiSARD, AOS, and full-dataset CUDA runs |
+
+## 6. Complete Implemented Architecture Inventory (Maintained vs. Historical/Blocked)
+
+| Category | Architecture / Workflow | Entry Point(s) | Status & Portability |
+|---|---|---|---|
+| **Maintained standalone** | RGB & Thermal Frozen/LoRA Full-MVR FCOS | `train_dinov3_mvr_fcos.py`, `train_dinov3_lora_mvr_fcos.py`, `infer_logxy.py --model mvr` | Portable CPU/MPS/CUDA; transferable checkpoints in `configs/checkpoints.json` |
+| **Maintained standalone** | RGB & Thermal `YOLO11s` | `train_phase13_yolo11s.py`, `train_phase16a6_thermal_yolo.py`, `infer_logxy.py --model yolo11s` | Portable CPU/MPS/CUDA (isolated `requirements-yolo.txt` venv); transferable checkpoints |
+| **Maintained standalone** | `DinoUNetInspired` (RGB box-mask & Thermal box/pseudo-mask) | `train_dino_unet.py`, `run_phase16c6_dino_unet_thermal.py`, `infer_logxy.py --model dino_unet` | Portable CPU/MPS/CUDA; thermal pilot checkpoints in `configs/checkpoints.json` (calibration open); RGB full-dataset prepared, unexecuted |
+| **Maintained standalone** | Thermal SAHI `2x2` / `full+2x2` tiling & Mixed-replay adaptation | `infer_logxy.py --sahi-tiles`, `run_phase16c5_thermal_sahi.py`, `train_dinov3_lora_mvr_fcos.py` | Portable CPU/MPS/CUDA; `thermal_mixed_replay_1to1` checkpoint verified |
+| **Historical / experiment-specific** | Legacy stride-8 U-Net & nnU-Net FCOS heads (`--arm unet/nnunet`) | `train_dinov3_mvr_fcos.py`, `infer_logxy.py --model mvr` | Completed (superseded by `DinoUNetInspired` pseudo-mask); retired for RGB FCOS |
+| **Historical / experiment-specific** | `RT-DETR-L` (Ultralytics), TTA/WBF (`phase16a1/2`), Anomaly (`RX`, `EfficientAD`, patch-kNN), `ANN2SNN`, `AOS` integral RGB–thermal fusion, `Multi-view` pilot, `DINO-WM` action-free temporal | `train_phase14_rtdetr.py`, `run_phase16a1/2_*.py`, `run_efficientad_*.py`, `evaluate_dinov3_mvr_ann2snn*.py`, `run_aos_*.py`, `run_phase16b_dino_wm.py` | Completed historical pilots (mostly negative/bounded); `RT-DETR-L` 2-seed replication deferred behind P1–P5; `DINO-WM` closed without new track supervision |
+| **Prepared / CUDA- or license-blocked** | `DEIMv2-L` (DINOv3 ViT-S), `DETR-R50` & `Deformable Faster R-CNN` (MMDetection), `D-FINE-S`, `RF-DETR-S` | `experiments/`, `train_deimv2_forestpersons.py`, `verify_mmdet_cuda_env.py` | Isolated / CUDA-only / license-gated; not validated merely by CUDA availability; deferred to Priority 6 |

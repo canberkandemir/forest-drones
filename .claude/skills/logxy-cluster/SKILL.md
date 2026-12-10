@@ -64,15 +64,20 @@ or running experiments.
 Read only the supporting guide(s) needed for the active request:
 
 - **Architecture & model selection:** [`references/architecture-selection.md`](references/architecture-selection.md)
-- **Datasets & pseudo-masks (subset + full):** [`references/dataset-preparation.md`](references/dataset-preparation.md)
+- **Datasets & pseudo-masks (subset + full + WiSARD/AOS):** [`references/dataset-preparation.md`](references/dataset-preparation.md)
 - **Training workflows (subset + full + resume):** [`references/training.md`](references/training.md)
 - **Inference workflows (MVR, YOLO, Dino U-Net, SAHI):** [`references/inference.md`](references/inference.md)
+- **Hyperparameter optimization & MALA assessment:** [`references/hyperparameter-optimization.md`](references/hyperparameter-optimization.md)
 - **Evaluation, FROC & statistical protocols:** [`references/evaluation.md`](references/evaluation.md)
 - **CPU, CUDA GPU & HPC cluster execution:** [`references/hpc-execution.md`](references/hpc-execution.md)
 - **Mandatory W&B tracking & dashboards:** [`references/experiment-tracking.md`](references/experiment-tracking.md)
 - **Troubleshooting & failure gates:** [`references/troubleshooting.md`](references/troubleshooting.md)
 
 Existing repository documentation reused by this skill:
+[`docs/planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md`](../../../docs/planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md),
+[`docs/CHECKPOINT_TRANSFER_INVENTORY.md`](../../../docs/CHECKPOINT_TRANSFER_INVENTORY.md),
+[`docs/reports/mala_hyperopt_feasibility_audit_2026-12-10.md`](../../../docs/reports/mala_hyperopt_feasibility_audit_2026-12-10.md),
+[`docs/reports/wisard_and_aos_literature_audit_2026-12-10.md`](../../../docs/reports/wisard_and_aos_literature_audit_2026-12-10.md),
 [`docs/INSTALLATION.md`](../../../docs/INSTALLATION.md),
 [`docs/DATASETS.md`](../../../docs/DATASETS.md),
 [`docs/CHECKPOINTS.md`](../../../docs/CHECKPOINTS.md),
@@ -158,7 +163,7 @@ CLI flags or URLs.
   1. Consult the Model Selection Matrix in `references/architecture-selection.md` — **do not** pick a single universal winner across incompatible benchmarks.
   2. Verify dataset integrity and checkpoint SHA-256s.
   3. Execute the exact locked evaluation or training + calibration + evaluation workflow for the selected reference system(s):
-     - **ForestPersonsIR locked `test1376` reference:** `thermal_frozen_full_mvr_train1000` (`0.61`, recall `0.9786`, FP `0.2115`), `thermal_lora_full_mvr_train3000` (`0.58`, recall `0.9901`, FP `0.2733`), and `thermal_yolo11s_train1000` (`0.02`, AP `0.5067`, AP75 `0.5349`, FP `0.1977`).
+     - **ForestPersonsIR `val600` & historically exposed `test1376` references:** `thermal_frozen_full_mvr_train1000` (`0.61`; `val600` recall `0.9933`, FP `0.2250`; `test1376` AP `0.3678`, recall `0.8694`, FP `0.4397`), `thermal_lora_full_mvr_train3000` (`0.58`; `val600` recall `0.9983`, FP `0.3650`; `test1376` AP `0.3769`, recall `0.8662`, FP `0.5756`), and `thermal_yolo11s_train1000` (`0.02`; `val600` AP `0.7796`, AP75 `0.9435`, FP `0.4817`; `test1376` AP `0.6172`, AP75 `0.7147`, recall `0.9594`, FP `0.7253`).
      - **High-altitude POP tiny-person coverage:** `thermal_mixed_replay_1to1` with `full+2x2` SAHI tiled inference (Phase 16C.5).
      - **Thermal localization research pilot (`val600`):** `thermal_dino_unet_pseudo_mask` (`AP 0.6809`, `AP75 0.8119`, calibration open — experimental, not deployment-ready).
 - **Expected outputs:** Verified metric summary matching (or compared transparently against) `docs/benchmarks/` and `docs/experiment_registry/experiments.csv`, logged to online W&B.
