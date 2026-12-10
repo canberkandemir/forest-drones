@@ -37,6 +37,7 @@ from forestpersons.experiment_tracking import (
     add_wandb_arguments,
     wandb_config_from_args,
 )
+from forestpersons.paths import ProjectPaths
 from forestpersons.runtime import DEVICE_HELP, select_device
 from forestpersons.segmentation import (
     BinarySegmentationLoss,
@@ -440,16 +441,17 @@ def make_charts(results: list[dict[str, Any]], out_dir: Path) -> list[str]:
 
 
 def main() -> None:
+    default_paths = ProjectPaths.from_environment()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--dataset-root",
         type=Path,
-        default=Path("/Users/canberk/Desktop/LogXY/data/forestpersons_ir/pilot_400_100_600_20261110"),
+        default=default_paths.data / "forestpersons_ir/pilot_400_100_600_20261110",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("/Users/canberk/Desktop/LogXY/outputs/phase16c6_dino_unet_thermal"),
+        default=default_paths.outputs / "phase16c6_dino_unet_thermal",
     )
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=4)
@@ -457,6 +459,11 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=20261210)
     parser.add_argument("--fp-budget", type=float, default=0.425)
     parser.add_argument("--device", default="auto", help=DEVICE_HELP)
+    parser.add_argument(
+        "--local-files-only",
+        action="store_true",
+        help="Require pretrained DINOv3 weights to exist in the local Hugging Face cache",
+    )
     add_wandb_arguments(parser)
     args = parser.parse_args()
 
@@ -499,7 +506,7 @@ def main() -> None:
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
 
-    model = load_dino_unet_inspired(local_files_only=True)
+    model = load_dino_unet_inspired(local_files_only=args.local_files_only)
     initial_state = copy.deepcopy(model.trainable_state_dict())
     init_sha = state_digest(initial_state)
 

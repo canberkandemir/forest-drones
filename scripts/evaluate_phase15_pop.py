@@ -22,6 +22,7 @@ from forestpersons.evaluation import (
 )
 from forestpersons.experiment_tracking import ExperimentTracker, add_wandb_arguments, wandb_config_from_args
 from forestpersons.phase15_datasets import pop_filename_metadata, sha256_file
+from forestpersons.runtime import DEVICE_HELP, select_device
 from forestpersons.thermal_preprocessing import (
     add_thermal_preprocessing_arguments,
     config_dict as thermal_preprocessing_dict,
@@ -118,7 +119,7 @@ def main() -> None:
         "--reuse-predictions-dir", type=Path,
         help="Recompute metrics from an earlier local prediction export without model inference.",
     )
-    parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
+    parser.add_argument("--device", default="auto", help=DEVICE_HELP)
     parser.add_argument("--seed", type=int, default=20261120)
     parser.add_argument(
         "--calibration-only", action="store_true",
@@ -168,7 +169,7 @@ def main() -> None:
         "adaptation_protocol": str(args.adaptation_protocol.resolve()) if args.adaptation_protocol else None,
         "adaptation_protocol_sha256": sha256_file(args.adaptation_protocol) if args.adaptation_protocol else None,
     }, job_type="evaluation")
-    device = torch.device("mps" if args.device == "mps" and torch.backends.mps.is_available() else "cpu")
+    device = select_device(args.device)
     if args.reuse_predictions_dir is None:
         if args.detector == "yolo11s":
             from ultralytics import YOLO, settings

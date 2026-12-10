@@ -156,6 +156,9 @@ def validate_checkpoints(args: argparse.Namespace) -> dict[str, Any]:
     entries = manifest.get("checkpoints", manifest)
     if not isinstance(entries, list):
         raise ValueError("Checkpoint manifest must contain a 'checkpoints' list")
+    tier = getattr(args, "tier", "all")
+    if tier == "core":
+        entries = [entry for entry in entries if entry.get("tier", "core") == "core"]
     rows = []
     for entry in entries:
         relative = Path(entry["path"])
@@ -164,11 +167,11 @@ def validate_checkpoints(args: argparse.Namespace) -> dict[str, Any]:
         actual = sha256(path) if exists else None
         expected = entry.get("sha256")
         rows.append({
-            "id": entry.get("id"), "path": str(path), "exists": exists,
-            "expected_sha256": expected, "actual_sha256": actual,
+            "id": entry.get("id"), "path": str(path), "tier": entry.get("tier", "core"),
+            "exists": exists, "expected_sha256": expected, "actual_sha256": actual,
             "valid": bool(exists and expected and actual == expected),
         })
-    return {"checkpoints": rows, "valid": all(row["valid"] for row in rows)}
+    return {"tier": tier, "checkpoints": rows, "valid": all(row["valid"] for row in rows)}
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -191,6 +194,10 @@ def build_parser() -> argparse.ArgumentParser:
     checkpoints = sub.add_parser("checkpoints", help="Verify required checkpoint SHA-256 hashes")
     checkpoints.add_argument("--manifest", type=Path, default=Path("configs/checkpoints.json"))
     checkpoints.add_argument("--checkpoint-root", type=Path, required=True)
+    checkpoints.add_argument(
+        "--tier", choices=("all", "core"), default="all",
+        help="Validate all manifest checkpoints or only core reference checkpoints",
+    )
     return parser
 
 

@@ -278,6 +278,16 @@ def gradient_group_summary(groups: list[dict[str, Any]]) -> dict[str, dict[str, 
 def synchronize(device: torch.device) -> None:
     if device.type == "mps":
         torch.mps.synchronize()
+    elif device.type == "cuda":
+        torch.cuda.synchronize(device)
+
+
+def device_memory_bytes(device: torch.device) -> int | None:
+    if device.type == "cuda":
+        return int(torch.cuda.max_memory_allocated(device))
+    if device.type == "mps":
+        return int(torch.mps.driver_allocated_memory())
+    return None
 
 
 def mps_driver_memory() -> int:
@@ -692,7 +702,7 @@ def main() -> None:
                         ),
                         training_exposure=processed_images,
                         unique_image_exposure=len(set(sample_keys)),
-                        memory_bytes=(mps_driver_memory() if device.type == "mps" else None),
+                        memory_bytes=device_memory_bytes(device),
                     )
                 if config.max_optimizer_steps is not None and global_step >= config.max_optimizer_steps:
                     break

@@ -1,62 +1,141 @@
 {
-  "schema_version": 1,
-  "notes": "Weights are not distributed in Git. Paths are relative to LOGXY_CHECKPOINT_ROOT.",
+  "schema_version": 2,
+  "notes": "Weights are not distributed in Git. Paths are relative to LOGXY_CHECKPOINT_ROOT. The 7 core entries preserve original IDs, paths, hashes, and locked thresholds verbatim; 4 extended entries cover mixed-replay adaptation, DinoUNetInspired thermal pilots, and the clean-B400 block-9 reference.",
   "checkpoints": [
     {
       "id": "rgb_frozen_full_mvr",
+      "tier": "core",
+      "status": "validated_reference",
       "path": "rgb/frozen_full_mvr_fcos.pt",
       "sha256": "6843d1d519adb2fc26fd13827774c3b8c5c06a3ac6516ac4b394e1edc3f46796",
       "architecture": "DINOv3 ViT-S/16 frozen + Full-MVR + shared FCOS",
+      "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
       "threshold": 0.59,
       "benchmark": "ForestPersons holdout1200"
     },
     {
       "id": "rgb_lora_full_mvr",
+      "tier": "core",
+      "status": "validated_reference",
       "path": "rgb/lora_r4_qv_full_mvr_fcos.pt",
       "sha256": "67cca34f29ae99d11a6b945203a4820d33e942442aa4502d961875a211807400",
       "architecture": "DINOv3 ViT-S/16 rank-4 q/v LoRA + Full-MVR + shared FCOS",
+      "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
       "threshold": 0.59,
       "benchmark": "ForestPersons holdout1200"
     },
     {
       "id": "rgb_yolo11s_train5000",
+      "tier": "core",
+      "status": "validated_reference",
       "path": "rgb/yolo11s_train5000_best.pt",
       "sha256": "cf30fae2b6fc08c84a26c9310114fb15fe60e844b6e510d09003372f785cf896",
       "architecture": "YOLO11s",
+      "backbone_model_id": null,
       "threshold": 0.04,
       "benchmark": "ForestPersons holdout1200"
     },
     {
       "id": "thermal_frozen_full_mvr_train1000",
+      "tier": "core",
+      "status": "validated_reference",
       "path": "thermal/frozen_full_mvr_train1000.pt",
       "sha256": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
       "architecture": "DINOv3 ViT-S/16 frozen + thermal Full-MVR FCOS",
+      "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
       "threshold": 0.61,
       "benchmark": "ForestPersonsIR val600"
     },
     {
       "id": "thermal_lora_full_mvr_train3000",
+      "tier": "core",
+      "status": "validated_reference",
       "path": "thermal/lora_r4_qv_full_mvr_train3000.pt",
       "sha256": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383",
       "architecture": "DINOv3 ViT-S/16 rank-4 q/v LoRA + thermal Full-MVR FCOS",
+      "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
       "threshold": 0.58,
       "benchmark": "ForestPersonsIR val600"
     },
     {
       "id": "thermal_yolo11s_train1000",
+      "tier": "core",
+      "status": "validated_reference",
       "path": "thermal/yolo11s_train1000_last.pt",
       "sha256": "92258ecd8701c4f252e780ad55cfac4513cfab0d573dc6081b981b298f2e9245",
       "architecture": "YOLO11s thermal train1000",
+      "backbone_model_id": null,
       "threshold": 0.02,
       "benchmark": "ForestPersonsIR val600"
     },
     {
       "id": "thermal_pop_adapted_full_mvr",
+      "tier": "core",
+      "status": "validated_reference",
       "path": "domain_adaptation/pop_adapted_full_mvr.pt",
       "sha256": "4d1061b0e1b29969832e6866c138d43b40da99de143cf2a977e5b6ea96165d62",
       "architecture": "Thermal Full-MVR FCOS, POP target adaptation",
+      "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
       "threshold": null,
       "benchmark": "Phase 16A.5 cross-domain adaptation"
+    },
+    {
+      "id": "thermal_mixed_replay_1to1",
+      "tier": "extended",
+      "status": "validated_reference",
+      "path": "domain_adaptation/thermal_mixed_replay_1to1.pt",
+      "sha256": "0dd192abcb742bf8be770ab3e1ac4f427aee43c478c82f3e3e000a2253db5a94",
+      "architecture": "DINOv3 ViT-S/16 frozen + thermal Full-MVR FCOS (1:1 POP train100 + IR source100 replay)",
+      "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "threshold": 0.52,
+      "source_threshold": 0.61,
+      "benchmark": "Phase 16A.5.1 POP test900 & Phase 16C.5 POP dev200 SAHI"
+    },
+    {
+      "id": "thermal_dino_unet_box_mask",
+      "tier": "extended",
+      "status": "experimental_pilot",
+      "path": "thermal/dino_unet_box_mask_ir400.pt",
+      "sha256": "4810e3633e019fa84ba8d9c1e01309258080520439a8d1ef6374d1d3ccc92b15",
+      "architecture": "DinoUNetInspired (frozen DINOv3 ViT-S/16 + SpatialPriorPyramid + FAPM + U-Net, 256x320, box-mask supervision)",
+      "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "threshold": 0.70,
+      "mask_threshold": 0.30,
+      "benchmark": "Phase 16C.6 ForestPersonsIR val600 (AP 0.4610, AP75 0.3449, FP/img 1.0267)"
+    },
+    {
+      "id": "thermal_dino_unet_pseudo_mask",
+      "tier": "extended",
+      "status": "experimental_pilot_calibration_open",
+      "path": "thermal/dino_unet_pseudo_mask_ir400.pt",
+      "sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+      "architecture": "DinoUNetInspired (frozen DINOv3 ViT-S/16 + SpatialPriorPyramid + FAPM + U-Net, 256x320, box-constrained Otsu thermal pseudo-mask supervision)",
+      "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "threshold": 0.60,
+      "mask_threshold": 0.30,
+      "benchmark": "Phase 16C.6 ForestPersonsIR val600 (AP 0.6809, AP75 0.8119, FROC IoU75@0.425 0.8667; cal-transferred FP/img 2.7700; NOT deployment-ready)"
+    },
+    {
+      "id": "rgb_clean_b400_block9",
+      "tier": "extended",
+      "status": "validated_reference",
+      "path": "rgb/clean_b400_block9_fcos.pt",
+      "sha256": "3c73b3646f3f7ae3d871f309c7caf9e4c0629dd7cf61937db61ab26f128c76f9",
+      "architecture": "DINOv3 ViT-S/16 frozen + standalone block-9 readout (256ch capacity-matched) + shared FCOS",
+      "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "threshold": 0.62,
+      "benchmark": "Phase 16C.3 clean-B400 ForestPersons val600 (AP 0.2061, AP75 0.0729, FP/img 0.3117)"
+    }
+  ],
+  "interrupted_resume_candidates": [
+    {
+      "id": "rgb_clean_b400_lora_epoch6_interrupted",
+      "status": "interrupted_non_final",
+      "path": "resume_candidates/clean_b400_lora_epoch6_latest.pt",
+      "sha256": "4787ce972834d215166976bac0c05b6d0186cc4f8abe3cbf55c0473cf4b69f46",
+      "architecture": "DINOv3 ViT-S/16 rank-4 q/v LoRA + Full-MVR + shared FCOS (clean-B400 epoch 6/20)",
+      "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "notes": "Interrupted local M4 run at epoch 6/20. Intended for verified resume on >=24 GB CUDA GPU after validating optimizer/config/manifest digests. Not a final benchmark checkpoint."
     }
   ]
 }

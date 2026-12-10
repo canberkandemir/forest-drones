@@ -35,6 +35,7 @@ from forestpersons.experiment_tracking import (
     add_wandb_arguments,
     wandb_config_from_args,
 )
+from forestpersons.paths import ProjectPaths
 from forestpersons.runtime import DEVICE_HELP, select_device
 from forestpersons.statistical_validation import sha256_file
 from forestpersons.thermal_sahi import (
@@ -224,16 +225,37 @@ def make_charts(rows: list[dict[str, Any]], out_dir: Path) -> list[str]:
 
 
 def main() -> None:
+    default_paths = ProjectPaths.from_environment()
+    env_artifact_root = os.environ.get("LOGXY_ARTIFACT_ROOT")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--artifact-root",
         type=Path,
-        default=Path(os.environ.get("LOGXY_ARTIFACT_ROOT", "/Users/canberk/Desktop/LogXY")),
+        default=Path(env_artifact_root).expanduser().resolve() if env_artifact_root else None,
+        help="Optional parent root containing data/ and outputs/; overrides LOGXY_DATA_ROOT / LOGXY_OUTPUT_ROOT",
+    )
+    parser.add_argument(
+        "--pop-root",
+        type=Path,
+        default=None,
+        help="POP dataset root (default: <artifact-root>/data/pop_song_2024 or LOGXY_DATA_ROOT/pop_song_2024)",
+    )
+    parser.add_argument(
+        "--source-checkpoint",
+        type=Path,
+        default=None,
+        help="Optional explicit path to thermal frozen train1000 checkpoint",
+    )
+    parser.add_argument(
+        "--mixed-checkpoint",
+        type=Path,
+        default=None,
+        help="Optional explicit path to thermal mixed 1:1 replay checkpoint",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("/Users/canberk/Desktop/LogXY/outputs/phase16c5_thermal_sahi_pop"),
+        default=default_paths.outputs / "phase16c5_thermal_sahi_pop",
     )
     parser.add_argument("--fp-budget", type=float, default=0.425)
     parser.add_argument("--overlap", type=float, default=0.20)
@@ -245,8 +267,9 @@ def main() -> None:
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
 
     device = select_device(args.device)
-    root = args.artifact_root
-    pop_root = root / "data/pop_song_2024"
+    data_root = (args.artifact_root / "data") if args.artifact_root is not None else default_paths.data
+    outputs_root = (args.artifact_root / "outputs") if args.artifact_root is not None else default_paths.outputs
+    pop_root = args.pop_root or (data_root / "pop_song_2024")
     manifests = pop_root / "phase16a5_adaptation_20261126_v2/manifests"
 
     cal_imgs, cal_gt, cal_dir = load_pop_manifest_split(pop_root, manifests / "calibration200.json")
@@ -255,17 +278,15 @@ def main() -> None:
     dev_ids = [int(i["id"]) for i in dev_imgs]
     dev_gt_flat = [g for iid in dev_ids for g in dev_gt[iid]]
 
+    source_ckpt = args.source_checkpoint or (
+        outputs_root / "forestpersons_ir/phase5_thermal_scaling_20261116/train1000_frozen_steps750/final.pt"
+    )
+    mixed_ckpt = args.mixed_checkpoint or (
+        outputs_root / "phase16a5_1_mixed_domain_adaptation_20261126/mixed_1to1_train100_source100/final.pt"
+    )
     models = [
-        (
-            "thermal_frozen_source",
-            root / "outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train1000_frozen_steps750/final.pt",
-            0.61,
-        ),
-        (
-            "thermal_mixed_1to1",
-            root / "outputs/phase16a5_1_mixed_domain_adaptation_20261126/mixed_1to1_train100_source100/final.pt",
-            0.52,
-        ),
+        ("thermal_frozen_source", source_ckpt, 0.61),
+        ("thermal_mixed_1to1", mixed_ckpt, 0.52),
     ]
 
     tracking = wandb_config_from_args(args)

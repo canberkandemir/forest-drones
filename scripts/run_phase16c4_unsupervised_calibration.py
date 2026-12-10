@@ -30,6 +30,7 @@ from forestpersons.experiment_tracking import (
     add_wandb_arguments,
     wandb_config_from_args,
 )
+from forestpersons.paths import ProjectPaths
 from forestpersons.unsupervised_calibration import (
     METHODS,
     evaluate_grouped_unsupervised_calibration,
@@ -205,16 +206,31 @@ def make_charts(summary_rows: list[dict[str, Any]], ir_seq_rows: list[dict[str, 
 
 
 def main() -> None:
+    default_paths = ProjectPaths.from_environment()
+    env_artifact_root = os.environ.get("LOGXY_ARTIFACT_ROOT")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--artifact-root",
         type=Path,
-        default=Path(os.environ.get("LOGXY_ARTIFACT_ROOT", "/Users/canberk/Desktop/LogXY")),
+        default=Path(env_artifact_root).expanduser().resolve() if env_artifact_root else None,
+        help="Optional parent root containing data/ and outputs/; overrides LOGXY_DATA_ROOT / LOGXY_OUTPUT_ROOT",
+    )
+    parser.add_argument(
+        "--data-root",
+        type=Path,
+        default=default_paths.data,
+        help="Dataset root (default: LOGXY_DATA_ROOT or <repo>/data)",
+    )
+    parser.add_argument(
+        "--outputs-root",
+        type=Path,
+        default=default_paths.outputs,
+        help="Historical outputs root containing saved predictions (default: LOGXY_OUTPUT_ROOT or <repo>/outputs)",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("/Users/canberk/Desktop/LogXY/outputs/phase16c4_unsupervised_calibration"),
+        default=default_paths.outputs / "phase16c4_unsupervised_calibration",
     )
     parser.add_argument("--fp-budget", type=float, default=0.425)
     add_wandb_arguments(parser)
@@ -223,9 +239,12 @@ def main() -> None:
     if args.output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {args.output_dir}")
 
-    root = args.artifact_root
-    data = root / "data"
-    out = root / "outputs"
+    if args.artifact_root is not None:
+        data = args.artifact_root / "data"
+        out = args.artifact_root / "outputs"
+    else:
+        data = args.data_root
+        out = args.outputs_root
 
     # Load shared GT & group maps
     ir_cal_ids, _, _ = load_coco_gt_and_groups(

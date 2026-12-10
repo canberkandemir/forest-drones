@@ -13,17 +13,12 @@ from PIL import Image
 
 from forestpersons.dinov3_detector import (
     cache_path_for_file,
-    choose_device,
     extract_intermediate_patch_features,
     load_dinov3,
     load_feature_cache,
     save_mvr_feature_cache,
 )
-
-
-def synchronize(device: torch.device) -> None:
-    if device.type == "mps":
-        torch.mps.synchronize()
+from forestpersons.runtime import DEVICE_HELP, select_device, synchronize
 
 
 def main() -> None:
@@ -34,7 +29,7 @@ def main() -> None:
     parser.add_argument("--mvr-cache-root", type=Path, required=True)
     parser.add_argument("--layers", default="3,6,9")
     parser.add_argument("--short-side", type=int, default=672)
-    parser.add_argument("--device", default="mps")
+    parser.add_argument("--device", default="auto", help=DEVICE_HELP)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
 
@@ -42,7 +37,7 @@ def main() -> None:
     if layers != (3, 6, 9):
         raise ValueError("The controlled experiment requires --layers 3,6,9")
     items = json.loads(args.manifest.read_text(encoding="utf-8"))["images"]
-    device = choose_device(args.device)
+    device = select_device(args.device)
     processor, model = load_dinov3(device)
     args.mvr_cache_root.mkdir(parents=True, exist_ok=True)
     extracted = skipped = 0
