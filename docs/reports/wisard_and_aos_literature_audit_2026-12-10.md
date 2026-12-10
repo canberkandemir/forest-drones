@@ -11,7 +11,7 @@
 ### 1. Verified Public Facts (Pre-Download Audit)
 
 - **Official page:** `https://sites.google.com/uw.edu/wisard/`
-- **Paper:** Daniel Broyles, Christopher R. Hayner, Karen Leung, *"WiSARD: A Labeled Visual and Thermal Image Dataset for Wilderness Search and Rescue"*, IEEE/RSJ IROS 2022 (arXiv:2312.xxxxx / IROS 2022).
+- **Paper:** Daniel Broyles, Christopher R. Hayner, Karen Leung, *"WiSARD: A Labeled Visual and Thermal Image Dataset for Wilderness Search and Rescue"*, 2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), Kyoto, Japan, pp. 9467–9474, DOI `10.1109/IROS47612.2022.9981298`, arXiv [`2309.04453`](https://arxiv.org/abs/2309.04453).
 - **Published scale (must be reverified on downloaded files before quoting as experiment denominators):**
   - `26,862` visual-only RGB images
   - `29,989` thermal-only (LWIR) images
@@ -43,6 +43,8 @@
 ---
 
 ## PART II — OLIVER BIMBER & AIRBORNE OPTICAL SECTIONING (AOS) AUDIT
+
+> **Update (Comprehensive Portfolio Screening Completed):** This initial audit has been extended to a 205-record deduplicated portfolio review across Semantic Scholar, Crossref, arXiv, ORCID, and `JKU-ICG/AOS` in [`docs/research/bimber_publication_screening.csv`](../research/bimber_publication_screening.csv), [`docs/research/bimber_relevant_publications.md`](../research/bimber_relevant_publications.md), [`docs/research/bimber_literature_to_experiment_matrix.csv`](../research/bimber_literature_to_experiment_matrix.csv), and [`docs/planning/AOS_RESEARCH_EXTENSION_2026-12-10.md`](../planning/AOS_RESEARCH_EXTENSION_2026-12-10.md). Key verified updates: (1) `Zenodo 4024677/YOLO.zip` (`7.96 GB`, CC BY 4.0 + MIT code) contains labeled single-view thermal images (`SARAOS/img/`) alongside integral images (`SARAOS/AOS/`); (2) `JKU-ICG/AOS` hosts Flight `F0`'s DEM + `LFR_SIMPLE` renderer; (3) `Zenodo 6382373` filenames encode focal-plane height/tilt/rotation/AHE; and (4) Youssef & Bimber's MIT Single+Integral Fusion (`Zenodo 10450971`, `Code.zip`) can also be tested on alignment-verified WiSARD RGB–thermal pairs (`MR-17`), though WiSARD does not supply calibrated multi-view AOS flight geometry.
 
 ### 1. Verified Literature-to-Experiment Mapping (2020–2026)
 

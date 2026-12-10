@@ -75,6 +75,8 @@ Read only the supporting guide(s) needed for the active request:
 
 Existing repository documentation reused by this skill:
 [`docs/planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md`](../../../docs/planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md),
+[`docs/planning/AOS_RESEARCH_EXTENSION_2026-12-10.md`](../../../docs/planning/AOS_RESEARCH_EXTENSION_2026-12-10.md),
+[`docs/research/bimber_relevant_publications.md`](../../../docs/research/bimber_relevant_publications.md),
 [`docs/CHECKPOINT_TRANSFER_INVENTORY.md`](../../../docs/CHECKPOINT_TRANSFER_INVENTORY.md),
 [`docs/reports/mala_hyperopt_feasibility_audit_2026-12-10.md`](../../../docs/reports/mala_hyperopt_feasibility_audit_2026-12-10.md),
 [`docs/reports/wisard_and_aos_literature_audit_2026-12-10.md`](../../../docs/reports/wisard_and_aos_literature_audit_2026-12-10.md),

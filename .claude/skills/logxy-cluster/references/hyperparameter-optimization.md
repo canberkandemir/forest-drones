@@ -38,7 +38,17 @@ Full technical audit: [`docs/reports/mala_hyperopt_feasibility_audit_2026-12-10.
   - Never claim full ranked `COCO AP` improves from merely shifting an operating
     confidence threshold.
 
-## 3. Fine-Tuning Hyperparameter Optimization (HPC Cluster)
+## 3. AOS Optical/Geometric Image-Formation HPO (`MR-18`)
+
+Distinct from detector post-processing (`MR-02`) and fine-tuning (`MR-11`),
+AOS multi-view pipelines expose upstream optical/geometric parameters
+(*focal-plane height, X/Y tilt, aperture size, view count `N`, pose focus,
+AHE normalization*; see `docs/planning/AOS_RESEARCH_EXTENSION_2026-12-10.md`).
+Use deterministic Grid Search or native Optuna strictly on TRAIN/VALID scenes
+(zero-download focal sweep on `Zenodo 6382373` filenames or Flight `F0` DEM
+via `LFR_SIMPLE`); never tune on protected `TEST` scenes.
+
+## 4. Fine-Tuning Hyperparameter Optimization (HPC Cluster)
 
 - Bound search spaces tightly (2–5 high-leverage parameters such as `lr_head`,
   `lr_lora`, `lora_rank ∈ {4, 8}`, `replay_ratio`, `image_size`, `epochs`).
