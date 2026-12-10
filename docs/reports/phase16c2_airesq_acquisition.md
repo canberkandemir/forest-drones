@@ -1,4 +1,6 @@
-# AIResQ thermal transfer — acquisition pending
+# AIResQ thermal transfer — historical acquisition protocol
+
+The user subsequently authorized acquisition. The archive passed verification and all three evaluations completed. See the [final report](phase16c2_airesq_locked_transfer_2026-12-10.md).
 
 Execution phase 16C.2 corresponds to historical planning item 16C.4. The official benchmark record credits Johannes Büttner, specifies CC BY 4.0, and describes 1,988 real SAR drone images at 640 × 512 pixels. The first release is dated 2025-10-21. Its only archive is AIResQ_Benchmark.zip, 1,609,176,235 bytes, published MD5 6a7e8920ee62c6c8234e0f08e631410a. [Zenodo record](https://zenodo.org/records/17405074)
 

@@ -1,6 +1,6 @@
 # Progress
 
-Phase 16C.2 AIResQ benchmark acquisition awaits authorization. The official archive metadata and three local source checkpoint hashes are verified. See the [acquisition record](docs/reports/phase16c2_airesq_acquisition.md).
+Phase 16C.2 completed on all 1,988 AIResQ images. At locked source thresholds YOLO found 76/2,643 people, Frozen 20 and LoRA 20. All exceeded 0.425 FP/image. See the [thermal transfer report](docs/reports/phase16c2_airesq_locked_transfer_2026-12-10.md).
 
 ## Completed
 
