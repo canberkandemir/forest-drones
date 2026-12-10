@@ -1,5 +1,7 @@
 # Progress
 
+Phase 16C.3 completed capacity-matched DINOv3 block-9 + block-12 feature fusion on clean-B400 (`block9` / `blocks9_12` / `full_mvr`, `923,622` trainable params each, locked `calibration200 → val600`). `blocks9_12` did not improve over `block9` (`AP 0.1836` vs `0.2061`, `AP75 0.0589` vs `0.0729`, `ΔAP50 −0.0441 [−0.0832, −0.0023]`) or `full_mvr` (`AP 0.2015`, `AP75 0.0607`); learned layer weighting is retired per the Phase 16C stop condition. Online W&B evaluation run [`m9ang9ev`](https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/m9ang9ev). See the [block-9+12 fusion report](docs/reports/phase16c3_block9_12_fusion_2026-12-10.md).
+
 Phase 16C.2 completed on all 1,988 AIResQ images. At locked source thresholds YOLO found 76/2,643 people, Frozen 20 and LoRA 20. All exceeded 0.425 FP/image. See the [thermal transfer report](docs/reports/phase16c2_airesq_locked_transfer_2026-12-10.md).
 
 ## Completed
