@@ -84,7 +84,10 @@ python scripts/infer_logxy.py --model mvr --modality rgb --device auto \
   --output "$LOGXY_OUTPUT_ROOT/inference/predictions.json"
 ```
 
-See [Installation](docs/INSTALLATION.md), [Training](docs/TRAINING.md),
+See [Claude Code & HPC Cluster Quick-Start](docs/CLAUDE_CLUSTER_QUICKSTART.md)
+(with the repository-native [`.claude/skills/logxy-cluster`](.claude/skills/logxy-cluster/SKILL.md)
+skill and [`configs/hpc/`](configs/hpc/README.md) templates),
+[Installation](docs/INSTALLATION.md), [Training](docs/TRAINING.md),
 [GPU reproduction](docs/GPU_REPRODUCTION.md), and
 [Checkpoints](docs/CHECKPOINTS.md) for executable commands and prerequisites.
 
