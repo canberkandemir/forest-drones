@@ -83,3 +83,55 @@ def test_fusion_engines_reject_shape_mismatch_and_produce_valid_uint8() -> None:
         engine.fuse_thermal_single_and_integral(ir, bad_ir)
     with pytest.raises(ValueError):
         simple_aligned_fusion(ir, bad_ir)
+
+
+def test_mr08_mr17_pairing_annotation_preservation_and_split_isolation() -> None:
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(repo_root / "scripts"))
+    import run_mr08_mr17_aos_single_integral_fusion as mr08  # noqa: E402
+
+    # 1. Split isolation invariant
+    assert "TEST" not in mr08.ALLOWED_SPLITS
+    assert all(sp in ("TRAIN", "VALID") for sp, _, _ in mr08.TRAIN_VALID_SCENES)
+
+    # 2. Coordinate overlap + NCC computation for exact integer shift
+    rng = np.random.default_rng(99)
+    ref = rng.random((512, 512), dtype=np.float32)
+    mov = np.zeros_like(ref)
+    # Shift ref by (-10, -20) so mov translated by (dy=+10, dx=+20) matches ref
+    mov[:502, :492] = ref[10:, 20:]
+    ncc, ov, crop_ref, crop_mov = mr08.compute_overlap_and_ncc(ref, mov, dy=10, dx=20)
+    assert ncc == pytest.approx(1.0, abs=1e-5)
+    assert ov == pytest.approx((502 * 492) / (512 * 512), abs=1e-6)
+    assert crop_ref == (10, 512, 20, 512)
+    assert crop_mov == (0, 502, 0, 492)
+
+    # 3. Annotation preservation in lossless common crop (no distortion of interior boxes, drop out-of-crop boxes)
+    boxes = [[100.0, 100.0, 140.0, 150.0], [0.0, 0.0, 10.0, 10.0]]
+    kept = mr08.crop_and_preserve_boxes(boxes, crop_ref, "pair_1")
+    assert len(kept) == 1
+    assert kept[0].box == [80.0, 90.0, 120.0, 140.0]
+
+    # 4. Evaluation correctness on synthetic exact match
+    from forestpersons.evaluation import EvaluationPrediction
+    gt_map = {"pair_1": kept}
+    preds = {"pair_1": [EvaluationPrediction("pair_1", [80.0, 90.0, 120.0, 140.0], 0.95)]}
+    ev = mr08.evaluate_representation(["pair_1"], gt_map, preds, threshold=0.50, include_pycoco=False)
+    assert ev["recall"] == pytest.approx(1.0)
+    assert ev["precision"] == pytest.approx(1.0)
+    assert ev["fp_per_image"] == pytest.approx(0.0)
+    assert ev["tp_mean_iou"] == pytest.approx(1.0)
+
+    # 5. CLI --help check
+    proc = subprocess.run(
+        [sys.executable, str(repo_root / "scripts/run_mr08_mr17_aos_single_integral_fusion.py"), "--help"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "--yolo-zip" in proc.stdout
+    assert "--wandb-mode" in proc.stdout
