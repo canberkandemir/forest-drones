@@ -558,6 +558,12 @@ def main() -> None:
         help="Deterministic frame stride for label-free registration audit subsample.",
     )
     parser.add_argument(
+        "--reuse-registration-from",
+        type=Path,
+        default=None,
+        help="Optional existing directory containing label_free_registration_{summary,per_pair}.csv and visualizations to avoid recomputing deterministic registration.",
+    )
+    parser.add_argument(
         "--export-repo-benchmarks",
         type=Path,
         default=None,
@@ -806,15 +812,48 @@ def main() -> None:
             )
 
         # 6. Strictly label-free image-only registration audit
-        print(f"=== Running strictly label-free registration audit (stride={args.reg_stride}) ===", flush=True)
-        reg_summary_rows, reg_pair_rows, reg_saved = run_label_free_registration_audit(
-            reader, pairs, vis_boxes_list, ir_boxes_list, stride=args.reg_stride
-        )
+        if args.reuse_registration_from is not None:
+            print(f"=== Reusing verified deterministic registration CSVs from {args.reuse_registration_from} ===", flush=True)
+            with (args.reuse_registration_from / "label_free_registration_summary.csv").open(newline="", encoding="utf-8") as fh:
+                reg_summary_rows = []
+                for row in csv.DictReader(fh):
+                    reg_summary_rows.append(
+                        {
+                            "method": row["method"],
+                            "evaluated_pairs": int(row["evaluated_pairs"]),
+                            "evaluated_person_matches": int(row["evaluated_person_matches"]),
+                            "success_count": int(row["success_count"]),
+                            "success_rate": float(row["success_rate"]),
+                            "mean_content_score_delta": float(row["mean_content_score_delta"]),
+                            "posthoc_med_err_ir_px": float(row["posthoc_med_err_ir_px"]),
+                            "posthoc_p95_err_ir_px": float(row["posthoc_p95_err_ir_px"]),
+                            "posthoc_mean_iou": float(row["posthoc_mean_iou"]),
+                            "posthoc_med_iou": float(row["posthoc_med_iou"]),
+                            "posthoc_frac_iou_ge_050": float(row["posthoc_frac_iou_ge_050"]),
+                            "mean_latency_ms": float(row["mean_latency_ms"]),
+                            "passes_8px_med_16px_p95_gate": row["passes_8px_med_16px_p95_gate"] == "True",
+                        }
+                    )
+            with (args.reuse_registration_from / "label_free_registration_per_pair.csv").open(newline="", encoding="utf-8") as fh:
+                reg_pair_rows = list(csv.DictReader(fh))
+            # Copy already-generated visualizations from same deterministic run
+            vis_dir = args.output_dir / "visualizations"
+            vis_dir.mkdir(parents=True, exist_ok=True)
+            vis_files = []
+            for p_src in sorted((args.reuse_registration_from / "visualizations").glob("*.png")):
+                p_dst = vis_dir / p_src.name
+                shutil.copy2(p_src, p_dst)
+                vis_files.append(str(p_dst))
+        else:
+            print(f"=== Running strictly label-free registration audit (stride={args.reg_stride}) ===", flush=True)
+            reg_summary_rows, reg_pair_rows, reg_saved = run_label_free_registration_audit(
+                reader, pairs, vis_boxes_list, ir_boxes_list, stride=args.reg_stride
+            )
 
-        # 7. Representative local visualizations
-        vis_files = save_visualizations(
-            reader, pairs, vis_boxes_list, ir_boxes_list, person_rows, pair_rows, affine_coef, reg_saved, args.output_dir
-        )
+            # 7. Representative local visualizations
+            vis_files = save_visualizations(
+                reader, pairs, vis_boxes_list, ir_boxes_list, person_rows, pair_rows, affine_coef, reg_saved, args.output_dir
+            )
 
     # 8. Aggregate metrics, feasibility gate, and downstream support verdicts
     raw_ious_arr = np.array([r["raw_norm_iou"] for r in person_rows], dtype=np.float64)
@@ -946,7 +985,11 @@ def main() -> None:
     tbl_lag = tracker.log_table("mr03_w0_lag_sweep", columns=list(lag_rows[0].keys()), rows=[[r[c] for c in lag_rows[0].keys()] for r in lag_rows])
     tbl_bins = tracker.log_table("mr03_w0_temporal_bins", columns=list(bin_rows[0].keys()), rows=[[r[c] for c in bin_rows[0].keys()] for r in bin_rows])
     tbl_reg = tracker.log_table("mr03_w0_label_free_registration", columns=list(reg_summary_rows[0].keys()), rows=[[r[c] for c in reg_summary_rows[0].keys()] for r in reg_summary_rows])
-    tracker.log_table("mr03_w0_audit_summary", columns=list(summary_rows[0].keys()), rows=[[r[c] for c in summary_rows[0].keys()] for r in summary_rows])
+    tracker.log_table(
+        "mr03_w0_audit_summary",
+        columns=list(summary_rows[0].keys()),
+        rows=[[str(r[c]) for c in summary_rows[0].keys()] for r in summary_rows],
+    )
 
     tracker.log_native_bar("mr03_w0_reg_med_err", tbl_reg, label="method", value="posthoc_med_err_ir_px", title="MR-03 W0 Label-Free Registration — Post-Hoc Median Error (IR px)")
     tracker.log_native_bar("mr03_w0_reg_med_iou", tbl_reg, label="method", value="posthoc_med_iou", title="MR-03 W0 Label-Free Registration — Post-Hoc Median Box IoU")

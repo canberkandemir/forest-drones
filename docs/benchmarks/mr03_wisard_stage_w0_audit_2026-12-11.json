@@ -1,0 +1,512 @@
+{
+  "phase": "MR-03 Stage W0",
+  "date": "2026-12-11",
+  "elapsed_seconds": 33.82,
+  "archive_integrity": {
+    "filename": "WiSARD_Multi_Modal_Sample.zip",
+    "official_source": "https://sites.google.com/uw.edu/wisard/",
+    "google_drive_id": "1uSgMXuZGVCrWM_151UcykyHejxxaVHOo",
+    "byte_size": 1018780195,
+    "uncompressed_bytes": 1019826867,
+    "entry_count": 1060,
+    "md5": "4e0c4a8678420ff6e95f894d7a7d8e8f",
+    "sha256": "fd9bd786d53dc6fb9fcec20f2ae8f38df96db15c7edac348ba5a303c2285fc04",
+    "zip_crc_ok": true,
+    "extracted_to_disk": false
+  },
+  "manifest_metadata": {
+    "flight_id": "210417_MtErie_Enterprise",
+    "vis_dir": "210417_MtErie_Enterprise_VIS_0003",
+    "ir_dir": "210417_MtErie_Enterprise_IR_0004",
+    "vis_image_count": 264,
+    "ir_image_count": 264,
+    "vis_frame_id_range": [
+      0,
+      263
+    ],
+    "ir_frame_id_range": [
+      1,
+      264
+    ],
+    "common_exact_frame_ids": 263,
+    "vis_only_frame_ids": [
+      0
+    ],
+    "ir_only_frame_ids": [
+      264
+    ],
+    "pairing_mode": "synchronized_order",
+    "observed_frame_index_offsets": [
+      -1
+    ],
+    "paired_count": 264,
+    "split_counts": {
+      "sample_audit_only": 264
+    },
+    "auxiliary_and_metadata_files": [
+      "210417_MtErie_Enterprise_IR_0004/count.txt",
+      "210417_MtErie_Enterprise_VIS_0003/count.txt"
+    ]
+  },
+  "auxiliary_file_contents": {
+    "210417_MtErie_Enterprise_IR_0004/count.txt": "number of humans: 1006\n number of images: 264",
+    "210417_MtErie_Enterprise_VIS_0003/count.txt": "number of humans: 1022\n number of images: 264"
+  },
+  "image_and_label_audit": {
+    "vis_sizes": {
+      "3840x2160": 264
+    },
+    "ir_sizes": {
+      "640x512": 264
+    },
+    "vis_modes": {
+      "RGB": 264
+    },
+    "ir_modes": {
+      "RGB": 264
+    },
+    "vis_exif_tagged_images": 0,
+    "ir_exif_tagged_images": 0,
+    "ir_max_rgb_channel_diff_max": 0,
+    "ir_polarity_inner_minus_outer": {
+      "median": 42.065,
+      "mean": 42.979,
+      "fraction_positive_white_hot": 1.0
+    },
+    "vis_exact_duplicate_images": 0,
+    "ir_exact_duplicate_images": 0,
+    "adjacent_dhash_hamming_out_of_64": {
+      "vis_median": 1.0,
+      "vis_pairs_le_4": 175,
+      "ir_median": 1.0,
+      "ir_pairs_le_4": 174
+    },
+    "vis_classes": {
+      "0": 1022
+    },
+    "ir_classes": {
+      "0": 1006
+    },
+    "vis_malformed_lines": 0,
+    "ir_malformed_lines": 0,
+    "vis_out_of_bounds_boxes": 0,
+    "ir_out_of_bounds_boxes": 0,
+    "vis_empty_frame_ids": [
+      202,
+      203,
+      204
+    ],
+    "ir_empty_frame_ids": [
+      203,
+      204,
+      205
+    ],
+    "count_mismatch_frames_total": 14,
+    "count_mismatch_vis_gt_ir": 13,
+    "count_mismatch_ir_gt_vis": 1,
+    "vis_box_size_stats": {
+      "image_size": [
+        3840,
+        2160
+      ],
+      "aspect_ratio": 1.7778,
+      "total_boxes": 1022,
+      "empty_frames": 3,
+      "width_px_min_med_max": [
+        21.00096,
+        57.00096,
+        137.99808
+      ],
+      "height_px_min_med_max": [
+        39.00096,
+        90.00072,
+        155.99952
+      ],
+      "sqrt_area_px_p10_med_p90": [
+        53.58264047675142,
+        66.67879122906773,
+        91.46431208095282
+      ],
+      "width_norm_med": 0.014844,
+      "height_norm_med": 0.041667,
+      "coco_small_lt32sq_count": 0,
+      "coco_small_lt32sq_pct": 0.0,
+      "coco_medium_32to96sq_count": 956,
+      "coco_medium_32to96sq_pct": 93.54,
+      "coco_large_ge96sq_count": 66,
+      "coco_large_ge96sq_pct": 6.46,
+      "at_640w_sqrt_area_med_px": 11.113131871511287,
+      "at_640w_coco_small_pct": 100.0
+    },
+    "ir_box_size_stats": {
+      "image_size": [
+        640,
+        512
+      ],
+      "aspect_ratio": 1.25,
+      "total_boxes": 1006,
+      "empty_frames": 3,
+      "width_px_min_med_max": [
+        6.49984,
+        12.99968,
+        38.49984
+      ],
+      "height_px_min_med_max": [
+        9.244672,
+        22.755328,
+        42.666496
+      ],
+      "sqrt_area_px_p10_med_p90": [
+        13.386445680740948,
+        17.220125558072258,
+        21.774587880236957
+      ],
+      "width_norm_med": 0.020312,
+      "height_norm_med": 0.044444,
+      "coco_small_lt32sq_count": 994,
+      "coco_small_lt32sq_pct": 98.81,
+      "coco_medium_32to96sq_count": 12,
+      "coco_medium_32to96sq_pct": 1.19,
+      "coco_large_ge96sq_count": 0,
+      "coco_large_ge96sq_pct": 0.0
+    }
+  },
+  "synchronization_lag_sweep": [
+    {
+      "lag_vis_minus_ir": -3,
+      "paired_frames": 262,
+      "person_count_exact_matches": 237,
+      "empty_frame_both_matches": 1,
+      "diagnostic_affine_med_err_ir_px": 15.883,
+      "diagnostic_affine_p95_err_ir_px": 143.927,
+      "diagnostic_affine_mean_err_ir_px": 37.24
+    },
+    {
+      "lag_vis_minus_ir": -2,
+      "paired_frames": 263,
+      "person_count_exact_matches": 244,
+      "empty_frame_both_matches": 2,
+      "diagnostic_affine_med_err_ir_px": 11.946,
+      "diagnostic_affine_p95_err_ir_px": 114.912,
+      "diagnostic_affine_mean_err_ir_px": 27.462
+    },
+    {
+      "lag_vis_minus_ir": -1,
+      "paired_frames": 264,
+      "person_count_exact_matches": 250,
+      "empty_frame_both_matches": 3,
+      "diagnostic_affine_med_err_ir_px": 4.476,
+      "diagnostic_affine_p95_err_ir_px": 37.365,
+      "diagnostic_affine_mean_err_ir_px": 9.275
+    },
+    {
+      "lag_vis_minus_ir": 0,
+      "paired_frames": 263,
+      "person_count_exact_matches": 249,
+      "empty_frame_both_matches": 2,
+      "diagnostic_affine_med_err_ir_px": 6.552,
+      "diagnostic_affine_p95_err_ir_px": 53.728,
+      "diagnostic_affine_mean_err_ir_px": 14.393
+    },
+    {
+      "lag_vis_minus_ir": 1,
+      "paired_frames": 262,
+      "person_count_exact_matches": 242,
+      "empty_frame_both_matches": 1,
+      "diagnostic_affine_med_err_ir_px": 15.47,
+      "diagnostic_affine_p95_err_ir_px": 120.453,
+      "diagnostic_affine_mean_err_ir_px": 31.042
+    },
+    {
+      "lag_vis_minus_ir": 2,
+      "paired_frames": 261,
+      "person_count_exact_matches": 235,
+      "empty_frame_both_matches": 0,
+      "diagnostic_affine_med_err_ir_px": 21.412,
+      "diagnostic_affine_p95_err_ir_px": 159.096,
+      "diagnostic_affine_mean_err_ir_px": 39.331
+    },
+    {
+      "lag_vis_minus_ir": 3,
+      "paired_frames": 260,
+      "person_count_exact_matches": 231,
+      "empty_frame_both_matches": 0,
+      "diagnostic_affine_med_err_ir_px": 26.29,
+      "diagnostic_affine_p95_err_ir_px": 161.308,
+      "diagnostic_affine_mean_err_ir_px": 44.407
+    }
+  ],
+  "raw_rgb_thermal_alignment": {
+    "matched_person_pairs": 1005,
+    "raw_norm_iou_mean": 0.0461,
+    "raw_norm_iou_median": 0.0,
+    "raw_norm_iou_frac_zero": 0.7811,
+    "raw_norm_iou_frac_ge_050": 0.006,
+    "raw_center_disp_norm_med_mean_p95": [
+      0.0364,
+      0.0453,
+      0.1162
+    ],
+    "raw_center_disp_ir_px_med_mean_p95": [
+      22.08,
+      27.11,
+      72.13
+    ],
+    "raw_center_disp_vis_px_med_mean_p95": [
+      121.41,
+      150.4,
+      402.95
+    ],
+    "norm_width_ratio_ir_over_vis_q25_med_q75": [
+      1.316,
+      1.5,
+      1.692
+    ],
+    "norm_height_ratio_ir_over_vis_q25_med_q75": [
+      1.032,
+      1.1,
+      1.2
+    ],
+    "norm_area_ratio_ir_over_vis_med": 1.655
+  },
+  "posthoc_static_rig_and_sync_jitter_diagnostic": {
+    "warning": "Post-hoc oracle affine fitted to matched person centroids solely to bound static-rig geometry and test temporal sync jitter; NOT an independent registration method.",
+    "affine_vis_norm_to_ir_norm": [
+      [
+        1.5448713142582728,
+        -0.07884828199627718
+      ],
+      [
+        0.01628837927017343,
+        1.0790758458386378
+      ],
+      [
+        -0.30021189950507,
+        -0.019119151664265817
+      ]
+    ],
+    "residual_ir_px_med_mean_p90_p95_max": [
+      4.53,
+      9.43,
+      27.2,
+      39.24,
+      66.23
+    ],
+    "temporal_bins": [
+      {
+        "temporal_bin": "frames_000_043",
+        "matched_persons": 175,
+        "raw_med_iou": 0.0,
+        "raw_med_disp_ir_px": 25.84,
+        "oracle_static_affine_med_err_ir_px": 5.24,
+        "oracle_static_affine_p95_err_ir_px": 17.39
+      },
+      {
+        "temporal_bin": "frames_044_087",
+        "matched_persons": 163,
+        "raw_med_iou": 0.0,
+        "raw_med_disp_ir_px": 15.35,
+        "oracle_static_affine_med_err_ir_px": 3.87,
+        "oracle_static_affine_p95_err_ir_px": 43.75
+      },
+      {
+        "temporal_bin": "frames_088_131",
+        "matched_persons": 175,
+        "raw_med_iou": 0.0,
+        "raw_med_disp_ir_px": 18.03,
+        "oracle_static_affine_med_err_ir_px": 2.03,
+        "oracle_static_affine_p95_err_ir_px": 3.96
+      },
+      {
+        "temporal_bin": "frames_132_175",
+        "matched_persons": 160,
+        "raw_med_iou": 0.0,
+        "raw_med_disp_ir_px": 26.18,
+        "oracle_static_affine_med_err_ir_px": 5.28,
+        "oracle_static_affine_p95_err_ir_px": 39.52
+      },
+      {
+        "temporal_bin": "frames_176_219",
+        "matched_persons": 156,
+        "raw_med_iou": 0.0,
+        "raw_med_disp_ir_px": 34.4,
+        "oracle_static_affine_med_err_ir_px": 12.36,
+        "oracle_static_affine_p95_err_ir_px": 50.13
+      },
+      {
+        "temporal_bin": "frames_220_263",
+        "matched_persons": 176,
+        "raw_med_iou": 0.0,
+        "raw_med_disp_ir_px": 21.94,
+        "oracle_static_affine_med_err_ir_px": 4.48,
+        "oracle_static_affine_p95_err_ir_px": 12.1
+      }
+    ],
+    "motion_speed_vs_residual_pearson_r": 0.9252,
+    "motion_speed_sample_count": 257,
+    "moving_frames_velocity_residual_med_cos": -0.9959,
+    "moving_frames_velocity_residual_mean_cos": -0.9291,
+    "moving_frames_count_spd_gt10_err_gt10": 59
+  },
+  "label_free_registration_audit": [
+    {
+      "method": "identity_resized_baseline",
+      "evaluated_pairs": 17,
+      "evaluated_person_matches": 68,
+      "success_count": 17,
+      "success_rate": 1.0,
+      "mean_content_score_delta": 0.0,
+      "posthoc_med_err_ir_px": 22.122,
+      "posthoc_p95_err_ir_px": 93.951,
+      "posthoc_mean_iou": 0.0489,
+      "posthoc_med_iou": 0.0,
+      "posthoc_frac_iou_ge_050": 0.0147,
+      "mean_latency_ms": 80.64,
+      "passes_8px_med_16px_p95_gate": false
+    },
+    {
+      "method": "phase_translation",
+      "evaluated_pairs": 17,
+      "evaluated_person_matches": 68,
+      "success_count": 12,
+      "success_rate": 0.7059,
+      "mean_content_score_delta": 0.00235,
+      "posthoc_med_err_ir_px": 24.032,
+      "posthoc_p95_err_ir_px": 92.652,
+      "posthoc_mean_iou": 0.0474,
+      "posthoc_med_iou": 0.0,
+      "posthoc_frac_iou_ge_050": 0.0294,
+      "mean_latency_ms": 256.19,
+      "passes_8px_med_16px_p95_gate": false
+    },
+    {
+      "method": "mutual_information_translation",
+      "evaluated_pairs": 17,
+      "evaluated_person_matches": 68,
+      "success_count": 11,
+      "success_rate": 0.6471,
+      "mean_content_score_delta": 0.0013,
+      "posthoc_med_err_ir_px": 47.852,
+      "posthoc_p95_err_ir_px": 108.258,
+      "posthoc_mean_iou": 0.0397,
+      "posthoc_med_iou": 0.0,
+      "posthoc_frac_iou_ge_050": 0.0147,
+      "mean_latency_ms": 16690.97,
+      "passes_8px_med_16px_p95_gate": false
+    },
+    {
+      "method": "feature_translation",
+      "evaluated_pairs": 17,
+      "evaluated_person_matches": 68,
+      "success_count": 0,
+      "success_rate": 0.0,
+      "mean_content_score_delta": 0.0,
+      "posthoc_med_err_ir_px": 22.122,
+      "posthoc_p95_err_ir_px": 93.951,
+      "posthoc_mean_iou": 0.0489,
+      "posthoc_med_iou": 0.0,
+      "posthoc_frac_iou_ge_050": 0.0147,
+      "mean_latency_ms": 1244.22,
+      "passes_8px_med_16px_p95_gate": false
+    },
+    {
+      "method": "feature_affine",
+      "evaluated_pairs": 17,
+      "evaluated_person_matches": 68,
+      "success_count": 0,
+      "success_rate": 0.0,
+      "mean_content_score_delta": 0.0,
+      "posthoc_med_err_ir_px": 22.122,
+      "posthoc_p95_err_ir_px": 93.951,
+      "posthoc_mean_iou": 0.0489,
+      "posthoc_med_iou": 0.0,
+      "posthoc_frac_iou_ge_050": 0.0147,
+      "mean_latency_ms": 1114.87,
+      "passes_8px_med_16px_p95_gate": false
+    },
+    {
+      "method": "feature_homography",
+      "evaluated_pairs": 17,
+      "evaluated_person_matches": 68,
+      "success_count": 0,
+      "success_rate": 0.0,
+      "mean_content_score_delta": 0.0,
+      "posthoc_med_err_ir_px": 22.122,
+      "posthoc_p95_err_ir_px": 93.951,
+      "posthoc_mean_iou": 0.0489,
+      "posthoc_med_iou": 0.0,
+      "posthoc_frac_iou_ge_050": 0.0147,
+      "mean_latency_ms": 977.46,
+      "passes_8px_med_16px_p95_gate": false
+    },
+    {
+      "method": "label_free_multiscale_nmi_edge",
+      "evaluated_pairs": 17,
+      "evaluated_person_matches": 68,
+      "success_count": 17,
+      "success_rate": 1.0,
+      "mean_content_score_delta": 0.09859,
+      "posthoc_med_err_ir_px": 3.76,
+      "posthoc_p95_err_ir_px": 34.513,
+      "posthoc_mean_iou": 0.5249,
+      "posthoc_med_iou": 0.5582,
+      "posthoc_frac_iou_ge_050": 0.6765,
+      "mean_latency_ms": 18817.3,
+      "passes_8px_med_16px_p95_gate": false
+    }
+  ],
+  "rgb_thermal_feasibility_record": {
+    "name": "WiSARD_Multi_Modal_Sample_MtErie_Enterprise",
+    "pairing_status": "verified_paired_unregistered",
+    "local_available": true,
+    "modalities": [
+      "rgb",
+      "thermal"
+    ],
+    "pair_count": 264,
+    "common_coordinate_frame": false,
+    "has_calibration_metadata": false,
+    "registration_evidence": "Stage W0 audit: raw normalized median IoU=0.0000, raw median center shift=22.08 IR px (640x512), VIS 3840x2160 (16:9) vs IR 640x512 (5:4) FoV mismatch (~1.55x H / ~1.08x V), motion-speed vs static-rig residual correlation r=0.9252 "
+  },
+  "downstream_support_verdicts": {
+    "1_independent_rgb_and_thermal_detection": {
+      "supported_on_full_wisardv1": true,
+      "supported_on_single_flight_sample_as_benchmark": false,
+      "reason": "Clean YOLO labels (0 malformed, 0 OOB) in native modality frames; SAHI tiling advised due to 98.8% COCO-small IR boxes (med 13x23 px) and 4K VIS shrinking to 11 px at 640w. Single flight cannot serve as a generalization benchmark."
+    },
+    "2_detection_level_fusion": {
+      "supported": "conditional_only_with_registration_or_non_spatial_matching",
+      "naive_same_coordinate_box_fusion_supported": false,
+      "reason": "Raw normalized median IoU is 0.0000 (78.2% zero overlap, med shift 22.1 IR px / 121.3 VIS px). Naive IoU-based box fusion fails; late/confidence fusion requires calibrated/registered projection or scene-level alerting."
+    },
+    "3_pixel_level_fusion": {
+      "supported": false,
+      "reason": "Blocked by VIS 3840x2160 (16:9) vs IR 640x512 (5:4) FoV mismatch (~1.55x H, ~1.08x V), absence of camera calibration, 0/6 label-free methods passing the 8px/16px gate, and ~0.45-frame motion-induced sync jitter (r=0.9252, up to 62 px residual)."
+    },
+    "4_feature_level_fusion": {
+      "supported": false,
+      "rgb_thermal_feasibility_gate_passed": false,
+      "reason": "Rejected by rgb_thermal_feasibility.supports_coordinate_level_fusion (pairing_status=verified_paired_unregistered, common_coordinate_frame=False). Even an oracle static-rig affine has p95=38.8 px (>2.4 DINOv3 patch cells)."
+    },
+    "5_future_flight_disjoint_finetuning_and_evaluation": {
+      "supported_on_full_wisardv1": true,
+      "supported_on_single_flight_sample": false,
+      "reason": "Strong intra-flight temporal correlation (adjacent dHash median 1.0/64; 174/263 adjacent IR pairs <=4) mandates whole-flight splitting on multi-flight WiSARDv1 (~40.54 GB, >=100 GB free storage, license confirmation)."
+    },
+    "6_bimber_aos_single_plus_integral_fusion": {
+      "supported": false,
+      "reason": "WiSARD provides temporally synchronized single-view RGB and LWIR streams without calibrated multi-view camera poses, DEM/focal-plane geometry, or AOS integral renderings."
+    }
+  },
+  "visualizations": [
+    "$LOGXY_OUTPUT_ROOT/mr03_wisard_stage_w0/visualizations/wisard_w0_alignment_diagnostics_summary.png",
+    "$LOGXY_OUTPUT_ROOT/mr03_wisard_stage_w0/visualizations/wisard_w0_hover_vs_motion_jitter.png",
+    "$LOGXY_OUTPUT_ROOT/mr03_wisard_stage_w0/visualizations/wisard_w0_label_free_registration_comparison.png",
+    "$LOGXY_OUTPUT_ROOT/mr03_wisard_stage_w0/visualizations/wisard_w0_side_by_side_raw_misalignment.png"
+  ],
+  "workbook": "$LOGXY_OUTPUT_ROOT/mr03_wisard_stage_w0/LogXY_Benchmark_20261211_mr03_w0.xlsx",
+  "wandb": {
+    "run_id": "3wt0ga3q",
+    "run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/3wt0ga3q"
+  }
+}

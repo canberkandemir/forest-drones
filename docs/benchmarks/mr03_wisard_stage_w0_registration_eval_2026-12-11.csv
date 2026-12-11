@@ -1,0 +1,8 @@
+method,evaluated_pairs,evaluated_person_matches,success_count,success_rate,mean_content_score_delta,posthoc_med_err_ir_px,posthoc_p95_err_ir_px,posthoc_mean_iou,posthoc_med_iou,posthoc_frac_iou_ge_050,mean_latency_ms,passes_8px_med_16px_p95_gate
+identity_resized_baseline,17,68,17,1.0,0.0,22.122,93.951,0.0489,0.0,0.0147,80.64,False
+phase_translation,17,68,12,0.7059,0.00235,24.032,92.652,0.0474,0.0,0.0294,256.19,False
+mutual_information_translation,17,68,11,0.6471,0.0013,47.852,108.258,0.0397,0.0,0.0147,16690.97,False
+feature_translation,17,68,0,0.0,0.0,22.122,93.951,0.0489,0.0,0.0147,1244.22,False
+feature_affine,17,68,0,0.0,0.0,22.122,93.951,0.0489,0.0,0.0147,1114.87,False
+feature_homography,17,68,0,0.0,0.0,22.122,93.951,0.0489,0.0,0.0147,977.46,False
+label_free_multiscale_nmi_edge,17,68,17,1.0,0.09859,3.76,34.513,0.5249,0.5582,0.6765,18817.3,False

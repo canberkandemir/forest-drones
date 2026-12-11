@@ -1,0 +1,16 @@
+metric,value,notes
+archive_bytes,1018780195,"Official 971.6 MiB sample ZIP (CRC verified, not extracted)"
+paired_frames_synchronized_order,264,VIS 0..263 (0-based) <-> IR 1..264 (1-based); offset=-1; exact_fid drops to 263
+vis_resolution_and_boxes,3840x2160 (1022 boxes),16:9 RGB uint8; 0% COCO-small native (100% small if downscaled to 640w)
+ir_resolution_and_boxes,640x512 (1006 boxes),"5:4 RGB JPEG with R==G==B (diff=0), 100% white-hot (+42.1); 98.8% COCO-small"
+empty_frames_both_modalities,3,VIS 202-204 <-> IR 203-205 (3/3 match at lag=-1)
+count_mismatch_frames,14,"VIS>IR: 13 (wider FoV), IR>VIS: 1"
+calibration_exif_yaml_license_files,0,"Zero EXIF tags, zero YAML, zero calibration files, zero license/README in sample zip"
+exact_duplicates_and_adjacent_dhash,0 exact | dHash med 1.0/64,"IR <=4: 174/263, VIS <=4: 175/263 (severe temporal correlation)"
+raw_norm_box_iou_med_mean,0.0000 / 0.0461,78.2% zero IoU (78.1%); only 0.60% >= 0.50
+raw_center_shift_med_p95_ir_px,22.08 / 72.13,Norm med 0.0364; VIS 4K med 121.4 px
+norm_scale_ratio_ir_over_vis_w_h_area,1.500 / 1.100 / 1.655,VIS 16:9 has ~1.55x wider H FoV and ~1.08x wider V FoV than IR 5:4
+posthoc_oracle_static_affine_med_p95_ir_px,4.53 / 39.24,Diagnostic upper bound only; hover frames ~2.05 px vs moving frames up to 66.2 px
+motion_speed_vs_residual_pearson_r,0.9252,Anti-parallel to velocity (med cos=-0.996); proves ~0.45-frame temporal sync jitter
+label_free_methods_passing_gate,0 / 6,"Gate: >=80% success, med <=8 IR px, p95 <=16 IR px; ALL 6 label-free methods failed"
+rgb_thermal_feasibility_coord_fusion,False,pairing_status=verified_paired_unregistered; pixel/feature fusion BLOCKED
