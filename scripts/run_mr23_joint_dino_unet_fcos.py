@@ -49,6 +49,11 @@ from openpyxl.styles import Font, PatternFill
 from PIL import Image
 from transformers import AutoImageProcessor, AutoModel
 
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+_SRC_DIR = _REPO_ROOT / "src"
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
+
 from forestpersons.detection import box_iou
 from forestpersons.dinov3_detector import build_fcos_targets, decode_fcos_predictions
 from forestpersons.evaluation import (
@@ -981,7 +986,7 @@ def main() -> int:
     print(f"MR-23 starting on device={device} | dataset={args.dataset_root} | epochs={args.epochs}", flush=True)
 
     # Verify disjoint pilot sequences (protected test1376 untouched!)
-    seq_info = verify_split_sequences(args.dataset_root)
+    seq_info = verify_split_sequences(args.dataset_root, ("train", "calibration", "val"))
     print(f"  Verified disjoint ForestPersonsIR pilot sequences: {seq_info}", flush=True)
 
     tracking = wandb_config_from_args(args)
