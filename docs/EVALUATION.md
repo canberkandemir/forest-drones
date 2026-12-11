@@ -2,7 +2,14 @@
 
 Canonical bounding-box evaluation uses COCO AP/AP50/AP75 and AR@100 plus
 one-to-one IoU=0.50 operating-point precision/recall, visibility recall and
-FP/image. Confidence thresholds are selected only on the designated
+FP/image. Starting with MR-18C (2026-12-11) and applying to `MR-23` and future
+search-and-rescue experiments, `src/forestpersons/evaluation.py` also provides
+`evaluate_sar_detection_suite` and `evaluate_froc_at_iou`, reporting strictly
+separate `AP25`, independent one-to-one `Recall/Precision/F1/FP@IoU25/50/75`,
+`FROC@IoU25` and `FROC@IoU50` at `0.15, 0.25, 0.30, 0.35, 0.425` FP/image,
+center localization error (`px` and GT-diagonal normalized), and predicted-to-GT
+bounding-box area ratio without altering historical COCO AP definitions.
+Confidence thresholds are selected only on the designated
 calibration partition and then frozen. `holdout1200`, independent scene216 and
 locked thermal test sequences must not be used for tuning.
 

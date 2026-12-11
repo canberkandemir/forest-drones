@@ -423,11 +423,12 @@ def build_real_pose_corrected_reconstructions(
                 M_virt = Ms_arr[ref_idx]
 
                 # Load exact YOLO.zip ground-truth annotations matching this reference camera
-                lbl_entry = f"SARAOS/img/{split}/{scene}/orig_{stem}_rot000.txt"
-                if lbl_entry in znames:
-                    gts = parse_yolo_txt_to_gts(zf.read(lbl_entry).decode("utf-8", errors="replace"), vp_id, 512, 512)
-                else:
-                    gts = []
+                lbl_entry = f"YOLO/data/SARAOS/img/{split}/{scene}/orig_{stem}_rot000.txt"
+                if lbl_entry not in znames:
+                    raise FileNotFoundError(f"Missing YOLO.zip label entry: {lbl_entry}")
+                gts = parse_yolo_txt_to_gts(zf.read(lbl_entry).decode("utf-8", errors="replace"), vp_id, 512, 512)
+                if not is_empty and not gts:
+                    raise RuntimeError(f"Expected non-empty GT annotations for positive viewpoint {vp_id}")
 
                 float_cache: dict[str, tuple[np.ndarray, np.ndarray, dict[str, Any]]] = {}
                 cand_metrics: dict[str, dict[str, Any]] = {}
@@ -756,12 +757,104 @@ def evaluate_model_arm(
         "center_err50_px_med": round(op50["center_error_px_median"], 3) if not math.isnan(op50["center_error_px_median"]) else None,
         "area_ratio25_med": round(op25["pred_to_gt_area_ratio_median"], 3) if not math.isnan(op25["pred_to_gt_area_ratio_median"]) else None,
         "area_ratio50_med": round(op50["pred_to_gt_area_ratio_median"], 3) if not math.isnan(op50["pred_to_gt_area_ratio_median"]) else None,
-        "small_R25": round(_small_person_recall(gts, preds_by_img, conf_thr, 0.25), 5),
-        "small_R50": round(_small_person_recall(gts, preds_by_img, conf_thr, 0.50), 5),
+        "small_R25": (lambda v: None if math.isnan(v) else round(v, 5))(_small_person_recall(gts, preds_by_img, conf_thr, 0.25)),
+        "small_R50": (lambda v: None if math.isnan(v) else round(v, 5))(_small_person_recall(gts, preds_by_img, conf_thr, 0.50)),
         "empty_FP_img": round(empty_fp_per_img, 4) if not math.isnan(empty_fp_per_img) else None,
         "tp_rec25": tp_rec25, "tp_lost25": tp_lost25,
         "tp_rec50": tp_rec50, "tp_lost50": tp_lost50,
     }
+
+
+def load_cached_real_reconstructions(
+    yolo_zip: Path,
+    out_dir: Path,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, dict[str, float]]]:
+    """Load previously generated 40-viewpoint x 22-arm reconstructions and verified YOLO.zip GTs."""
+
+    recon_csv = out_dir / "real_pose_correction_per_viewpoint.csv"
+    img_root = out_dir / "reconstructed_images"
+    if not recon_csv.is_file():
+        raise FileNotFoundError(f"Missing cached reconstruction CSV: {recon_csv}")
+
+    recon_rows: list[dict[str, Any]] = []
+    by_vp: dict[str, dict[str, Any]] = {}
+    arm_pose_stats: dict[str, list[dict[str, float]]] = defaultdict(list)
+
+    with recon_csv.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            av.assert_non_test_scene(r["split"], r["scene"])
+            vp_id = r["viewpoint_id"]
+            aid = r["arm_id"]
+            img_p = img_root / aid / f"{vp_id}.png"
+            if not img_p.is_file():
+                raise FileNotFoundError(f"Missing cached reconstructed PNG: {img_p}")
+            row_parsed = {
+                **r,
+                "is_empty": r["is_empty"].lower() == "true",
+                "requested_R": float(r["requested_R"]),
+                "requested_N": int(r["requested_N"]),
+                "render_ms": float(r["render_ms"]),
+                "pose_opt_ms": float(r["pose_opt_ms"]),
+                "glv": float(r["glv"]),
+                "n_var": float(r["n_var"]),
+                "tenengrad": float(r["tenengrad"]),
+                "laplacian_var": float(r["laplacian_var"]),
+                "realized_n": int(float(r["realized_n"])),
+                "realized_max_radius": float(r["realized_max_radius"]),
+                "realized_mean_radius": float(r["realized_mean_radius"]),
+                "mean_delta_trans_3d": float(r["mean_delta_trans_3d"]),
+                "max_delta_trans_3d": float(r["max_delta_trans_3d"]),
+                "mean_delta_rot_deg": float(r["mean_delta_rot_deg"]),
+                "max_delta_rot_deg": float(r["max_delta_rot_deg"]),
+                "views_updated": int(float(r["views_updated"])),
+                "mean_view_roi_overlap": float(r["mean_view_roi_overlap"]),
+            }
+            recon_rows.append(row_parsed)
+            if vp_id not in by_vp:
+                by_vp[vp_id] = {
+                    "viewpoint_id": vp_id,
+                    "split": r["split"],
+                    "scene": r["scene"],
+                    "is_empty": row_parsed["is_empty"],
+                    "ref_stem": "_".join(vp_id.split("_")[3:]),
+                    "gt_boxes": [],
+                    "candidates": {},
+                }
+            by_vp[vp_id]["candidates"][aid] = {**row_parsed, "path": str(img_p)}
+            arm_pose_stats[aid].append(row_parsed)
+
+    with zipfile.ZipFile(yolo_zip) as zf:
+        znames = set(zf.namelist())
+        total_gt = 0
+        for vp in by_vp.values():
+            lbl_entry = f"YOLO/data/SARAOS/img/{vp['split']}/{vp['scene']}/orig_{vp['ref_stem']}_rot000.txt"
+            if lbl_entry not in znames:
+                raise FileNotFoundError(f"Missing YOLO.zip label entry: {lbl_entry}")
+            gts = parse_yolo_txt_to_gts(zf.read(lbl_entry).decode("utf-8", errors="replace"), vp["viewpoint_id"], 512, 512)
+            if not vp["is_empty"] and not gts:
+                raise RuntimeError(f"Expected non-empty GT annotations for {vp['viewpoint_id']}")
+            vp["gt_boxes"] = gts
+            total_gt += len(gts)
+
+    if len(by_vp) != 40 or total_gt != 192:
+        raise RuntimeError(f"Expected 40 viewpoints and 192 GT people, got {len(by_vp)} viewpoints and {total_gt} GTs")
+
+    arm_summary: dict[str, dict[str, float]] = {}
+    for arm in REAL_ARMS:
+        aid = arm["id"]
+        vals = arm_pose_stats[aid]
+        arm_summary[aid] = {
+            "mean_glv": float(np.mean([v["glv"] for v in vals])),
+            "mean_n_var": float(np.mean([v["n_var"] for v in vals])),
+            "mean_tenengrad": float(np.mean([v["tenengrad"] for v in vals])),
+            "mean_render_ms": round(float(np.mean([v["render_ms"] for v in vals])), 2),
+            "mean_pose_opt_ms": round(float(np.mean([v["pose_opt_ms"] for v in vals])), 2),
+            "mean_delta_trans_3d": round(float(np.mean([v["mean_delta_trans_3d"] for v in vals])), 5),
+            "mean_delta_rot_deg": round(float(np.mean([v["mean_delta_rot_deg"] for v in vals])), 4),
+            "mean_realized_n": round(float(np.mean([v["realized_n"] for v in vals])), 2),
+            "mean_realized_max_radius": round(float(np.mean([v["realized_max_radius"] for v in vals])), 3),
+        }
+    return list(by_vp.values()), recon_rows, arm_summary
 
 
 def calibrate_sar_arm_and_threshold(
@@ -772,28 +865,50 @@ def calibrate_sar_arm_and_threshold(
     fp_budget: float = 0.425,
     target_iou: float = 0.50,
 ) -> tuple[str, float]:
-    """Scene-disjoint calibration selecting (arm_id, confidence_threshold) maximizing SAR Recall <= fp_budget."""
+    """Fast scene-disjoint calibration selecting (arm_id, confidence_threshold) maximizing SAR Recall <= fp_budget."""
 
     thr_grid = [round(float(x), 3) for x in np.linspace(0.02, 0.99, 50)]
-    best_key = (-1.0, -1.0, -1.0)
+    n_imgs = max(len(cal_vps), 1)
+    total_gt = sum(len(vp["gt_boxes"]) for vp in cal_vps)
+    best_key = (-1.0, -1.0)
     best_pair = (candidate_arm_ids[0], 0.50)
-
-    # First search feasible points <= fp_budget; fallback to lowest FP/img if none feasible
     feasible_found = False
+
     for aid in candidate_arm_ids:
+        # Pre-sort predictions once per image for this arm
+        sorted_by_vp = [
+            (vp["gt_boxes"], sorted(preds_by_key.get(f"{aid}::{vp['viewpoint_id']}", []), key=lambda p: p.confidence, reverse=True))
+            for vp in cal_vps
+        ]
         for thr in thr_grid:
-            m = evaluate_model_arm(cal_vps, preds_by_key, aid, thr)
-            fp = m["FP50_img"] if target_iou >= 0.49 else m["FP25_img"]
-            rec = m["R50"] if target_iou >= 0.49 else m["R25"]
-            froc = m["FROC50_0425"] if target_iou >= 0.49 else m["FROC25_0425"]
-            if fp <= fp_budget + 1e-9:
-                key = (rec, froc, -fp)
+            tp, fp = 0, 0
+            for gts, ps in sorted_by_vp:
+                used: set[int] = set()
+                for p in ps:
+                    if p.confidence < thr:
+                        break
+                    bi, bj = 0.0, -1
+                    for j, g in enumerate(gts):
+                        if j in used:
+                            continue
+                        v = box_iou(g.box, p.box)
+                        if v > bi:
+                            bi, bj = v, j
+                    if bj >= 0 and bi >= target_iou:
+                        used.add(bj)
+                        tp += 1
+                    else:
+                        fp += 1
+            fp_img = fp / float(n_imgs)
+            rec = tp / float(max(total_gt, 1))
+            if fp_img <= fp_budget + 1e-9:
+                key = (rec, -fp_img)
                 if not feasible_found or key > best_key:
                     feasible_found = True
                     best_key = key
                     best_pair = (aid, thr)
             elif not feasible_found:
-                key = (-fp, rec, froc)
+                key = (-fp_img, rec)
                 if key > best_key:
                     best_key = key
                     best_pair = (aid, thr)
@@ -1056,6 +1171,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--source-workbook", type=Path, default=paths.outputs / "mr18b_aos_visibility_optimization/LogXY_Benchmark_20261211_mr18b.xlsx")
     p.add_argument("--device", default="auto", help=DEVICE_HELP)
     p.add_argument("--export-repo-dir", type=Path, default=Path("docs/benchmarks"))
+    p.add_argument("--reuse-cached-reconstructions", action="store_true", help="Reuse verified cached synthetic CSV and 880 reconstructed PNGs in --output-dir")
     add_wandb_arguments(p)
     return p
 
@@ -1110,15 +1226,35 @@ def main() -> int:
 
     try:
         # 1. Controlled synthetic pose error reduction benchmark
-        syn_summary, syn_extra = run_synthetic_pose_benchmark()
-        write_csv(out_dir / "synthetic_pose_recovery_summary.csv", syn_summary)
-        write_csv(out_dir / "synthetic_pose_recovery_raw.csv", syn_extra["raw_runs"])
+        syn_csv = out_dir / "synthetic_pose_recovery_summary.csv"
+        if args.reuse_cached_reconstructions and syn_csv.is_file():
+            print("[1/5] Reusing verified cached synthetic benchmark CSV...", flush=True)
+            with syn_csv.open(encoding="utf-8") as f:
+                syn_summary = []
+                for r in csv.DictReader(f):
+                    syn_summary.append({
+                        k: (float(v) if k not in {"regime", "method", "reproduction_type", "n_seeds"} else (int(v) if k == "n_seeds" else v))
+                        for k, v in r.items()
+                    })
+            syn_extra: dict[str, Any] = {"visual_sample": {}}
+        else:
+            syn_summary, syn_extra = run_synthetic_pose_benchmark()
+            write_csv(syn_csv, syn_summary)
+            write_csv(out_dir / "synthetic_pose_recovery_raw.csv", syn_extra["raw_runs"])
 
         # 2. Real TRAIN+VALID 40-viewpoint matched pose-correction & reconstructions
-        viewpoints, recon_rows, arm_summary = build_real_pose_corrected_reconstructions(
-            args.raw_root, args.yolo_zip, args.mr18b_csv, out_dir, device
-        )
-        write_csv(out_dir / "real_pose_correction_per_viewpoint.csv", recon_rows)
+        if args.reuse_cached_reconstructions and (out_dir / "real_pose_correction_per_viewpoint.csv").is_file():
+            print("[2/5] Reusing verified cached 40-viewpoint x 22-arm reconstructions + verified YOLO.zip GTs...", flush=True)
+            viewpoints, recon_rows, arm_summary = load_cached_real_reconstructions(args.yolo_zip, out_dir)
+        else:
+            viewpoints, recon_rows, arm_summary = build_real_pose_corrected_reconstructions(
+                args.raw_root, args.yolo_zip, args.mr18b_csv, out_dir, device
+            )
+            write_csv(out_dir / "real_pose_correction_per_viewpoint.csv", recon_rows)
+        total_gt_check = sum(len(vp["gt_boxes"]) for vp in viewpoints)
+        print(f"  Verified {len(viewpoints)} non-TEST viewpoints and {total_gt_check} GT person annotations.", flush=True)
+        if total_gt_check != 192:
+            raise RuntimeError(f"Expected 192 GT annotations across 40 viewpoints, got {total_gt_check}")
 
         # 3. Run all 4 fixed thermal detectors across all 22 arms x 40 viewpoints = 880 images
         print("[3/5] Running 4 fixed thermal detectors across 880 reconstructed images (zero retraining)...", flush=True)
@@ -1281,12 +1417,17 @@ def main() -> int:
                 f"{pref}/FROC50_0425": r["FROC50_0425"],
             })
 
+        def _wb_cell(val: Any) -> Any:
+            if isinstance(val, (float, np.floating)) and (math.isnan(float(val)) or math.isinf(float(val))):
+                return None
+            return val
+
         syn_cols = list(syn_summary[0].keys())
-        tracker.log_table("mr18c_synthetic_pose_recovery", columns=syn_cols, rows=[[r[c] for c in syn_cols] for r in syn_summary])
+        tracker.log_table("mr18c_synthetic_pose_recovery", columns=syn_cols, rows=[[_wb_cell(r[c]) for c in syn_cols] for r in syn_summary])
         ov_cols = list(overall_rows[0].keys())
-        tracker.log_table("mr18c_overall_sar_detection", columns=ov_cols, rows=[[r[c] for c in ov_cols] for r in overall_rows])
+        tracker.log_table("mr18c_overall_sar_detection", columns=ov_cols, rows=[[_wb_cell(r[c]) for c in ov_cols] for r in overall_rows])
         loso_cols = list(loso_rows[0].keys())
-        tracker.log_table("mr18c_scene_disjoint_loso", columns=loso_cols, rows=[[r[c] for c in loso_cols] for r in loso_rows])
+        tracker.log_table("mr18c_scene_disjoint_loso", columns=loso_cols, rows=[[_wb_cell(r[c]) for c in loso_cols] for r in loso_rows])
 
         bar_rows = [
             [

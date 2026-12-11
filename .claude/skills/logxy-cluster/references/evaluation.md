@@ -31,6 +31,22 @@ precision, F1, `FP/image`, FROC curves, and confidence sweeps).
    `ForestPersonsIR val600`/`test1376` (thermal), `POP dev200`/`test900`
    (high-altitude thermal), `AIResQ 1988` (independent zero-shot thermal), and
    `ForestBelongings` (conservative confuser attribution) as if matched.
+6. **Search-and-Rescue (SAR) Extended Metric Suite (Adopted 2026-12-11, `evaluate_sar_detection_suite`):**
+   - Because our primary application is aerial search and rescue under dense
+     vegetation, prioritize: (1) recall under fixed FP budgets (`0.15`, `0.25`,
+     `0.30`, `0.35`, `0.425` FP/image), (2) heavily occluded & small people,
+     (3) independent scene generalization (never mixing pooled and fold-averaged
+     LOSO metrics), (4) sufficient spatial localization, and (5) computational
+     efficiency.
+   - Report standard COCO `AP` (`0.50:0.05:0.95`), `AP50`, `AP75`, `AR@100`
+     **strictly separate from `AP25`** (never merge `AP25` into COCO `AP` and
+     never claim a lower IoU threshold is a model improvement).
+   - Perform independent one-to-one matching and separate FP accounting at
+     `IoU ∈ {0.25, 0.50, 0.75}` (`Recall@IoU25/50/75`, `FROC@IoU25` and
+     `FROC@IoU50` across all 5 FP budgets), plus median/mean **center
+     localization error** (`px` and GT-diagonal normalized) and
+     **predicted-to-GT box area ratio**. Applies to `MR-18C`, `MR-23`, and all
+     subsequent experiments while preserving historical metrics verbatim.
 
 ## 2. Verified Evaluation Commands
 
