@@ -424,3 +424,245 @@ def evaluate_confidence_sweep(
         "maximum_recall": max_recall_row,
         "matched_false_positive_budgets": matched_budgets,
     }
+
+
+SAR_FP_BUDGETS: tuple[float, ...] = (0.15, 0.25, 0.30, 0.35, 0.425)
+SAR_IOU_THRESHOLDS: tuple[float, ...] = (0.25, 0.50, 0.75)
+
+
+def _match_predictions_at_iou(
+    image_gt: list[EvaluationGroundTruth],
+    image_preds_sorted: list[EvaluationPrediction],
+    iou_threshold: float,
+) -> list[tuple[EvaluationPrediction, EvaluationGroundTruth | None, float]]:
+    """Strict one-to-one greedy matching at a single IoU threshold."""
+
+    matched_gt: set[int] = set()
+    results: list[tuple[EvaluationPrediction, EvaluationGroundTruth | None, float]] = []
+    for pred in image_preds_sorted:
+        best_iou = 0.0
+        best_idx = -1
+        for gt_idx, gt in enumerate(image_gt):
+            if gt_idx in matched_gt:
+                continue
+            iou = box_iou(gt.box, pred.box)
+            if iou > best_iou:
+                best_iou = iou
+                best_idx = gt_idx
+        if best_idx >= 0 and best_iou >= iou_threshold:
+            matched_gt.add(best_idx)
+            results.append((pred, image_gt[best_idx], float(best_iou)))
+        else:
+            results.append((pred, None, float(best_iou)))
+    return results
+
+
+def _box_center_and_area(box: list[float] | tuple[float, float, float, float]) -> tuple[float, float, float, float]:
+    x1, y1, x2, y2 = [float(v) for v in box]
+    w = max(0.0, x2 - x1)
+    h = max(0.0, y2 - y1)
+    cx = x1 + 0.5 * w
+    cy = y1 + 0.5 * h
+    diag = float(np.hypot(w, h))
+    return cx, cy, w * h, diag
+
+
+def evaluate_froc_at_iou(
+    ground_truth: list[EvaluationGroundTruth],
+    predictions: list[EvaluationPrediction],
+    image_ids: list[int | str],
+    *,
+    iou_threshold: float,
+    fp_budgets: tuple[float, ...] = SAR_FP_BUDGETS,
+    max_det: int = 100,
+) -> dict[str, Any]:
+    """Compute exact FROC recall at fixed FP/image budgets with independent matching at ``iou_threshold``.
+
+    Ranks all predictions across ``image_ids`` by descending confidence after per-image
+    greedy one-to-one matching at ``iou_threshold``. At each budget ``b``, returns the
+    highest achievable recall whose cumulative FP/image is ``<= b`` (evaluated over unique
+    confidence cutoffs so tied confidences are handled atomically).
+    """
+
+    gt_by_image: dict[int | str, list[EvaluationGroundTruth]] = defaultdict(list)
+    pred_by_image: dict[int | str, list[EvaluationPrediction]] = defaultdict(list)
+    for gt in ground_truth:
+        gt_by_image[gt.image_id].append(gt)
+    for pred in predictions:
+        pred_by_image[pred.image_id].append(pred)
+
+    total_gt = sum(len(gt_by_image.get(img_id, [])) for img_id in image_ids)
+    n_images = max(len(image_ids), 1)
+    scored: list[tuple[float, int, int]] = []
+    for img_id in image_ids:
+        img_gt = gt_by_image.get(img_id, [])
+        img_preds = sorted(pred_by_image.get(img_id, []), key=lambda p: p.confidence, reverse=True)[:max_det]
+        for pred, matched_gt, _ in _match_predictions_at_iou(img_gt, img_preds, iou_threshold):
+            is_tp = 1 if matched_gt is not None else 0
+            scored.append((float(pred.confidence), is_tp, 1 - is_tp))
+
+    scored.sort(key=lambda item: item[0], reverse=True)
+    recalls_by_budget: dict[str, float] = {}
+    if total_gt == 0 or not scored:
+        for b in fp_budgets:
+            recalls_by_budget[f"{b:.3f}".rstrip("0").rstrip(".")] = 0.0
+        return {
+            "iou_threshold": float(iou_threshold),
+            "total_gt": int(total_gt),
+            "n_images": len(image_ids),
+            "recall_at_fp_budgets": recalls_by_budget,
+        }
+
+    # Evaluate at every unique confidence cutoff (descending) so tied scores are atomic
+    tp_cum = 0
+    fp_cum = 0
+    points: list[tuple[float, float]] = [(0.0, 0.0)]  # (fp_per_img, recall)
+    i = 0
+    n_scored = len(scored)
+    while i < n_scored:
+        conf = scored[i][0]
+        while i < n_scored and scored[i][0] == conf:
+            tp_cum += scored[i][1]
+            fp_cum += scored[i][2]
+            i += 1
+        points.append((fp_cum / float(n_images), tp_cum / float(total_gt)))
+
+    for b in fp_budgets:
+        best_r = 0.0
+        for fp_img, rec in points:
+            if fp_img <= float(b) + 1e-12 and rec > best_r:
+                best_r = rec
+        key = f"{b:.3f}".rstrip("0").rstrip(".")
+        recalls_by_budget[key] = float(best_r)
+
+    return {
+        "iou_threshold": float(iou_threshold),
+        "total_gt": int(total_gt),
+        "n_images": len(image_ids),
+        "recall_at_fp_budgets": recalls_by_budget,
+    }
+
+
+def evaluate_sar_detection_suite(
+    ground_truth: list[EvaluationGroundTruth],
+    predictions: list[EvaluationPrediction],
+    image_ids: list[int | str],
+    *,
+    confidence_threshold: float,
+    fp_budgets: tuple[float, ...] = SAR_FP_BUDGETS,
+    iou_thresholds: tuple[float, ...] = SAR_IOU_THRESHOLDS,
+    max_det: int = 100,
+) -> dict[str, Any]:
+    """Search-and-rescue evaluation suite with strictly separate matching per IoU threshold.
+
+    - Preserves standard COCO AP (0.50:0.05:0.95) and keeps AP25 strictly separate.
+    - Performs independent one-to-one greedy matching and FP accounting at each IoU
+      threshold (0.25, 0.50, 0.75) for thresholded Recall/Precision/F1/FP/image.
+    - Computes independent FROC recall curves at fixed FP/image budgets
+      (0.15, 0.25, 0.30, 0.35, 0.425) for each IoU threshold.
+    - Computes center localization error (px and normalized by GT diagonal) and
+      predicted-to-GT bounding-box area ratio on matched true positives per IoU threshold.
+    """
+
+    gt_by_image: dict[int | str, list[EvaluationGroundTruth]] = defaultdict(list)
+    pred_by_image: dict[int | str, list[EvaluationPrediction]] = defaultdict(list)
+    for gt in ground_truth:
+        gt_by_image[gt.image_id].append(gt)
+    for pred in predictions:
+        pred_by_image[pred.image_id].append(pred)
+
+    n_images = len(image_ids)
+    total_gt = sum(len(gt_by_image.get(img_id, [])) for img_id in image_ids)
+
+    # Standard COCO-style AP (0.50:0.05:0.95) — untouched and separate from AP25
+    coco_std = evaluate_coco_style(ground_truth, predictions, image_ids)
+    ap_by_iou: dict[str, float] = {}
+    for thr in iou_thresholds:
+        res_iou = _evaluate_at_iou(
+            ground_truth,
+            predictions,
+            image_ids,
+            iou_threshold=float(thr),
+            max_det=max_det,
+            recall_thresholds=DEFAULT_RECALL_THRESHOLDS,
+        )
+        ap_by_iou[f"AP{int(round(thr * 100))}"] = float(res_iou["ap"])
+
+    # Independent operating-point matching, localization geometry, and FROC per IoU
+    operating_by_iou: dict[str, dict[str, Any]] = {}
+    froc_by_iou: dict[str, dict[str, Any]] = {}
+    for thr in iou_thresholds:
+        tag = f"iou{int(round(thr * 100))}"
+        tp = 0
+        fp = 0
+        center_errs_px: list[float] = []
+        center_errs_norm: list[float] = []
+        area_ratios: list[float] = []
+        matched_ious: list[float] = []
+        for img_id in image_ids:
+            img_gt = gt_by_image.get(img_id, [])
+            img_preds = sorted(
+                [p for p in pred_by_image.get(img_id, []) if p.confidence >= confidence_threshold],
+                key=lambda p: p.confidence,
+                reverse=True,
+            )[:max_det]
+            for pred, matched_gt, iou in _match_predictions_at_iou(img_gt, img_preds, float(thr)):
+                if matched_gt is not None:
+                    tp += 1
+                    matched_ious.append(iou)
+                    pcx, pcy, p_area, _ = _box_center_and_area(pred.box)
+                    gcx, gcy, g_area, g_diag = _box_center_and_area(matched_gt.box)
+                    c_err = float(np.hypot(pcx - gcx, pcy - gcy))
+                    center_errs_px.append(c_err)
+                    center_errs_norm.append(c_err / max(g_diag, 1e-6))
+                    area_ratios.append(p_area / max(g_area, 1e-6))
+                else:
+                    fp += 1
+        fn = max(total_gt - tp, 0)
+        recall = safe_div(tp, total_gt)
+        precision = safe_div(tp, tp + fp)
+        f1 = safe_div(2.0 * precision * recall, precision + recall)
+        operating_by_iou[tag] = {
+            "iou_threshold": float(thr),
+            "confidence_threshold": float(confidence_threshold),
+            "tp": int(tp),
+            "fp": int(fp),
+            "fn": int(fn),
+            "recall": float(recall),
+            "precision": float(precision),
+            "f1": float(f1),
+            "fp_per_image": float(safe_div(fp, n_images)),
+            "mean_matched_iou": float(np.mean(matched_ious)) if matched_ious else float("nan"),
+            "center_error_px_median": float(np.median(center_errs_px)) if center_errs_px else float("nan"),
+            "center_error_px_mean": float(np.mean(center_errs_px)) if center_errs_px else float("nan"),
+            "center_error_norm_median": float(np.median(center_errs_norm)) if center_errs_norm else float("nan"),
+            "pred_to_gt_area_ratio_median": float(np.median(area_ratios)) if area_ratios else float("nan"),
+            "pred_to_gt_area_ratio_mean": float(np.mean(area_ratios)) if area_ratios else float("nan"),
+        }
+        froc_by_iou[tag] = evaluate_froc_at_iou(
+            ground_truth,
+            predictions,
+            image_ids,
+            iou_threshold=float(thr),
+            fp_budgets=fp_budgets,
+            max_det=max_det,
+        )
+
+    return {
+        "protocol_note": (
+            "AP25 is reported separately from standard COCO AP (0.50:0.05:0.95). "
+            "Each IoU threshold uses independent one-to-one greedy matching and FP accounting."
+        ),
+        "n_images": int(n_images),
+        "total_gt": int(total_gt),
+        "confidence_threshold": float(confidence_threshold),
+        "coco_standard": {
+            "AP": float(coco_std["AP"]),
+            "AP50": float(coco_std["AP50"]),
+            "AP75": float(coco_std["AP75"]),
+            "AR@100": float(coco_std["AR"]),
+        },
+        "ap_by_iou": ap_by_iou,
+        "operating_by_iou": operating_by_iou,
+        "froc_by_iou": froc_by_iou,
+    }
