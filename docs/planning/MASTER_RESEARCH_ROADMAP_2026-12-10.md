@@ -44,9 +44,13 @@ Phase-number reconciliation note: Phase 16C execution ran as **16C.1** (paired s
 - **ForestPersonsIR Thermal `val600` & historically exposed `test1376` (Phases 5, 6, 16A.6):**
   - `val600`: `Thermal YOLO11s train1000` (`AP 0.7796 / AP75 0.9435 / Recall 0.9933 / FP 0.4817`), `LoRA train3000` (`AP 0.5780 / AP75 0.6095 / Recall 0.9983 / FP 0.3650`), `Frozen train1000` (`AP 0.5435 / AP75 0.5622 / Recall 0.9933 / FP 0.2250`).
   - `test1376` (1,376 imgs / 1,577 people; none met `<=0.425` FP/img): `Thermal YOLO11s train1000` (`AP 0.6172 / AP75 0.7147 / Recall 0.9594 / FP 0.7253`), `Frozen train1000` (`AP 0.3678 / AP75 0.2813 / Recall 0.8694 / FP 0.4397`), `LoRA train3000` (`AP 0.3769 / AP75 0.3335 / Recall 0.8662 / FP 0.5756`).
-- **ForestPersonsIR `val600` `DinoUNetInspired` Causal Pilot (`train400`, `256×320`, Phase 16C.6, `test1376` untouched):**
-  - `box_mask` (`fill=1.000`): `AP 0.4610`, `AP75 0.3449`, `AR@100 0.5365`, `Recall 0.9783`, `FP/img 1.0267`, `FROC IoU75@0.425 0.4917`, `24.3 ms/img`.
-  - `thermal_pseudo_mask` (`fill=0.409`, box-constrained Otsu): **`AP 0.6809`**, **`AP75 0.8119`**, **`AR@100 0.7585`**, `Recall 0.9550`, `FP/img 2.7700`, **`FROC IoU75@0.425 0.8667`**, **`24.0 ms/img`** (~41.7 FPS). **Experimental pilot — NOT deployment-ready** until FP calibration transfer is solved.
+- **ForestPersonsIR `val600` `DinoUNetInspired` Causal Pilot (`train400`, `256×320`, Phases 16C.6 & 16C.7, `test1376` untouched):**
+  - Phase 16C.6 `box_mask` (`fill=1.000`, `0.70/8/mean/0.05`): `AP 0.4610`, `AP75 0.3449`, `AR@100 0.5365`, `Recall 0.9783`, `FP/img 1.0267`, `FROC IoU75@0.425 0.4917`, `24.3 ms/img`.
+  - Phase 16C.6 `thermal_pseudo_mask` (`fill=0.409`, `0.30/8/mean/0.60`): **`AP 0.6809`**, **`AP75 0.8119`**, **`AR@100 0.7585`**, `Recall 0.9550`, `FP/img 2.7700`, `FROC IoU75@0.425 0.8667`, `24.0 ms/img`.
+  - **Phase 16C.7 calibration-only HPO (zero retraining, `cal100` `<=0.425` & `<=0.30` both selected same config):**
+    - `thermal_pseudo_mask` (`0.30/64/p90/0.99`): **`FP/img 2.7700 → 0.3067` (`-88.93%`, passes `<=0.425`, misses `0.30` by `0.0067`)**, **`0` lost TPs** (`Recall 0.9550`, `IoU75 Recall 0.8733`, `R20 0.9718`, `R40 0.9703`, `Precision 0.7569`, `F1 0.8445`), ranked `AP 0.6673`, `AP75 0.7938`, `AR@100 0.7585`, `FROC IoU75@0.425 0.8733`, `24.1 ms/img` (`1208 MiB` MPS).
+    - `box_mask` (`0.80/64/mean/0.97`): `FP/img 1.0267 → 0.2233` (`-78.25%`), `Recall 0.9817`, `AP 0.4866`, `AP75 0.3971`, `F1 0.8904`.
+    - *Caveat:* `seq 052` still `0.695` FP/img (`pseudo`), `min_area=64` / `score_thr=0.99` hit grid boundary (tiny-target risk on high-altitude datasets), and `cal100`/`val600` were previously exposed in 16C.6 — **NOT deployment-ready** until multi-sequence calibration + locked `test1376` (`MR-10`).
 - **POP High-Altitude Thermal `dev200` SAHI 2×2 Pilot (Phase 16C.5, `protected_test900` untouched):**
   - Strict zero-shot Frozen (`full → full+2x2`): `AP 0.0498 → 0.1591`, `AP75 0.0162 → 0.0967`, IoU50 coverage `34.3% → 80.1%`, tiny `<32px` cov50 `0.0% → 35.5%`.
   - Mixed 1:1 replay (`full → full+2x2`): `AP 0.2497 → 0.2791`, `AP75 0.1477 → 0.1990`, tiny `<32px` cov50 `61.3% → 96.8%`, tiny cov75 `3.2% → 32.3%`, cal-locked FP `0.645 → 0.455`, latency `0.25s → 1.28s/img`.
@@ -71,7 +75,7 @@ Full per-item specifications (15 fields each) live in [`docs/benchmarks/master_r
 |---:|---|---|---|---|---|
 | **0** | `MR-00` | Claude Code skill (`logxy-cluster`), HPC templates, full-dataset tooling, checkpoint transfer inventory & CI | **COMPLETED** (extended in this milestone) | Local CPU/GitHub | Verify all docs/scripts/CI green; real NVIDIA CUDA & Claude CLI runtime unverified locally |
 | **1A** | `MR-01` | MALA technical feasibility audit & general-purpose HPO design | **COMPLETED** (read-only audit) | None (audit) | Direct MALA CV reuse rejected (DFT-coupled); native Optuna + deterministic grid adopted; separate conditional MALA track reserved for Davide's weekend cases |
-| **1B** | `MR-02` | **IMMEDIATE NEXT:** Phase 16C.7 `DinoUNetInspired` thermal pseudo-mask calibration-only inference optimization | **READY TO EXECUTE** | Local M4 MPS or CPU (~3–5 min) | Zero retraining; reuse cached probability maps & existing checkpoint `2fede9b9...`; `test1376` untouched; document `cal100`/`val600` historical exposure; preserve negative result if `<=0.425` FP fails |
+| **1B** | `MR-02` | Phase 16C.7 `DinoUNetInspired` thermal pseudo-mask calibration-only inference HPO | **COMPLETED (VAL600 FP 2.77 → 0.3067, 0 LOST TPs; W&B `2nh0877g`)** | Local M4 MPS (~58 s) | Zero retraining; `test1376` untouched; passes aggregate `<=0.425` (`0.3067`, misses `0.30` by `0.0067`), but `seq 052` still `0.695` FP/img + historical `cal100`/`val600` exposure; multi-sequence calibration (`MR-10`) required before `test1376` |
 | **2A** | `MR-03` | WiSARD official dataset documentation audit & Stage-W0 structural sample plan | **AUDIT COMPLETE / DOWNLOAD GATED** | Local / Cluster storage | Require explicit approval before downloading 971.6 MB sample or 40.54 GB full `WiSARDv1`; audit spatial alignment before any fusion claim |
 | **2B** | `MR-04` | Comprehensive Oliver Bimber portfolio screening (205 unique records; 27/27 mandatory papers) & AOS Zenodo/JKU-ICG geometry audit | **COMPLETED (205 SCREENED; PARTIAL BLOCKER RELIEF)** | None (audit) | Preserves local `4024677`+`6382373`; Flight `F0` DEM/`LFR_SIMPLE` + `YOLO.zip` single-image thermal labels discovered; 17 flights still lack DEM/virtual-cam/3D contours |
 | **2C / 4** | `MR-18` | AOS Optical/Geometric Image-Formation HPO (focal height/tilt, pose focus, aperture, view count `N`, AHE) via Grid/Optuna | **PREPARED (PREREQUISITE-GATED)** | Local / Single GPU | Stage 18A zero-download on `6382373` filenames; Stage 18B on `F0` DEM + `LFR_SIMPLE`; never tune on protected `TEST` scenes |
@@ -95,30 +99,9 @@ Full per-item specifications (15 fields each) live in [`docs/benchmarks/master_r
 
 ---
 
-## 4. Exact Immediate Next Experiment Specification — Phase 16C.7
+## 4. Completed Phase 16C.7 (`MR-02`) Verification Summary & Immediate Next Roadmap Action
 
-**Goal:** Determine whether calibration-only connected-component post-processing (`mask_threshold`, `min_area`, component score aggregation) on the **unchanged** Phase 16C.6 `thermal_dino_unet_pseudo_mask` checkpoint (`2fede9b9...`) reduces transferred `val600` false positives from `2.77` FP/image toward `<= 0.425` FP/image while preserving `AP 0.6809 / AP75 0.8119`.
-
-- **Constraints & Integrity:**
-  - **Zero retraining** — reuse `thermal_dino_unet_pseudo_mask` (`2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161`) and `thermal_dino_unet_box_mask` (`4810e3633e019fa84ba8d9c1e01309258080520439a8d1ef6374d1d3ccc92b15`) unchanged.
-  - **Protected `test1376` remains untouched.**
-  - **Explicit exposure caveat:** Both `calibration100` (`seq 056`) and `val600` (`seqs 052/073/077`) were previously observed in Phase 16C.6; report results strictly as a *development calibration diagnostic* (requiring multi-sequence full-dataset calibration before any locked `test1376` deployment claim).
-- **Exact Prespecified Protocol:**
-  1. Extract and cache `256×320` FP32 sigmoid probability maps once for `calibration100` (100 imgs) and `val600` (600 imgs) (~17 seconds total on M4 MPS).
-  2. Run exact deterministic grid search **strictly on `calibration100`**:
-     - `mask_threshold ∈ {0.30, 0.40, 0.50, 0.60, 0.70, 0.80}`
-     - `min_area ∈ {8, 16, 24, 32, 48, 64}` (pixels at `256×320`)
-     - `score_aggregation ∈ {"mean", "p90", "max"}`
-     - `calibration_fp_cap ∈ {0.425, 0.30}` (recording standard `0.425` and conservative-margin `0.30` transfer separately)
-  3. Select the top configuration strictly by calibration objective (`maximize calibration IoU50 Recall` subject to `cal FP/img <= cap`, tie-break: lower `cal FP/img` → higher `cal IoU75 Recall` → larger `min_area`), freeze it, and evaluate once on `val600` (COCO `AP/AP50/AP75/AR@100`, locked `Recall/Precision/F1/R20/R40/FP/img`, descriptive `FROC@0.425`, and post-processing latency).
-  4. Log all trial configs, calibration/val comparison table, and native W&B bar charts to online W&B (`project=logxy`, `group=phase16c7_dino_unet_calibration`), export local JSON/CSV, and preserve negative results if `<=0.425` FP/img is not stably achieved.
-- **Proposed execution command (once `scripts/run_phase16c7_dino_unet_calibration.py` is implemented and approved):**
-  ```bash
-  PYTHONPATH="$PWD/src:$PWD" python scripts/run_phase16c7_dino_unet_calibration.py \
-    --dataset-root "$LOGXY_DATA_ROOT/forestpersons_ir/pilot_400_100_600_20261110" \
-    --pseudo-checkpoint "$LOGXY_CHECKPOINT_ROOT/thermal/dino_unet_pseudo_mask_ir400.pt" \
-    --box-checkpoint "$LOGXY_CHECKPOINT_ROOT/thermal/dino_unet_box_mask_ir400.pt" \
-    --output-dir "$LOGXY_OUTPUT_ROOT/phase16c7_dino_unet_calibration" \
-    --device auto --wandb-mode online
-  ```
-- **Estimated compute:** ~2–4 minutes total on local Apple M4 MPS (<1.5 GiB memory; zero training; zero dataset downloads).
+- **Phase 16C.7 (`MR-02`) Completed (2026-12-11, W&B [`2nh0877g`](https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/2nh0877g)):** Full report at [`docs/reports/phase16c7_dino_unet_calibration_2026-12-11.md`](../reports/phase16c7_dino_unet_calibration_2026-12-11.md) and benchmark files at `docs/benchmarks/phase16c7_dino_unet_calibration_2026-12-11.{json,csv}`. Reused unchanged Phase 16C.6 checkpoints (`2fede9b9...`, `4810e363...`), cached FP32 probability maps, and cut `thermal_pseudo_mask` `val600` FP/image by `88.93%` (`2.7700 → 0.3067`) with `0` lost TPs (`Recall 0.9550`, `IoU75 Recall 0.8733`, `AP 0.6673`, `AP75 0.7938`, `24.1 ms/img`). Protected `test1376` remains untouched.
+- **Immediate Next Executable Local Action (Zero New Downloads):** **`MR-18` Stage 18A** — AOS optical/geometric focal-plane sensitivity analysis directly from already-local `Zenodo 6382373` integral filenames (`SiteName_rot_focalPlaneHeight_XTilt_YTilt_AHE.png`) on `TRAIN`/`VALID` scenes (`TEST` locked).
+- **Immediate Next Approval-Gated Data Actions:** **`MR-03` Stage-W0** (`WiSARD` `971.6 MB` single-flight structural & alignment audit) and/or **`MR-08`/`MR-17` Stage 1** (`Zenodo 4024677/YOLO.zip` `7.96 GB` + `Zenodo 10450971/Code.zip` `18.84 MB` for AOS Single vs. Integral & Single+Integral Fusion benchmark).
+- **Immediate Next External Cluster Action (once Davide confirms GPU/scheduler via `/logxy-cluster audit`):** **`MR-10` / `MR-09` / `MR-11`** (full-dataset `ForestPersonsIR` multi-sequence calibration for `DinoUNetInspired` before locked `test1376`, full `ForestPersons` RGB training, and `clean-B400 LoRA` completion on ≥24 GB CUDA GPU).

@@ -99,21 +99,38 @@
       "sha256": "4810e3633e019fa84ba8d9c1e01309258080520439a8d1ef6374d1d3ccc92b15",
       "architecture": "DinoUNetInspired (frozen DINOv3 ViT-S/16 + SpatialPriorPyramid + FAPM + U-Net, 256x320, box-mask supervision)",
       "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
-      "threshold": 0.70,
-      "mask_threshold": 0.30,
-      "benchmark": "Phase 16C.6 ForestPersonsIR val600 (AP 0.4610, AP75 0.3449, FP/img 1.0267)"
+      "threshold": 0.05,
+      "mask_threshold": 0.70,
+      "phase16c7_calibrated": {
+        "mask_threshold": 0.80,
+        "min_area": 64,
+        "score_aggregation": "mean",
+        "threshold": 0.97,
+        "val600_fp_per_image": 0.2233,
+        "val600_recall": 0.9817
+      },
+      "benchmark": "Phase 16C.6/16C.7 ForestPersonsIR val600 (orig AP 0.4610/AP75 0.3449/FP 1.0267; 16C.7 cal AP 0.4866/AP75 0.3971/FP 0.2233)"
     },
     {
       "id": "thermal_dino_unet_pseudo_mask",
       "tier": "extended",
-      "status": "experimental_pilot_calibration_open",
+      "status": "experimental_pilot_dev_calibrated",
       "path": "thermal/dino_unet_pseudo_mask_ir400.pt",
       "sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
       "architecture": "DinoUNetInspired (frozen DINOv3 ViT-S/16 + SpatialPriorPyramid + FAPM + U-Net, 256x320, box-constrained Otsu thermal pseudo-mask supervision)",
       "backbone_model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
       "threshold": 0.60,
       "mask_threshold": 0.30,
-      "benchmark": "Phase 16C.6 ForestPersonsIR val600 (AP 0.6809, AP75 0.8119, FROC IoU75@0.425 0.8667; cal-transferred FP/img 2.7700; NOT deployment-ready)"
+      "phase16c7_calibrated": {
+        "mask_threshold": 0.30,
+        "min_area": 64,
+        "score_aggregation": "p90",
+        "threshold": 0.99,
+        "val600_fp_per_image": 0.3067,
+        "val600_recall": 0.9550,
+        "val600_ap75": 0.7938
+      },
+      "benchmark": "Phase 16C.6/16C.7 ForestPersonsIR val600 (orig AP 0.6809/AP75 0.8120/FP 2.7700; 16C.7 cal AP 0.6673/AP75 0.7938/FP 0.3067, 0 lost TPs; NOT deployment-ready before multi-seq cal + test1376)"
     },
     {
       "id": "rgb_clean_b400_block9",
