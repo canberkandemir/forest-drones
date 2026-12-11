@@ -62,8 +62,8 @@ from forestpersons.evaluation import (
     evaluate_coco_style,
     evaluate_custom_metrics,
     evaluate_pycocotools,
-    predictions_to_coco_results,
 )
+from scripts.run_mr08_mr17_aos_single_integral_fusion import compute_froc
 from forestpersons.experiment_tracking import (
     ExperimentTracker,
     WandbConfig,
@@ -151,7 +151,7 @@ def _sanitize_portable(path: Path, data_root: Path, outputs_root: Path) -> str:
 
 def parse_yolo_txt_to_gts(txt: str, image_id: str, width: int, height: int) -> list[EvaluationGroundTruth]:
     gts: list[EvaluationGroundTruth] = []
-    for line in txt.splitlines():
+    for idx, line in enumerate(txt.splitlines()):
         s = line.strip()
         if not s:
             continue
@@ -162,9 +162,8 @@ def parse_yolo_txt_to_gts(txt: str, image_id: str, width: int, height: int) -> l
         gts.append(
             EvaluationGroundTruth(
                 image_id=image_id,
-                bbox=(cx - w / 2.0, cy - h / 2.0, w, h),
-                category_id=1,
-                area=w * h,
+                box=[cx - w / 2.0, cy - h / 2.0, cx + w / 2.0, cy + h / 2.0],
+                annotation_id=f"{image_id}_gt_{idx}",
             )
         )
     return gts
@@ -504,84 +503,35 @@ def run_dinov3_mvr_on_images(
     image_items: list[dict[str, Any]],
     device: torch.device,
 ) -> tuple[dict[str, list[EvaluationPrediction]], dict[str, Any]]:
-    from forestpersons.dinov3_detector import DINOv3Backbone, DINOv3DetectorHead, decode_fcos_predictions
-    from forestpersons.dinov3_lora import apply_lora_to_dinov3_backbone
-    from forestpersons.dinov3_mvr import FullMVRProjector
+    from scripts.evaluate_phase15_pop import load_model
 
-    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    cfg = ckpt.get("config", {})
-    model_id = cfg.get("model_id", "facebook/dinov3-vits16-pretrain-lvd1689m")
-    short_side = int(cfg.get("short_side", 672))
-    layers = tuple(int(x) for x in cfg.get("mvr_layers", [3, 6, 9, 12]))
-
-    backbone = DINOv3Backbone(model_id=model_id, device=str(device))
-    if "lora_state_dict" in ckpt:
-        apply_lora_to_dinov3_backbone(
-            backbone.model,
-            rank=int(cfg.get("lora_rank", 4)),
-            alpha=float(cfg.get("lora_alpha", 8.0)),
-            target_modules=tuple(cfg.get("lora_target_modules", ["q_proj", "v_proj"])),
-        )
-        backbone.model.load_state_dict(ckpt["lora_state_dict"], strict=False)
-    backbone.model.to(device).eval()
-
-    projector = FullMVRProjector(
-        in_channels=int(cfg.get("backbone_dim", 384)),
-        num_layers=len(layers),
-        out_channels=int(cfg.get("mvr_out_channels", 384)),
-    ).to(device)
-    projector.load_state_dict(ckpt["mvr_projector_state_dict"])
-    projector.eval()
-
-    head = DINOv3DetectorHead(
-        in_channels=int(cfg.get("mvr_out_channels", 384)),
-        hidden_channels=int(cfg.get("head_hidden_channels", 256)),
-        head_type="fcos",
-    ).to(device)
-    head.load_state_dict(ckpt["head_state_dict"])
-    head.eval()
-
+    _, infer = load_model(ckpt_path, device)
     preds_by_key: dict[str, list[EvaluationPrediction]] = {}
+    peak = 0
     t0 = time.perf_counter()
     for item in image_items:
-        im = Image.open(item["path"]).convert("RGB")
-        orig_w, orig_h = im.size
-        im_proc = preprocess_thermal(im, mode=cfg.get("thermal_preprocess", "raw"))
-        feats, (grid_h, grid_w), (proc_h, proc_w) = backbone.extract_multilayer_features(
-            im_proc, layers=layers, short_side=short_side
-        )
-        mvr_feat = projector(feats)
-        cls_logits, reg_preds, ctr_logits = head(mvr_feat)
-        boxes_xyxy, scores = decode_fcos_predictions(
-            cls_logits[0],
-            reg_preds[0],
-            ctr_logits[0],
-            grid_size=(grid_h, grid_w),
-            image_size=(proc_h, proc_w),
-            score_threshold=0.01,
-            nms_iou_threshold=0.5,
-            max_detections=300,
-        )
-        sx, sy = orig_w / float(proc_w), orig_h / float(proc_h)
-        preds: list[EvaluationPrediction] = []
-        for box, sc in zip(boxes_xyxy.cpu().numpy(), scores.cpu().numpy()):
-            x1, y1, x2, y2 = float(box[0] * sx), float(box[1] * sy), float(box[2] * sx), float(box[3] * sy)
-            preds.append(EvaluationPrediction(image_id=item["vp_id"], bbox=(x1, y1, x2 - x1, y2 - y1), score=float(sc), category_id=1))
-        preds_by_key[item["key"]] = preds
+        with Image.open(item["path"]) as im:
+            decoded = infer(preprocess_thermal(im))
+        preds_by_key[item["key"]] = [
+            EvaluationPrediction(item["vp_id"], list(d["box"]), float(d["confidence"]))
+            for d in decoded
+        ]
+        if device.type == "mps":
+            peak = max(peak, int(torch.mps.driver_allocated_memory()))
+        elif device.type == "cuda":
+            peak = max(peak, int(torch.cuda.max_memory_allocated(device)))
     if device.type == "mps":
         torch.mps.synchronize()
     elif device.type == "cuda":
         torch.cuda.synchronize(device)
     dt = time.perf_counter() - t0
-    peak_mib = _peak_device_mib(device)
-    del backbone, projector, head
     if device.type == "mps":
         torch.mps.empty_cache()
     return preds_by_key, {
         "model": model_name,
         "num_images": len(image_items),
         "ms_per_image": (dt / max(len(image_items), 1)) * 1000.0,
-        "peak_device_memory_mib": peak_mib,
+        "peak_device_memory_mib": peak / (1024.0 * 1024.0),
         "process_max_rss_mib": _rss_mib(),
     }
 
@@ -596,53 +546,59 @@ def run_yolo_on_images(
     manifest_p = work_dir / "_yolo_manifest.json"
     out_p = work_dir / "_yolo_preds.json"
     manifest_p.write_text(json.dumps(image_items), encoding="utf-8")
-    helper = f"""
+    helper = """
 import json, resource, sys, time
+from pathlib import Path
+import numpy as np
+from PIL import Image
 import torch
 from ultralytics import YOLO
-items = json.loads(open({str(manifest_p)!r}).read())
-dev = {device_str!r}
-model = YOLO({str(ckpt_path)!r})
-preds = {{}}
+
+ckpt, inp, outp, dev = sys.argv[1:5]
+rows = json.loads(Path(inp).read_text(encoding="utf-8"))
+model = YOLO(ckpt)
+preds = {}
+peak = 0
 t0 = time.perf_counter()
-for it in items:
-    res = model.predict(it["path"], imgsz=640, conf=0.005, iou=0.7, max_det=300, device=dev, verbose=False)[0]
-    arr = []
-    if res.boxes is not None and len(res.boxes) > 0:
-        xyxy = res.boxes.xyxy.cpu().numpy()
-        confs = res.boxes.conf.cpu().numpy()
-        for b, s in zip(xyxy, confs):
-            arr.append([float(b[0]), float(b[1]), float(b[2]-b[0]), float(b[3]-b[1]), float(s)])
-    preds[it["key"]] = arr
-if dev == "mps" and torch.backends.mps.is_available():
+for r in rows:
+    with Image.open(r["path"]) as im:
+        rgb = np.asarray(im.convert("RGB"))
+    boxes = model.predict(rgb, device=dev, imgsz=640, conf=0.001, iou=0.50, max_det=300, verbose=False, save=False)[0].boxes
+    preds[r["key"]] = [
+        {"vp_id": r["vp_id"], "box": [float(v) for v in x[:4]], "confidence": float(x[4])}
+        for x in boxes.data.cpu().tolist() if int(x[5]) == 0
+    ]
+    if dev == "mps":
+        peak = max(peak, int(torch.mps.driver_allocated_memory()))
+    elif dev.startswith("cuda"):
+        peak = max(peak, int(torch.cuda.max_memory_allocated()))
+if dev == "mps":
     torch.mps.synchronize()
-    peak_mib = float(torch.mps.driver_allocated_memory()) / (1024.0 * 1024.0)
-else:
-    peak_mib = 0.0
-dt = time.perf_counter() - t0
-ru = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-rss_mib = float(ru) / (1024.0 * 1024.0) if sys.platform == "darwin" else float(ru) / 1024.0
-open({str(out_p)!r}, "w").write(json.dumps({{"preds": preds, "ms_per_image": (dt / max(len(items), 1)) * 1000.0, "peak_device_memory_mib": peak_mib, "process_max_rss_mib": rss_mib}}))
+elif dev.startswith("cuda"):
+    torch.cuda.synchronize()
+elapsed = time.perf_counter() - t0
+rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+rss_mib = (rss if sys.platform == "darwin" else rss * 1024) / (1024.0 * 1024.0)
+Path(outp).write_text(json.dumps({
+    "predictions": preds,
+    "runtime": {
+        "model": "thermal_yolo11s",
+        "num_images": len(rows),
+        "ms_per_image": (elapsed / max(1, len(rows))) * 1000.0,
+        "peak_device_memory_mib": peak / (1024.0 * 1024.0),
+        "process_max_rss_mib": rss_mib,
+    },
+}), encoding="utf-8")
 """
-    proc = subprocess.run([str(yolo_python), "-c", helper], capture_output=True, text=True, check=False)
-    if proc.returncode != 0:
-        raise RuntimeError(f"Isolated YOLO11s failed: {proc.stderr[-1500:]}")
-    res = json.loads(out_p.read_text())
-    preds_by_key: dict[str, list[EvaluationPrediction]] = {}
-    for item in image_items:
-        preds_by_key[item["key"]] = [
-            EvaluationPrediction(image_id=item["vp_id"], bbox=(b[0], b[1], b[2], b[3]), score=b[4], category_id=1)
-            for b in res["preds"][item["key"]]
-        ]
+    subprocess.run([str(yolo_python), "-c", helper, str(ckpt_path), str(manifest_p), str(out_p), str(device_str)], check=True)
+    payload = json.loads(out_p.read_text(encoding="utf-8"))
+    preds_by_key = {
+        k: [EvaluationPrediction(d["vp_id"], d["box"], float(d["confidence"])) for d in dets]
+        for k, dets in payload["predictions"].items()
+    }
     manifest_p.unlink(missing_ok=True)
     out_p.unlink(missing_ok=True)
-    return preds_by_key, {
-        "model": "thermal_yolo11s",
-        "num_images": len(image_items),
-        "ms_per_image": res["ms_per_image"],
-        "peak_device_memory_mib": res["peak_device_memory_mib"],
-        "process_max_rss_mib": res["process_max_rss_mib"],
-    }
+    return preds_by_key, payload["runtime"]
 
 
 @torch.inference_mode()
@@ -651,43 +607,45 @@ def run_dino_unet_on_images(
     image_items: list[dict[str, Any]],
     device: torch.device,
 ) -> tuple[dict[str, list[EvaluationPrediction]], dict[str, Any]]:
-    model, _ = load_dino_unet_inspired(ckpt_path, device=device)
-    model.eval()
-    mean = torch.tensor([0.485, 0.456, 0.406], device=device).view(1, 3, 1, 1)
-    std = torch.tensor([0.229, 0.224, 0.225], device=device).view(1, 3, 1, 1)
+    model = load_dino_unet_inspired(local_files_only=True)
+    payload = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    trainable = payload["trainable_state"] if "trainable_state" in payload else payload
+    model.load_trainable_state_dict(trainable)
+    model.to(device).eval()
+
     preds_by_key: dict[str, list[EvaluationPrediction]] = {}
+    peak = 0
     t_fwd, t_post = 0.0, 0.0
     for item in image_items:
-        im = Image.open(item["path"]).convert("RGB")
-        orig_w, orig_h = im.size
-        im_r = im.resize((320, 256), Image.Resampling.BILINEAR)
-        arr = np.asarray(im_r, dtype=np.float32) / 255.0
-        x = torch.from_numpy(arr).permute(2, 0, 1).unsqueeze(0).to(device)
-        x = (x - mean) / std
+        with Image.open(item["path"]) as im:
+            gray = im.convert("L")
+            sw, sh = gray.size
+            resized = gray.resize((320, 256), Image.Resampling.BILINEAR)
+        g = np.asarray(resized, dtype=np.float32) / 255.0
+        rgb = np.stack([g, g, g], axis=0)[None, ...]
+        x = torch.from_numpy(rgb).to(device=device, dtype=torch.float32)
         tf0 = time.perf_counter()
-        logits = model(x)
-        prob = torch.sigmoid(logits)[0, 0]
+        prob = torch.sigmoid(model(x))[0, 0].cpu().numpy()
         if device.type == "mps":
             torch.mps.synchronize()
+            peak = max(peak, int(torch.mps.driver_allocated_memory()))
         elif device.type == "cuda":
             torch.cuda.synchronize(device)
+            peak = max(peak, int(torch.cuda.max_memory_allocated(device)))
         t_fwd += time.perf_counter() - tf0
-        prob_np = prob.cpu().numpy()
         tp0 = time.perf_counter()
         dets = mask_probabilities_to_detections(
-            prob_np,
-            orig_size=(orig_w, orig_h),
+            prob,
+            source_size=(sw, sh),
             mask_threshold=0.30,
-            min_area=64,
+            minimum_area=64,
             score_aggregation="p90",
-            score_threshold=0.01,
         )
         t_post += time.perf_counter() - tp0
         preds_by_key[item["key"]] = [
-            EvaluationPrediction(image_id=item["vp_id"], bbox=tuple(d["bbox"]), score=float(d["score"]), category_id=1)
+            EvaluationPrediction(item["vp_id"], list(d["box"]), float(d["confidence"]))
             for d in dets
         ]
-    peak_mib = _peak_device_mib(device)
     del model
     if device.type == "mps":
         torch.mps.empty_cache()
@@ -698,46 +656,9 @@ def run_dino_unet_on_images(
         "forward_ms_per_image": (t_fwd / n) * 1000.0,
         "postproc_ms_per_image": (t_post / n) * 1000.0,
         "ms_per_image": ((t_fwd + t_post) / n) * 1000.0,
-        "peak_device_memory_mib": peak_mib,
+        "peak_device_memory_mib": peak / (1024.0 * 1024.0),
         "process_max_rss_mib": _rss_mib(),
     }
-
-
-def compute_froc_at_budget(
-    image_ids: list[str],
-    gt_map: dict[str, list[EvaluationGroundTruth]],
-    pred_map: dict[str, list[EvaluationPrediction]],
-    iou_thr: float,
-    fp_budget: float,
-) -> float:
-    n_imgs = max(len(image_ids), 1)
-    total_gt = sum(len(gt_map[i]) for i in image_ids)
-    if total_gt == 0:
-        return 0.0
-    all_preds: list[tuple[float, str, tuple[float, float, float, float]]] = []
-    for iid in image_ids:
-        for pr in pred_map.get(iid, []):
-            all_preds.append((pr.score, iid, pr.bbox))
-    all_preds.sort(key=lambda x: x[0], reverse=True)
-    matched: dict[str, set[int]] = {iid: set() for iid in image_ids}
-    tp, fp, best_r = 0, 0, 0.0
-    for _, iid, pbox in all_preds:
-        gts = gt_map[iid]
-        best_iou, best_j = 0.0, -1
-        for j, g in enumerate(gts):
-            if j in matched[iid]:
-                continue
-            ov = box_iou(pbox, g.bbox)
-            if ov > best_iou:
-                best_iou, best_j = ov, j
-        if best_iou >= iou_thr and best_j >= 0:
-            matched[iid].add(best_j)
-            tp += 1
-        else:
-            fp += 1
-        if (fp / n_imgs) <= fp_budget + 1e-12:
-            best_r = tp / total_gt
-    return float(best_r)
 
 
 def evaluate_subset(
@@ -748,31 +669,37 @@ def evaluate_subset(
     *,
     include_pycoco: bool = True,
 ) -> dict[str, Any]:
-    gts_all = [g for iid in image_ids for g in gt_map[iid]]
-    preds_ranked = [p for iid in image_ids for p in pred_map.get(iid, [])]
-    preds_locked = [p for p in preds_ranked if p.score >= score_thr]
+    gt_flat = [g for iid in image_ids for g in gt_map.get(iid, [])]
+    preds_flat = [p for iid in image_ids for p in pred_map.get(iid, [])]
+    op50 = evaluate_custom_metrics(gt_map, pred_map, image_ids, score_thr, 0.50)
+    op75 = evaluate_custom_metrics(gt_map, pred_map, image_ids, score_thr, 0.75)
 
-    custom = evaluate_custom_metrics(gts_all, preds_locked, image_ids=image_ids, iou_threshold=0.5)
-    custom75 = evaluate_custom_metrics(gts_all, preds_locked, image_ids=image_ids, iou_threshold=0.75)
+    p = float(op50["overall"]["precision"])
+    r = float(op50["overall"]["recall"])
+    f1 = (2.0 * p * r / (p + r)) if (p + r) > 0 else 0.0
 
-    # Small (<32^2) vs medium (>=32^2) recall at locked threshold
     small_gt, small_tp, med_gt, med_tp = 0, 0, 0, 0
     for iid in image_ids:
-        gts = gt_map[iid]
-        prs = sorted([p for p in pred_map.get(iid, []) if p.score >= score_thr], key=lambda x: x.score, reverse=True)
+        gts = gt_map.get(iid, [])
+        prs = sorted(
+            [pr for pr in pred_map.get(iid, []) if pr.confidence >= score_thr],
+            key=lambda x: x.confidence,
+            reverse=True,
+        )
         used: set[int] = set()
         for pr in prs:
             bi, bj = 0.0, -1
             for j, g in enumerate(gts):
                 if j in used:
                     continue
-                ov = box_iou(pr.bbox, g.bbox)
+                ov = box_iou(g.box, pr.box)
                 if ov > bi:
                     bi, bj = ov, j
-            if bi >= 0.5 and bj >= 0:
+            if bi >= 0.50 and bj >= 0:
                 used.add(bj)
         for j, g in enumerate(gts):
-            if g.area < 1024.0:
+            area = (g.box[2] - g.box[0]) * (g.box[3] - g.box[1])
+            if area < 1024.0:
                 small_gt += 1
                 if j in used:
                     small_tp += 1
@@ -781,39 +708,39 @@ def evaluate_subset(
                 if j in used:
                     med_tp += 1
 
-    ap, ap50, ap75, ar100 = None, None, None, None
-    if len(gts_all) > 0:
-        if include_pycoco:
-            coco_res = evaluate_pycocotools(
-                gts_all,
-                predictions_to_coco_results(preds_ranked),
-                image_ids=image_ids,
-                image_sizes={iid: (512, 512) for iid in image_ids},
-            )
-            ap, ap50, ap75, ar100 = coco_res["AP"], coco_res["AP50"], coco_res["AP75"], coco_res["AR@100"]
-        else:
-            c2 = evaluate_coco_style(gts_all, preds_ranked)
-            ap, ap50, ap75, ar100 = c2["AP"], c2["AP50"], c2["AP75"], c2["AR@100"]
+    if gt_flat:
+        coco_loc = evaluate_coco_style(gt_flat, preds_flat, image_ids)
+        pycoco = evaluate_pycocotools(gt_flat, preds_flat, image_ids) if include_pycoco else {"available": False}
+        ap = float(pycoco["AP"]) if pycoco.get("available") else float(coco_loc["AP"])
+        ap50 = float(pycoco["AP50"]) if pycoco.get("available") else float(coco_loc["AP50"])
+        ap75 = float(pycoco["AP75"]) if pycoco.get("available") else float(coco_loc["AP75"])
+        ar100 = float(pycoco["AR@100"]) if pycoco.get("available") else float(coco_loc["AR_by_max_dets"]["100"])
+        froc50 = compute_froc(gt_map, pred_map, image_ids, 0.50)
+        froc75 = compute_froc(gt_map, pred_map, image_ids, 0.75)
+        f50 = float(froc50["at_fp_budgets"]["0.425"]["recall"])
+        f75 = float(froc75["at_fp_budgets"]["0.425"]["recall"])
+    else:
+        ap = ap50 = ap75 = ar100 = f50 = f75 = None
 
     return {
         "num_images": len(image_ids),
-        "gt_count": len(gts_all),
+        "gt_count": len(gt_flat),
         "AP": ap,
         "AP50": ap50,
         "AP75": ap75,
         "AR100": ar100,
-        "recall": custom["recall"] if len(gts_all) > 0 else None,
-        "locked_iou75_recall": custom75["recall"] if len(gts_all) > 0 else None,
-        "precision": custom["precision"] if len(gts_all) > 0 else None,
-        "F1": custom["f1"] if len(gts_all) > 0 else None,
-        "fp_per_image": custom["fp_per_image"],
-        "true_positives": custom["true_positives"],
-        "false_positives": custom["false_positives"],
+        "recall": r if gt_flat else None,
+        "locked_iou75_recall": float(op75["overall"]["recall"]) if gt_flat else None,
+        "precision": p if gt_flat else None,
+        "F1": f1 if gt_flat else None,
+        "fp_per_image": float(op50["false_positives_per_image"]),
+        "true_positives": int(op50["overall"]["true_positives"]),
+        "false_positives": int(op50["overall"]["false_positives"]),
         "small_gt_count": small_gt,
         "recall_small_lt1024": (small_tp / small_gt) if small_gt > 0 else None,
         "recall_medium_ge1024": (med_tp / med_gt) if med_gt > 0 else None,
-        "froc_iou50_at_0425": compute_froc_at_budget(image_ids, gt_map, pred_map, 0.5, 0.425) if len(gts_all) > 0 else None,
-        "froc_iou75_at_0425": compute_froc_at_budget(image_ids, gt_map, pred_map, 0.75, 0.425) if len(gts_all) > 0 else None,
+        "froc_iou50_at_0425": f50,
+        "froc_iou75_at_0425": f75,
     }
 
 
@@ -885,8 +812,8 @@ def save_visualizations(
         im = Image.open(cm["path"])
         ax.imshow(im, cmap="gray")
         for g in vp_o6["gt_boxes"]:
-            x, y, w, h = g.bbox
-            ax.add_patch(patches.Rectangle((x, y), w, h, linewidth=1.4, edgecolor="#00e676", facecolor="none"))
+            x1, y1, x2, y2 = g.box
+            ax.add_patch(patches.Rectangle((x1, y1), x2 - x1, y2 - y1, linewidth=1.4, edgecolor="#00e676", facecolor="none"))
         ax.set_title(f"{cid}\nd={cm['d_used']:.2f} tx={cm['tx_deg']:+.1f} ty={cm['ty_deg']:+.1f}\nGLV={cm['glv']:.5f} N={cm['n_views']}", fontsize=8)
         ax.axis("off")
     fig.suptitle(f"MR-18B Real Reconstruction Comparison on Held-Out VALID/O6 ({vp_o6['ref_stem']}; Green = Native GT)", fontsize=11)
