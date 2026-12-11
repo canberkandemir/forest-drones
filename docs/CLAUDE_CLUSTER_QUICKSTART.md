@@ -255,9 +255,16 @@ High-priority experiments well-suited for the cluster (all commands in
 2. **Full-dataset Frozen & LoRA `Full-MVR FCOS`** via
    `scripts/train_dinov3_mvr_fcos.py` and `scripts/train_dinov3_lora_mvr_fcos.py`
    (plus resuming the interrupted clean-B400 LoRA epoch 6/20 run on ≥24 GB GPU).
-3. **Full-dataset RGB & Thermal `YOLO11s`** via `scripts/train_phase13_yolo11s.py`
+3. **`MR-23` — Joint FCOS Detection and Dino U-Net Segmentation with Thermal Pseudo-Mask Supervision**
+   (prioritized ahead of deferred alternative detectors in `MR-12`): controlled
+   4-arm comparison on matched `ForestPersonsIR` `train400 / calibration100 / val600`
+   with frozen DINOv3, identical budgets/seeds, and `L_total = L_FCOS + lambda_seg * L_segmentation`
+   (Arms 1–4 runnable in parallel via `configs/hpc/slurm_array_independent.sh`),
+   conditionally extending to RGB and full-dataset CUDA training if the thermal
+   pilot is promising (keeping `test1376` and existing checkpoints untouched).
+4. **Full-dataset RGB & Thermal `YOLO11s`** via `scripts/train_phase13_yolo11s.py`
    and `scripts/train_phase16a6_thermal_yolo.py` (inside `.venv-yolo`).
-4. **Full-dataset POP domain adaptation + SAHI** and **AIResQ zero-shot thermal
+5. **Full-dataset POP domain adaptation + SAHI** and **AIResQ zero-shot thermal
    evaluation** (`scripts/run_phase16c2_model.py`).
 
 ---

@@ -22,9 +22,14 @@ comparison. Reduce image/batch size or gradient accumulation only for a new
 experiment—historical reproduction budgets must remain unchanged.
 
 GPU opportunities, not completed GPU results: clean-B400 LoRA continuation,
-thermal YOLO train3000, DEIMv2, and published DETR/Deformable Faster R-CNN
-adapters. DEIMv2 and MMDetection have additional environment/version/operator
-requirements; CUDA availability alone does not clear them.
+full-dataset `ForestPersons` / `ForestPersonsIR` core training (`MR-09`–`MR-11`),
+**`MR-23` joint FCOS + Dino U-Net segmentation with thermal pseudo-mask
+supervision** (controlled 4-arm thermal pilot followed by conditional RGB and
+full-dataset CUDA scaling, prioritized ahead of deferred alternative detectors),
+and deferred external baselines (`MR-12`: thermal YOLO train3000, DEIMv2, and
+published DETR/Deformable Faster R-CNN adapters). DEIMv2 and MMDetection have
+additional environment/version/operator requirements; CUDA availability alone
+does not clear them.
 
 See `docs/TROUBLESHOOTING.md`. Real CUDA execution is pending external
 verification because repository preparation was performed on Apple hardware.

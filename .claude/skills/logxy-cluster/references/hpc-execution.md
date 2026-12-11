@@ -110,3 +110,14 @@ non-SLURM schedulers (PBS `#PBS`, LSF `#BSUB`).
   datasets/caches to scratch at job start, but write checkpoints and final
   outputs directly to durable shared `$LOGXY_OUTPUT_ROOT` so wall-time eviction
   never loses progress.
+
+## 7. Priority Cluster Research Queue (Updated 2026-12-11)
+
+Execute independent single-GPU jobs or job arrays (`configs/hpc/slurm_array_independent.sh`) in the canonical priority order from `docs/planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md`:
+
+1. **Core Full-Dataset Training (`MR-09`, `MR-10`, `MR-11`):** Full official `ForestPersons` RGB, full official `ForestPersonsIR` thermal (including multi-sequence calibration for `DinoUNetInspired` prior to single locked `test1376` evaluation), and `clean-B400 LoRA` completion on `>= 24 GB` VRAM.
+2. **Joint FCOS + Dino U-Net Multi-Task Study (`MR-23`, prioritized ahead of deferred alternative detectors `MR-12`):**
+   - **Stage 1 (Controlled 4-arm thermal pilot, `12–16 GB` single GPU or array):** Matched `ForestPersonsIR` `train400 / calibration100 / val600`, frozen DINOv3, identical budgets and controlled seeds across (1) `Full-MVR + FCOS`, (2) `Dino U-Net decoder + FCOS`, (3) `Dino U-Net + thermal Otsu pseudo-mask`, and (4) `shared Dino U-Net decoder + joint FCOS & segmentation` (`L_total = L_FCOS + lambda_seg * L_segmentation`), parallelizing arms, `lambda_seg` weights, and seeds as independent single-GPU array tasks (preserving locked `test1376` and all existing checkpoints).
+   - **Stage 2 (Conditional CUDA extension):** Only if the thermal pilot outperforms Arms 1–3, launch independent single-GPU jobs for `ForestPersons` RGB 4-arm ablations and full-dataset CUDA training (`>= 16–24 GB` VRAM) with multi-sequence calibration before any locked test evaluation.
+3. **Full `WiSARDv1` (`MR-05`, `MR-06`):** Independent flight-disjoint RGB & thermal detection/adaptation (storage-gated `>= 110 GiB`; pixel/feature fusion remains blocked by Stage W0 alignment audit).
+4. **Deferred Alternative Detector Families (`MR-12`):** `DEIMv2-L`, `RT-DETR-L`, `D-FINE-S`, `DETR-R50`, `DCN Faster R-CNN`, `RF-DETR-S` remain deferred behind `MR-09`–`MR-11` and `MR-23`.
