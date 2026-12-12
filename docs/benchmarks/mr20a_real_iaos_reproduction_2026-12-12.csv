@@ -1,0 +1,7 @@
+sequence,mode,num_frames,step_dx_px,step_dy_px,single_glv,avg_glv,iaos_glv,radon_post_glv,roi_cnr_single,roi_cnr_avg,roi_cnr_iaos,roi_cnr_radon,ssim_radon_post_vs_official,ssim_natural_vs_lex_bug,iaos_ms,radon_post_ms,radon_official_perframe_ms
+Figure3k_3l,manual,19,19.876,10.568,2872.548,2404.057,1473.544,1114.107,,,,,0.8796,0.5971,360.08,741.99,14276.36
+Figure3n_3o,manual,19,25.691,8.348,3993.145,2782.859,2104.502,756.629,,,,,0.8681,0.4018,353.09,727.93,13816.15
+Figure3q_3r,manual,12,27.013,0.0,3865.274,2680.685,1302.359,468.992,,,,,0.8966,0.4051,250.14,728.48,8834.1
+Figure4l_4m,manual,13,-41.9,7.388,189.665,88.388,30.557,258.296,,,,,0.5908,0.8311,238.88,736.26,9593.22
+Figure5_LinearMotion,automatic_roi_direct,41,-2.025,-1.7,144.552,131.004,89.342,161.119,5.905,2.002,8.361,7.909,0.9257,1.0,7.47,828.95,
+Figure5_NonlinearMotion,automatic_roi_direct,62,-1.131,0.426,77.968,72.275,50.517,142.693,2.627,3.52,5.869,5.313,0.8364,1.0,9.87,820.71,

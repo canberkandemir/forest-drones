@@ -183,6 +183,12 @@ def parse_args() -> argparse.Namespace:
         default=defaults.outputs / "mr25_geometric_multiview_detection" / "LogXY_Benchmark_20261212_mr25.xlsx",
     )
     p.add_argument("--device", type=str, default="auto", choices=("auto", "cpu", "mps", "cuda"))
+    p.add_argument(
+        "--reuse-aggregate",
+        type=Path,
+        default=None,
+        help="Optional existing verified aggregate.json to re-sync tables/charts/summary to online W&B without recomputing.",
+    )
     add_wandb_arguments(p)
     return p.parse_args()
 
@@ -642,10 +648,12 @@ def evaluate_syn_arm(
 
     op25 = sar_mov["operating_by_iou"]["iou25"]
     op50 = sar_mov["operating_by_iou"]["iou50"]
+    ctr25 = op25.get("center_error_px_mean")
+    ctr25_val = round(float(ctr25), 2) if (ctr25 is not None and math.isfinite(float(ctr25))) else None
     return {
         "conf_thr": round(conf_thr, 4),
         "latency_ms": round(latency_ms, 2),
-        "mov_AP": round(float(sar_mov["coco_ap"]), 4),
+        "mov_AP": round(float(sar_mov["coco_standard"]["AP"]), 4),
         "mov_AP25": round(float(sar_mov["ap_by_iou"]["AP25"]), 4),
         "mov_AP50": round(float(sar_mov["ap_by_iou"]["AP50"]), 4),
         "mov_AP75": round(float(sar_mov["ap_by_iou"]["AP75"]), 4),
@@ -661,9 +669,7 @@ def evaluate_syn_arm(
         "stat_R25": round(float(stat_r25), 4),
         "stat_R50": round(float(stat_r50), 4),
         "empty_FP_img": round(float(emp_fp), 3),
-        "mov_ctr_err25_px": round(float(sar_mov["localization_by_iou"]["iou25"]["center_error_px_mean"]), 2)
-        if sar_mov["localization_by_iou"]["iou25"]["center_error_px_mean"] is not None
-        else None,
+        "mov_ctr_err25_px": ctr25_val,
         "temp_consistency": round(float(temp_cons), 4),
         "mov_rec25": int(rec25),
         "mov_lost25": int(lost25),
@@ -1001,6 +1007,45 @@ def main() -> None:
     )
 
     try:
+        if args.reuse_aggregate is not None:
+            prev = json.loads(args.reuse_aggregate.read_text(encoding="utf-8"))
+            syn_eval_rows = prev["synthetic_sar_rows"]
+            syn_motion_rows = prev["synthetic_motion_rows"]
+            real_repro_rows = prev["real_reproduction_rows"]
+            real_diag_rows = prev["real_roi_diagnostic_rows"]
+            audit = prev["iaos_archive_audit"]
+            n_sheets = int(prev["workbook_sheets"])
+            aggregate = dict(prev)
+            aggregate["wandb"] = {"run_id": tracker.run_id, "run_url": tracker.run_url}
+            bench_dir = args.repo_root / "docs" / "benchmarks"
+            for dest in (args.output_dir / "aggregate.json", bench_dir / "mr20a_iaos_moving_person_2026-12-12.json"):
+                dest.write_text(json.dumps(aggregate, indent=2), encoding="utf-8")
+
+            t_syn = tracker.log_table("mr20a_synthetic_sar", columns=list(syn_eval_rows[0].keys()), rows=[[r[k] for k in syn_eval_rows[0].keys()] for r in syn_eval_rows])
+            t_mot = tracker.log_table("mr20a_synthetic_motion", columns=list(syn_motion_rows[0].keys()), rows=[[r[k] for k in syn_motion_rows[0].keys()] for r in syn_motion_rows])
+            t_real = tracker.log_table("mr20a_real_reproduction", columns=list(real_repro_rows[0].keys()), rows=[[r[k] for k in real_repro_rows[0].keys()] for r in real_repro_rows])
+            t_diag = tracker.log_table("mr20a_real_roi_diagnostics", columns=list(real_diag_rows[0].keys()), rows=[[r[k] for k in real_diag_rows[0].keys()] for r in real_diag_rows])
+            tracker.log_native_bar("mr20a_syn_mov_froc25", t_syn, label="arm", value="mov_FROC25_0425", title="MR-20A Synthetic Moving-Person FROC25 @ 0.425 FP/img")
+            tracker.log_native_bar("mr20a_syn_stat_r25", t_syn, label="arm", value="stat_R25", title="MR-20A Synthetic Stationary-Person Recall@IoU25")
+            tracker.log_native_bar("mr20a_syn_motion_err", t_mot, label="seq_id", value="vel_err_px_frame", title="MR-20A Blind Motion Estimation Error (px/frame)")
+            tracker.log_native_bar("mr20a_real_roi_hit", t_diag, label="arm", value="roi_hit_rate", title="MR-20A Real Figure5 Tracked-ROI Hit Rate (Unannotated Diag.)")
+            summary_metrics = {
+                "runtime_seconds": aggregate["runtime_seconds"],
+                "real_sequences": audit["num_sequences"],
+                "real_total_images": audit["total_images"],
+                "workbook_sheets": n_sheets,
+            }
+            for m in ("dino_unet_pseudo_16c7", "mr23_arm_c_pseudo", "thermal_yolo11s", "thermal_lora_full_mvr"):
+                short = m.replace("dino_unet_pseudo_16c7", "dino_pseudo").replace("mr23_arm_c_pseudo", "arm_c").replace("thermal_yolo11s", "yolo").replace("thermal_lora_full_mvr", "lora")
+                for a_k, lbl in [("A_single", "A"), ("B_temp_avg_W16", "B_W16"), ("C_iaos_oracle_W16", "C_orac_W16"), ("C_iaos_blind_W16", "C_blind_W16"), ("D_radon_oracle_W16", "D_orac_W16"), ("D_radon_oracle_W32", "D_orac_W32"), ("E3_temp_dual_oracle_W16", "E3_dual_W16")]:
+                    hit = next((r for r in syn_eval_rows if r["split"] == "eval_cal_locked" and r["model"] == m and r["arm"] == a_k), None)
+                    if hit:
+                        summary_metrics[f"{short}/{lbl}_mov_FROC25"] = hit["mov_FROC25_0425"]
+                        summary_metrics[f"{short}/{lbl}_stat_R25"] = hit["stat_R25"]
+            tracker.update_summary(summary_metrics)
+            print(f"[MR-20A] REUSE-SYNC COMPLETE | {n_sheets} workbook sheets | W&B: {tracker.run_url}", flush=True)
+            return
+
         # Stage 1: Official IAOS dataset & archive audit
         print("[1/5] Auditing official Zenodo 6966437 IAOS.zip...", flush=True)
         audit = audit_iaos_zip(iaos_zip)
@@ -1576,11 +1621,31 @@ def main() -> None:
         for dest in (args.output_dir / "aggregate.json", bench_dir / "mr20a_iaos_moving_person_2026-12-12.json"):
             dest.write_text(json.dumps(aggregate, indent=2), encoding="utf-8")
 
-        # Online W&B aggregate-only logging + native tables/charts
-        tracker.log_table("mr20a_synthetic_sar", syn_eval_rows)
-        tracker.log_table("mr20a_synthetic_motion", syn_motion_rows)
-        tracker.log_table("mr20a_real_reproduction", real_repro_rows)
-        tracker.log_table("mr20a_real_roi_diagnostics", real_diag_rows)
+        # Online W&B aggregate-only logging + native tables/charts (zero raw media/datasets/checkpoints/predictions)
+        t_syn = tracker.log_table(
+            "mr20a_synthetic_sar",
+            columns=list(syn_eval_rows[0].keys()),
+            rows=[[r[k] for k in syn_eval_rows[0].keys()] for r in syn_eval_rows],
+        )
+        t_mot = tracker.log_table(
+            "mr20a_synthetic_motion",
+            columns=list(syn_motion_rows[0].keys()),
+            rows=[[r[k] for k in syn_motion_rows[0].keys()] for r in syn_motion_rows],
+        )
+        t_real = tracker.log_table(
+            "mr20a_real_reproduction",
+            columns=list(real_repro_rows[0].keys()),
+            rows=[[r[k] for k in real_repro_rows[0].keys()] for r in real_repro_rows],
+        )
+        t_diag = tracker.log_table(
+            "mr20a_real_roi_diagnostics",
+            columns=list(real_diag_rows[0].keys()),
+            rows=[[r[k] for k in real_diag_rows[0].keys()] for r in real_diag_rows],
+        )
+        tracker.log_native_bar("mr20a_syn_mov_froc25", t_syn, label="arm", value="mov_FROC25_0425", title="MR-20A Synthetic Moving-Person FROC25 @ 0.425 FP/img")
+        tracker.log_native_bar("mr20a_syn_stat_r25", t_syn, label="arm", value="stat_R25", title="MR-20A Synthetic Stationary-Person Recall@IoU25")
+        tracker.log_native_bar("mr20a_syn_motion_err", t_mot, label="seq_id", value="vel_err_px_frame", title="MR-20A Blind Motion Estimation Error (px/frame)")
+        tracker.log_native_bar("mr20a_real_roi_hit", t_diag, label="arm", value="roi_hit_rate", title="MR-20A Real Figure5 Tracked-ROI Hit Rate (Unannotated Diag.)")
 
         summary_metrics: dict[str, Any] = {
             "runtime_seconds": aggregate["runtime_seconds"],
@@ -1596,7 +1661,6 @@ def main() -> None:
                 if hit:
                     summary_metrics[f"{short}/{lbl}_mov_FROC25"] = hit["mov_FROC25_0425"]
                     summary_metrics[f"{short}/{lbl}_stat_R25"] = hit["stat_R25"]
-        tracker.log_metrics(summary_metrics)
         tracker.update_summary(summary_metrics)
         print(f"[MR-20A] COMPLETE in {aggregate['runtime_seconds']:.1f}s | {n_sheets} workbook sheets | W&B: {tracker.run_url}", flush=True)
     finally:
