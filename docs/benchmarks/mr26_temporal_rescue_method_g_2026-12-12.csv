@@ -1,0 +1,13 @@
+model,variant,rescue_min_area,obs_R25,obs_FP25_img,obs_R50,obs_mov_R25,obs_stat_R25,empty_FP_img,postproc_ms_frame
+dino_unet_pseudo_mask,single_base,64,0.25,4.0833,0.0069,0.2361,0.2639,4.4167,0.005
+dino_unet_pseudo_mask,single_small_a8,8,0.3194,6.2604,0.0139,0.3056,0.3333,6.7917,0.006
+dino_unet_pseudo_mask,G_temp_rescue_a4,4,0.3194,7.9583,0.0139,0.3056,0.3333,7.75,0.177
+dino_unet_pseudo_mask,G_temp_rescue_a8,8,0.3194,7.6875,0.0139,0.3056,0.3333,7.5,0.163
+dino_unet_box_mask,single_base,64,0.1389,6.1875,0.0278,0.2639,0.0139,6.875,0.006
+dino_unet_box_mask,single_small_a8,8,0.1458,6.3854,0.0278,0.2778,0.0139,7.0417,0.006
+dino_unet_box_mask,G_temp_rescue_a4,4,0.1458,9.3125,0.0278,0.2778,0.0139,9.5417,0.252
+dino_unet_box_mask,G_temp_rescue_a8,8,0.1458,8.8854,0.0278,0.2778,0.0139,9.0833,0.232
+mr23_arm_c,single_base,32,0.0625,0.6458,0.0069,0.125,0.0,0.9583,0.003
+mr23_arm_c,single_small_a8,8,0.0625,0.6562,0.0069,0.125,0.0,0.9583,0.002
+mr23_arm_c,G_temp_rescue_a4,4,0.0972,6.4375,0.0069,0.1944,0.0,9.2917,0.171
+mr23_arm_c,G_temp_rescue_a8,8,0.0972,4.375,0.0069,0.1944,0.0,6.25,0.115

@@ -389,7 +389,7 @@ def _load_mr18b_focal_plane_params(csv_path: Path) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     with csv_path.open("r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r.get("candidate_id") != "B1_glv_opt_N64":
+            if r.get("candidate_id") != "B_glv_opt_integral":
                 continue
             out[r["viewpoint_id"]] = {
                 "split": r["split"],
@@ -398,6 +398,8 @@ def _load_mr18b_focal_plane_params(csv_path: Path) -> dict[str, dict[str, Any]]:
                 "tx_opt": float(r["tx_deg"]),
                 "ty_opt": float(r["ty_deg"]),
             }
+    if not out:
+        raise RuntimeError(f"No B_glv_opt_integral rows found in {csv_path}")
     return out
 
 
