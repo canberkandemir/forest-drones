@@ -19,6 +19,7 @@ Important geometric scope note:
 from __future__ import annotations
 
 import math
+import zlib
 from dataclasses import dataclass, field
 from typing import Any, Sequence
 
@@ -417,7 +418,7 @@ def project_multiview_detections(
 
     for vidx in view_indices:
         v = int(vidx)
-        preds = per_view_preds.get(v, [])
+        preds = [p for p in per_view_preds.get(v, []) if float(p.confidence) >= source_conf_floor]
         if not preds:
             continue
         m_src = np.asarray(extrinsics_m3x4[v], dtype=np.float64)
@@ -425,10 +426,8 @@ def project_multiview_detections(
         b_dist = float(np.linalg.norm(c_src[:2] - c_ref[:2]))
         p_sigma = estimate_height_parallax_px(b_dist, focal_px, distance_d, assumed_height_m)
         is_ref = (v == int(ref_index))
-        for pred in preds:
-            if float(pred.confidence) < source_conf_floor:
-                continue
-            if is_ref:
+        if is_ref:
+            for pred in preds:
                 box_ref = (
                     max(0.0, min(float(width), float(pred.box[0]))),
                     max(0.0, min(float(height), float(pred.box[1]))),
@@ -437,35 +436,132 @@ def project_multiview_detections(
                 )
                 if box_ref[2] - box_ref[0] < 2.0 or box_ref[3] - box_ref[1] < 2.0:
                     continue
-                fov_w = 1.0
-            else:
-                box_ref, fov_w = project_box_src_to_ref(
-                    pred.box,
-                    m_src,
-                    m_ref,
-                    K,
-                    distance_d=distance_d,
-                    tilt_x_deg=tilt_x_deg,
-                    tilt_y_deg=tilt_y_deg,
-                    width=width,
-                    height=height,
-                    mode=projection_mode,
+                out.append(
+                    ProjectedDetection(
+                        box_ref=box_ref,
+                        confidence=float(pred.confidence),
+                        view_index=v,
+                        is_ref_view=True,
+                        baseline_dist=b_dist,
+                        parallax_sigma_px=p_sigma,
+                        fov_weight=1.0,
+                        src_box=tuple(float(x) for x in pred.box),
+                        projection_mode=projection_mode,
+                    )
                 )
-                if box_ref is None:
-                    continue
-            out.append(
-                ProjectedDetection(
-                    box_ref=box_ref,
-                    confidence=float(pred.confidence),
-                    view_index=v,
-                    is_ref_view=is_ref,
-                    baseline_dist=b_dist,
-                    parallax_sigma_px=p_sigma,
-                    fov_weight=fov_w,
-                    src_box=tuple(float(x) for x in pred.box),
-                    projection_mode=projection_mode,
-                )
+            continue
+
+        # Batch-project all detections from view v in ONE vectorized ray-plane pass
+        valid_preds = [p for p in preds if (float(p.box[2]) > float(p.box[0]) and float(p.box[3]) > float(p.box[1]))]
+        if not valid_preds:
+            continue
+        b_arr = np.array([[float(x) for x in p.box] for p in valid_preds], dtype=np.float64)
+        k_n = b_arr.shape[0]
+        x1, y1, x2, y2 = b_arr[:, 0], b_arr[:, 1], b_arr[:, 2], b_arr[:, 3]
+        cx, cy = 0.5 * (x1 + x2), 0.5 * (y1 + y2)
+        bw, bh = x2 - x1, y2 - y1
+
+        if projection_mode == "corners":
+            pts = np.stack(
+                [
+                    np.stack([x1, y1], axis=1),
+                    np.stack([x2, y1], axis=1),
+                    np.stack([x2, y2], axis=1),
+                    np.stack([x1, y2], axis=1),
+                    np.stack([cx, y1], axis=1),
+                    np.stack([cx, y2], axis=1),
+                    np.stack([x1, cy], axis=1),
+                    np.stack([x2, cy], axis=1),
+                ],
+                axis=1,
+            ).reshape(-1, 2)
+            proj_all, val_all = project_points_src_to_ref(
+                pts, m_src, m_ref, K, distance_d=distance_d, tilt_x_deg=tilt_x_deg, tilt_y_deg=tilt_y_deg
             )
+            proj_all = proj_all.reshape(k_n, 8, 2)
+            val_all = val_all.reshape(k_n, 8)
+            for idx_p, pred in enumerate(valid_preds):
+                vm = val_all[idx_p]
+                if int(vm.sum()) < 4:
+                    continue
+                vp = proj_all[idx_p, vm]
+                rx1, ry1 = float(vp[:, 0].min()), float(vp[:, 1].min())
+                rx2, ry2 = float(vp[:, 0].max()), float(vp[:, 1].max())
+                unclipped_area = max(0.0, rx2 - rx1) * max(0.0, ry2 - ry1)
+                if unclipped_area <= 1e-6:
+                    continue
+                cx1, cy1 = max(0.0, min(float(width), rx1)), max(0.0, min(float(height), ry1))
+                cx2, cy2 = max(0.0, min(float(width), rx2)), max(0.0, min(float(height), ry2))
+                cw, ch = cx2 - cx1, cy2 - cy1
+                if cw < 3.0 or ch < 3.0 or (cw * ch) / float(width * height) > 0.45:
+                    continue
+                in_frame_frac = float(np.clip((cw * ch) / unclipped_area, 0.0, 1.0))
+                bdist = min(0.5 * (cx1 + cx2), float(width) - 0.5 * (cx1 + cx2), 0.5 * (cy1 + cy2), float(height) - 0.5 * (cy1 + cy2))
+                fov_w = float(in_frame_frac * np.clip(bdist / 16.0, 0.25, 1.0))
+                out.append(
+                    ProjectedDetection(
+                        box_ref=(cx1, cy1, cx2, cy2),
+                        confidence=float(pred.confidence),
+                        view_index=v,
+                        is_ref_view=False,
+                        baseline_dist=b_dist,
+                        parallax_sigma_px=p_sigma,
+                        fov_weight=fov_w,
+                        src_box=tuple(float(x) for x in pred.box),
+                        projection_mode=projection_mode,
+                    )
+                )
+        elif projection_mode == "center_scale":
+            eps = 2.0
+            pts = np.stack(
+                [
+                    np.stack([cx, cy], axis=1),
+                    np.stack([cx - eps, cy], axis=1),
+                    np.stack([cx + eps, cy], axis=1),
+                    np.stack([cx, cy - eps], axis=1),
+                    np.stack([cx, cy + eps], axis=1),
+                ],
+                axis=1,
+            ).reshape(-1, 2)
+            proj_all, val_all = project_points_src_to_ref(
+                pts, m_src, m_ref, K, distance_d=distance_d, tilt_x_deg=tilt_x_deg, tilt_y_deg=tilt_y_deg
+            )
+            proj_all = proj_all.reshape(k_n, 5, 2)
+            val_all = val_all.reshape(k_n, 5)
+            for idx_p, pred in enumerate(valid_preds):
+                if not bool(np.all(val_all[idx_p])):
+                    continue
+                rcx, rcy = float(proj_all[idx_p, 0, 0]), float(proj_all[idx_p, 0, 1])
+                sx = float(np.clip(np.linalg.norm((proj_all[idx_p, 2] - proj_all[idx_p, 1]) / (2.0 * eps)), 0.25, 4.0))
+                sy = float(np.clip(np.linalg.norm((proj_all[idx_p, 4] - proj_all[idx_p, 3]) / (2.0 * eps)), 0.25, 4.0))
+                rx1, ry1 = rcx - 0.5 * float(bw[idx_p]) * sx, rcy - 0.5 * float(bh[idx_p]) * sy
+                rx2, ry2 = rcx + 0.5 * float(bw[idx_p]) * sx, rcy + 0.5 * float(bh[idx_p]) * sy
+                unclipped_area = max(0.0, rx2 - rx1) * max(0.0, ry2 - ry1)
+                if unclipped_area <= 1e-6:
+                    continue
+                cx1, cy1 = max(0.0, min(float(width), rx1)), max(0.0, min(float(height), ry1))
+                cx2, cy2 = max(0.0, min(float(width), rx2)), max(0.0, min(float(height), ry2))
+                cw, ch = cx2 - cx1, cy2 - cy1
+                if cw < 3.0 or ch < 3.0 or (cw * ch) / float(width * height) > 0.45:
+                    continue
+                in_frame_frac = float(np.clip((cw * ch) / unclipped_area, 0.0, 1.0))
+                bdist = min(0.5 * (cx1 + cx2), float(width) - 0.5 * (cx1 + cx2), 0.5 * (cy1 + cy2), float(height) - 0.5 * (cy1 + cy2))
+                fov_w = float(in_frame_frac * np.clip(bdist / 16.0, 0.25, 1.0))
+                out.append(
+                    ProjectedDetection(
+                        box_ref=(cx1, cy1, cx2, cy2),
+                        confidence=float(pred.confidence),
+                        view_index=v,
+                        is_ref_view=False,
+                        baseline_dist=b_dist,
+                        parallax_sigma_px=p_sigma,
+                        fov_weight=fov_w,
+                        src_box=tuple(float(x) for x in pred.box),
+                        projection_mode=projection_mode,
+                    )
+                )
+        else:
+            raise ValueError(f"Unsupported projection mode: {projection_mode!r}")
     return out
 
 
@@ -490,45 +586,71 @@ def _cluster_projected_detections(
     if not projected:
         return []
     ordered = sorted(projected, key=lambda d: d.confidence, reverse=True)
+    n_ord = len(ordered)
+    rep_boxes = np.empty((n_ord, 4), dtype=np.float64)
+    rep_ctrs = np.empty((n_ord, 2), dtype=np.float64)
+    rep_areas = np.empty((n_ord,), dtype=np.float64)
+    rep_wsum = np.empty((n_ord,), dtype=np.float64)
+    rep_wb = np.empty((n_ord, 4), dtype=np.float64)
     clusters: list[list[ProjectedDetection]] = []
-    cluster_rep_boxes: list[tuple[float, float, float, float]] = []
     cluster_views: list[set[int]] = []
+    n_c = 0
 
     for det in ordered:
+        dx1, dy1, dx2, dy2 = det.box_ref
+        dcx = 0.5 * (dx1 + dx2)
+        dcy = 0.5 * (dy1 + dy2)
+        d_area = max(0.0, dx2 - dx1) * max(0.0, dy2 - dy1)
         best_c = -1
-        best_sim = -1.0
-        dcx = 0.5 * (det.box_ref[0] + det.box_ref[2])
-        dcy = 0.5 * (det.box_ref[1] + det.box_ref[3])
-        for ci, rep_box in enumerate(cluster_rep_boxes):
-            iou = box_iou(rep_box, det.box_ref)
-            matched = iou >= iou_threshold
-            sim = iou
-            if not matched and center_dist_px is not None:
-                rcx = 0.5 * (rep_box[0] + rep_box[2])
-                rcy = 0.5 * (rep_box[1] + rep_box[3])
-                cdist = math.hypot(dcx - rcx, dcy - rcy)
-                if cdist <= center_dist_px:
-                    matched = True
-                    sim = 1e-3 + (1.0 - cdist / max(center_dist_px, 1e-6)) * 0.24
-            if matched and sim > best_sim:
-                best_sim = sim
-                best_c = ci
+        if n_c > 0:
+            rb = rep_boxes[:n_c]
+            ix1 = np.maximum(rb[:, 0], dx1)
+            iy1 = np.maximum(rb[:, 1], dy1)
+            ix2 = np.minimum(rb[:, 2], dx2)
+            iy2 = np.minimum(rb[:, 3], dy2)
+            inter = np.maximum(0.0, ix2 - ix1) * np.maximum(0.0, iy2 - iy1)
+            union = rep_areas[:n_c] + d_area - inter
+            ious = np.where(union > 0.0, inter / np.maximum(union, 1e-12), 0.0)
+            matched = ious >= iou_threshold
+            sims = ious.copy()
+            if center_dist_px is not None:
+                rc = rep_ctrs[:n_c]
+                cdist = np.hypot(dcx - rc[:, 0], dcy - rc[:, 1])
+                c_match = (~matched) & (cdist <= center_dist_px)
+                if np.any(c_match):
+                    matched = matched | c_match
+                    sims = np.where(c_match, 1e-3 + (1.0 - cdist / max(center_dist_px, 1e-6)) * 0.24, sims)
+            if np.any(matched):
+                sims_masked = np.where(matched, sims, -1.0)
+                best_c = int(np.argmax(sims_masked))
 
         if best_c >= 0:
             # Keep at most 1 detection per view_index in each cluster (suppresses per-view duplicates)
             if det.view_index not in cluster_views[best_c]:
                 clusters[best_c].append(det)
                 cluster_views[best_c].add(det.view_index)
-                # Update running confidence-weighted representative box
-                ws = np.array([x.confidence for x in clusters[best_c]], dtype=np.float64)
-                bs = np.array([x.box_ref for x in clusters[best_c]], dtype=np.float64)
-                wsum = max(float(ws.sum()), 1e-8)
-                avg = (ws[:, None] * bs).sum(axis=0) / wsum
-                cluster_rep_boxes[best_c] = (float(avg[0]), float(avg[1]), float(avg[2]), float(avg[3]))
+                w = float(det.confidence)
+                rep_wsum[best_c] += w
+                rep_wb[best_c, 0] += w * dx1
+                rep_wb[best_c, 1] += w * dy1
+                rep_wb[best_c, 2] += w * dx2
+                rep_wb[best_c, 3] += w * dy2
+                wden = max(float(rep_wsum[best_c]), 1e-8)
+                avg = rep_wb[best_c] / wden
+                rep_boxes[best_c] = avg
+                rep_ctrs[best_c, 0] = 0.5 * (avg[0] + avg[2])
+                rep_ctrs[best_c, 1] = 0.5 * (avg[1] + avg[3])
+                rep_areas[best_c] = max(0.0, avg[2] - avg[0]) * max(0.0, avg[3] - avg[1])
         else:
             clusters.append([det])
-            cluster_rep_boxes.append(det.box_ref)
             cluster_views.append({det.view_index})
+            w = float(det.confidence)
+            rep_boxes[n_c] = (dx1, dy1, dx2, dy2)
+            rep_ctrs[n_c] = (dcx, dcy)
+            rep_areas[n_c] = d_area
+            rep_wsum[n_c] = w
+            rep_wb[n_c] = (w * dx1, w * dy1, w * dx2, w * dy2)
+            n_c += 1
     return clusters
 
 
@@ -591,9 +713,61 @@ def fuse_projected_detections(
     cluster_supports: list[int] = []
     cluster_spreads: list[float] = []
 
-    for cl in clusters:
+    # Precompute camera centers for all views once (avoids repeated matrix ops per cluster)
+    all_v_ints = [int(v) for v in all_view_indices]
+    center_cache: dict[int, np.ndarray] = {v: camera_center_from_m3x4(extrinsics_m3x4[v]) for v in all_v_ints}
+
+    # For Method G, precompute visibility of every cluster center across all views in ONE vectorized pass per view!
+    g_fboxes: list[np.ndarray] = []
+    g_vis_neff: list[float] = []
+    if method == "G_vis_geom_fusion" and clusters:
+        n_cl = len(clusters)
+        cl_ctrs = np.empty((n_cl, 2), dtype=np.float64)
+        for ci, cl in enumerate(clusters):
+            c_centers = np.stack([center_cache.get(d.view_index, camera_center_from_m3x4(extrinsics_m3x4[d.view_index])) for d in cl], axis=0)
+            indep_w, _, _ = compute_view_independence_weights(c_centers, length_scale=baseline_length_scale)
+            boxes = np.array([d.box_ref for d in cl], dtype=np.float64)
+            confs = np.array([d.confidence for d in cl], dtype=np.float64)
+            parallax_w = np.array([math.exp(-0.5 * (d.parallax_sigma_px / max(parallax_sigma_scale, 1.0)) ** 2) for d in cl], dtype=np.float64)
+            fov_w = np.array([d.fov_weight for d in cl], dtype=np.float64)
+            ref_boost = np.array([1.25 if d.is_ref_view else 1.0 for d in cl], dtype=np.float64)
+            geom_w = confs * indep_w * parallax_w * fov_w * ref_boost
+            fbox = (geom_w[:, None] * boxes).sum(axis=0) / max(float(geom_w.sum()), 1e-8)
+            g_fboxes.append(fbox)
+            cl_ctrs[ci, 0] = 0.5 * (fbox[0] + fbox[2])
+            cl_ctrs[ci, 1] = 0.5 * (fbox[1] + fbox[3])
+        m_ref = np.asarray(extrinsics_m3x4[ref_index], dtype=np.float64)
+        vis_mat = np.zeros((n_cl, len(all_v_ints)), dtype=bool)
+        for j, vi in enumerate(all_v_ints):
+            if vi == int(ref_index):
+                vis_mat[:, j] = True
+            else:
+                pr, va = project_points_src_to_ref(
+                    cl_ctrs, m_src=m_ref, m_ref=extrinsics_m3x4[vi], K=K,
+                    distance_d=distance_d, tilt_x_deg=tilt_x_deg, tilt_y_deg=tilt_y_deg,
+                )
+                vis_mat[:, j] = (
+                    va
+                    & (pr[:, 0] >= 4.0)
+                    & (pr[:, 0] <= float(FLIR_RECT_WIDTH) - 4.0)
+                    & (pr[:, 1] >= 4.0)
+                    & (pr[:, 1] <= float(FLIR_RECT_HEIGHT) - 4.0)
+                )
+        # Precompute pairwise similarity matrix across all_v_ints ONCE so n_eff_vis per cluster is O(N^2) masking!
+        all_pts = np.stack([center_cache[v] for v in all_v_ints], axis=0)[:, :2]
+        d2_all = np.sum((all_pts[:, None, :] - all_pts[None, :, :]) ** 2, axis=-1)
+        sim_all = np.exp(-d2_all / (2.0 * max(float(baseline_length_scale), 1e-8) ** 2))
+        for ci in range(n_cl):
+            vm = vis_mat[ci]
+            if np.any(vm):
+                sub = sim_all[np.ix_(vm, vm)]
+                g_vis_neff.append(float(np.sum(1.0 / np.maximum(np.sum(sub, axis=1), 1.0))))
+            else:
+                g_vis_neff.append(1.0)
+
+    for ci, cl in enumerate(clusters):
         c_views = [d.view_index for d in cl]
-        c_centers = np.stack([camera_center_from_m3x4(extrinsics_m3x4[v]) for v in c_views], axis=0)
+        c_centers = np.stack([center_cache.get(v, camera_center_from_m3x4(extrinsics_m3x4[v])) for v in c_views], axis=0)
         indep_w, n_eff_c, n_dist_c = compute_view_independence_weights(c_centers, length_scale=baseline_length_scale)
         cluster_supports.append(n_dist_c)
 
@@ -643,33 +817,12 @@ def fuse_projected_detections(
             fused.append(EvaluationPrediction(image_id=image_id, box=[float(v) for v in fbox], confidence=score))
 
         elif method == "G_vis_geom_fusion":
-            # Geometry-uncertainty + FoV + baseline-independence weights
             parallax_w = np.array(
                 [math.exp(-0.5 * (d.parallax_sigma_px / max(parallax_sigma_scale, 1.0)) ** 2) for d in cl],
                 dtype=np.float64,
             )
-            fov_w = np.array([d.fov_weight for d in cl], dtype=np.float64)
-            ref_boost = np.array([1.25 if d.is_ref_view else 1.0 for d in cl], dtype=np.float64)
-            geom_w = confs * indep_w * parallax_w * fov_w * ref_boost
-            wsum = max(float(geom_w.sum()), 1e-8)
-            fbox = (geom_w[:, None] * boxes).sum(axis=0) / wsum
-
-            # Visibility-aware normalization: how many independent views in all_view_indices actually cover this point?
-            fcx, fcy = 0.5 * (fbox[0] + fbox[2]), 0.5 * (fbox[1] + fbox[3])
-            m_ref = np.asarray(extrinsics_m3x4[ref_index], dtype=np.float64)
-            vis_centers = []
-            for v in all_view_indices:
-                vi = int(v)
-                if vi == int(ref_index) or check_point_visible_in_view(
-                    (fcx, fcy), m_ref, extrinsics_m3x4[vi], K,
-                    distance_d=distance_d, tilt_x_deg=tilt_x_deg, tilt_y_deg=tilt_y_deg,
-                ):
-                    vis_centers.append(camera_center_from_m3x4(extrinsics_m3x4[vi]))
-            if vis_centers:
-                _, n_eff_vis, _ = compute_view_independence_weights(np.stack(vis_centers, axis=0), length_scale=baseline_length_scale)
-            else:
-                n_eff_vis = 1.0
-            n_eff_vis = max(n_eff_vis, n_eff_c, 1.0)
+            fbox = g_fboxes[ci]
+            n_eff_vis = max(g_vis_neff[ci], n_eff_c, 1.0)
 
             # Visibility-normalized independent support + geometric-consistency factor + single-gap peak protection
             vis_support_frac = float(np.clip(n_eff_c / min(n_eff_vis, max(4.0, 0.55 * n_eff_vis)), 0.0, 1.0))
@@ -776,7 +929,7 @@ def run_synthetic_multiview_geometry_suite(
 
     for reg in regimes:
         for seed in seeds:
-            rng = np.random.default_rng(int(seed) + abs(hash(reg["id"])) % 10000)
+            rng = np.random.default_rng(int(seed) + (zlib.crc32(reg["id"].encode("utf-8")) % 10000))
             # Perturbed poses used by the fusion pipeline (anchor frozen)
             if reg["txy"] > 0 or reg["rxy"] > 0 or reg["rz"] > 0:
                 used_Ms, _ = perturb_extrinsics(

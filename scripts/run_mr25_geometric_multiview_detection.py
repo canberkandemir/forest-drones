@@ -56,7 +56,7 @@ for _p in (str(_SRC_DIR), str(_REPO_ROOT)):
 from forestpersons import aos_pose_correction as apc
 from forestpersons import aos_visibility as av
 from forestpersons.detection import box_iou
-from forestpersons.segmentation import load_dino_unet_inspired, mask_probabilities_to_detections
+from forestpersons.segmentation import DinoUNetInspired, load_dino_unet_inspired, mask_probabilities_to_detections
 from forestpersons.evaluation import (
     EvaluationGroundTruth,
     EvaluationPrediction,
@@ -125,7 +125,7 @@ MODEL_SPECS: dict[str, dict[str, Any]] = {
         "display": "DinoUNet Box (16C.7)",
         "kind": "dino_unet",
         "rel_ckpt": "phase16c6_dino_unet_thermal/dino_unet_box_mask/dino_unet_trainable.pt",
-        "sha256": "4810e36363f9fc1b6b647292bf7d38d1c2ea2fd12bc3d7a368f9e41c77f92b15",
+        "sha256": "4810e3633e019fa84ba8d9c1e01309258080520439a8d1ef6374d1d3ccc92b15",
         "mask_thr": 0.80,
         "min_area": 64,
         "score_agg": "mean",
@@ -320,17 +320,20 @@ def run_or_load_all_model_caches(
             spec = MODEL_SPECS[m]
             payload = torch.load(verified_ckpts[m], map_location="cpu", weights_only=False)
             if spec["kind"] == "dino_unet":
-                mod = load_dino_unet_inspired(local_files_only=True)
+                mod = DinoUNetInspired(
+                    base_model.backbone,
+                    hidden_size=base_model.hidden_size,
+                    image_mean=base_model.image_mean.view(-1).tolist(),
+                    image_std=base_model.image_std.view(-1).tolist(),
+                )
                 state = payload["trainable_state"] if "trainable_state" in payload else payload
                 mod.load_trainable_state_dict(state)
-                # Share single frozen backbone reference to save memory & time
-                mod.backbone = base_model.backbone
                 mod.to(device).eval()
                 decoders[m] = ("dino_unet", mod)
             else:
-                # MR-23 Arm C checkpoint (DinoUNetJointFCOS with use_fcos=False, use_seg=True)
-                mod = DinoUNetJointFCOS(use_fcos=False, use_seg=True)
-                mod.load_state_dict(payload["model_state"], strict=True)
+                # MR-23 Arm C checkpoint (DinoUNetJointFCOS with enable_fcos_head=False, enable_seg_head=True)
+                mod = DinoUNetJointFCOS(None, enable_fcos_head=False, enable_seg_head=True)
+                mod.load_state_dict(payload["trainable_state"], strict=True)
                 mod.to(device).eval()
                 decoders[m] = ("mr23_arm_c", mod)
 
@@ -349,14 +352,14 @@ def run_or_load_all_model_caches(
             x = torch.from_numpy(np.stack(batch_np, axis=0)).to(device=device, dtype=torch.float32)
 
             tb0 = time.perf_counter()
-            x_norm = (x - base_model.pixel_mean) / base_model.pixel_std
+            x_norm = (x - base_model.image_mean) / base_model.image_std
             outputs = base_model.backbone(pixel_values=x_norm, output_hidden_states=True, return_dict=True)
             h_grid, w_grid = 256 // 16, 320 // 16
             n_patch = h_grid * w_grid
             grids = []
             for layer_idx in (3, 6, 9, 12):
                 tokens = outputs.hidden_states[layer_idx][:, -n_patch:, :]
-                grids.append(tokens.transpose(1, 2).reshape(len(bkeys), -1, h_grid, w_grid).contiguous())
+                grids.append(tokens.transpose(1, 2).reshape(len(bkeys), base_model.hidden_size, h_grid, w_grid).contiguous().float())
             if device.type == "mps":
                 torch.mps.synchronize()
                 peak = max(peak, int(torch.mps.driver_allocated_memory()))
@@ -370,16 +373,17 @@ def run_or_load_all_model_caches(
                 kind, mod = decoders[m]
                 td0 = time.perf_counter()
                 if kind == "dino_unet":
-                    sp = mod.spatial_prior(x_norm)
+                    sp = mod.spatial_prior(x)
                     sem = [proj(g) for proj, g in zip(mod.semantic_projections, grids)]
                     fused = [f(s, e) for f, s, e in zip(mod.fusions, sp, sem)]
-                    d32 = mod.fapm(fused[3])
-                    d16 = mod.decode16(d32, fused[2])
-                    d8 = mod.decode8(d16, fused[1])
-                    d4 = mod.decode4(d8, fused[0])
-                    logits = torch.nn.functional.interpolate(mod.head(d4), size=(256, 320), mode="bilinear", align_corners=False)
+                    f4, f8, f16, f32 = mod.fapm(fused)
+                    d16 = mod.decode16(f32, f16)
+                    d8 = mod.decode8(d16, f8)
+                    d4 = mod.decode4(d8, f4)
+                    dec_full = torch.nn.functional.interpolate(d4, size=x.shape[-2:], mode="bilinear", align_corners=False)
+                    logits = mod.full_resolution(dec_full)
                 else:
-                    logits = mod.forward_from_grids(x_norm, tuple(grids))["seg_logits"]
+                    logits = mod(x, raw_semantic_grids=torch.stack(grids, dim=1), run_fcos=False, run_seg=True)["seg_logits"]
                 probs = torch.sigmoid(logits)[:, 0].cpu().numpy()
                 if device.type == "mps":
                     torch.mps.synchronize()
@@ -530,7 +534,7 @@ def _matched_gt_set(
     vp_ids: list[str],
     thr: float,
     iou_thr: float,
-) -> set[tuple[str, int]]:
+) -> set[tuple[str, str]]:
     from forestpersons.evaluation import _match_predictions_at_iou
     gt_by = defaultdict(list)
     pr_by = defaultdict(list)
@@ -539,13 +543,13 @@ def _matched_gt_set(
     for p in preds:
         if p.confidence >= thr:
             pr_by[p.image_id].append(p)
-    matched: set[tuple[str, int]] = set()
+    matched: set[tuple[str, str]] = set()
     for vid in vp_ids:
         ig = gt_by.get(vid, [])
         ip = sorted(pr_by.get(vid, []), key=lambda x: x.confidence, reverse=True)[:100]
         for _, mgt, _ in _match_predictions_at_iou(ig, ip, iou_thr):
             if mgt is not None:
-                matched.add((vid, int(mgt.annotation_id)))
+                matched.add((vid, str(mgt.annotation_id)))
     return matched
 
 
@@ -626,26 +630,54 @@ def select_best_arm_and_thr_on_cal(
     fp_budget: float = 0.425,
     iou_thr: float = 0.25,
 ) -> tuple[str, float, float, float]:
-    """Strictly calibration-only selection of (arm_id, threshold) maximizing Recall@iou_thr with FP<=budget."""
+    """Strictly calibration-only selection of (arm_id, threshold) maximizing Recall@iou_thr with FP<=budget.
+
+    Uses a single exact descending-confidence greedy one-to-one matching pass per
+    calibration image (identical to ``evaluate_froc_at_iou`` / ``evaluate_custom_metrics``),
+    evaluating every unique confidence cutoff atomically.
+    """
+
+    from forestpersons.evaluation import _match_predictions_at_iou
 
     cal_ids = [v["vp_id"] for v in cal_vps]
-    cal_gt = [g for v in cal_vps for g in v["gts"]]
+    gt_by_id = {v["vp_id"]: v["gts"] for v in cal_vps}
+    total_gt = sum(len(v["gts"]) for v in cal_vps)
+    n_imgs = max(len(cal_ids), 1)
     best = ("", 1.0, -1.0, 999.0)
+    if total_gt == 0:
+        return best
+
     for arm_id, pmap in candidate_preds.items():
-        all_p = [EvaluationPrediction(vid, list(p.box), float(p.confidence)) for vid in cal_ids for p in pmap.get(vid, [])]
-        scores = sorted({round(float(p.confidence), 4) for p in all_p}, reverse=True)
-        # Subsample dense score grids to <=80 thresholds for fast deterministic selection
-        if len(scores) > 80:
-            idx = np.linspace(0, len(scores) - 1, 80, dtype=int)
-            scores = [scores[i] for i in idx]
-        for thr in scores:
-            sar = evaluate_sar_detection_suite(cal_gt, all_p, cal_ids, confidence_threshold=thr, iou_thresholds=(iou_thr,))
-            op = sar["operating_by_iou"][f"iou{int(round(iou_thr * 100))}"]
-            fp_img = float(op["fp_per_image"])
-            rec = float(op["recall"])
+        scored: list[tuple[float, int, int]] = []
+        for vid in cal_ids:
+            img_gt = gt_by_id.get(vid, [])
+            img_preds = sorted(pmap.get(vid, []), key=lambda p: p.confidence, reverse=True)[:100]
+            for pred, mgt, _ in _match_predictions_at_iou(img_gt, img_preds, iou_thr):
+                is_tp = 1 if mgt is not None else 0
+                scored.append((float(pred.confidence), is_tp, 1 - is_tp))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        # Always consider threshold > max_score (0 TP, 0 FP) as fallback
+        if 0.0 <= fp_budget + 1e-12:
+            if 0.0 > best[2] + 1e-12 or (abs(0.0 - best[2]) <= 1e-12 and 0.0 < best[3]):
+                best = (arm_id, 1.0, 0.0, 0.0)
+        tp_cum = 0
+        fp_cum = 0
+        i = 0
+        n_s = len(scored)
+        while i < n_s:
+            conf = scored[i][0]
+            while i < n_s and scored[i][0] == conf:
+                tp_cum += scored[i][1]
+                fp_cum += scored[i][2]
+                i += 1
+            fp_img = fp_cum / float(n_imgs)
+            rec = tp_cum / float(total_gt)
             if fp_img <= fp_budget + 1e-12:
                 if rec > best[2] + 1e-12 or (abs(rec - best[2]) <= 1e-12 and fp_img < best[3]):
-                    best = (arm_id, float(thr), rec, fp_img)
+                    best = (arm_id, float(conf), float(rec), float(fp_img))
+            else:
+                # fp_img is monotonically non-decreasing as threshold drops
+                break
     return best
 
 
@@ -1038,7 +1070,7 @@ def main() -> None:
         # 2. Load real TRAIN+VALID AOS geometry, 40 reference viewpoints, & MR-18C pose corrections
         print("[2/5] Loading 40 calibrated TRAIN+VALID AOS viewpoints & geometry...", flush=True)
         raw_root = data_root / "aos" / "raw_lowres" / "RAW_lowresRGB"
-        yolo_zip = data_root / "aos" / "fusion_2024" / "downloads" / "YOLO.zip"
+        yolo_zip = data_root / "aos" / "downloads" / "YOLO.zip"
         mr18b_csv = out_root / "mr18b_aos_visibility_optimization" / "real_optimization_per_viewpoint.csv"
         mr18c_recon_root = out_root / "mr18c_aos_pose_correction" / "reconstructed_images"
         vp_focal = load_mr18b_focal_plane_params(mr18b_csv)
