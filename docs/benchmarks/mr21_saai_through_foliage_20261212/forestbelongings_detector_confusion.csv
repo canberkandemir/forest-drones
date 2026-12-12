@@ -1,0 +1,9 @@
+method,threshold,num_images,total_alerts,alerts_per_img,confirmed_person_R25,belonging_fp_total,belonging_fp_per_img,bg_fp_per_img,non_person_img_fp_rate,clothes_fp,bag_fp,hat_fp,shoes_fp,gloves_fp
+4_pure_rgb_rx_alerts_thr050,0.5,214,12070,56.402,0.037,323,1.5093,54.8879,56.4375,139,32,31,67,54
+4_pure_rgb_rx_alerts_thr075,0.75,214,6693,31.276,0.037,293,1.3692,29.9019,30.3281,139,22,25,59,48
+rgb_yolo11s_train5000_standalone,0.04,214,222,1.037,0.1111,122,0.5701,0.4533,1.0521,34,15,25,31,17
+rgb_yolo11s_train5000_plus_rx_boost_a20,0.04,214,438,2.047,0.1852,172,0.8037,1.2103,2.0417,52,23,32,41,24
+rgb_frozen_full_mvr_standalone,0.59,214,444,2.075,0.2593,270,1.2617,0.7757,2.0729,100,33,55,48,33
+rgb_frozen_full_mvr_plus_rx_boost_a20,0.59,214,532,2.486,0.3333,298,1.3925,1.0467,2.3906,122,33,55,50,37
+rgb_lora_full_mvr_standalone,0.59,214,443,2.07,0.2593,269,1.257,0.771,2.0573,98,32,54,48,36
+rgb_lora_full_mvr_plus_rx_boost_a20,0.59,214,548,2.561,0.3333,300,1.4019,1.1075,2.4427,123,33,57,48,38

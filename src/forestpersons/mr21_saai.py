@@ -126,7 +126,7 @@ def audit_saai_archive(zip_path: Path, *, verify_hashes: bool = True) -> dict[st
 
         for cond in SAAI_CONDITIONS:
             for dens in SAAI_DENSITIES:
-                prefix = f"Data/simulated_data/{cond}/{dens}/"
+                prefix = f"Data/{cond}/{dens}treesperha/"
                 singles = sorted(
                     [n for n in names if n.startswith(prefix + "single_images/") and n.endswith(".png")],
                     key=lambda s: int(Path(s).stem),
@@ -209,7 +209,7 @@ def audit_saai_archive(zip_path: Path, *, verify_hashes: bool = True) -> dict[st
 def load_saai_scene_from_zip(zip_path: Path, condition: str, density: str) -> dict[str, Any]:
     """Load one official simulated RGB SAAI scenario directly from Data.zip."""
 
-    prefix = f"Data/simulated_data/{condition}/{density}/"
+    prefix = f"Data/{condition}/{density}treesperha/"
     with zipfile.ZipFile(zip_path, "r") as zf:
         names = [n for n in zf.namelist() if not n.endswith("/")]
         singles = sorted(

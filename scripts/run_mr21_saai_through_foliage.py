@@ -62,6 +62,7 @@ from forestpersons.evaluation import (
 )
 from forestpersons.experiment_tracking import (
     ExperimentTracker,
+    WandbConfig,
     add_wandb_arguments,
     wandb_config_from_args,
 )
@@ -88,6 +89,7 @@ from forestpersons.mr25_multiview_fusion import (
     project_multiview_detections,
 )
 from forestpersons.mr26_adaptive_postproc import (
+    evaluate_predictions_with_size_and_visibility,
     extract_components_with_stats,
     filter_candidates_to_predictions,
 )
@@ -531,43 +533,62 @@ def run_stage3a_aos_approaches_1_to_7(data_root: Path) -> dict[str, Any]:
             ]
 
             # Exact canonical MR-25 projection & fusion
-            per_view_src: dict[int, list[tuple[list[float], float]]] = {}
+            per_view_src: dict[int, list[EvaluationPrediction]] = {}
             for vi in v["view_indices"]:
                 raw_dets = src_map.get(f"{sc}:{vi:04d}", [])
                 per_view_src[vi] = [
-                    ([float(d[0]), float(d[1]), float(d[2]), float(d[3])], float(d[4]))
+                    EvaluationPrediction(
+                        image_id=f"{sc}:{vi:04d}",
+                        box=[float(d[0]), float(d[1]), float(d[2]), float(d[3])],
+                        confidence=float(d[4]),
+                    )
                     for d in raw_dets
                     if float(d[4]) >= conf_floor
                 ]
-            projs, n_eff, _ = project_multiview_detections(
+            projs = project_multiview_detections(
                 per_view_src,
-                K=K,
-                extrinsics_m3x4=v["orig_Ms"],
-                ref_idx=v["ref_idx"],
+                v["view_indices"],
+                v["orig_Ms"],
+                v["ref_idx"],
+                K,
                 distance_d=v["d_opt"],
                 tilt_x_deg=v["tx_opt"],
                 tilt_y_deg=v["ty_opt"],
-                projection_mode="corners",
-                baseline_length_scale=0.65,
+                projection_mode="center_scale",
+                source_conf_floor=conf_floor,
             )
-            p3_mr25[vid] = fuse_projected_detections(
+            p3_mr25[vid], _ = fuse_projected_detections(
                 projs,
                 image_id=vid,
-                method="G_vis_geom_aware",
-                n_effective=n_eff,
+                method="F_mv_consensus",
+                all_view_indices=v["view_indices"],
+                extrinsics_m3x4=v["orig_Ms"],
+                ref_index=v["ref_idx"],
+                K=K,
+                distance_d=v["d_opt"],
+                tilt_x_deg=v["tx_opt"],
+                tilt_y_deg=v["ty_opt"],
                 assoc_iou=0.25,
                 center_dist_px=18.0,
+                baseline_length_scale=0.65,
                 min_distinct_views=2,
                 single_view_rescue_conf=rescue_thr,
             )
             # Candidate pool for Approach 6: integral detections + relaxed projected WBF (no consensus gate)
-            relaxed_proj = fuse_projected_detections(
+            relaxed_proj, _ = fuse_projected_detections(
                 projs,
                 image_id=vid,
-                method="E_geom_wbf",
-                n_effective=n_eff,
+                method="E_proj_wbf",
+                all_view_indices=v["view_indices"],
+                extrinsics_m3x4=v["orig_Ms"],
+                ref_index=v["ref_idx"],
+                K=K,
+                distance_d=v["d_opt"],
+                tilt_x_deg=v["tx_opt"],
+                tilt_y_deg=v["ty_opt"],
                 assoc_iou=0.25,
                 center_dist_px=18.0,
+                baseline_length_scale=0.65,
                 min_distinct_views=1,
                 single_view_rescue_conf=conf_floor,
             )
@@ -575,62 +596,62 @@ def run_stage3a_aos_approaches_1_to_7(data_root: Path) -> dict[str, Any]:
         mr25_fusion_ms = round((time.perf_counter() - t_mr25_0) * 1000.0 / max(len(vp_list), 1), 2)
 
         # Approach 5: SAAI-assisted confidence ranking on exact MR-25 (boost_only=True, never drops low-SAAI people!)
-        # Evaluate alpha=0.15 with best continuous robust SAAI (E_robust_diversity_weighted_saai)
-        p5_rerank_e: dict[str, list[EvaluationPrediction]] = {}
+        # Evaluate alpha=0.15 with strongest continuous SAAI (D_continuous_rx_then_integrate) & binary SAAI (C)
+        p5_rerank_d: dict[str, list[EvaluationPrediction]] = {}
         p5_rerank_c: dict[str, list[EvaluationPrediction]] = {}
         # Approach 6: SAAI-assisted high-confidence candidate rescue layered non-destructively onto exact MR-25
-        p6_rescue_e: dict[str, list[EvaluationPrediction]] = {}
+        p6_rescue_d: dict[str, list[EvaluationPrediction]] = {}
         # Approach 7: SAAI-guided region proposals verified by supervised pool
         p7_prop_verify: dict[str, list[EvaluationPrediction]] = {}
 
         for v in vp_list:
             vid = v["vp_id"]
-            smap_e = saai_by_vp_hot[vid]["E_robust_diversity_weighted_saai"]
+            smap_d = saai_by_vp_hot[vid]["D_continuous_rx_then_integrate"]
             smap_c = saai_by_vp_hot[vid]["C_binary_rx_then_integrate"]
-            p5_rerank_e[vid] = apply_saai_confidence_reranking(p3_mr25[vid], smap_e, alpha=0.15, agg="p90", boost_only=True)
+            p5_rerank_d[vid] = apply_saai_confidence_reranking(p3_mr25[vid], smap_d, alpha=0.15, agg="p90", boost_only=True)
             p5_rerank_c[vid] = apply_saai_confidence_reranking(p3_mr25[vid], smap_c, alpha=0.15, agg="p90", boost_only=True)
-            p6_rescue_e[vid] = apply_saai_candidate_rescue(
+            p6_rescue_d[vid] = apply_saai_candidate_rescue(
                 p3_mr25[vid],
                 aux_pool_by_vp[vid],
-                smap_e,
+                smap_d,
                 saai_thr=0.45,
                 min_cand_conf=max(conf_floor, 0.35 * rescue_thr),
                 rescue_blend=0.35,
                 dedup_iou=0.30,
                 agg="p90",
             )
-            props_e = saai_alert_preds_cache["E_robust_diversity_weighted_saai"][vid]
+            props_d = saai_alert_preds_cache["D_continuous_rx_then_integrate"][vid]
             sup_pool = p3_mr25[vid] + p2_integral[vid] + p1_single[vid]
-            p7_prop_verify[vid] = verify_saai_proposals_with_supervised(props_e, sup_pool, match_iou=0.15, saai_weight=0.20)
+            p7_prop_verify[vid] = verify_saai_proposals_with_supervised(props_d, sup_pool, match_iou=0.15, saai_weight=0.20)
 
         if mkey == "dino_unet_pseudo_16c7":
             qual_aos_preds = {
                 "single": p1_single,
                 "integral": p2_integral,
                 "exact_mr25": p3_mr25,
-                "saai_alone_E": saai_alert_preds_cache["E_robust_diversity_weighted_saai"],
-                "saai_rerank": p5_rerank_e,
-                "saai_rescue": p6_rescue_e,
+                "saai_alone_D": saai_alert_preds_cache["D_continuous_rx_then_integrate"],
+                "saai_rerank": p5_rerank_d,
+                "saai_rescue": p6_rescue_d,
             }
 
         # Evaluate exact MR-25 first to get baseline selected threshold for recovered/lost TP audit
         base_ev_0425 = _eval_aos_loso_and_o6(vp_list, p3_mr25, fp_budget=0.425, use_coarse_mr26_grid=False)
-        base_thr_0425 = float(base_ev_0425["o6_cal_thr"])
+        base_thr_0425 = float(base_ev_0425["median_sel_thr"])
 
         approaches_map = [
             ("1_sup_single_view", p1_single, round(det_ms_per_img, 2)),
             ("2_sup_integral", p2_integral, round(det_ms_per_img + 18.0, 2)),
             ("3_exact_mr25", p3_mr25, round(det_ms_per_img * 16.0 + mr25_fusion_ms, 2)),
-            ("5a_saai_E_rerank_mr25", p5_rerank_e, round(det_ms_per_img * 16.0 + mr25_fusion_ms + saai_mean_ms, 2)),
+            ("5a_saai_D_rerank_mr25", p5_rerank_d, round(det_ms_per_img * 16.0 + mr25_fusion_ms + saai_mean_ms, 2)),
             ("5b_saai_C_rerank_mr25", p5_rerank_c, round(det_ms_per_img * 16.0 + mr25_fusion_ms + saai_mean_ms, 2)),
-            ("6_saai_E_rescue_mr25", p6_rescue_e, round(det_ms_per_img * 16.0 + mr25_fusion_ms + saai_mean_ms, 2)),
-            ("7_saai_E_prop_sup_verify", p7_prop_verify, round(det_ms_per_img * 2.0 + saai_mean_ms, 2)),
+            ("6_saai_D_rescue_mr25", p6_rescue_d, round(det_ms_per_img * 16.0 + mr25_fusion_ms + saai_mean_ms, 2)),
+            ("7_saai_D_prop_sup_verify", p7_prop_verify, round(det_ms_per_img * 2.0 + saai_mean_ms, 2)),
         ]
         for app_name, pdict, lat_ms in approaches_map:
             for bud in (0.425, 0.30):
                 ev = _eval_aos_loso_and_o6(vp_list, pdict, fp_budget=bud, use_coarse_mr26_grid=False)
                 rl = _compute_recovered_lost_tps(
-                    vp_list, p3_mr25, pdict, base_thr_0425, float(ev["o6_cal_thr"]), iou_thr=0.25
+                    vp_list, p3_mr25, pdict, base_thr_0425, float(ev["median_sel_thr"]), iou_thr=0.25
                 ) if abs(bud - 0.425) < 1e-6 else {"recovered_tp": 0, "lost_tp": 0}
                 approach_rows.append(
                     {
@@ -644,15 +665,15 @@ def run_stage3a_aos_approaches_1_to_7(data_root: Path) -> dict[str, Any]:
                     }
                 )
 
-        # Per-scene LOSO breakdown for 3_exact_mr25 vs 5a_saai_E_rerank_mr25 vs 6_saai_E_rescue_mr25 (budget 0.425)
+        # Per-scene LOSO breakdown for 3_exact_mr25 vs 5a_saai_D_rerank_mr25 vs 6_saai_D_rescue_mr25 (budget 0.425)
         if mkey in ("dino_unet_pseudo_16c7", "mr23_arm_c_pseudo", "thermal_frozen_full_mvr", "thermal_yolo11s"):
             gt_by_vp = {v["vp_id"]: v["gts"] for v in vp_list}
             person_scenes = sorted({v["scene"] for v in vp_list if not v["is_empty"]})
             for app_name, pdict in [
                 ("3_exact_mr25", p3_mr25),
-                ("5a_saai_E_rerank_mr25", p5_rerank_e),
-                ("6_saai_E_rescue_mr25", p6_rescue_e),
-                ("4_saai_alone_E", saai_alert_preds_cache["E_robust_diversity_weighted_saai"]),
+                ("5a_saai_D_rerank_mr25", p5_rerank_d),
+                ("6_saai_D_rescue_mr25", p6_rescue_d),
+                ("4_saai_alone_D", saai_alert_preds_cache["D_continuous_rx_then_integrate"]),
             ]:
                 for held in person_scenes:
                     cal_ids = [v["vp_id"] for v in vp_list if v["scene"] != held]
@@ -663,7 +684,13 @@ def run_stage3a_aos_approaches_1_to_7(data_root: Path) -> dict[str, Any]:
                     thr = float(cal["threshold"])
                     ev_gts = [g for iid in ev_ids for g in gt_by_vp[iid]]
                     ev_op = [p for iid in ev_ids for p in pdict.get(iid, []) if p.confidence >= thr]
-                    s = evaluate_sar_detection_suite(ev_gts, ev_op, image_ids=ev_ids)
+                    s = evaluate_predictions_with_size_and_visibility(
+                        ground_truth=ev_gts,
+                        predictions_operating=ev_op,
+                        predictions_ranked=ev_op,
+                        image_ids=ev_ids,
+                        source_size_by_image={iid: (512, 512) for iid in ev_ids},
+                    )
                     per_scene_rows.append(
                         {
                             "model": mkey,
@@ -672,9 +699,9 @@ def run_stage3a_aos_approaches_1_to_7(data_root: Path) -> dict[str, Any]:
                             "num_gt": len(ev_gts),
                             "cal_thr": round(thr, 6),
                             "feasible": bool(cal["feasible_non_trivial"]),
-                            "R25": round(float(s["operating_point"]["iou_0.25"]["recall"]), 4),
-                            "FP25": round(float(s["operating_point"]["iou_0.25"]["fp_per_image"]), 4),
-                            "R50": round(float(s["operating_point"]["iou_0.50"]["recall"]), 4),
+                            "R25": round(float(s["R25"]), 4),
+                            "FP25": round(float(s["FP25_img"]), 4),
+                            "R50": round(float(s["R50"]), 4),
                         }
                     )
 
@@ -794,7 +821,7 @@ def run_stage3b_selective_sahi_pop(
                     probs[m][j], image_id=iid, source_size=all_sizes[iid], mask_threshold=float(spec["mask_thr"])
                 )
                 full_preds[m][iid] = filter_candidates_to_predictions(
-                    cands, method="A", score_aggregation=str(spec["score_agg"]), min_area=int(spec["base_min_area"]), apply_score_cutoff=False
+                    cands, method="A_fixed_baseline", score_aggregation=str(spec["score_agg"]), min_area=int(spec["base_min_area"]), apply_score_cutoff=False
                 )
     full_ms_by_m = {m: round((t_bb_full + t_dec_full[m]) * 1000.0 / len(all_ids), 2) for m in DINO_UNET_SPECS}
 
@@ -836,7 +863,7 @@ def run_stage3b_selective_sahi_pop(
                         probs[m][j], image_id=iid, source_size=(tw, th), mask_threshold=float(spec["mask_thr"])
                     )
                     dets_local = filter_candidates_to_predictions(
-                        cands, method="A", score_aggregation=str(spec["score_agg"]), min_area=int(spec["base_min_area"]), apply_score_cutoff=False
+                        cands, method="A_fixed_baseline", score_aggregation=str(spec["score_agg"]), min_area=int(spec["base_min_area"]), apply_score_cutoff=False
                     )
                     shifted = [
                         EvaluationPrediction(
@@ -887,8 +914,14 @@ def run_stage3b_selective_sahi_pop(
         thr = float(cal_sel["threshold"])
         eval_ranked = [p for iid in eval_ids for p in preds_by_id.get(iid, [])]
         eval_op = [p for p in eval_ranked if p.confidence >= thr]
-        s_rk = evaluate_sar_detection_suite(eval_gts, eval_ranked, image_ids=eval_ids)
-        s_op = evaluate_sar_detection_suite(eval_gts, eval_op, image_ids=eval_ids)
+        ev_m = evaluate_predictions_with_size_and_visibility(
+            ground_truth=eval_gts,
+            predictions_operating=eval_op,
+            predictions_ranked=eval_ranked,
+            image_ids=eval_ids,
+            source_size_by_image=splits["eval"]["src_sizes"],
+            empty_image_ids=eval_empty,
+        )
 
         # Small & tiny GT recall at operating point (IoU 0.25)
         from forestpersons.evaluation import _match_predictions_at_iou
@@ -913,13 +946,13 @@ def run_stage3b_selective_sahi_pop(
             "est_latency_ms": round(est_ms, 2),
             "cal_thr_0425": round(thr, 6),
             "cal_feasible": bool(cal_sel["feasible_non_trivial"]),
-            "eval_R25": round(float(s_op["operating_point"]["iou_0.25"]["recall"]), 4),
-            "eval_FP25": round(float(s_op["operating_point"]["iou_0.25"]["fp_per_image"]), 4),
-            "eval_R50": round(float(s_op["operating_point"]["iou_0.50"]["recall"]), 4),
-            "FROC25_0425": round(float(s_rk["froc"]["iou_0.25"]["recall_at_fp"]["0.425"]), 4),
-            "FROC25_030": round(float(s_rk["froc"]["iou_0.25"]["recall_at_fp"]["0.300"]), 4),
-            "AP25": round(float(s_rk["ranked"]["AP25"]), 4),
-            "AP50": round(float(s_rk["ranked"]["AP50"]), 4),
+            "eval_R25": round(float(ev_m["R25"]), 4),
+            "eval_FP25": round(float(ev_m["FP25_img"]), 4),
+            "eval_R50": round(float(ev_m["R50"]), 4),
+            "FROC25_0425": round(float(ev_m["FROC25_0425"]), 4),
+            "FROC25_030": round(float(ev_m["FROC25_030"]), 4),
+            "AP25": round(float(ev_m["AP25"]), 4),
+            "AP50": round(float(ev_m["AP50"]), 4),
             "small_R25": round(small_r25, 4),
             "tiny_R25": round(tiny_r25, 4),
             "empty_FP_at_sel": round(emp_fp, 4),
@@ -1325,9 +1358,9 @@ def _generate_8_visualizations(
         vid = v["vp_id"]
         s_img = st3a["frame_u8"][v["ref_fkey"]]
         i_img = st3a["integral_by_vp"][vid]
-        saai_e = st3a["saai_by_vp_hot"][vid]["E_robust_diversity_weighted_saai"]
+        saai_d = st3a["saai_by_vp_hot"][vid]["D_continuous_rx_then_integrate"]
         mr25_b = [p for p in st3a["qual_aos_preds"]["exact_mr25"][vid] if p.confidence >= 0.90]
-        saai_b = [p for p in st3a["qual_aos_preds"]["saai_alone_E"][vid] if p.confidence >= 0.45]
+        saai_b = [p for p in st3a["qual_aos_preds"]["saai_alone_D"][vid] if p.confidence >= 0.45]
 
         axes[ri, 0].imshow(s_img, cmap="gray")
         axes[ri, 0].set_title(f"{v['scene']} Single Thermal + GT", fontsize=9)
@@ -1337,8 +1370,8 @@ def _generate_8_visualizations(
         axes[ri, 1].imshow(i_img, cmap="gray")
         axes[ri, 1].set_title(f"{v['scene']} GLV Integral", fontsize=9)
 
-        axes[ri, 2].imshow(saai_e, cmap="inferno", vmin=0, vmax=1)
-        axes[ri, 2].set_title(f"{v['scene']} Thermal SAAI (E) + Alerts", fontsize=9)
+        axes[ri, 2].imshow(saai_d, cmap="inferno", vmin=0, vmax=1)
+        axes[ri, 2].set_title(f"{v['scene']} Thermal SAAI (D) + Alerts", fontsize=9)
         for p in saai_b[:8]:
             axes[ri, 2].add_patch(patches.Rectangle((p.box[0], p.box[1]), p.box[2] - p.box[0], p.box[3] - p.box[1], lw=1.2, ec="cyan", fc="none"))
 
@@ -1363,7 +1396,7 @@ def _generate_8_visualizations(
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.5), dpi=130)
     models_plot = ["dino_unet_pseudo_16c7", "mr23_arm_c_pseudo", "dino_unet_box_16c7", "thermal_frozen_full_mvr", "thermal_lora_full_mvr", "thermal_yolo11s"]
     short_m = ["Pseudo\n16C.7", "MR-23\nArm C", "Box\n16C.7", "Frozen\nMVR", "LoRA\nMVR", "Thermal\nYOLO11s"]
-    apps_plot = ["1_sup_single_view", "2_sup_integral", "3_exact_mr25", "5a_saai_E_rerank_mr25", "6_saai_E_rescue_mr25", "7_saai_E_prop_sup_verify"]
+    apps_plot = ["1_sup_single_view", "2_sup_integral", "3_exact_mr25", "5a_saai_D_rerank_mr25", "6_saai_D_rescue_mr25", "7_saai_D_prop_sup_verify"]
     app_lbls = ["1: Single", "2: Integral", "3: Exact MR-25", "5: MR-25+SAAI Rerank", "6: MR-25+SAAI Rescue", "7: SAAI Prop+Sup"]
     x = np.arange(len(models_plot))
     w = 0.13
@@ -1372,11 +1405,11 @@ def _generate_8_visualizations(
         vals_froc = [next((r["pooled_FROC25_0425"] for r in rows_425 if r["model"] == m and r["approach"] == ak), 0.0) for m in models_plot]
         ax1.bar(x + (ai - 2.5) * w, vals_r25, width=w, label=al)
         ax2.bar(x + (ai - 2.5) * w, vals_froc, width=w, label=al)
-    # Add horizontal reference line for pure SAAI alone (best E_robust)
-    saai_best_r25 = next((r["loso_R25"] for r in rows_425 if r["model"] == "pure_saai_thermal_1d_hot" and r["approach"] == "4_saai_alone_E_robust_diversity_weighted_saai"), 0.0)
-    saai_best_froc = next((r["pooled_FROC25_0425"] for r in rows_425 if r["model"] == "pure_saai_thermal_1d_hot" and r["approach"] == "4_saai_alone_E_robust_diversity_weighted_saai"), 0.0)
-    ax1.axhline(saai_best_r25, color="red", ls="--", lw=1.4, label=f"4: Pure SAAI-E ({saai_best_r25:.3f})")
-    ax2.axhline(saai_best_froc, color="red", ls="--", lw=1.4, label=f"4: Pure SAAI-E ({saai_best_froc:.3f})")
+    # Add horizontal reference line for pure SAAI alone (best D_continuous)
+    saai_best_r25 = next((r["loso_R25"] for r in rows_425 if r["model"] == "pure_saai_thermal_1d_hot" and r["approach"] == "4_saai_alone_D_continuous_rx_then_integrate"), 0.0)
+    saai_best_froc = next((r["pooled_FROC25_0425"] for r in rows_425 if r["model"] == "pure_saai_thermal_1d_hot" and r["approach"] == "4_saai_alone_D_continuous_rx_then_integrate"), 0.0)
+    ax1.axhline(saai_best_r25, color="red", ls="--", lw=1.4, label=f"4: Pure SAAI-D ({saai_best_r25:.3f})")
+    ax2.axhline(saai_best_froc, color="red", ls="--", lw=1.4, label=f"4: Pure SAAI-D ({saai_best_froc:.3f})")
     for ax, ttl in [(ax1, "Scene-Disjoint LOSO R25 (<=0.425 FP/img)"), (ax2, "Pooled FROC25 @ 0.425 FP/img")]:
         ax.set_xticks(x)
         ax.set_xticklabels(short_m, fontsize=8.5)
@@ -1402,9 +1435,9 @@ def _generate_8_visualizations(
     ]:
         for oi, (ak, al) in enumerate([
             ("3_exact_mr25", "Exact MR-25"),
-            ("5a_saai_E_rerank_mr25", "MR-25 + SAAI Rerank"),
-            ("6_saai_E_rescue_mr25", "MR-25 + SAAI Rescue"),
-            ("4_saai_alone_E", "Pure SAAI-E"),
+            ("5a_saai_D_rerank_mr25", "MR-25 + SAAI-D Rerank"),
+            ("6_saai_D_rescue_mr25", "MR-25 + SAAI-D Rescue"),
+            ("4_saai_alone_D", "Pure SAAI-D"),
         ]):
             vs = [next((r["R25"] for r in st3a["per_scene_rows"] if r["model"] == mkey and r["approach"] == ak and r["scene"] == sc), 0.0) for sc in scenes_p]
             ax.bar(xs + (oi - 1.5) * 0.19, vs, width=0.19, label=al)
@@ -1601,13 +1634,19 @@ def _log_wandb_mr21(
     st4: dict[str, Any],
     device: torch.device,
 ) -> dict[str, Any]:
-    wcfg = wandb_config_from_args(
-        args,
-        default_group="mr21_saai_through_foliage",
-        default_job_type="evaluation",
-        default_run_name="mr21_saai_through_foliage_20261212",
-        default_tags=["mr21", "saai", "rx_anomaly", "aos", "pop_sahi", "forestbelongings", "sar_evaluation"],
-    )
+    wcfg = wandb_config_from_args(args)
+    if not wcfg.run_name:
+        wcfg = WandbConfig(
+            mode=wcfg.mode,
+            project=wcfg.project,
+            entity=wcfg.entity,
+            run_name="mr21_saai_through_foliage_20261212",
+            group=wcfg.group or "mr21_saai_through_foliage",
+            tags=wcfg.tags or ("mr21", "saai", "rx_anomaly", "aos", "pop_sahi", "forestbelongings", "sar_evaluation"),
+            directory=wcfg.directory,
+            local_root=wcfg.local_root,
+            phase=wcfg.phase if wcfg.phase != "unclassified" else "mr21_saai_through_foliage",
+        )
     config_payload = {
         "experiment_id": "mr21_saai_through_foliage",
         "zenodo_record": 7867080,
@@ -1618,8 +1657,7 @@ def _log_wandb_mr21(
         "retraining": False,
         "protected_test_accessed": False,
     }
-    tracker = ExperimentTracker(wcfg, config=config_payload)
-    tracker.start()
+    tracker = ExperimentTracker.start(wcfg, config=config_payload, job_type="evaluation")
 
     rows_425 = [r for r in st3a["approach_rows"] if abs(r["fp_budget"] - 0.425) < 1e-6]
     def _find_aos(m: str, a: str, k: str) -> float:
@@ -1631,10 +1669,10 @@ def _log_wandb_mr21(
     pseudo_mr25_r25 = _find_aos("dino_unet_pseudo_16c7", "3_exact_mr25", "loso_R25")
     pseudo_mr25_fp = _find_aos("dino_unet_pseudo_16c7", "3_exact_mr25", "loso_FP25")
     pseudo_mr25_froc = _find_aos("dino_unet_pseudo_16c7", "3_exact_mr25", "pooled_FROC25_0425")
-    pseudo_rerank_r25 = _find_aos("dino_unet_pseudo_16c7", "5a_saai_E_rerank_mr25", "loso_R25")
-    pseudo_rescue_r25 = _find_aos("dino_unet_pseudo_16c7", "6_saai_E_rescue_mr25", "loso_R25")
-    pure_saai_e_r25 = _find_aos("pure_saai_thermal_1d_hot", "4_saai_alone_E_robust_diversity_weighted_saai", "loso_R25")
-    pure_saai_e_froc = _find_aos("pure_saai_thermal_1d_hot", "4_saai_alone_E_robust_diversity_weighted_saai", "pooled_FROC25_0425")
+    pseudo_rerank_r25 = _find_aos("dino_unet_pseudo_16c7", "5a_saai_D_rerank_mr25", "loso_R25")
+    pseudo_rescue_r25 = _find_aos("dino_unet_pseudo_16c7", "6_saai_D_rescue_mr25", "loso_R25")
+    pure_saai_d_r25 = _find_aos("pure_saai_thermal_1d_hot", "4_saai_alone_D_continuous_rx_then_integrate", "loso_R25")
+    pure_saai_d_froc = _find_aos("pure_saai_thermal_1d_hot", "4_saai_alone_D_continuous_rx_then_integrate", "pooled_FROC25_0425")
 
     # Best selective SAHI on POP for dino_unet_pseudo_mask (top2 of 2x2 and top3 of 3x3 vs full 2x2/3x3)
     pop_p = {r["mode"]: r for r in st3b["pop_rows"] if r["model"] == "dino_unet_pseudo_mask"}
@@ -1647,8 +1685,8 @@ def _log_wandb_mr21(
         "aos_pseudo_exact_mr25_pooled_FROC25": pseudo_mr25_froc,
         "aos_pseudo_saai_rerank_loso_R25": pseudo_rerank_r25,
         "aos_pseudo_saai_rescue_loso_R25": pseudo_rescue_r25,
-        "aos_pure_saai_E_loso_R25": pure_saai_e_r25,
-        "aos_pure_saai_E_pooled_FROC25": pure_saai_e_froc,
+        "aos_pure_saai_D_loso_R25": pure_saai_d_r25,
+        "aos_pure_saai_D_pooled_FROC25": pure_saai_d_froc,
         "aos_saai_overhead_ms_vp": st3a["saai_mean_ms"],
         "pop_pseudo_ff_FROC25": float(pop_p["A_full_frame_256x320"]["FROC25_0425"]),
         "pop_pseudo_sel2x2_top2_FROC25": float(pop_p["8_SAAI_Sel_2x2_top2_plus_FF"]["FROC25_0425"]),
@@ -1665,72 +1703,84 @@ def _log_wandb_mr21(
         "rss_mib": _rss_mib(),
     }
     tracker.log(summary, step=1)
+    tracker.update_summary(summary)
 
     # Aggregate-only W&B tables + native bar charts (zero raw media/predictions)
-    if tracker.run is not None:
-        try:
-            import wandb
+    try:
+        tracker.log_table(
+            "mr21_aos_approaches",
+            columns=["model", "approach", "loso_R25", "loso_FP25", "pooled_FROC25_0425", "pooled_AP25", "empty_FP", "overhead_ms"],
+            rows=[
+                [r["model"], r["approach"], r["loso_R25"], r["loso_FP25"], r["pooled_FROC25_0425"], r["pooled_AP25"], r["empty_FP_at_sel_thr"], r["overhead_ms_vp"]]
+                for r in rows_425
+                if not r["model"].startswith("pure_saai_thermal_1d_abs")
+            ],
+        )
+        tracker.log_table(
+            "mr21_pop_selective_sahi",
+            columns=["model", "mode", "est_latency_ms", "tile_gt_coverage", "eval_R25", "FROC25_0425", "small_R25", "AP25"],
+            rows=[
+                [r["model"], r["mode"], r["est_latency_ms"], r["tile_gt_coverage"], r["eval_R25"], r["FROC25_0425"], r["small_R25"], r["AP25"]]
+                for r in st3b["pop_rows"]
+            ],
+        )
+        t_fb = tracker.log_table(
+            "mr21_forestbelongings_confusion",
+            columns=["method", "confirmed_person_R25", "belonging_fp_per_img", "non_person_img_fp_rate", "alerts_per_img"],
+            rows=[
+                [r["method"], r["confirmed_person_R25"], r["belonging_fp_per_img"], r["non_person_img_fp_rate"], r["alerts_per_img"]]
+                for r in st4["fb_det_rows"]
+            ],
+        )
+        t_pseudo_aos = tracker.log_table(
+            "mr21_aos_pseudo_approaches",
+            columns=["approach", "loso_R25", "pooled_FROC25"],
+            rows=[
+                [r["approach"], r["loso_R25"], r["pooled_FROC25_0425"]]
+                for r in rows_425
+                if r["model"] == "dino_unet_pseudo_16c7"
+            ]
+            + [["4_pure_saai_D", pure_saai_d_r25, pure_saai_d_froc]],
+        )
+        t_pseudo_pop = tracker.log_table(
+            "mr21_pop_pseudo_selective_sahi",
+            columns=["mode", "FROC25_0425", "est_latency_ms"],
+            rows=[[r["mode"], r["FROC25_0425"], r["est_latency_ms"]] for r in st3b["pop_rows"] if r["model"] == "dino_unet_pseudo_mask"],
+        )
+        if t_pseudo_aos is not None:
+            tracker.log_native_bar(
+                "aos_pseudo_loso_R25",
+                t_pseudo_aos,
+                label="approach",
+                value="loso_R25",
+                title="MR-21 AOS (DinoUNet Pseudo): LOSO R25 Across Approaches",
+            )
+        if t_pseudo_pop is not None:
+            tracker.log_native_bar(
+                "pop_selective_sahi_froc25",
+                t_pseudo_pop,
+                label="mode",
+                value="FROC25_0425",
+                title="MR-21 POP dev200 (Pseudo): Selective vs Full SAHI FROC25",
+            )
+        if t_fb is not None:
+            tracker.log_native_bar(
+                "fb_belonging_fp_per_img",
+                t_fb,
+                label="method",
+                value="belonging_fp_per_img",
+                title="MR-21 ForestBelongings: Belonging-Confusion FP/Image",
+            )
+    except Exception as exc:
+        print(f"[W&B warning] Native table/chart logging skipped: {exc}", flush=True)
 
-            t_aos = wandb.Table(
-                columns=["model", "approach", "loso_R25", "loso_FP25", "pooled_FROC25_0425", "pooled_AP25", "empty_FP", "overhead_ms"],
-                data=[
-                    [r["model"], r["approach"], r["loso_R25"], r["loso_FP25"], r["pooled_FROC25_0425"], r["pooled_AP25"], r["empty_FP_at_sel_thr"], r["overhead_ms_vp"]]
-                    for r in rows_425
-                    if not r["model"].startswith("pure_saai_thermal_1d_abs")
-                ],
-            )
-            t_pop = wandb.Table(
-                columns=["model", "mode", "est_latency_ms", "tile_gt_coverage", "eval_R25", "FROC25_0425", "small_R25", "AP25"],
-                data=[
-                    [r["model"], r["mode"], r["est_latency_ms"], r["tile_gt_coverage"], r["eval_R25"], r["FROC25_0425"], r["small_R25"], r["AP25"]]
-                    for r in st3b["pop_rows"]
-                ],
-            )
-            t_fb = wandb.Table(
-                columns=["method", "confirmed_person_R25", "belonging_fp_per_img", "non_person_img_fp_rate", "alerts_per_img"],
-                data=[
-                    [r["method"], r["confirmed_person_R25"], r["belonging_fp_per_img"], r["non_person_img_fp_rate"], r["alerts_per_img"]]
-                    for r in st4["fb_det_rows"]
-                ],
-            )
-            t_pseudo_aos = wandb.Table(
-                columns=["approach", "loso_R25", "pooled_FROC25"],
-                data=[
-                    [r["approach"], r["loso_R25"], r["pooled_FROC25_0425"]]
-                    for r in rows_425
-                    if r["model"] == "dino_unet_pseudo_16c7"
-                ]
-                + [["4_pure_saai_E", pure_saai_e_r25, pure_saai_e_froc]],
-            )
-            t_pseudo_pop = wandb.Table(
-                columns=["mode", "FROC25_0425", "est_latency_ms"],
-                data=[[r["mode"], r["FROC25_0425"], r["est_latency_ms"]] for r in st3b["pop_rows"] if r["model"] == "dino_unet_pseudo_mask"],
-            )
-            tracker.run.log(
-                {
-                    "mr21/aos_approaches_table": t_aos,
-                    "mr21/pop_selective_sahi_table": t_pop,
-                    "mr21/forestbelongings_confusion_table": t_fb,
-                    "mr21/aos_pseudo_loso_R25_bar": wandb.plot.bar(
-                        t_pseudo_aos, "approach", "loso_R25", title="MR-21 AOS (DinoUNet Pseudo): LOSO R25 Across Approaches"
-                    ),
-                    "mr21/pop_selective_sahi_froc25_bar": wandb.plot.bar(
-                        t_pseudo_pop, "mode", "FROC25_0425", title="MR-21 POP dev200 (Pseudo): Selective vs Full SAHI FROC25"
-                    ),
-                    "mr21/fb_belonging_fp_bar": wandb.plot.bar(
-                        t_fb, "method", "belonging_fp_per_img", title="MR-21 ForestBelongings: Belonging-Confusion FP/Image"
-                    ),
-                }
-            )
-        except Exception as exc:
-            print(f"[W&B warning] Native table/chart logging skipped: {exc}", flush=True)
-
+    run_obj = getattr(tracker, "_run", None)
     run_info = {
-        "run_id": getattr(tracker.run, "id", None),
-        "run_name": getattr(tracker.run, "name", None),
-        "run_url": getattr(tracker.run, "url", None),
+        "run_id": getattr(run_obj, "id", None),
+        "run_name": getattr(run_obj, "name", None),
+        "run_url": getattr(run_obj, "url", None),
     }
-    tracker.finish(summary_updates=summary)
+    tracker.finish()
     return run_info
 
 
@@ -1742,8 +1792,8 @@ def main() -> None:
     add_wandb_arguments(parser)
     args = parser.parse_args()
 
-    paths = ProjectPaths.discover(repo_root=_REPO_ROOT)
-    data_root = args.data_root if args.data_root is not None else paths.data_root
+    paths = ProjectPaths.from_environment(root=_REPO_ROOT)
+    data_root = args.data_root if args.data_root is not None else paths.data.parent
     yolo_py = args.yolo_python if args.yolo_python is not None else (data_root / ".venv-yolo" / "bin" / "python")
     device = _resolve_device(args.device)
     out_dir = data_root / "outputs" / "mr21_saai_through_foliage"

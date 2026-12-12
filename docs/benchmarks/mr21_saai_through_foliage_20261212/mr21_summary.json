@@ -1,0 +1,182 @@
+{
+  "experiment_id": "mr21_saai_through_foliage",
+  "date": "2026-12-12",
+  "device": "mps",
+  "elapsed_seconds": 690.59,
+  "rss_mib": 3098.5,
+  "workbook_name": "LogXY_Benchmark_20261212_mr21.xlsx",
+  "workbook_sheets": 65,
+  "visualizations": [
+    "01_zenodo_saai_original_vs_integral_and_rx.png",
+    "02_synthetic_saai_methods_and_nonperson_alert.png",
+    "03_aos_thermal_saai_maps_vs_mr25.png",
+    "04_aos_approaches_1_to_7_froc_comparison.png",
+    "05_aos_saai_recovered_vs_lost_and_per_scene.png",
+    "06_pop_selective_sahi_pareto_latency_vs_froc.png",
+    "07_forestbelongings_nonperson_confusion.png",
+    "08_mr21_recall_vs_density_and_compute_summary.png"
+  ],
+  "wandb": {
+    "run_id": "jxg2kvgq",
+    "run_name": "mr21_saai_through_foliage_20261212",
+    "run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/jxg2kvgq"
+  },
+  "zenodo_7867080_audit": {
+    "zenodo_record": 7867080,
+    "archive_name": "Data.zip",
+    "size_bytes": 123321012,
+    "expected_bytes": 123321012,
+    "size_matches_official": true,
+    "md5": "5a5514df086b3f953e517778d082dc4b",
+    "md5_matches_official": true,
+    "sha256": "6e537d6bff77a4cb4eb3344a174b3fcf08eb57b118c01d7d426bf8e0ecdf0185",
+    "zip_crc_ok": true,
+    "total_files": 139,
+    "num_scenarios": 6,
+    "videos": [
+      "Data/AOS.mp4"
+    ],
+    "other_metadata_files": [],
+    "modality": "simulated_rgb_only",
+    "has_real_field_images": false,
+    "has_thermal_images": false,
+    "has_camera_poses": false,
+    "has_target_gt_masks": false,
+    "has_person_box_annotations": false,
+    "scenarios": [
+      {
+        "scenario_id": "cloudy_density_300",
+        "condition": "cloudy",
+        "density_trees_per_ha": 300,
+        "num_single_images": 10,
+        "num_rx_images": 10,
+        "image_shape": [
+          512,
+          512,
+          3
+        ],
+        "rx_unique_values": 2,
+        "has_integral": true,
+        "has_ad_on_integral": true,
+        "has_saai": true,
+        "mae_mean_rx_vs_official_saai_u8": 0.4633,
+        "corr_mean_rx_vs_official_saai": 0.107898,
+        "mae_mean_single_vs_official_integral_u8": 4.6909
+      },
+      {
+        "scenario_id": "cloudy_density_400",
+        "condition": "cloudy",
+        "density_trees_per_ha": 400,
+        "num_single_images": 10,
+        "num_rx_images": 10,
+        "image_shape": [
+          512,
+          512,
+          3
+        ],
+        "rx_unique_values": 2,
+        "has_integral": true,
+        "has_ad_on_integral": true,
+        "has_saai": true,
+        "mae_mean_rx_vs_official_saai_u8": 0.3715,
+        "corr_mean_rx_vs_official_saai": 0.032034,
+        "mae_mean_single_vs_official_integral_u8": 4.6909
+      },
+      {
+        "scenario_id": "cloudy_density_500",
+        "condition": "cloudy",
+        "density_trees_per_ha": 500,
+        "num_single_images": 10,
+        "num_rx_images": 10,
+        "image_shape": [
+          512,
+          512,
+          3
+        ],
+        "rx_unique_values": 2,
+        "has_integral": true,
+        "has_ad_on_integral": true,
+        "has_saai": true,
+        "mae_mean_rx_vs_official_saai_u8": 0.2657,
+        "corr_mean_rx_vs_official_saai": 0.250707,
+        "mae_mean_single_vs_official_integral_u8": 4.6109
+      },
+      {
+        "scenario_id": "sunny_density_300",
+        "condition": "sunny",
+        "density_trees_per_ha": 300,
+        "num_single_images": 10,
+        "num_rx_images": 10,
+        "image_shape": [
+          512,
+          512,
+          3
+        ],
+        "rx_unique_values": 2,
+        "has_integral": true,
+        "has_ad_on_integral": true,
+        "has_saai": true,
+        "mae_mean_rx_vs_official_saai_u8": 0.6741,
+        "corr_mean_rx_vs_official_saai": 0.151598,
+        "mae_mean_single_vs_official_integral_u8": 17.0319
+      },
+      {
+        "scenario_id": "sunny_density_400",
+        "condition": "sunny",
+        "density_trees_per_ha": 400,
+        "num_single_images": 10,
+        "num_rx_images": 10,
+        "image_shape": [
+          512,
+          512,
+          3
+        ],
+        "rx_unique_values": 2,
+        "has_integral": true,
+        "has_ad_on_integral": true,
+        "has_saai": true,
+        "mae_mean_rx_vs_official_saai_u8": 0.5991,
+        "corr_mean_rx_vs_official_saai": 0.194211,
+        "mae_mean_single_vs_official_integral_u8": 19.784
+      },
+      {
+        "scenario_id": "sunny_density_500",
+        "condition": "sunny",
+        "density_trees_per_ha": 500,
+        "num_single_images": 10,
+        "num_rx_images": 10,
+        "image_shape": [
+          512,
+          512,
+          3
+        ],
+        "rx_unique_values": 2,
+        "has_integral": true,
+        "has_ad_on_integral": true,
+        "has_saai": true,
+        "mae_mean_rx_vs_official_saai_u8": 0.7144,
+        "corr_mean_rx_vs_official_saai": 0.220129,
+        "mae_mean_single_vs_official_integral_u8": 19.7831
+      }
+    ]
+  },
+  "rgb_ckpt_sha256": {
+    "rgb_yolo11s_train5000": "cf30fae2b6fc08c84a26c9310114fb15fe60e844b6e510d09003372f785cf896",
+    "rgb_frozen_full_mvr": "6843d1d519adb2fc26fd13827774c3b8c5c06a3ac6516ac4b394e1edc3f46796",
+    "rgb_lora_full_mvr": "67cca34f29ae99d11a6b945203a4820d33e942442aa4502d961875a211807400"
+  },
+  "synthetic_cal_thresholds": {
+    "rgb:A_single_rx": 0.8,
+    "rgb:B_integral_then_rx": 0.85,
+    "rgb:C_binary_rx_then_integrate": 0.3,
+    "rgb:D_continuous_rx_then_integrate": 0.3,
+    "rgb:E_robust_diversity_weighted_saai": 0.6,
+    "thermal:A_single_rx": 0.75,
+    "thermal:B_integral_then_rx": 0.85,
+    "thermal:C_binary_rx_then_integrate": 0.2,
+    "thermal:D_continuous_rx_then_integrate": 0.4,
+    "thermal:E_robust_diversity_weighted_saai": 0.45
+  },
+  "aos_saai_overhead_ms_vp": 416.21,
+  "pop_anom_routing_ms_img": 16.493
+}
