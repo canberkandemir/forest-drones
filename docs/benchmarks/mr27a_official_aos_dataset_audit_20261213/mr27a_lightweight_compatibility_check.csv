@@ -1,0 +1,15 @@
+representation,modality,model,source_thr,num_viewpoints,total_gt,R25_at_src_thr,FP25_per_img_at_src_thr,R25_any_candidate_ceiling,latency_ms
+raw4024677_warped_RGB_rect_6vp,RGB,rgb_yolo11s_train5000,0.04,6,41,0.0244,5.5,0.0488,167.79
+integral6382373_RGB_6vp,RGB,rgb_yolo11s_train5000,0.04,6,42,0.1667,3.333,0.2857,143.03
+raw4024677_warped_RGB_rect_6vp,RGB,rgb_frozen_full_mvr,0.59,6,41,0.0,0.5,0.122,206.72
+integral6382373_RGB_6vp,RGB,rgb_frozen_full_mvr,0.59,6,42,0.1429,0.667,0.5714,176.18
+raw4024677_warped_RGB_rect_6vp,RGB,rgb_lora_full_mvr,0.59,6,41,0.0,1.0,0.1463,171.93
+integral6382373_RGB_6vp,RGB,rgb_lora_full_mvr,0.59,6,42,0.2143,0.833,0.6667,170.37
+raw4024677_thermal_single_6vp,Thermal,dino_unet_pseudo_16c7,0.99,6,41,0.9512,1.833,0.9512,25.77
+raw4024677_thermal_integral_6vp,Thermal,dino_unet_pseudo_16c7,0.99,6,41,0.9512,1.5,0.9512,25.77
+raw4024677_thermal_single_6vp,Thermal,thermal_frozen_full_mvr,0.61,6,41,0.2439,1.0,0.7317,165.09
+raw4024677_thermal_integral_6vp,Thermal,thermal_frozen_full_mvr,0.61,6,41,0.1951,0.667,0.8293,165.09
+raw4024677_thermal_single_6vp,Thermal,thermal_lora_full_mvr,0.58,6,41,0.2439,1.333,0.8049,167.69
+raw4024677_thermal_integral_6vp,Thermal,thermal_lora_full_mvr,0.58,6,41,0.2927,1.5,0.8049,167.69
+raw4024677_thermal_single_6vp,Thermal,thermal_yolo11s,0.02,6,41,0.3171,4.167,0.6098,27.33
+raw4024677_thermal_integral_6vp,Thermal,thermal_yolo11s,0.02,6,41,0.0488,2.333,0.2683,27.33

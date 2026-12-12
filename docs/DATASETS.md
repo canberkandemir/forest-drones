@@ -11,7 +11,7 @@ researcher's responsibility.
 | ForestBelongings | RGB belongings annotations | False-positive analysis; non-commercial/use authorization gates apply |
 | POP | thermal person boxes | Cross-dataset/generalization and adaptation partitions; keep acquisition groups isolated |
 | SARD | UAV/search RGB boxes | Zero-shot cross-dataset pilot; severe domain shift |
-| AOS | RGB/thermal integral renderings and raw flights | Integral benchmark only; raw-view 3D reprojection blocked by missing geometry metadata |
+| AOS | Calibrated RGB + Thermal raw views (`Zenodo 4024677`, `3,089` non-TEST pairs, `0.000 m` / `0.8896°` rigid rig, `K_rect`, `COLMAP/points3D.txt`, `40` ref vps / `192` person GTs) & paired `512×512` RGB+T integrals (`Zenodo 6382373`, `4,266` non-TEST pairs w/ `100%` identical `.txt` person labels); `13` official `JKU-ICG/AOS` resources audited in `MR-27A` | Primary verified multimodal & calibrated multi-view+multimodal benchmark for `MR-07`, `MR-28`, and `MR-25`/`MR-18`; protected `TEST` flights (`F0–F7, F9, F11`) strictly locked; dense DEM/3D person GT still absent outside `F0` |
 | RGBTDronePerson | paired UAV RGB/thermal boxes | Tiny-object/fusion pilots; pairs are misaligned and evaluation is not verified scene-disjoint |
 | ISIC 2016 | RGB dermoscopy masks | Independent genuine-mask segmentation validation; not person detection |
 | NOMAD / Weitefeld / WiSARD | historical cross-dataset candidates | See Phase 15/16 reports; availability/annotation limitations vary |

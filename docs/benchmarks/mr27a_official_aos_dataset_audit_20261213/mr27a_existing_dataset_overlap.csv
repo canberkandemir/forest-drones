@@ -1,0 +1,14 @@
+dataset_id,already_used_in_repo,genuinely_new_in_mr27a,protected_test_overlap
+aos_person_classification_4024677,Yes (thermal ONLY in MR-08/17/18B/18C/25/26/26B/21),"YES: Verified 3,089 calibrated RGB_rect frames + RGB_poses.json + Sony A6000 calib + exact 0.890 deg rigid rig + COLMAP points3D.txt ALREADY ON DISK!","F0-F7, F9, F11 (STRICTLY LOCKED)"
+aos_rgb_thermal_integral_6382373,Yes (SARAOS_thermal ONLY in MR-18A & MR-24),"YES: Verified 4,266 paired 512x512 RGB integral images (SARAOS/AOS) with 100% byte-identical GT labels & 3.58 px alignment ALREADY ON DISK!","TEST split (F0-F7, F9, F11 STRICTLY LOCKED)"
+aos_image_fusion_10210035,Yes (MR-08/MR-17 full reproduction),No new data (confirmed Reciprocal Visibility link erroneously points here),None
+aos_saai_7867080,Yes (MR-21 complete audit & reproduction),No new data (6 simulated RGB scenes only),None
+aos_iaos_6966437,Yes (MR-20A complete audit & reproduction),"No new data (thermal-only stationary sequences, 0 box GT)",None
+aos_camera_arrays_5680949,Yes (MR-20B complete audit & reproduction),"No new data (20 RGB-only uncalibrated static sets, 0 GT)",None
+aos_combined_classification_5013640,No (direct archive not downloaded),Redundant: derived from the exact same 18 SARAOS flights already local in 4024677 & 6382373,High (same 18 SARAOS flights)
+aos_autonomous_sar_4349220,No,"New 1D autonomous thermal field flights & __Camera_Calibration.zip (useful reference for MR-27B UAV integration, not RGB-T)",Independent field flights
+aos_stereo_depth_8423145,No,New human stereo depth study + 4 COLMAP .ply scenes (computational stereo failed; no detection GT),None
+aos_swarms_7472380,No,New 11.66 GB simulated RGB+T drone-swarm sequences (synthetic-only; not needed given real 4024677),None
+aos_sim_33k,Audited in MR-22 (not downloaded),No new download (simulated Gazebo training set; training outside active scope),None
+aos_reciprocal_visibility,Audited in Bimber review,Verified duplicate broken Zenodo link in official AOS Data README (no separate archive),None
+aos_nesting_figshare_11836296,No,Inventory only (wildlife bird-nest domain; irrelevant to SAR person detection),None

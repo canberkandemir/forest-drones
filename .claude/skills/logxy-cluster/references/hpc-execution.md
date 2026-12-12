@@ -111,7 +111,12 @@ non-SLURM schedulers (PBS `#PBS`, LSF `#BSUB`).
   outputs directly to durable shared `$LOGXY_OUTPUT_ROOT` so wall-time eviction
   never loses progress.
 
-## 7. Priority Cluster Research Queue (Updated 2026-12-12)
+## 7. Priority Cluster Research Queue & Scope Transition Notice (Updated 2026-12-13)
+
+> **Active Scope Transition (2026-12-13, per Supervisor Dr. Davide Baroli):**
+> HPC cluster training, full-dataset training (`MR-09`, `MR-10`, `MR-11`), memory optimization, quantization, latency optimization, and edge deployment (`MR-14`) are **archived outside active project scope** for the remainder of the internship. The active final sequence is **`MR-22 [DONE] → MR-27A [DONE] → MR-07 [Mandatory Multi-Modal RGB–Thermal Fusion] → MR-28 [Mandatory Multi-View + Multi-Modal Fusion] → MR-27B [UAV Camera & AOS Integration] → MR-13 [Final Consolidation] → Final Model/Pipeline Selection → MR-15 [Handover]`**, executing directly on already-local verified AOS datasets (`Zenodo 4024677` + `Zenodo 6382373`, zero new downloads). All cluster scripts, `configs/hpc/*` templates, and historical queue instructions below remain preserved verbatim for external reproduction.
+
+9. **Official AOS Dataset Comprehensive Audit (`MR-27A`, `COMPLETED` 2026-12-13 on M4 MPS, W&B `230htgy0`, `69`-sheet workbook):** Audited all `13` official `JKU-ICG/AOS` datasets from primary sources; confirmed already-local `Zenodo 4024677` (`3,089` calibrated 1:1 RGB↔T pairs, `0.000 m` offset, `0.8896°` rigid rig, `K_rect`, `1.95M` `COLMAP points3D`, `40` ref vps / `192` GTs) and `Zenodo 6382373` (`4,266` exact RGB↔T integral pairs w/ `100%` identical `.txt` labels) directly enable `MR-07` and `MR-28` with zero new downloads; verified exact sign of $H_{\text{th}\to\text{rgb}} = K_{\text{rect}} R_{\text{rgb}} R_{\text{th}}^T K_{\text{rect}}^{-1}$ (`2.8–4.1 px` residual vs `8.6–12.1 px` inverse sign); proved integral RGB unlocks fixed RGB DINOv3 candidate recall `4.6–4.7×` (`0.146 → 0.667`); and documented that symmetric RGB+T runs cover `YOLO11s` & `Frozen/LoRA Full-MVR FCOS` while `DinoUNetInspired` (no RGB checkpoint) participates via heterogeneous best-per-modality fusion.
 
 Execute independent single-GPU jobs or job arrays (`configs/hpc/slurm_array_independent.sh`) in the canonical priority order from `docs/planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md`:
 

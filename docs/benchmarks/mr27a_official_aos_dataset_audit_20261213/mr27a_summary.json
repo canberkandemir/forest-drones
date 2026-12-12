@@ -1,0 +1,38 @@
+{
+  "experiment_id": "mr27a_official_aos_dataset_audit",
+  "date": "2026-12-13",
+  "device": "mps",
+  "elapsed_seconds": 50.53,
+  "rss_mib": 2797.6,
+  "workbook_name": "LogXY_Benchmark_20261213_mr27a.xlsx",
+  "workbook_sheets": 69,
+  "visualizations": [
+    "01_dataset_capability_matrix.png",
+    "02_raw_lowres_rgb_thermal_rigid_rig_alignment.png",
+    "03_zenodo_6382373_integral_rgb_thermal_pairs.png",
+    "04_multiview_rgb_thermal_aperture_geometry.png",
+    "05_cross_modal_shift_before_vs_after_homography.png",
+    "06_lightweight_rgb_thermal_detector_compatibility.png"
+  ],
+  "wandb": {
+    "run_id": "230htgy0",
+    "run_name": "mr27a_official_aos_audit_20261213",
+    "run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/230htgy0"
+  },
+  "official_datasets_audited": 13,
+  "raw4024677_non_test_rgb_thermal_pairs": 3089,
+  "integral6382373_non_test_pairs": 4266,
+  "raw4024677_shift_before_H_med_px": 4.243,
+  "raw4024677_shift_after_H_med_px": 4.0,
+  "rgb_ckpt_sha256": {
+    "rgb_yolo11s_train5000": "cf30fae2b6fc08c84a26c9310114fb15fe60e844b6e510d09003372f785cf896",
+    "rgb_frozen_full_mvr": "6843d1d519adb2fc26fd13827774c3b8c5c06a3ac6516ac4b394e1edc3f46796",
+    "rgb_lora_full_mvr": "67cca34f29ae99d11a6b945203a4820d33e942442aa4502d961875a211807400"
+  },
+  "symmetric_dino_unet_rgb_available": false,
+  "primary_mr07_datasets": [
+    "aos_person_classification_4024677",
+    "aos_rgb_thermal_integral_6382373"
+  ],
+  "primary_mr28_dataset": "aos_person_classification_4024677"
+}

@@ -1,0 +1,9 @@
+split,scene,is_empty,raw4024677_rgb_frames,raw4024677_thermal_frames,raw4024677_1to1_match,rig_center_offset_m,rig_rel_rot_deg,rig_rot_std_deg,ref_viewpoints_annotated,confirmed_person_gts,raw_edge_shift_before_H_px,raw_edge_shift_after_H_px,integral6382373_pairs,integral6382373_exact_txt_match,integral6382373_edge_shift_px
+TRAIN,O1,False,373,373,True,0.0,0.8896,3e-05,5,49,6.325,2.236,540,540,3.0
+TRAIN,O2,False,368,368,True,0.0,0.8896,2e-05,5,50,4.243,4.123,540,540,3.162
+TRAIN,O3,False,416,416,True,0.0,0.8896,0.0,5,22,5.657,7.071,540,540,3.0
+TRAIN,O4,False,382,382,True,0.0,0.8896,0.0,5,29,5.099,4.472,540,540,3.0
+TRAIN,O5,False,406,406,True,0.0,0.8896,0.0,5,20,2.236,4.472,540,540,3.162
+TRAIN,F8,True,358,358,True,0.0,0.8896,2e-05,5,0,2.236,3.0,486,486,4.0
+TRAIN,F10,True,399,399,True,0.0,0.8896,4e-05,5,0,3.0,4.0,540,540,3.162
+VALID,O6,False,387,387,True,0.0,0.8896,1e-05,5,22,4.472,2.236,540,540,4.123

@@ -1,0 +1,9 @@
+split,scene,is_empty,calibrated_mv_rgb_views,calibrated_mv_thermal_views,shared_colmap_world_frame,identical_K_rect_512,colmap_points3d_count,colmap_z_p05,colmap_z_p50,colmap_z_p95,colmap_z_span,mr25_n16_r55_ready_rgb_and_thermal,annotated_ref_vps,confirmed_gts
+TRAIN,O1,False,373,373,True,True,266003,7.562,8.22,8.863,1.301,True,5,49
+TRAIN,O2,False,368,368,True,True,234004,7.626,8.282,9.029,1.403,True,5,50
+TRAIN,O3,False,416,416,True,True,275021,6.614,7.314,8.174,1.56,True,5,22
+TRAIN,O4,False,382,382,True,True,250330,7.437,8.134,8.777,1.34,True,5,29
+TRAIN,O5,False,406,406,True,True,233365,6.861,7.431,7.691,0.83,True,5,20
+TRAIN,F8,True,358,358,True,True,148356,2.328,4.128,7.482,5.155,True,5,0
+TRAIN,F10,True,399,399,True,True,266536,3.495,7.294,10.929,7.434,True,5,0
+VALID,O6,False,387,387,True,True,229643,6.723,7.059,7.675,0.951,True,5,22
