@@ -1,0 +1,7 @@
+tile_grid,blend_mode,mean_seam_to_interior_ratio
+C_2x2,hann,4.68
+C_2x2,mean,9.794
+C_2x2,max,8.164
+D_3x3,hann,4.229
+D_3x3,mean,8.657
+D_3x3,max,8.068
