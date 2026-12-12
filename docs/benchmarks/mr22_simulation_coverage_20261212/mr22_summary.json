@@ -1,0 +1,33 @@
+{
+  "experiment_id": "mr22_simulation_coverage",
+  "date": "2026-12-12",
+  "device": "mps",
+  "elapsed_seconds": 332.72,
+  "rss_mib": 1255.9,
+  "workbook_name": "LogXY_Benchmark_20261212_mr22.xlsx",
+  "workbook_sheets": 67,
+  "visualizations": [
+    "01_controlled_occlusion_levels.png",
+    "02_camera_geometry_and_occlusion_quantities.png",
+    "03_observation_coverage_and_blind_spots.png",
+    "04_oracle_vs_deployable_visibility.png",
+    "05_recall_and_froc_vs_occlusion.png",
+    "06_adaptive_viewpoint_selection.png",
+    "07_altitude_and_fov_sensitivity.png",
+    "08_accuracy_vs_compute_cost.png"
+  ],
+  "wandb": {
+    "run_id": "9t8ss48p",
+    "run_name": "mr22_simulation_coverage_20261212",
+    "run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/9t8ss48p"
+  },
+  "cal_deployable_risk_threshold": 0.25,
+  "verified_ckpt_sha256": {
+    "dino_unet_pseudo_mask": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+    "dino_unet_box_mask": "4810e3633e019fa84ba8d9c1e01309258080520439a8d1ef6374d1d3ccc92b15",
+    "mr23_arm_c": "84f5fa05913a2408c13d7e24eb654b084da4543a73c62f862bba0c0a7e6c8b54",
+    "thermal_yolo11s": "92258ecd8701c4f252e780ad55cfac4513cfab0d573dc6081b981b298f2e9245",
+    "thermal_frozen_full_mvr": "62f8b89a78b3db1c9a4621098c22a1ea8a8e61940559e3e4c5728b968c3e6650",
+    "thermal_lora_full_mvr": "1c9b9d142676e51e88098d3f3c44ed7296e0d39d60eaa14357c69bf81d30e383"
+  }
+}
