@@ -45,3 +45,17 @@ python scripts/evaluate_phase13_yolo11s.py \
   --budget 5000 --output-dir "$LOGXY_OUTPUT_ROOT/evaluation/yolo_val600" \
   --device auto --wandb-project "$WANDB_PROJECT" --wandb-entity "$WANDB_ENTITY"
 ```
+
+## Historical SAR Saved-Prediction Re-evaluation (`MR-24`)
+
+To audit historical saved predictions across `IoU 0.25 / 0.50 / 0.75` without retraining or rerunning inference — enforcing `assert_mr24_split_allowed` to block protected `TEST` partitions, verifying historical `AP50/AP75/Recall/FP` reproduction before accepting `AP25`, decomposing localization errors, and computing paired folder/image bootstrap confidence intervals — use:
+
+```bash
+python scripts/run_mr24_historical_sar_reevaluation.py \
+  --artifact-root "$LOGXY_DATA_ROOT/.." \
+  --output-dir "$LOGXY_OUTPUT_ROOT/mr24_historical_sar_reevaluation" \
+  --workbook-in "$LOGXY_OUTPUT_ROOT/mr23_joint_dino_unet_fcos/LogXY_Benchmark_20261211_mr23.xlsx" \
+  --wandb-mode online --wandb-project "$WANDB_PROJECT" --wandb-entity "$WANDB_ENTITY"
+```
+
+See [`docs/reports/mr24_historical_sar_reevaluation_2026-12-12.md`](reports/mr24_historical_sar_reevaluation_2026-12-12.md) for the verified 49-run non-TEST audit (`W&B qh93g40r`).

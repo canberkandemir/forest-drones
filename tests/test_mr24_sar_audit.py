@@ -142,7 +142,22 @@ def test_mr24_truncation_detection_repro_check_and_bootstrap() -> None:
         bad = verify_historical_reproduction({"AP50": 0.8133}, {"AP50": 0.8500})
         assert ok["passed"] and not bad["passed"]
 
-        # Paired SAR bootstrap
+        # Paired SAR bootstrap + exact vectorized weighted_ap parity check
+        import numpy as np
+        from forestpersons.evaluation import DEFAULT_RECALL_THRESHOLDS
+        from forestpersons.mr24_sar_audit import _weighted_ap_batch_exact
+        from forestpersons.statistical_validation import match_ranked_outcomes, paired_folder_samples, weighted_ap
+
+        gt_by_img = {g.image_id: [g] for g in gts}
+        pred_by_img = {i: [p for p in ranked_preds if p.image_id == i] for i in img_ids}
+        fmap = {1: 0, 2: 0, 3: 1, 4: 1}
+        outs25 = match_ranked_outcomes(gt_by_img, pred_by_img, img_ids, fmap, 0.25)
+        smat = paired_folder_samples(2, 25, 42)
+        gt_by_g = np.array([2, 2], dtype=int)
+        fast = _weighted_ap_batch_exact(outs25, smat, gt_by_g, np.asarray(DEFAULT_RECALL_THRESHOLDS))
+        slow = np.array([weighted_ap(outs25, smat[j], gt_by_g)[0] for j in range(25)])
+        assert float(np.max(np.abs(fast - slow))) < 1e-12
+
         boot = paired_sar_bootstrap(
             models_preds={"m_high": ranked_preds, "m_low": trunc_preds},
             ground_truth=gts, image_ids=img_ids, group_of=group_of,

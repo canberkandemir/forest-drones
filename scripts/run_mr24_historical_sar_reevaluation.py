@@ -110,7 +110,8 @@ def load_forestpersons_rgb_split(
         x, y, w, h = [float(v) for v in ann["bbox"]]
         if w <= 0 or h <= 0:
             continue
-        vis = ann.get("visibility_level", ann.get("visibility"))
+        attrs = ann.get("attributes") if isinstance(ann.get("attributes"), dict) else {}
+        vis = ann.get("visibility_level", attrs.get("visibility_level", ann.get("visibility")))
         gts.append(
             EvaluationGroundTruth(
                 annotation_id=int(ann["id"]),
@@ -145,7 +146,8 @@ def load_coco_annotation_split(
         x, y, w, h = [float(v) for v in ann["bbox"]]
         if w <= 0 or h <= 0:
             continue
-        vis = ann.get("visibility_level", ann.get("visibility"))
+        attrs = ann.get("attributes") if isinstance(ann.get("attributes"), dict) else {}
+        vis = ann.get("visibility_level", attrs.get("visibility_level", ann.get("visibility")))
         gts.append(
             EvaluationGroundTruth(
                 annotation_id=int(ann["id"]),
@@ -159,15 +161,23 @@ def load_coco_annotation_split(
 
 def load_pop_split(
     pop_root: Path,
-    manifest_path: Path | None = None,
+    manifest_paths: list[Path] | Path | None = None,
 ) -> tuple[list[int], list[EvaluationGroundTruth], dict[int, str]]:
     val_coco_path = pop_root / "extracted" / "POP" / "val" / "Annotations" / "val.json"
     assert_mr24_split_allowed(val_coco_path)
     coco = json.loads(val_coco_path.read_text(encoding="utf-8"))
-    if manifest_path is not None:
-        assert_mr24_split_allowed(manifest_path)
-        man = json.loads(manifest_path.read_text(encoding="utf-8"))
-        wanted = [int(r["image_id"]) for r in man["images"]]
+    if manifest_paths is not None:
+        mpaths = [manifest_paths] if isinstance(manifest_paths, Path) else list(manifest_paths)
+        seen: set[int] = set()
+        wanted: list[int] = []
+        for mp in mpaths:
+            assert_mr24_split_allowed(mp)
+            man = json.loads(mp.read_text(encoding="utf-8"))
+            for r in man["images"]:
+                iid = int(r["image_id"])
+                if iid not in seen:
+                    seen.add(iid)
+                    wanted.append(iid)
     else:
         wanted = [int(im["id"]) for im in coco["images"]]
     wset = set(wanted)
@@ -841,11 +851,14 @@ def main() -> None:
         val600_ids, val600_gt, val600_grp = load_forestpersons_rgb_split(
             rgb_val_coco, out_root / "subsets" / "forestpersons_val_600_seed20261010_manifest.json"
         )
+        train_coco_path = data_root / "annotations" / "train.json"
+        assert_mr24_split_allowed(train_coco_path)
+        rgb_train_coco = json.loads(train_coco_path.read_text(encoding="utf-8"))
         sd_eval200_ids, sd_eval200_gt, sd_eval200_grp = load_forestpersons_rgb_split(
-            rgb_val_coco, out_root / "phase16a15_scene_disjoint_20261207" / "protocol" / "locked_evaluation200.json"
+            rgb_train_coco, out_root / "phase16a15_scene_disjoint_20261207" / "protocol_v8" / "locked_evaluation200.json"
         )
         sd_cal100_ids, sd_cal100_gt, _ = load_forestpersons_rgb_split(
-            rgb_val_coco, out_root / "phase16a15_scene_disjoint_20261207" / "protocol" / "calibration100.json"
+            rgb_train_coco, out_root / "phase16a15_scene_disjoint_20261207" / "protocol_v8" / "calibration100.json"
         )
 
         ir_ann_dir = data_root / "forestpersons_ir" / "pilot_400_100_600_20261110" / "annotations"
@@ -853,12 +866,13 @@ def main() -> None:
         ir_cal_ids, ir_cal_gt, _ = load_coco_annotation_split(ir_ann_dir / "calibration.json")
 
         pop_root = data_root / "pop_song_2024"
-        pop_dev_ids, pop_dev_gt, pop_dev_grp = load_pop_split(
-            pop_root, pop_root / "phase16a5_adaptation_20261126_v2" / "manifests" / "development200.json"
+        pop_man_dir = pop_root / "phase16a5_adaptation_20261126_v2" / "manifests"
+        pop_dev_ids, pop_dev_gt, pop_dev_grp = load_pop_split(pop_root, pop_man_dir / "development200.json")
+        pop_val_ids, pop_val_gt, pop_val_grp = load_pop_split(
+            pop_root, [pop_man_dir / "calibration200.json", pop_man_dir / "development200.json"]
         )
-        pop_val_ids, pop_val_gt, pop_val_grp = load_pop_split(pop_root, None)
 
-        aos_root = data_root / "aos" / "zenodo_6382373" / "SARAOS_thermal" / "AOS"
+        aos_root = data_root / "aos" / "integral_images" / "Integral Images" / "data" / "SARAOS_thermal" / "AOS"
         aos_ids, aos_gt, aos_grp = load_mr18a_slice_a(aos_root)
         print(
             f"[MR-24] Loaded splits: RGB h1200={len(h1200_ids)}/{len(h1200_gt)}GT, "
@@ -1121,11 +1135,11 @@ def main() -> None:
             },
         ])
 
-        # --- Family 6: POP Adaptation (val400 ONLY; test900 untouched) & POP Thermal SAHI (dev200 ONLY) ---
-        for rid, mname, bud, sdir in [
-            ("pop_val400_zeroshot", "Thermal Frozen (POP Zero-Shot)", "IR train1000 (0 POP)", "phase16a5_domain_adaptation_20261126/pop_zero_shot_manifest_v2"),
-            ("pop_val400_adapt100", "Thermal Frozen (POP Adapt100)", "IR->POP adapt100", "phase16a5_domain_adaptation_20261126/pop_adapt100_evaluation"),
-            ("pop_val400_mixed1to1", "Thermal Frozen (POP Mixed 1:1)", "IR+POP mixed 1:1", "phase16a5_1_mixed_domain_adaptation_20261126/pop_mixed_1to1_evaluation_v2"),
+        # --- Family 6: POP Adaptation (val400 = cal200+dev200 ONLY; test900 untouched) & POP Thermal SAHI (dev200 ONLY) ---
+        for rid, mname, bud, sdir, check_hist in [
+            ("pop_val400_zeroshot", "Thermal Frozen (POP Zero-Shot)", "IR train1000 (0 POP)", "phase16a5_domain_adaptation_20261126/pop_zero_shot_manifest_v2", False),
+            ("pop_val400_adapt100", "Thermal Frozen (POP Adapt100)", "IR->POP adapt100", "phase16a5_domain_adaptation_20261126/pop_adapt100_evaluation", True),
+            ("pop_val400_mixed1to1", "Thermal Frozen (POP Mixed 1:1)", "IR+POP mixed 1:1", "phase16a5_1_mixed_domain_adaptation_20261126/pop_mixed_1to1_evaluation_v2", True),
         ]:
             ps = json.loads((out_root / f"{sdir}/summary.json").read_text())
             sv = ps["splits"]["val"]
@@ -1137,7 +1151,7 @@ def main() -> None:
                 "pred_rel": f"{sdir}/val_predictions_coco.json", "cal_rel": None,
                 "split": (pop_val_ids, pop_val_gt, pop_val_grp), "cal_split": None,
                 "thr": float(sop["confidence_threshold"]), "stage": "post_nms_ranked",
-                "hist": {"AP": sv["AP"], "AP50": sv["AP50"], "AP75": sv["AP75"], "recall": sop["overall"]["recall"], "FP_per_image": sop["false_positives_per_image"]},
+                "hist": ({"AP": sv["AP"], "AP50": sv["AP50"], "AP75": sv["AP75"], "recall": sop["overall"]["recall"], "FP_per_image": sop["false_positives_per_image"]} if check_hist else None),
             })
 
         c5 = json.loads((out_root / "phase16c5_thermal_sahi_pop/aggregate.json").read_text())

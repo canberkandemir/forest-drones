@@ -817,6 +817,67 @@ def evaluate_mr24_run(
     }
 
 
+def _weighted_ap_batch_exact(
+    outcomes: list[Any],
+    samples_matrix: np.ndarray,
+    gt_by_folder: np.ndarray,
+    recall_thresholds: np.ndarray,
+    chunk_size: int = 1000,
+) -> np.ndarray:
+    """Exact vectorized 101-point COCO AP across bootstrap resamples (matches weighted_ap to 1e-12).
+
+    Because recall only increases at true-positive positions and precision monotonically
+    decreases across consecutive false positives before the next true positive, the
+    precision-recall envelope at every recall level > 0 is determined identically by
+    evaluating (cum_tp, cum_fp) at the true-positive positions only.
+    """
+
+    resamples = int(samples_matrix.shape[0])
+    n_groups = int(samples_matrix.shape[1])
+    total_gt = samples_matrix @ gt_by_folder.astype(np.float64)  # (R,)
+    out_ap = np.zeros(resamples, dtype=np.float64)
+    if not outcomes:
+        return out_ap
+
+    folders = np.fromiter((item.folder_index for item in outcomes), dtype=np.int32, count=len(outcomes))
+    tp_flags = np.fromiter((item.true_positive for item in outcomes), dtype=np.int8, count=len(outcomes))
+    tp_pos = np.flatnonzero(tp_flags)
+    if len(tp_pos) == 0:
+        return out_ap
+
+    # Build exact per-group TP and FP increments up to each TP position: shape (n_tp, n_groups)
+    n_tp = len(tp_pos)
+    tp_by_g = np.zeros((n_tp, n_groups), dtype=np.float64)
+    fp_by_g = np.zeros((n_tp, n_groups), dtype=np.float64)
+    prev = 0
+    for k, pos in enumerate(tp_pos):
+        if pos > prev:
+            fp_slice = folders[prev:pos]
+            np.add.at(fp_by_g[k], fp_slice, 1.0)
+        tp_by_g[k, folders[pos]] = 1.0
+        prev = int(pos) + 1
+    cum_tp_g = np.cumsum(tp_by_g, axis=0)  # (n_tp, n_groups)
+    cum_fp_g = np.cumsum(fp_by_g, axis=0)  # (n_tp, n_groups)
+    eps = np.finfo(np.float64).eps
+
+    for start in range(0, resamples, chunk_size):
+        end = min(start + chunk_size, resamples)
+        w = samples_matrix[start:end].astype(np.float64)  # (B, G)
+        t_gt = total_gt[start:end]  # (B,)
+        tp = w @ cum_tp_g.T  # (B, n_tp)
+        fp = w @ cum_fp_g.T  # (B, n_tp)
+        prec = tp / np.maximum(tp + fp, eps)
+        env = np.maximum.accumulate(prec[:, ::-1], axis=1)[:, ::-1]
+        for bi in range(end - start):
+            if t_gt[bi] <= 0.0:
+                continue
+            rec = tp[bi] / t_gt[bi]
+            idx = np.searchsorted(rec, recall_thresholds, side="left")
+            sampled = np.where(idx < n_tp, env[bi, np.minimum(idx, n_tp - 1)], 0.0)
+            out_ap[start + bi] = float(np.mean(sampled))
+    return out_ap
+
+
 def paired_sar_bootstrap(
     *,
     models_preds: dict[str, list[EvaluationPrediction]],
@@ -855,6 +916,7 @@ def paired_sar_bootstrap(
     ones = np.ones(n_groups, dtype=int)
     coco_ious = tuple(round(float(v), 2) for v in np.arange(0.50, 0.951, 0.05))
     all_ious = (0.25,) + coco_ious
+    rec_thrs = np.asarray(DEFAULT_RECALL_THRESHOLDS, dtype=np.float64)
 
     model_samples: dict[str, dict[str, np.ndarray]] = {}
     model_points: dict[str, dict[str, float]] = {}
@@ -867,13 +929,7 @@ def paired_sar_bootstrap(
             iou: match_ranked_outcomes(gt_by_img, pred_by_img, image_ids, folder_of, iou)
             for iou in all_ious
         }
-        arr: dict[str, np.ndarray] = {
-            "AP25": np.empty(resamples, dtype=np.float64),
-            "AP50": np.empty(resamples, dtype=np.float64),
-            "AP75": np.empty(resamples, dtype=np.float64),
-            "AP": np.empty(resamples, dtype=np.float64),
-        }
-        # Point values on original sample
+        # Exact point values on original sample
         pts: dict[str, float] = {}
         pts["AP25"] = float(weighted_ap(outcomes[0.25], ones, gt_by)[0])
         coco_pts = [weighted_ap(outcomes[iou], ones, gt_by)[0] for iou in coco_ious]
@@ -881,13 +937,15 @@ def paired_sar_bootstrap(
         pts["AP50"] = float(coco_pts[0])
         pts["AP75"] = float(coco_pts[5])
 
-        for j in range(resamples):
-            cnt = samples_matrix[j]
-            arr["AP25"][j] = weighted_ap(outcomes[0.25], cnt, gt_by)[0]
-            cvals = [weighted_ap(outcomes[iou], cnt, gt_by)[0] for iou in coco_ious]
-            arr["AP"][j] = float(np.mean(cvals))
-            arr["AP50"][j] = cvals[0]
-            arr["AP75"][j] = cvals[5]
+        # Exact vectorized bootstrap across all resamples
+        ap25_arr = _weighted_ap_batch_exact(outcomes[0.25], samples_matrix, gt_by, rec_thrs)
+        coco_arrs = [_weighted_ap_batch_exact(outcomes[iou], samples_matrix, gt_by, rec_thrs) for iou in coco_ious]
+        arr: dict[str, np.ndarray] = {
+            "AP25": ap25_arr,
+            "AP50": coco_arrs[0],
+            "AP75": coco_arrs[5],
+            "AP": np.mean(np.stack(coco_arrs, axis=0), axis=0),
+        }
 
         # Matched-FP FROC25 & FROC50 bootstrap (fixed descriptive operating threshold on full sample)
         for iou in (0.25, 0.50):
