@@ -1,0 +1,21 @@
+condition|profile|prerequisite|alternative|boundary
+RGB only in source domain|rgb|Color image and compatible calibration|selective|No automated RGB-only AOS decision
+Thermal only in source domain|thermal|Source-like sensor and contrast|thermal_quiet|Check frozen FP on new sequences
+Registered pair without multiple views|single|Usable thermal frame|rgb|Review RGB separately, no multi-view claim
+Static calibrated thermal views|geometry|Validated depth, poses, timestamps and thermal response|single|Insufficient baselines invalidate consensus
+Static calibrated pairs|rescue|Matched thermal views and same-plane RGB integral|weighted|Score calibration must be recovered independently
+Priority on accurate coordinates|localize|Per-view registration and verified plane|weighted|Research comparison only until FP constraint passes
+Unknown or missing geometry|single|Thermal frame present|rgb|Disable projection and mark unreliable
+Uncertain reference plane|single|Retain native frame coordinates|rgb|Do not use projected coordinates
+Registration unreliable|geometry|Thermal geometry independently valid|single|Disable RGB fusion
+Moving synchronized pair|sync_weighted|Validated common exposure time and poses|sync_localize|Simulation only
+Moving synchronized thermal|sync|Simultaneous thermal views|kalman|Simulation only
+Sequential movement|short|Time-ordered short aperture and poses|mono_track|No optimal window established
+Unknown motion|single|Native frame|short|Do not assume static alignment
+Small projected targets|tiles|Validated pixel scale and tile calibration|rescue|Thermal tiles alone can inflate FP
+Dense vegetation|coverage|Pose and footprint model|geometry|Unobserved cells remain unknown
+Low thermal contrast|contrast|Aligned RGB and thermal with verified response|rgb|Flag uncertain, no automatic absence or success
+Missing RGB|geometry|Static calibrated thermal observations|single|No multimodal boost
+Missing thermal|rgb|Source-compatible RGB|manual|AOS RGB detections require review
+Failed score calibration|manual|Preserve provenance and observed area|saai|Withhold automatic decisions
+Missing both streams|manual|None|none|No observation

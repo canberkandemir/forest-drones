@@ -1,0 +1,31 @@
+id|method|status|use_case|weights|source|operation|alternative|why|limit
+rgb|YOLO11s train5000|reference|Standalone RGB|Y|24:2|frame|selective|Best matched AP50, AP75 and R50 with spare FP budget|Exposed folders and poor aerial transfer
+rgb_frozen|DINOv3 frozen Full-MVR FCOS|comparator|Standalone RGB|F|24:3|frame|rgb|Lower FP50 than LoRA|Lower AP50 than YOLO
+rgb_lora|DINOv3 LoRA Full-MVR FCOS|component|RGB fusion partner|L|24:4|frame|rgb|Partner of measured AOS rescue and refinement. Standalone row shown here|No viable raw RGB-only AOS calibration
+selective|YOLO11s plus LoRA FCOS rule B|optional|Recall-oriented RGB|Y S|legacy|support|rgb|18 additional hits at 20 extra FP|Lower ranked AP and AR, separate historical recipe
+thermal|DINOv3 LoRA Full-MVR FCOS 3000|reference|Conventional thermal|T|24:31|frame|thermal_quiet|Joint highest locked R50 and better AP75 among ties|Less FP margin and weak AOS transfer
+thermal_quiet|DINOv3 frozen Full-MVR FCOS 3000|alternative|Conventional thermal|Q|24:30|frame|thermal|Ties R50 with fewer alarms|Lower strict localization
+thermal_compact|DINOv3 frozen Full-MVR FCOS 1000|alternative|Lower training budget|C|24:27|frame|thermal_quiet|Low FP at 1000 training images|Transfer needs calibration
+thermal_lora1000|DINOv3 LoRA Full-MVR FCOS 1000|alternative|Lower training budget|A|24:28|frame|thermal_compact|Slightly higher R50 at 1000 images|Higher FP50
+thermal_yolo|Thermal YOLO11s 1000|diagnostic|Thermal localization benchmark|U|24:29|frame|thermal|Strongest ranked AP75|FP50 exceeds budget
+box|Dino U-Net box mask|alternative|Thermal segmentation control|B|24:36|frame|thermal|Low validation FP50|Weak geometric AOS transfer
+pseudo|Dino U-Net pseudo mask|component|Thermal segmentation control|P|24:37|frame|box|Transfer to AOS outweighs lower IR validation AP|Mask supervision is approximate
+single|Dino U-Net pseudo single view|fallback|AOS thermal without geometry|P|28:3|single|geometry|Coarse detection with one thermal frame|Empty FP exceeds target, folds not exported
+geometry|Thermal geometric consensus|reference|Thermal AOS fallback|P|28:6|geometry|single|Strong coarse recall without RGB|Plane and motion sensitive
+rescue|Thermal consensus then RGB rescue|reference|Maximum recall|P L|28:13|F_th_primary_rgb_rescue|weighted|Tied recall with more FP margin|No published rescue fold cutoffs or paired interval
+weighted|Alignment-tolerant weighted boxes|alternative|Maximum recall|P L|28:12|E_wbf_align_tol|rescue|Higher AP50 at same coarse recall|Only 0.025 FP margin
+localize|RGB refinement then box consensus|conditional|Maximum localization|P L|28:8|th_conf_unchanged_rgb_loc_refine|weighted|Best AOS AP50 and FROC50|Locked FP25 exceeds target
+tiles|Tiled thermal consensus and RGB rescue|conditional|Small targets|P L|29:23|F_mv_mm_max_recall_sahi2x2|rescue|High altitude and wide FoV ranked recovery|Synthetic subset, FP50 over budget
+contrast|Alignment-tolerant weighted boxes in heat|diagnostic|Low thermal contrast|P L|heat:63|G_mv_mm_wbf_align_tol|single|Some ranked signal remains|No locked hits at 310 K
+sync_weighted|Synchronized weighted boxes|conditional|Moving recall|P L|30:8|mv_mm_wbf|sync|14 hits with no measured ghosts|Six synthetic worlds
+sync|Synchronized thermal consensus|conditional|Moving thermal|P|30:5|thermal_mv|short|13 hits without RGB|Needs simultaneous calibrated views
+sync_localize|Synchronized per-view refinement|conditional|Moving localization|P L|30:9|mv_mm_max_loc|sync_weighted|Highest moving AP50|No exported moving AP75
+sync_rescue|Synchronized RGB rescue|alternative|Moving fusion|P L|30:7|mv_mm_max_recall|sync_weighted|Supplies the evaluated multimodal tracker|11 hits versus 14 with WBF
+sequential|Sequential full aperture|reject|Moving thermal|P|30:4|thermal_mv|short|Matched failure control|21 ghosts
+short|Four-frame thermal prefix|conditional|Sequential fallback|P|short:54|thermal_mv|single|Less temporal dispersion|Only three straight-path scenes
+kalman|Thermal consensus and Kalman centers|conditional|Observed tracking|P|tracks:4|T1_kalman_center|byte|Uses thermal inputs alone|Two episodes, no decisive ranking
+byte|RGB rescue and ByteTrack-inspired association|alternative|Observed tracking|P L|tracks:5|T3_bytetrack_inspired|kalman|Preserves low-score association|Different detector stream
+mono_track|Single thermal and ByteTrack-inspired association|fallback|Sequential tracking|P|tracks:6|T3_bytetrack_inspired|short|Avoids a long static aperture|Lower identity continuity
+saai|Continuous hot thermal RX SAAI|diagnostic|Training-free thermal|none|21:8|4_saai_alone_D_continuous_rx_then_integrate|geometry|No learned weights required|Clutter and empty alerts
+adaptive|Uncertainty-based viewpoint selection|diagnostic|Coverage|P|22:26|E_uncertainty_adaptive|coverage|Compare image cues against geometry|No gain at 16, closed canopy failure
+coverage|Geometric coverage and baseline diversity|diagnostic|Coverage|P|22:21|D_geom_coverage|adaptive|Smaller simulated blind fraction at equal recall|Clear rays are oracle information
