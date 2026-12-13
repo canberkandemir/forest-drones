@@ -123,6 +123,7 @@ def _run_yolo_rgb_on_images(
     checkpoint: Path,
     items: list[tuple[str, np.ndarray]],
     cache_path: Path,
+    *, device: str | None = None,
 ) -> tuple[dict[str, list[dict[str, Any]]], float]:
     if cache_path.exists():
         d = json.loads(cache_path.read_text(encoding="utf-8"))
@@ -148,7 +149,7 @@ def _run_yolo_rgb_on_images(
             f"items = json.loads(open({str(man_p)!r}).read())\n"
             "preds = {}; t0 = time.perf_counter()\n"
             "for it in items:\n"
-            "    res = model.predict(source=it['path'], conf=0.005, iou=0.50, imgsz=640, verbose=False)[0]\n"
+            f"    res = model.predict(device={device!r}, source=it['path'], conf=0.005, iou=0.50, imgsz=640, verbose=False)[0]\n"
             "    rows = []\n"
             "    if res.boxes is not None and len(res.boxes) > 0:\n"
             "        xyxy = res.boxes.xyxy.cpu().tolist()\n"
