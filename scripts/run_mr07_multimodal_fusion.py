@@ -97,8 +97,8 @@ ALL_NON_TEST_SCENES: tuple[str, ...] = POS_SCENES + EMPTY_SCENES
 THERMAL_SPECS: dict[str, dict[str, Any]] = {
     "thermal_yolo11s": {
         "display": "Thermal YOLO11s",
-        "rel_ckpt": "models/checkpoints/thermal/yolo11s_train1000_last.pt",
-        "fallback_ckpt": "outputs/phase16a6_thermal_yolo/runs/yolo11s_train1000/weights/last.pt",
+        "rel_ckpt": "outputs/forestpersons_ir/phase16a6_thermal_yolo_20261126/train1000_e20_seed20261116/weights/last.pt",
+        "fallback_ckpt": "models/checkpoints/thermal/yolo11s_train1000_last.pt",
         "expected_sha256_prefix": "92258ecd8701",
         "source_thr": 0.02,
         "mr18a_file": "thermal_yolo11s_predictions.json",
@@ -107,8 +107,8 @@ THERMAL_SPECS: dict[str, dict[str, Any]] = {
     },
     "thermal_frozen_full_mvr": {
         "display": "Thermal Frozen MVR",
-        "rel_ckpt": "models/checkpoints/thermal/frozen_full_mvr_train1000.pt",
-        "fallback_ckpt": "outputs/forestpersons_ir/phase5_frozen_mvr_train1000/best.pt",
+        "rel_ckpt": "outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train1000_frozen_steps750/final.pt",
+        "fallback_ckpt": "models/checkpoints/thermal/frozen_full_mvr_train1000.pt",
         "expected_sha256_prefix": "62f8b89a78b3",
         "source_thr": 0.61,
         "mr18a_file": "thermal_frozen_full_mvr_predictions.json",
@@ -117,8 +117,8 @@ THERMAL_SPECS: dict[str, dict[str, Any]] = {
     },
     "thermal_lora_full_mvr": {
         "display": "Thermal LoRA MVR",
-        "rel_ckpt": "models/checkpoints/thermal/lora_r4_qv_full_mvr_train3000.pt",
-        "fallback_ckpt": "outputs/forestpersons_ir/phase6_lora_mvr_train3000/best.pt",
+        "rel_ckpt": "outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train3000_lora_r4_steps750/final.pt",
+        "fallback_ckpt": "models/checkpoints/thermal/lora_r4_qv_full_mvr_train3000.pt",
         "expected_sha256_prefix": "1c9b9d142676",
         "source_thr": 0.58,
         "mr18a_file": "thermal_lora_full_mvr_predictions.json",
@@ -243,6 +243,14 @@ def _verify_all_checkpoints(data_root: Path) -> dict[str, dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 
+def _load_verified_dino_unet(ckpt_path: Path, device: torch.device) -> Any:
+    model = load_dino_unet_inspired(local_files_only=True)
+    payload = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    state = payload["trainable_state"] if isinstance(payload, dict) and "trainable_state" in payload else payload
+    model.load_trainable_state_dict(state)
+    return model.to(device).eval()
+
+
 def _run_dino_unet_box_on_images(
     ckpt_path: Path,
     items: list[tuple[str, np.ndarray]],
@@ -255,7 +263,7 @@ def _run_dino_unet_box_on_images(
         d = json.loads(cache_path.read_text(encoding="utf-8"))
         return d["predictions"], float(d.get("ms_per_image", 24.5))
 
-    model = load_dino_unet_inspired(ckpt_path, device=device)
+    model = _load_verified_dino_unet(ckpt_path, device=device)
     model.eval()
     preds_map: dict[str, list[dict[str, Any]]] = {}
     t0 = time.perf_counter()
@@ -276,12 +284,12 @@ def _run_dino_unet_box_on_images(
             logits = out["logits"] if isinstance(out, dict) else out
             probs = torch.sigmoid(logits)[:, 0].cpu().numpy().astype(np.float32)
         for (img_id, _), (h0, w0), pmap in zip(chunk, orig_sizes, probs):
-            # Phase 16C.7 box_mask exact preset: mask_thr=0.80, min_area=64, score_agg="mean" (keep low floor for ranking)
-            cands = extract_components_with_stats(pmap, mask_thr=0.80, orig_width=w0, orig_height=h0)
+            # Phase 16C.7 box_mask exact preset: mask_threshold=0.80, min_area=64, score_agg="mean" (keep low floor for ranking)
+            cands = extract_components_with_stats(pmap, image_id=img_id, source_size=(w0, h0), mask_threshold=0.80)
             dets = []
             for c in cands:
-                if c.area_px >= 64:
-                    dets.append({"box": list(c.box_xyxy), "confidence": float(c.score_mean)})
+                if c.mask_area_input_px >= 64:
+                    dets.append({"box": list(c.box), "confidence": float(c.score_mean)})
             dets.sort(key=lambda d: d["confidence"], reverse=True)
             preds_map[img_id] = dets
     if device.type == "mps":
@@ -588,11 +596,11 @@ def _eval_pred_map_sar(
     sar = evaluate_sar_detection_suite(
         gts_all,
         ev_all,
-        eval_ids,
-        operating_threshold=op_thr,
+        list(eval_ids),
+        confidence_threshold=op_thr,
         fp_budgets=(0.15, 0.25, 0.30, 0.35, 0.425),
     )
-    froc75 = evaluate_froc_at_iou(gts_all, ev_all, eval_ids, iou_threshold=0.75, fp_budgets=(0.425,))
+    froc75 = evaluate_froc_at_iou(gts_all, ev_all, list(eval_ids), iou_threshold=0.75, fp_budgets=(0.425,))
     # Candidate recall ceiling at IoU25 (no confidence floor)
     tot_gt = len(gts_all)
     ceil_tp = 0
@@ -601,21 +609,23 @@ def _eval_pred_map_sar(
         ceil_tp += sum(1 for _, mgt, _ in _match_predictions_at_iou(gts_by_img.get(iid, []), ev_i, 0.25) if mgt is not None)
     cand_ceil = (ceil_tp / tot_gt) if tot_gt > 0 else 0.0
 
-    op25 = sar["operating_point_by_iou"]["0.25"]
-    op50 = sar["operating_point_by_iou"]["0.50"]
-    op75 = sar["operating_point_by_iou"]["0.75"]
-    f25 = sar["froc_by_iou"]["0.25"]["recall_at_budget"]
-    f50 = sar["froc_by_iou"]["0.50"]["recall_at_budget"]
-    f75 = froc75["recall_at_budget"]
+    coco_s = sar["coco_standard"]
+    ap_iou = sar["ap_by_iou"]
+    op25 = sar["operating_by_iou"]["iou25"]
+    op50 = sar["operating_by_iou"]["iou50"]
+    op75 = sar["operating_by_iou"]["iou75"]
+    f25 = sar["froc_by_iou"]["iou25"]["recall_at_fp_budgets"]
+    f50 = sar["froc_by_iou"]["iou50"]["recall_at_fp_budgets"]
+    f75 = froc75["recall_at_fp_budgets"]
 
     return {
         "num_images": len(eval_ids),
         "total_gt": int(tot_gt),
-        "AP": round(float(sar["coco_ap"]), 5),
-        "AP25": round(float(sar["ap25"]), 5),
-        "AP50": round(float(sar["ap50"]), 5),
-        "AP75": round(float(sar["ap75"]), 5),
-        "AR100": round(float(sar["ar100"]), 5),
+        "AP": round(float(coco_s["AP"]), 5),
+        "AP25": round(float(ap_iou["AP25"]), 5),
+        "AP50": round(float(ap_iou["AP50"]), 5),
+        "AP75": round(float(ap_iou["AP75"]), 5),
+        "AR100": round(float(coco_s["AR@100"]), 5),
         "R25": round(float(op25["recall"]), 5),
         "P25": round(float(op25["precision"]), 5),
         "FP25": round(float(op25["fp_per_image"]), 5),
@@ -624,17 +634,17 @@ def _eval_pred_map_sar(
         "FP50": round(float(op50["fp_per_image"]), 5),
         "R75": round(float(op75["recall"]), 5),
         "FP75": round(float(op75["fp_per_image"]), 5),
-        "FROC25_015": round(float(f25.get("0.15", f25.get(0.15, 0.0))), 5),
-        "FROC25_025": round(float(f25.get("0.25", f25.get(0.25, 0.0))), 5),
-        "FROC25_030": round(float(f25.get("0.30", f25.get(0.30, 0.0))), 5),
-        "FROC25_035": round(float(f25.get("0.35", f25.get(0.35, 0.0))), 5),
-        "FROC25_0425": round(float(f25.get("0.425", f25.get(0.425, 0.0))), 5),
-        "FROC50_0425": round(float(f50.get("0.425", f50.get(0.425, 0.0))), 5),
-        "FROC75_0425": round(float(f75.get("0.425", f75.get(0.425, 0.0))), 5),
+        "FROC25_015": round(float(f25.get("0.15", 0.0)), 5),
+        "FROC25_025": round(float(f25.get("0.25", 0.0)), 5),
+        "FROC25_030": round(float(f25.get("0.3", f25.get("0.30", 0.0))), 5),
+        "FROC25_035": round(float(f25.get("0.35", 0.0)), 5),
+        "FROC25_0425": round(float(f25.get("0.425", 0.0)), 5),
+        "FROC50_0425": round(float(f50.get("0.425", 0.0)), 5),
+        "FROC75_0425": round(float(f75.get("0.425", 0.0)), 5),
         "cand_ceil_R25": round(float(cand_ceil), 5),
-        "ctr_err_px": round(float(sar["localization"]["iou25_median_center_error_px"] or 0.0), 3),
-        "area_ratio25": round(float(sar["localization"]["iou25_median_area_ratio"] or 0.0), 3),
-        "area_ratio50": round(float(sar["localization"]["iou50_median_area_ratio"] or 0.0), 3),
+        "ctr_err_px": round(float(op25.get("center_error_px_median") or 0.0), 3),
+        "area_ratio25": round(float(op25.get("area_ratio_median") or 0.0), 3),
+        "area_ratio50": round(float(op50.get("area_ratio_median") or 0.0), 3),
     }
 
 
@@ -712,6 +722,7 @@ def _run_loso_fusion(
     *,
     fp_budget: float = 0.425,
     rgb_preds_override: Mapping[str, Sequence[dict[str, Any]]] | None = None,
+    cal_memo: dict[tuple[str, str, str], dict[str, list[dict[str, Any]]]] | None = None,
 ) -> dict[str, Any]:
     """Strict leak-free 6-fold LOSO multimodal fusion: fit calibrators + threshold on cal fold only."""
 
@@ -723,6 +734,16 @@ def _run_loso_fusion(
     rgb_raw = rgb_preds_override if rgb_preds_override is not None else ds["preds"][rgb_model]
     th_raw = ds["preds"][th_model]
     loc_rel_th = float(THERMAL_SPECS[th_model]["loc_rel"])
+
+    def _get_cal_fold(mod_key: str, raw_map: Mapping[str, Sequence[dict[str, Any]]], fold_tag: str, c_ids: list[str], all_ids: list[str], can_memo: bool) -> dict[str, list[dict[str, Any]]]:
+        mkey = (ds["name"], mod_key, fold_tag)
+        if can_memo and cal_memo is not None and mkey in cal_memo:
+            return cal_memo[mkey]
+        cal_obj = fit_modality_score_calibrator(raw_map, ds["gts"], c_ids, iou_threshold=0.25)
+        res_map = calibrate_predictions_map({k: raw_map.get(k, []) for k in all_ids}, cal_obj)
+        if can_memo and cal_memo is not None:
+            cal_memo[mkey] = res_map
+        return res_map
 
     fold_metrics: list[dict[str, Any]] = []
     per_scene_res: dict[str, dict[str, Any]] = {}
@@ -736,11 +757,8 @@ def _run_loso_fusion(
         eval_ids = by_scene[held]
 
         # Independent per-modality calibration on calibration fold ONLY
-        cal_rgb = fit_modality_score_calibrator(rgb_raw, ds["gts"], cal_ids, iou_threshold=0.25)
-        cal_th = fit_modality_score_calibrator(th_raw, ds["gts"], cal_ids, iou_threshold=0.25)
-
-        rgb_cal_fold = calibrate_predictions_map({k: rgb_raw.get(k, []) for k in cal_ids + eval_ids}, cal_rgb)
-        th_cal_fold = calibrate_predictions_map({k: th_raw.get(k, []) for k in cal_ids + eval_ids}, cal_th)
+        rgb_cal_fold = _get_cal_fold(rgb_model, rgb_raw, held, cal_ids, cal_ids + eval_ids, rgb_preds_override is None)
+        th_cal_fold = _get_cal_fold(th_model, th_raw, held, cal_ids, cal_ids + eval_ids, True)
 
         fused_fold: dict[str, list[dict[str, Any]]] = {}
         for iid in cal_ids + eval_ids:
@@ -777,10 +795,8 @@ def _run_loso_fusion(
 
     # Populate empty-scene fused op_preds using official TRAIN-calibrated calibrator
     train_ids = [iid for iid in ds["img_ids"] if ds["meta"][iid]["split"] == "TRAIN"]
-    cal_r_tr = fit_modality_score_calibrator(rgb_raw, ds["gts"], train_ids)
-    cal_t_tr = fit_modality_score_calibrator(th_raw, ds["gts"], train_ids)
-    r_tr = calibrate_predictions_map({k: rgb_raw.get(k, []) for k in train_ids}, cal_r_tr)
-    t_tr = calibrate_predictions_map({k: th_raw.get(k, []) for k in train_ids}, cal_t_tr)
+    r_tr = _get_cal_fold(rgb_model, rgb_raw, "__TRAIN__", train_ids, train_ids, rgb_preds_override is None)
+    t_tr = _get_cal_fold(th_model, th_raw, "__TRAIN__", train_ids, train_ids, True)
     f_tr = {k: fuse_multimodal_frame(t_tr[k], r_tr[k], method, w_th=0.75, loc_rel_th=loc_rel_th, image_cues=ds["cues"].get(k)) for k in train_ids}
     sel_tr = select_atomic_threshold_at_fp_budget(f_tr, ds["gts"], train_ids, fp_budget=fp_budget)
     for iid in empty_ids:
@@ -862,7 +878,7 @@ def _run_method_h_feasibility(
         blend_items.append((iid, b))
 
     # Run fixed DinoUNet Pseudo on 50/50 blended input + extract DINOv3 blocks {3,6,9,12} similarity on paired RGB vs Thermal
-    pseudo_model = load_dino_unet_inspired(Path(verified_ckpts["dino_unet_pseudo_16c7"]["path"]), device=device)
+    pseudo_model = _load_verified_dino_unet(Path(verified_ckpts["dino_unet_pseudo_16c7"]["path"]), device=device)
     pseudo_model.eval()
 
     # Measure DINOv3 ViT-S/16 cross-modal cosine similarity per block inside GT person boxes vs background
@@ -916,10 +932,11 @@ def _run_method_h_feasibility(
                 block_cos_bg[li].append(float(np.mean(cos[~pmask])))
 
             # H1: pass 3-channel alpha-blended image into fixed DinoUNet Pseudo
-            logits_h1 = pseudo_model(xb)["logits"]
+            out_h1 = pseudo_model(xb)
+            logits_h1 = out_h1["logits"] if isinstance(out_h1, dict) else out_h1
             p_h1 = torch.sigmoid(logits_h1)[0, 0].cpu().numpy().astype(np.float32)
-            c_h1 = [c for c in extract_components_with_stats(p_h1, mask_thr=0.30, orig_width=512, orig_height=512) if c.area_px >= 64]
-            h1_pseudo_preds[iid] = sorted([{"box": list(c.box_xyxy), "confidence": float(c.score_p90)} for c in c_h1], key=lambda d: d["confidence"], reverse=True)
+            c_h1 = [c for c in extract_components_with_stats(p_h1, image_id=iid, source_size=(512, 512), mask_threshold=0.30) if c.mask_area_input_px >= 64]
+            h1_pseudo_preds[iid] = sorted([{"box": list(c.box), "confidence": float(c.score_p90)} for c in c_h1], key=lambda d: d["confidence"], reverse=True)
 
             # H2: training-free 50/50 DINOv3 intermediate feature averaging fed into fixed thermal decoder
             g_avg = [0.5 * fr + 0.5 * ft for fr, ft in zip(gr, gt_f)]
@@ -932,8 +949,8 @@ def _run_method_h_feasibility(
             d4 = pseudo_model.decode4(d8, f4)
             dec_full = torch.nn.functional.interpolate(d4, size=(256, 320), mode="bilinear", align_corners=False)
             p_h2 = torch.sigmoid(pseudo_model.full_resolution(dec_full))[0, 0].cpu().numpy().astype(np.float32)
-            c_h2 = [c for c in extract_components_with_stats(p_h2, mask_thr=0.30, orig_width=512, orig_height=512) if c.area_px >= 64]
-            h2_feat_avg_preds[iid] = sorted([{"box": list(c.box_xyxy), "confidence": float(c.score_p90)} for c in c_h2], key=lambda d: d["confidence"], reverse=True)
+            c_h2 = [c for c in extract_components_with_stats(p_h2, image_id=iid, source_size=(512, 512), mask_threshold=0.30) if c.mask_area_input_px >= 64]
+            h2_feat_avg_preds[iid] = sorted([{"box": list(c.box), "confidence": float(c.score_p90)} for c in c_h2], key=lambda d: d["confidence"], reverse=True)
 
     del pseudo_model
     gc.collect()
@@ -1604,6 +1621,7 @@ def main() -> None:
     scene_rows: list[dict[str, Any]] = []
 
     best_fused_b_op: dict[str, list[dict[str, Any]]] = {}
+    cal_memo: dict[tuple[str, str, str], dict[str, list[dict[str, Any]]]] = {}
     for ds in (ds_a, ds_b):
         # Identify strongest unimodal thermal detector on this dataset
         best_uni_th_id = max(THERMAL_SPECS.keys(), key=lambda m: uni_cache[(ds["name"], m)]["pooled"]["FROC25_0425"])
@@ -1654,7 +1672,7 @@ def main() -> None:
 
             method_results: dict[str, dict[str, Any]] = {}
             for m in FUSION_METHODS:
-                fres = _run_loso_fusion(ds, rmod, tmod, m, fp_budget=0.425)
+                fres = _run_loso_fusion(ds, rmod, tmod, m, fp_budget=0.425, cal_memo=cal_memo)
                 method_results[m] = fres
                 p = fres["pooled"]
                 fusion_rows.append(
@@ -1858,7 +1876,7 @@ def main() -> None:
                 for dx, dy in ((shift_px, 0.0), (-shift_px, 0.0), (0.0, shift_px), (0.0, -shift_px))
             ]
             # Evaluate E_wbf_loc_rel across 4 cardinal shifts and average
-            m_list = [_run_loso_fusion(ds, rmod, tmod, "E_wbf_loc_rel", rgb_preds_override=sm) for sm in shifted_maps]
+            m_list = [_run_loso_fusion(ds, rmod, tmod, "E_wbf_loc_rel", rgb_preds_override=sm, cal_memo=cal_memo) for sm in shifted_maps]
             align_rows.append(
                 {
                     "dataset": ds_tag,
@@ -1879,7 +1897,7 @@ def main() -> None:
         # Prepend non-shifted conditions in exact logical order
         prefix_rows = []
         for cname, cmeth, cmap in conds:
-            res = _run_loso_fusion(ds, rmod, tmod, cmeth, rgb_preds_override=cmap)
+            res = _run_loso_fusion(ds, rmod, tmod, cmeth, rgb_preds_override=cmap, cal_memo=cal_memo)
             p = res["pooled"]
             prefix_rows.append(
                 {
@@ -1907,7 +1925,7 @@ def main() -> None:
 
     # Add optical metadata breakdown (Dataset A conAHE & defocus) to summary
     opt_meta_diag: dict[str, Any] = {}
-    f_ref_a = _run_loso_fusion(ds_a, "rgb_lora_full_mvr", "dino_unet_pseudo_16c7", "F_th_primary_rgb_rescue")
+    f_ref_a = _run_loso_fusion(ds_a, "rgb_lora_full_mvr", "dino_unet_pseudo_16c7", "F_th_primary_rgb_rescue", cal_memo=cal_memo)
     u_th_a = uni_cache[("Dataset_A_Integral_6382373", "dino_unet_pseudo_16c7")]
     for flag in (False, True):
         sub_ids = [k for k in ds_a["img_ids"] if (not ds_a["meta"][k]["is_empty"]) and ds_a["meta"][k]["conAHE"] == flag]

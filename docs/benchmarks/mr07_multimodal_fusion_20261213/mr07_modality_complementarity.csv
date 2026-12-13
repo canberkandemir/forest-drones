@@ -1,0 +1,15 @@
+dataset,pair_id,pair_label,best_method,total_gt,num_images,detected_both,detected_rgb_only,detected_thermal_only,missed_both,thermal_misses_rescued_by_rgb_in_fusion,rgb_misses_rescued_by_thermal_in_fusion,unimodal_tp_lost_after_fusion,rgb_fp_total,thermal_fp_total,fused_fp_total,fp_delta_vs_thermal,fp_removed_vs_union,rgb_fp_per_img,thermal_fp_per_img,fused_fp_per_img,loc_improved_gt_0p02,loc_degraded_gt_0p02,loc_unchanged,mean_iou_delta_vs_thermal_tp
+Dataset_A_Integral_6382373,sym_yolo11s,YOLO11s (RGB+T),G_deployable_adaptive,2268,324,0,22,0,2246,0,0,22,187,0,167,167,109,0.5772,0.0,0.5154,0,0,0,0.0
+Dataset_A_Integral_6382373,sym_frozen_mvr,Frozen MVR (RGB+T),E_wbf_conf,2268,324,47,63,525,1633,12,490,86,184,160,164,4,187,0.5679,0.4938,0.5062,98,92,347,-0.0017
+Dataset_A_Integral_6382373,sym_lora_mvr,LoRA MVR (RGB+T),C_agree_iou_strict,2268,324,88,63,701,1416,43,343,383,179,201,181,-20,216,0.5525,0.6204,0.5586,161,134,131,-0.0017
+Dataset_A_Integral_6382373,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,B_union_nms,2268,324,13,9,1361,885,0,1361,9,187,82,82,0,187,0.5772,0.2531,0.2531,0,0,1374,0.0
+Dataset_A_Integral_6382373,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,F_th_primary_rgb_rescue,2268,324,77,33,1297,861,6,1294,30,184,82,82,0,184,0.5679,0.2531,0.2531,642,8,721,0.0305
+Dataset_A_Integral_6382373,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,E_wbf_loc_rel,2268,324,106,45,1268,849,8,1215,90,179,82,102,20,159,0.5525,0.2531,0.3148,360,5,956,0.0127
+Dataset_A_Integral_6382373,het_lora_box,RGB LoRA MVR + DinoUNet Box,C_agree_iou_strict,2268,324,36,115,252,1865,23,107,238,179,140,164,24,189,0.5525,0.4321,0.5062,97,19,26,0.0663
+Dataset_B_Raw_4024677,sym_yolo11s,YOLO11s (RGB+T),D_weighted_th_primary,192,30,0,0,44,148,0,44,0,0,16,18,2,1,0.0,0.5333,0.6,0,0,44,0.0
+Dataset_B_Raw_4024677,sym_frozen_mvr,Frozen MVR (RGB+T),B_union_nms,192,30,0,0,28,164,0,28,0,14,19,19,0,14,0.4667,0.6333,0.6333,0,0,28,0.0
+Dataset_B_Raw_4024677,sym_lora_mvr,LoRA MVR (RGB+T),D_weighted_rgb_primary,192,30,0,0,20,172,0,7,13,0,16,18,2,4,0.0,0.5333,0.6,0,1,6,-0.0393
+Dataset_B_Raw_4024677,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,B_union_nms,192,30,0,0,158,34,0,158,0,0,11,11,0,0,0.0,0.3667,0.3667,0,0,158,0.0
+Dataset_B_Raw_4024677,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,G_deployable_adaptive,192,30,0,0,158,34,0,158,0,14,11,11,0,14,0.4667,0.3667,0.3667,47,0,111,0.0153
+Dataset_B_Raw_4024677,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,F_th_primary_rgb_rescue,192,30,0,0,158,34,0,158,0,0,11,11,0,0,0.0,0.3667,0.3667,49,0,109,0.0154
+Dataset_B_Raw_4024677,het_lora_box,RGB LoRA MVR + DinoUNet Box,F_th_primary_rgb_rescue,192,30,0,0,20,172,0,20,0,0,12,12,0,0,0.0,0.4,0.4,6,2,12,0.0099

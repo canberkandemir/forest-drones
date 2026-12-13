@@ -1,0 +1,71 @@
+dataset,pair_id,pair_label,method,AP25,AP50,AP75,FROC25_0425,FROC50_0425,FROC75_0425,ctr_err_px,area_ratio25,area_ratio50
+Dataset_A_Integral_6382373,sym_yolo11s,YOLO11s (RGB+T),A_thermal_only,0.00167,0.00109,0.0,0.0,0.0,0.0,nan,0.0,0.0
+Dataset_A_Integral_6382373,sym_yolo11s,YOLO11s (RGB+T),E_wbf_conf,0.03474,0.01016,0.00063,0.0,0.0,0.0,nan,0.0,0.0
+Dataset_A_Integral_6382373,sym_yolo11s,YOLO11s (RGB+T),E_wbf_loc_rel,0.03493,0.0103,0.00063,0.0,0.0,0.0,nan,0.0,0.0
+Dataset_A_Integral_6382373,sym_yolo11s,YOLO11s (RGB+T),E_wbf_align_tol,0.0341,0.00954,0.00062,0.0,0.0,0.0,nan,0.0,0.0
+Dataset_A_Integral_6382373,sym_yolo11s,YOLO11s (RGB+T),F_th_primary_rgb_rescue,0.00195,0.00051,8e-05,0.0,0.0,0.0,nan,0.0,0.0
+Dataset_A_Integral_6382373,sym_frozen_mvr,Frozen MVR (RGB+T),A_thermal_only,0.64472,0.2267,0.01463,0.22002,0.03704,0.00485,8.475,0.0,0.0
+Dataset_A_Integral_6382373,sym_frozen_mvr,Frozen MVR (RGB+T),E_wbf_conf,0.64829,0.22854,0.01194,0.21869,0.02998,0.00044,7.644,0.0,0.0
+Dataset_A_Integral_6382373,sym_frozen_mvr,Frozen MVR (RGB+T),E_wbf_loc_rel,0.64466,0.23182,0.01369,0.2112,0.03042,0.00044,7.43,0.0,0.0
+Dataset_A_Integral_6382373,sym_frozen_mvr,Frozen MVR (RGB+T),E_wbf_align_tol,0.64458,0.22596,0.01186,0.21252,0.02954,0.00044,7.472,0.0,0.0
+Dataset_A_Integral_6382373,sym_frozen_mvr,Frozen MVR (RGB+T),F_th_primary_rgb_rescue,0.64371,0.22712,0.01323,0.20899,0.04012,0.00353,7.632,0.0,0.0
+Dataset_A_Integral_6382373,sym_lora_mvr,LoRA MVR (RGB+T),A_thermal_only,0.70324,0.27699,0.01537,0.24162,0.03571,0.00044,6.357,0.0,0.0
+Dataset_A_Integral_6382373,sym_lora_mvr,LoRA MVR (RGB+T),E_wbf_conf,0.69976,0.28558,0.01126,0.2381,0.03527,0.00441,6.269,0.0,0.0
+Dataset_A_Integral_6382373,sym_lora_mvr,LoRA MVR (RGB+T),E_wbf_loc_rel,0.69937,0.28055,0.01234,0.2381,0.03616,0.00132,6.073,0.0,0.0
+Dataset_A_Integral_6382373,sym_lora_mvr,LoRA MVR (RGB+T),E_wbf_align_tol,0.70081,0.28122,0.01116,0.2328,0.03439,0.00441,6.304,0.0,0.0
+Dataset_A_Integral_6382373,sym_lora_mvr,LoRA MVR (RGB+T),F_th_primary_rgb_rescue,0.70074,0.27945,0.01167,0.2209,0.03395,0.00176,6.38,0.0,0.0
+Dataset_A_Integral_6382373,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,A_thermal_only,0.90351,0.31942,0.00155,0.83995,0.04718,0.0,2.958,0.0,0.0
+Dataset_A_Integral_6382373,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,E_wbf_conf,0.90524,0.32741,0.00089,0.78263,0.0679,0.0,3.05,0.0,0.0
+Dataset_A_Integral_6382373,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,E_wbf_loc_rel,0.90524,0.31445,0.00142,0.78263,0.05203,0.0,2.991,0.0,0.0
+Dataset_A_Integral_6382373,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,E_wbf_align_tol,0.89753,0.3392,0.00124,0.7619,0.07672,0.0,3.301,0.0,0.0
+Dataset_A_Integral_6382373,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,F_th_primary_rgb_rescue,0.90199,0.34545,0.00318,0.7985,0.04541,0.0,2.991,0.0,0.0
+Dataset_A_Integral_6382373,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,A_thermal_only,0.90351,0.31942,0.00155,0.83995,0.04718,0.0,2.958,0.0,0.0
+Dataset_A_Integral_6382373,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,E_wbf_conf,0.8993,0.43596,0.0072,0.78395,0.12919,0.00441,2.991,0.0,0.0
+Dataset_A_Integral_6382373,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,E_wbf_loc_rel,0.8993,0.35101,0.00306,0.78395,0.05776,0.0,2.958,0.0,0.0
+Dataset_A_Integral_6382373,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,E_wbf_align_tol,0.8991,0.52057,0.02119,0.76499,0.13228,0.00353,3.304,0.0,0.0
+Dataset_A_Integral_6382373,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,F_th_primary_rgb_rescue,0.89954,0.41948,0.0078,0.80335,0.07187,0.00088,2.998,0.0,0.0
+Dataset_A_Integral_6382373,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,A_thermal_only,0.90351,0.31942,0.00155,0.83995,0.04718,0.0,2.958,0.0,0.0
+Dataset_A_Integral_6382373,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,E_wbf_conf,0.89974,0.46515,0.00987,0.80115,0.14771,0.00397,3.101,0.0,0.0
+Dataset_A_Integral_6382373,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,E_wbf_loc_rel,0.89998,0.3637,0.00441,0.80952,0.06173,0.0,2.958,0.0,0.0
+Dataset_A_Integral_6382373,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,E_wbf_align_tol,0.90202,0.5502,0.02224,0.77734,0.15476,0.00265,3.433,0.0,0.0
+Dataset_A_Integral_6382373,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,F_th_primary_rgb_rescue,0.90507,0.42384,0.0088,0.79718,0.07187,0.0,2.998,0.0,0.0
+Dataset_A_Integral_6382373,het_lora_box,RGB LoRA MVR + DinoUNet Box,A_thermal_only,0.2466,0.08118,0.00217,0.12654,0.03086,0.00397,5.484,0.0,0.0
+Dataset_A_Integral_6382373,het_lora_box,RGB LoRA MVR + DinoUNet Box,E_wbf_conf,0.3941,0.13926,0.00637,0.10229,0.04586,0.00529,6.635,0.0,0.0
+Dataset_A_Integral_6382373,het_lora_box,RGB LoRA MVR + DinoUNet Box,E_wbf_loc_rel,0.39885,0.12666,0.00583,0.10758,0.03395,0.00353,6.935,0.0,0.0
+Dataset_A_Integral_6382373,het_lora_box,RGB LoRA MVR + DinoUNet Box,E_wbf_align_tol,0.38422,0.13016,0.00542,0.08907,0.03748,0.00397,6.865,0.0,0.0
+Dataset_A_Integral_6382373,het_lora_box,RGB LoRA MVR + DinoUNet Box,F_th_primary_rgb_rescue,0.28723,0.10238,0.0054,0.07937,0.02249,0.00265,7.019,0.0,0.0
+Dataset_B_Raw_4024677,sym_yolo11s,YOLO11s (RGB+T),A_thermal_only,0.42891,0.2393,0.00113,0.21875,0.10938,0.0,4.753,0.0,0.0
+Dataset_B_Raw_4024677,sym_yolo11s,YOLO11s (RGB+T),E_wbf_conf,0.39348,0.21842,0.0012,0.14062,0.08854,0.0,4.258,0.0,0.0
+Dataset_B_Raw_4024677,sym_yolo11s,YOLO11s (RGB+T),E_wbf_loc_rel,0.39348,0.21842,0.0012,0.14062,0.08854,0.0,4.502,0.0,0.0
+Dataset_B_Raw_4024677,sym_yolo11s,YOLO11s (RGB+T),E_wbf_align_tol,0.3921,0.21032,0.00256,0.14062,0.08854,0.00521,4.258,0.0,0.0
+Dataset_B_Raw_4024677,sym_yolo11s,YOLO11s (RGB+T),F_th_primary_rgb_rescue,0.39575,0.22061,0.00159,0.13542,0.09896,0.0,4.502,0.0,0.0
+Dataset_B_Raw_4024677,sym_frozen_mvr,Frozen MVR (RGB+T),A_thermal_only,0.50173,0.23264,0.01259,0.10938,0.01562,0.0,6.252,0.0,0.0
+Dataset_B_Raw_4024677,sym_frozen_mvr,Frozen MVR (RGB+T),E_wbf_conf,0.4809,0.22623,0.01151,0.09375,0.0,0.0,6.314,0.0,0.0
+Dataset_B_Raw_4024677,sym_frozen_mvr,Frozen MVR (RGB+T),E_wbf_loc_rel,0.48254,0.22645,0.01151,0.09375,0.0,0.0,6.314,0.0,0.0
+Dataset_B_Raw_4024677,sym_frozen_mvr,Frozen MVR (RGB+T),E_wbf_align_tol,0.47156,0.225,0.0115,0.08333,0.0,0.0,6.117,0.0,0.0
+Dataset_B_Raw_4024677,sym_frozen_mvr,Frozen MVR (RGB+T),F_th_primary_rgb_rescue,0.47578,0.22821,0.01169,0.10417,0.01042,0.0,6.115,0.0,0.0
+Dataset_B_Raw_4024677,sym_lora_mvr,LoRA MVR (RGB+T),A_thermal_only,0.54299,0.2023,0.01438,0.05729,0.0,0.0,10.471,0.0,0.0
+Dataset_B_Raw_4024677,sym_lora_mvr,LoRA MVR (RGB+T),E_wbf_conf,0.5239,0.19235,0.01311,0.03646,0.0,0.0,10.757,0.0,0.0
+Dataset_B_Raw_4024677,sym_lora_mvr,LoRA MVR (RGB+T),E_wbf_loc_rel,0.52689,0.19808,0.01389,0.03646,0.0,0.0,10.815,0.0,0.0
+Dataset_B_Raw_4024677,sym_lora_mvr,LoRA MVR (RGB+T),E_wbf_align_tol,0.51466,0.1922,0.01177,0.04167,0.0,0.0,10.757,0.0,0.0
+Dataset_B_Raw_4024677,sym_lora_mvr,LoRA MVR (RGB+T),F_th_primary_rgb_rescue,0.5232,0.20033,0.01387,0.04167,0.0,0.0,10.425,0.0,0.0
+Dataset_B_Raw_4024677,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,A_thermal_only,0.87546,0.33011,9e-05,0.86458,0.10938,0.0,2.917,0.0,0.0
+Dataset_B_Raw_4024677,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,E_wbf_conf,0.8709,0.32792,9e-05,0.875,0.10417,0.0,2.943,0.0,0.0
+Dataset_B_Raw_4024677,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,E_wbf_loc_rel,0.8709,0.32792,9e-05,0.875,0.10417,0.0,2.943,0.0,0.0
+Dataset_B_Raw_4024677,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,E_wbf_align_tol,0.8713,0.35674,0.014,0.875,0.11979,0.01042,2.973,0.0,0.0
+Dataset_B_Raw_4024677,het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,F_th_primary_rgb_rescue,0.87333,0.33952,0.00053,0.875,0.10417,0.0,2.971,0.0,0.0
+Dataset_B_Raw_4024677,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,A_thermal_only,0.87546,0.33011,9e-05,0.86458,0.10938,0.0,2.917,0.0,0.0
+Dataset_B_Raw_4024677,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,E_wbf_conf,0.88187,0.33784,0.00513,0.85938,0.10938,0.00521,2.956,0.0,0.0
+Dataset_B_Raw_4024677,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,E_wbf_loc_rel,0.88187,0.33784,9e-05,0.85938,0.10938,0.0,2.943,0.0,0.0
+Dataset_B_Raw_4024677,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,E_wbf_align_tol,0.88059,0.50325,0.00965,0.85938,0.20312,0.01562,2.937,0.0,0.0
+Dataset_B_Raw_4024677,het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,F_th_primary_rgb_rescue,0.8816,0.36006,9e-05,0.86979,0.125,0.0,2.943,0.0,0.0
+Dataset_B_Raw_4024677,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,A_thermal_only,0.87546,0.33011,9e-05,0.86458,0.10938,0.0,2.917,0.0,0.0
+Dataset_B_Raw_4024677,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,E_wbf_conf,0.88108,0.3362,0.0008,0.85938,0.10938,0.0,2.943,0.0,0.0
+Dataset_B_Raw_4024677,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,E_wbf_loc_rel,0.88108,0.3362,9e-05,0.85938,0.10938,0.0,2.943,0.0,0.0
+Dataset_B_Raw_4024677,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,E_wbf_align_tol,0.8793,0.4967,0.03192,0.85938,0.20312,0.03646,3.083,0.0,0.0
+Dataset_B_Raw_4024677,het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,F_th_primary_rgb_rescue,0.88155,0.34892,0.01008,0.875,0.125,0.00521,2.948,0.0,0.0
+Dataset_B_Raw_4024677,het_lora_box,RGB LoRA MVR + DinoUNet Box,A_thermal_only,0.33085,0.1581,0.00379,0.13021,0.05729,0.0,5.095,0.0,0.0
+Dataset_B_Raw_4024677,het_lora_box,RGB LoRA MVR + DinoUNet Box,E_wbf_conf,0.34332,0.14142,0.0035,0.10417,0.02083,0.00521,7.848,0.0,0.0
+Dataset_B_Raw_4024677,het_lora_box,RGB LoRA MVR + DinoUNet Box,E_wbf_loc_rel,0.32952,0.13516,0.00283,0.10417,0.02083,0.00521,8.09,0.0,0.0
+Dataset_B_Raw_4024677,het_lora_box,RGB LoRA MVR + DinoUNet Box,E_wbf_align_tol,0.33342,0.13691,0.00448,0.08854,0.02604,0.00521,9.045,0.0,0.0
+Dataset_B_Raw_4024677,het_lora_box,RGB LoRA MVR + DinoUNet Box,F_th_primary_rgb_rescue,0.30378,0.12985,0.00281,0.10417,0.02604,0.00521,7.265,0.0,0.0
