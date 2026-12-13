@@ -1,0 +1,6 @@
+method,category,LOSO_R25,FROC25_0425,AP50,empty_FP,mechanism
+F_P2b_strict_and_agree,negative_control_failure,0.20409,0.20312,0.08026,0.0,Strict cross-modal AND eliminates valid thermal-only MR-25 detections whenever RGB fails under camouflage nets/foliage
+F_P2b_simple_union_nms,negative_control_failure,0.98333,0.99479,0.34569,0.0,"Unvetted union pools RGB FPs into MR-25's clean top tail, degrading FROC25 and empty-forest FP control"
+F_P1_mm_then_mv_wbf,early_decision_fusion_limit,0.26983,0.29167,0.74307,0.0,Fusing noisy single-view raw RGB before multi-view projection perturbs per-view thermal confidences prior to consensus
+F_P3_joint_mv_mm,joint_clustering_tradeoff,0.70205,0.75521,0.54786,0.0,"Even with strict physical view-ID deduplication, joint projection of noisy single-view RGB adds minimal recall over N=16 thermal MR-25 while slightly perturbing cluster scores"
+MR25_plus_2x2_SAHI_on_AOS,sahi_domain_note,0.96561,0.98958,0.41437,0.0,AOS 4024677 has 65/192 COCO-small (<32^2) GTs (med area 1155 px^2 at 512x512); SAHI shines on high-altitude POP (MR-26B) rather than already-resolved low-altitude AOS

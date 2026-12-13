@@ -1,0 +1,2 @@
+model,config,reported_LOSO_R25,reproduced_LOSO_R25,diff_LOSO_R25,reported_LOSO_FP25,reproduced_LOSO_FP25,reported_FROC25_0425,reproduced_FROC25_0425,diff_FROC25,reported_empty_FP,reproduced_empty_FP,reproduced_AP25,reproduced_AP50,reproduced_AP75,reproduced_FROC50_0425,exact_reproduction_verified
+dino_unet_pseudo_16c7,"Exact Canonical MR-25 (FP32, center_scale, F_mv_consensus, scale=0.65, N=16, R=5.5)",0.975,0.975,0.0,0.3333,0.33333,0.9948,0.99479,-1e-05,0.0,0.0,0.98367,0.31429,0.0,0.08854,True

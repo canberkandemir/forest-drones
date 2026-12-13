@@ -1,0 +1,14 @@
+pipeline_id,pipeline_label,empty_FP_at_sel_thr,F8_FP,F10_FP,LOSO_FP25_pos,infeasible_folds
+A_single_rgb,A: Single-View RGB (LoRA MVR),0.0,0.0,0.0,0.0,6
+B_single_thermal,B: Single-View Thermal (DinoUNet Pseudo),0.48333,0.4,0.4,0.36667,0
+C1_mv_rgb_geom,C1: Multi-View RGB Geom (LoRA MVR N=16),0.0,0.0,0.0,0.0,6
+C2_rgb_integral,C2: Matched AOS RGB Integral (LoRA MVR N=16),0.15,0.0,0.4,0.43333,0
+D_exact_mr25,D: Multi-View Thermal — Exact Canonical MR-25,0.0,0.0,0.0,0.33333,0
+E_single_mm_mr07,E: Single-View RGB+T (MR-07 Loc-Refine),0.38333,0.4,0.4,0.46667,0
+F_P1_mm_then_mv_loc,F-P1a: MM->MV Box Consensus (Loc-Refine),0.0,0.0,0.0,0.46667,0
+F_P1_mm_then_mv_wbf,F-P1b: MM->MV Box Consensus (WBF Align-Tol),0.0,0.0,0.0,0.6,0
+F_P2a_loc_refine,"F-P2a: MV->MM (Exact MR-25 + MV RGB Geom, Loc-Ref)",0.0,0.0,0.0,0.53333,0
+F_P2b_loc_refine,"F-P2b: MV->MM (Exact MR-25 + RGB Integral, Loc-Ref)",0.0,0.0,0.0,0.4,0
+F_P2b_wbf_align_tol,"F-P2b: MV->MM (Exact MR-25 + RGB Integral, E_wbf)",0.0,0.0,0.0,0.4,0
+F_P2b_f_rescue,"F-P2b: MV->MM (Exact MR-25 + RGB Integral, F_rescue)",0.0,0.0,0.0,0.33333,0
+F_P3_joint_mv_mm,F-P3: Joint Geometric MV+MM (View-ID Dedup),0.0,0.0,0.0,0.53333,0

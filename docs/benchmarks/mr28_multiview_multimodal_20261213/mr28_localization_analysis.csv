@@ -1,0 +1,15 @@
+pair_id,pair_label,method,AP25,AP50,AP75,FROC50_0425,FROC75_0425,mean_matched_iou25,ctr_err_px,area_ratio25
+sym_yolo11s,YOLO11s (RGB+T),D_mv_thermal_MR25,0.63645,0.46492,0.00042,0.3125,0.0,0.5923,2.664,0.0
+sym_yolo11s,YOLO11s (RGB+T),F_P2b_loc_refine,0.62972,0.44849,0.00042,0.28646,0.0,0.5897,2.664,0.0
+sym_frozen_mvr,Frozen MVR (RGB+T),D_mv_thermal_MR25,0.61315,0.23477,0.02234,0.0,0.0,0.538,6.835,0.0
+sym_frozen_mvr,Frozen MVR (RGB+T),F_P2b_loc_refine,0.55747,0.15181,0.01217,0.0,0.0,0.4866,8.887,0.0
+sym_lora_mvr,LoRA MVR (RGB+T),D_mv_thermal_MR25,0.63744,0.27527,0.02292,0.0,0.0,0.4987,10.603,0.0
+sym_lora_mvr,LoRA MVR (RGB+T),F_P2b_loc_refine,0.57843,0.18612,0.01367,0.0,0.0,0.4483,8.993,0.0
+het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,D_mv_thermal_MR25,0.98367,0.31429,0.0,0.08854,0.0,0.5052,2.345,0.0
+het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,F_P2b_loc_refine,0.95961,0.32745,5e-05,0.08854,0.0,0.5076,2.437,0.0
+het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,D_mv_thermal_MR25,0.98367,0.31429,0.0,0.08854,0.0,0.5052,2.345,0.0
+het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,F_P2b_loc_refine,0.90549,0.3652,0.0036,0.07812,0.00521,0.5395,3.287,0.0
+het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,D_mv_thermal_MR25,0.98367,0.31429,0.0,0.08854,0.0,0.5052,2.345,0.0
+het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,F_P2b_loc_refine,0.96231,0.40547,0.00843,0.07812,0.00521,0.5475,3.278,0.0
+het_lora_box,RGB LoRA MVR + DinoUNet Box,D_mv_thermal_MR25,0.49073,0.19735,0.004,0.07812,0.00521,0.5914,5.855,0.0
+het_lora_box,RGB LoRA MVR + DinoUNet Box,F_P2b_loc_refine,0.52065,0.13409,0.00313,0.02083,0.00521,0.5082,6.419,0.0

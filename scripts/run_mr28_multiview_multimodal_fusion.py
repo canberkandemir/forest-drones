@@ -354,7 +354,7 @@ def _load_or_build_mr28_assets(
             frames = [rgb_warped_map[f"{sc}:{int(fi):04d}"] for fi in v["view_indices"]]
             im_i = render_matched_rgb_integral_frame(
                 frames,
-                v["orig_Ms"],
+                v["orig_Ms"][list(v["view_indices"])],
                 ref_local,
                 K,
                 distance_d=float(v["d_opt"]),
@@ -442,7 +442,7 @@ def _run_dino_unet_pseudo_sahi_2x2_564(
 
     print("  [Section 13 SAHI] Running fixed 2x2 Hann-feathered DinoUNet Pseudo SAHI on 564 views ...", flush=True)
     model = _load_verified_dino_unet(ckpt_path, device=device)
-    tiles = compute_tile_grid(512, 512, rows=2, cols=2, overlap=0.20)
+    tiles = compute_tile_grid(512, 512, rows=2, cols=2, overlap_frac=0.20)
     preds_map: dict[str, list[dict[str, Any]]] = {}
     t0 = time.perf_counter()
 
@@ -459,7 +459,7 @@ def _run_dino_unet_pseudo_sahi_2x2_564(
             out = model(x)
             logits = out["logits"] if isinstance(out, dict) else out
             tile_probs = torch.sigmoid(logits)[:, 0].cpu().numpy().astype(np.float32)
-        stitched = stitch_tile_prob_maps(tile_probs, tiles, native_w=512, native_h=512, mode="hann")
+        stitched = stitch_tile_prob_maps(list(tile_probs), tiles, canvas_w=512, canvas_h=512, blend_mode="hann")
         # Scale min_area consistently for native 512x512 stitched map vs 256x320 (ratio = 512*512 / (256*320) = 3.2 -> 205 px)
         cands = extract_components_with_stats(stitched, image_id=fk, source_size=(512, 512), mask_threshold=0.30)
         dets = [{"box": list(c.box), "confidence": float(c.score_p90)} for c in cands if c.mask_area_input_px >= 205]

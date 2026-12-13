@@ -1,0 +1,8 @@
+pair_id,pair_label,pipeline,total_gt,detected_both_mv_th_and_rgb,detected_rgb_only_vs_mr25,detected_mr25_thermal_only,missed_both,recovered_by_mv_over_single_th,recovered_by_single_mm_over_single_th,additional_persons_recovered_over_mr25,mr25_tps_lost_after_adding_rgb,boxes_improved_gt_0p02,boxes_degraded_gt_0p02,boxes_unchanged,crossed_iou25_into_iou50,dropped_iou50_to_iou25,mean_iou_delta_vs_mr25_tp,fp_single_th,fp_mr25,fp_rgb_branch,fp_mv_mm,fp_delta_vs_mr25
+sym_yolo11s,YOLO11s (RGB+T),F_P2b_loc_refine,192,0,3,77,112,38,0,0,0,1,2,74,0,1,-0.0026,16,17,14,17,0
+sym_frozen_mvr,Frozen MVR (RGB+T),F_P2b_loc_refine,192,2,4,28,158,16,0,2,13,3,10,4,0,2,-0.05,19,17,11,16,-1
+sym_lora_mvr,LoRA MVR (RGB+T),F_P2b_loc_refine,192,3,4,16,169,10,0,0,4,1,9,5,0,1,-0.0499,16,16,13,17,1
+het_yolo_pseudo,RGB YOLO + DinoUNet Pseudo,F_P2b_loc_refine,192,3,0,186,3,33,0,0,3,4,1,181,2,0,0.0022,11,10,14,13,3
+het_frozen_pseudo,RGB Frozen MVR + DinoUNet Pseudo,F_P2b_loc_refine,192,5,1,184,2,33,0,0,11,60,33,85,32,17,0.034,11,10,11,17,7
+het_lora_pseudo,RGB LoRA MVR + DinoUNet Pseudo,F_P2b_loc_refine,192,6,1,183,2,33,0,0,2,70,35,82,38,19,0.0424,11,10,13,12,2
+het_lora_box,RGB LoRA MVR + DinoUNet Box,F_P2b_loc_refine,192,2,5,24,161,16,0,9,0,6,12,8,1,6,-0.0574,12,15,13,16,1

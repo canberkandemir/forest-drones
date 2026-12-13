@@ -172,18 +172,23 @@ def select_viewpoint_subset(
         baseline spread and azimuthal angular coverage around the reference camera center.
     """
 
-    vids = list(view_indices)
+    vids = [int(v) for v in view_indices]
     Ms = np.asarray(extrinsics_m3x4, dtype=np.float64)
     n = len(vids)
     k_eff = max(1, min(int(k), n))
-    ref_pos = vids.index(ref_idx)
+    ref_pos = vids.index(int(ref_idx))
 
+    use_global = len(Ms) > n and max(vids) < len(Ms)
     if k_eff == n:
         return vids, Ms
     if k_eff == 1:
-        return [vids[ref_pos]], Ms[ref_pos : ref_pos + 1]
+        return [vids[ref_pos]], (Ms if use_global else Ms[ref_pos : ref_pos + 1])
 
-    centers = np.stack([av.camera_center_from_m3x4(Ms[i]) for i in range(n)], axis=0)  # (N, 3)
+    # Support BOTH full-scene extrinsics indexed by global view_indices (len(Ms) > n) and pre-sliced (len(Ms) == n)
+    if use_global:
+        centers = np.stack([av.camera_center_from_m3x4(Ms[vi]) for vi in vids], axis=0)
+    else:
+        centers = np.stack([av.camera_center_from_m3x4(Ms[i]) for i in range(n)], axis=0)
 
     if policy == "random":
         rng = np.random.default_rng(seed)
@@ -233,7 +238,10 @@ def select_viewpoint_subset(
         raise ValueError(f"Unknown viewpoint selection policy: {policy}")
 
     picked = sorted(picked)
-    return [vids[i] for i in picked], Ms[picked]
+    sub_vids = [vids[i] for i in picked]
+    if len(Ms) > n and max(vids) < len(Ms):
+        return sub_vids, Ms
+    return sub_vids, Ms[picked]
 
 
 # ---------------------------------------------------------------------------
@@ -390,8 +398,11 @@ def run_pipeline3_joint_mv_mm(
         weighted coordinates and provide a bounded cross-modal confirmation bonus.
     """
 
-    v_to_pos = {int(vi): idx for idx, vi in enumerate(view_indices)}
-    centers = {int(vi): av.camera_center_from_m3x4(extrinsics_m3x4[idx]) for idx, vi in enumerate(view_indices)}
+    use_global = len(extrinsics_m3x4) > len(view_indices) and max(int(v) for v in view_indices) < len(extrinsics_m3x4)
+    centers = {
+        int(vi): av.camera_center_from_m3x4(extrinsics_m3x4[int(vi) if use_global else idx])
+        for idx, vi in enumerate(view_indices)
+    }
     ref_center = centers[int(ref_index)]
 
     # Tag every item with modality; sort thermal-first by confidence so thermal anchors clusters cleanly

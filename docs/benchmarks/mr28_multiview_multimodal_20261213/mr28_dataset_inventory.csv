@@ -1,0 +1,2 @@
+dataset_id,total_calibrated_pairs,unique_mv_source_views_n16_r55,verified_ref_viewpoints,positive_scenes,empty_scenes,confirmed_gts,gt_small_lt_32sq,gt_medium_32_to_96sq,gt_large_ge_96sq,median_gt_area_px2,matched_rgb_integrals_rendered,protected_test_status
+Zenodo_4024677_RAW_lowresRGB_Primary,3089,564,40,O1-O6 (30 ref vps),"F8,F10 (10 ref vps)",192,65,127,0,1155.4,40,"HARD_BLOCKED (F0-F7, F9, F11 untouched)"

@@ -1,0 +1,9 @@
+branch,platt_a,platt_b,raw_ECE,cal_ECE,raw_Brier,cal_Brier,med_cal_thr,infeasible_folds
+C2_rgb_integral:rgb_yolo11s_train5000,0.1733,-1.4347,0.1278,0.0084,0.1293,0.1052,0.48664,0
+C2_rgb_integral:rgb_frozen_full_mvr,1.3181,-1.4486,0.2269,0.013,0.128,0.0756,0.64831,0
+C2_rgb_integral:rgb_lora_full_mvr,1.3221,-1.3956,0.2297,0.025,0.1368,0.0837,0.663185,0
+D_mv_thermal_MR25:thermal_yolo11s,0.8592,0.6569,0.1012,0.0584,0.1453,0.136,0.48788,0
+D_mv_thermal_MR25:thermal_frozen_full_mvr,2.3751,-1.3727,0.2557,0.0746,0.1397,0.0664,0.697542,0
+D_mv_thermal_MR25:thermal_lora_full_mvr,2.3307,-1.2862,0.2597,0.071,0.1285,0.0641,0.745415,0
+D_mv_thermal_MR25:dino_unet_pseudo_16c7,0.7427,-5.6989,0.6278,0.0248,0.5688,0.0147,0.999908,0
+D_mv_thermal_MR25:dino_unet_box_16c7,1.0354,-3.4661,0.5544,0.0547,0.4887,0.1511,0.984258,0
