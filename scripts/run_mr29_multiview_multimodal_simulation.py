@@ -94,8 +94,6 @@ from forestpersons.mr29_multiview_multimodal_simulation import (
     run_mr28_pipeline1a_on_scene,
 )
 from forestpersons.paths import ProjectPaths
-from scripts.evaluate_phase15_pop import load_model as load_mvr_model
-from scripts.evaluate_phase15_pop import preprocess_thermal
 from scripts.run_mr07_multimodal_fusion import (
     THERMAL_SPECS,
     _load_verified_dino_unet,
@@ -313,9 +311,9 @@ def _run_dino_unet_pseudo_cached(
         for img_id, im in items:
             h0, w0 = im.shape[:2]
             tiles = compute_tile_grid(w0, h0, rows=2, cols=2, overlap_frac=0.20)
-            crops = [im[t.y1 : t.y2, t.x1 : t.x2] for t in tiles]
+            crops = [im[y1:y2, x1:x2] for (x1, y1, x2, y2) in tiles]
             t_probs = _infer_prob_batch(crops)
-            stitched, _ = stitch_tile_prob_maps(list(t_probs), tiles, canvas_w=w0, canvas_h=h0, blend_mode="hann")
+            stitched = stitch_tile_prob_maps(list(t_probs), tiles, canvas_w=w0, canvas_h=h0, blend_mode="hann")
             cands = extract_components_with_stats(stitched, image_id=img_id, source_size=(w0, h0), mask_threshold=0.30)
             # Resolution-scaled min_area matching MR-26B / MR-28 2x2 Hann stitched canvas
             min_a = max(16, int(round(64 * (w0 * h0) / (320.0 * 256.0) * 0.35)))
@@ -354,10 +352,10 @@ def _run_mvr_rgb_sahi_2x2_cached(
     for img_id, im in items:
         h0, w0 = im.shape[:2]
         tiles = compute_tile_grid(w0, h0, rows=2, cols=2, overlap_frac=0.20)
-        for ti, t in enumerate(tiles):
+        for ti, (x1, y1, x2, y2) in enumerate(tiles):
             tid = f"{img_id}__t{ti}"
-            tile_items.append((tid, im[t.y1 : t.y2, t.x1 : t.x2]))
-            meta_by_img[img_id].append((tid, t))
+            tile_items.append((tid, im[y1:y2, x1:x2]))
+            meta_by_img[img_id].append((tid, (x1, y1, x2, y2)))
 
     t0 = time.perf_counter()
     raw_tile_cache = cache_path.with_suffix(".tiles.json")
@@ -367,15 +365,15 @@ def _run_mvr_rgb_sahi_2x2_cached(
     for img_id, im in items:
         h0, w0 = im.shape[:2]
         per_tile_lists: list[list[EvaluationPrediction]] = []
-        for tid, t in meta_by_img[img_id]:
+        for tid, (x1, y1, x2, y2) in meta_by_img[img_id]:
             t_list: list[EvaluationPrediction] = []
             for d in tile_preds.get(tid, []):
                 b = d["box"]
                 bx = [
-                    float(np.clip(b[0] + t.x1, 0.0, w0)),
-                    float(np.clip(b[1] + t.y1, 0.0, h0)),
-                    float(np.clip(b[2] + t.x1, 0.0, w0)),
-                    float(np.clip(b[3] + t.y1, 0.0, h0)),
+                    float(np.clip(b[0] + x1, 0.0, w0)),
+                    float(np.clip(b[1] + y1, 0.0, h0)),
+                    float(np.clip(b[2] + x1, 0.0, w0)),
+                    float(np.clip(b[3] + y1, 0.0, h0)),
                 ]
                 t_list.append(EvaluationPrediction(img_id, bx, float(d["confidence"])))
             per_tile_lists.append(t_list)
@@ -394,47 +392,11 @@ def _run_thermal_mvr_cached(
     device: torch.device,
     cache_path: Path,
 ) -> tuple[dict[str, list[dict[str, Any]]], float]:
-    if cache_path.is_file():
-        d = json.loads(cache_path.read_text(encoding="utf-8"))
-        return d["predictions"], float(d.get("ms_per_image", 160.0))
-
-    model, meta = load_mvr_model(ckpt_path, device)
-    model.eval()
-    img_size = int(meta.get("image_size", 512))
-    preds_map: dict[str, list[dict[str, Any]]] = {}
-    t0 = time.perf_counter()
-    for img_id, im in items:
-        h0, w0 = im.shape[:2]
-        pil = Image.fromarray(im).convert("L")
-        tensor, scale_info = preprocess_thermal(pil, image_size=img_size)
-        with torch.inference_mode():
-            out = model.predict(tensor.unsqueeze(0).to(device), score_threshold=0.05, nms_threshold=0.50, max_detections=100)[0]
-        boxes = out["boxes"].cpu().numpy()
-        scores = out["scores"].cpu().numpy()
-        sx = float(w0) / float(scale_info.get("resized_w", img_size))
-        sy = float(h0) / float(scale_info.get("resized_h", img_size))
-        dets = []
-        for b, s in zip(boxes, scores):
-            dets.append(
-                {
-                    "box": [
-                        float(np.clip(b[0] * sx, 0.0, w0)),
-                        float(np.clip(b[1] * sy, 0.0, h0)),
-                        float(np.clip(b[2] * sx, 0.0, w0)),
-                        float(np.clip(b[3] * sy, 0.0, h0)),
-                    ],
-                    "confidence": float(s),
-                }
-            )
-        dets.sort(key=lambda d: d["confidence"], reverse=True)
-        preds_map[img_id] = dets
-    if device.type == "mps":
-        torch.mps.synchronize()
-    ms = 1000.0 * (time.perf_counter() - t0) / max(len(items), 1)
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_path.write_text(json.dumps({"ms_per_image": round(ms, 2), "predictions": preds_map}), encoding="utf-8")
-    del model
-    _clear_mem(device)
+    rgb3_items = [
+        (img_id, np.stack([im, im, im], axis=-1) if im.ndim == 2 else im)
+        for img_id, im in items
+    ]
+    preds_map, ms, _ = _run_mvr_rgb_on_images(ckpt_path, rgb3_items, device, cache_path)
     return preds_map, ms
 
 
@@ -1265,24 +1227,31 @@ def main() -> None:
         if (si + 1) % 20 == 0 or (si + 1) == len(all_specs):
             print(f"    rendered {si + 1}/{len(all_specs)} scenes ({time.perf_counter() - t_rend:.1f}s)", flush=True)
 
-    # Save modality visibility & deployable coverage cache for fast reloads
     vis_meta_cache = cache_dir / "scene_visibility_metadata.json"
+    ser_meta: dict[str, Any] = json.loads(vis_meta_cache.read_text(encoding="utf-8")) if vis_meta_cache.is_file() else {}
+    # Ensure all 10 visibility-report regimes have complete modality visibility & deployable coverage metadata
+    vis_report_regimes = {"occ_00", "occ_20", "occ_40", "occ_60", "occ_75", "occ_85", "occ_95", "temp_hot_310K_low_contrast", "rgb_camouflage_occ40", "alt_70m_occ40"}
+    for sid, sp in all_specs:
+        if sp["regime"] in vis_report_regimes and (sid not in ser_meta or not ser_meta[sid].get("modality_visibility")):
+            rr = render_paired_rgb_thermal_views(scene_objs[sid])
+            dep = estimate_deployable_coverage_and_uncertainty(
+                scene_objs[sid].base_scene, rr["thermal_views"], view_indices=list(range(scene_objs[sid].base_scene.num_views)), grid_n=24
+            )
+            mod_vis_by_scene[sid] = rr["modality_visibility"]
+            dep_cov_by_scene[sid] = dep
+
     if mod_vis_by_scene:
-        ser_meta = {}
-        for sid in scene_objs:
-            if sid in dep_cov_by_scene:
-                bs = evaluate_deployable_vs_oracle_blindspots(oracle_by_scene[sid], dep_cov_by_scene[sid], risk_threshold=0.50)
-            else:
-                bs = {}
+        for sid, mv in mod_vis_by_scene.items():
+            bs = (
+                evaluate_deployable_vs_oracle_blindspots(oracle_by_scene[sid], dep_cov_by_scene[sid], risk_threshold=0.50)
+                if sid in dep_cov_by_scene
+                else ser_meta.get(sid, {}).get("deployable_vs_oracle", {})
+            )
             ser_meta[sid] = {
-                "modality_visibility": {str(k): v for k, v in mod_vis_by_scene.get(sid, {}).items()},
+                "modality_visibility": {str(k): v for k, v in mv.items()},
                 "deployable_vs_oracle": bs,
             }
         vis_meta_cache.write_text(json.dumps(ser_meta), encoding="utf-8")
-    elif vis_meta_cache.is_file():
-        ser_meta = json.loads(vis_meta_cache.read_text(encoding="utf-8"))
-    else:
-        ser_meta = {}
 
     # 3. Run cached primary inference (Thermal DinoUNet Pseudo 16C.7 + RGB LoRA Full-MVR on all views & integrals)
     print("[3] Running primary fixed-checkpoint inference (DinoUNet Pseudo FP32 + RGB LoRA Full-MVR) ...", flush=True)
@@ -1924,7 +1893,19 @@ def main() -> None:
         tracker.log_table(
             "mr29_visibility_blindspot",
             columns=["regime", "oracle_blindspot_ratio", "mean_thermal_vis_frac", "mean_rgb_vis_frac", "mr25_missed_blindspot", "mr25_missed_visible", "rescued_by_mm_over_mr25", "boxes_improved_by_rgb"],
-            rows=[[r["regime"], r["oracle_blindspot_ratio"], r["mean_thermal_vis_frac"], r["mean_rgb_vis_frac"], r["mr25_missed_blindspot"], r["mr25_missed_visible"], r["rescued_by_mm_over_mr25"], r["boxes_improved_by_rgb"]] for r in vis_rows],
+            rows=[
+                [
+                    r["regime"],
+                    float(r["oracle_blindspot_ratio"]),
+                    float(r["mean_thermal_vis_frac"]) if r["mean_thermal_vis_frac"] != "" else None,
+                    float(r["mean_rgb_vis_frac"]) if r["mean_rgb_vis_frac"] != "" else None,
+                    int(r["mr25_missed_blindspot"]),
+                    int(r["mr25_missed_visible"]),
+                    int(r["rescued_by_mm_over_mr25"]),
+                    int(r["boxes_improved_by_rgb"]),
+                ]
+                for r in vis_rows
+            ],
         )
         if t_final is not None:
             tracker.log_native_bar("mr29_chart_pooled_froc25", t_final, label="display_name", value="FROC25_0425", title="MR-29 Synthetic Pooled FROC25@0.425 (20%-85% Occlusion)")

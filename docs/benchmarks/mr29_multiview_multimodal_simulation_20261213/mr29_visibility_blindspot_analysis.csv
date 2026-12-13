@@ -1,0 +1,11 @@
+regime,n_gt,simple_fov_cov,oracle_clear_ge1,oracle_blindspot_ratio,deployable_blindspot_auroc,mean_geo_vis_frac,mean_thermal_vis_frac,mean_rgb_vis_frac,mr25_missed_blindspot,mr25_missed_visible,max_recall_F_missed_blindspot,max_recall_F_missed_visible,rescued_by_mv_over_single_th,rescued_by_mm_over_mr25,boxes_improved_by_rgb,boxes_degraded_by_rgb,crossed_iou25_to_iou50,mean_iou_delta_vs_mr25
+occ_00,9,1.0,1.0,0.0,,1.0,1.0,0.98,0,0,0,0,0,0,8,1,6,0.1329
+occ_20,9,1.0,0.9242,0.0758,0.0464,0.4721,0.4721,0.4721,3,0,3,0,4,0,4,0,1,0.0611
+occ_40,9,1.0,0.8073,0.1927,0.1174,0.5276,0.5276,0.4776,1,1,1,2,4,0,6,0,3,0.083
+occ_60,9,1.0,0.6117,0.3883,0.1856,0.4938,0.4938,0.4666,2,0,2,1,2,0,6,0,3,0.1356
+occ_75,9,1.0,0.3229,0.6771,0.1484,0.1403,0.1403,0.1306,6,1,6,2,1,0,1,0,0,0.1187
+occ_85,9,1.0,0.2158,0.7842,0.1066,0.0889,0.0889,0.0885,4,3,4,5,2,0,0,0,0,0.0
+occ_95,9,1.0,0.0596,0.9404,0.133,0.0002,0.0002,0.0002,9,0,9,0,0,0,0,0,0,0.0
+temp_hot_310K_low_contrast,9,1.0,0.8264,0.1736,0.7016,0.6905,0.2194,0.6537,0,9,0,9,0,0,0,0,0,0.0
+rgb_camouflage_occ40,9,1.0,0.7859,0.2141,0.0857,0.5239,0.5239,0.3863,2,2,2,2,1,0,5,0,2,0.0884
+alt_70m_occ40,9,1.0,0.6615,0.3385,0.036,0.5411,0.5411,0.5034,3,6,3,6,0,0,0,0,0,0.0
