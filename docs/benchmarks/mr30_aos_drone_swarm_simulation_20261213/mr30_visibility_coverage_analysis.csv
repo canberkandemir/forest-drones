@@ -1,0 +1,17 @@
+sweep,config,is_oracle_selector,simple_fov_ge1,oracle_clear_ge1,oracle_clear_ge2,physical_blindspot_ratio,target_specific_occlusion,deployable_blindspot_auroc
+formation_occ60_R5p5,linear,False,1.0,0.4225,0.3808,0.5775,0.5416,0.0915
+formation_occ60_R5p5,circular,False,1.0,0.5692,0.5,0.4308,0.5625,0.1295
+formation_occ60_R5p5,grid,False,1.0,0.6167,0.4967,0.3833,0.5695,0.1144
+formation_occ60_R5p5,baseline_diverse,False,1.0,0.5392,0.4483,0.4608,0.5625,0.136
+formation_occ60_R5p5,random,False,1.0,0.5117,0.43,0.4883,0.5486,0.1217
+formation_occ60_R5p5,adaptive_geom,False,1.0,0.55,0.47,0.45,0.5694,0.1259
+formation_occ60_R5p5,oracle_formation,True,1.0,0.5633,0.465,0.4367,0.5903,0.1157
+aperture_occ60,R=2.0m,False,1.0,0.3458,0.3058,0.6542,0.5486,
+aperture_occ60,R=5.5m,False,1.0,0.5392,0.4483,0.4608,0.5625,
+aperture_occ60,R=9.0m,False,1.0,0.6433,0.5192,0.3567,0.6111,
+aperture_occ75,R=2.0m,False,1.0,0.2267,0.1933,0.7733,0.8472,
+aperture_occ75,R=5.5m,False,1.0,0.4025,0.2925,0.5975,0.8819,
+aperture_occ75,R=9.0m,False,1.0,0.485,0.3492,0.515,0.8611,
+aperture_occ85,R=2.0m,False,1.0,0.1108,0.09,0.8892,1.0,
+aperture_occ85,R=5.5m,False,1.0,0.2208,0.1517,0.7792,0.9792,
+aperture_occ85,R=9.0m,False,1.0,0.3175,0.1958,0.6825,0.9583,

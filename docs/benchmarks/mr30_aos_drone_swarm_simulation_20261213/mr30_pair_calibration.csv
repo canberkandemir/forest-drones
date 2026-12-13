@@ -1,0 +1,16 @@
+model_pair,profile,threshold,feasible,cal_r25,cal_fp25
+RGB LoRA MVR + Thermal DinoUNet Pseudo (Primary),thermal_mv,0.8311961335090035,True,0.8519,0.4167
+RGB LoRA MVR + Thermal DinoUNet Pseudo (Primary),mv_mm_max_recall,0.6812109199048958,True,0.8148,0.1667
+RGB LoRA MVR + Thermal DinoUNet Pseudo (Primary),mv_mm_max_loc,0.8311961335090035,True,0.8519,0.4167
+RGB Frozen MVR + Thermal DinoUNet Pseudo,thermal_mv,0.8311961335090035,True,0.8519,0.4167
+RGB Frozen MVR + Thermal DinoUNet Pseudo,mv_mm_max_recall,0.6800853079655176,True,0.8148,0.1667
+RGB Frozen MVR + Thermal DinoUNet Pseudo,mv_mm_max_loc,0.8311961335090035,True,0.8519,0.4167
+RGB YOLO11s + Thermal DinoUNet Pseudo,thermal_mv,0.8311961335090035,True,0.8519,0.4167
+RGB YOLO11s + Thermal DinoUNet Pseudo,mv_mm_max_recall,0.667122319199693,True,0.8148,0.1667
+RGB YOLO11s + Thermal DinoUNet Pseudo,mv_mm_max_loc,0.8311961335090035,True,0.8519,0.4167
+Symmetric LoRA MVR (RGB+Thermal),thermal_mv,0.55016,True,0.8148,0.4167
+Symmetric LoRA MVR (RGB+Thermal),mv_mm_max_recall,0.27057595231397624,True,0.8148,0.4167
+Symmetric LoRA MVR (RGB+Thermal),mv_mm_max_loc,0.55016,True,0.8148,0.4167
+Symmetric YOLO11s (RGB+Thermal),thermal_mv,0.28447500000000003,True,0.8889,0.4167
+Symmetric YOLO11s (RGB+Thermal),mv_mm_max_recall,0.5141654043968541,True,0.8148,0.3333
+Symmetric YOLO11s (RGB+Thermal),mv_mm_max_loc,0.28447500000000003,True,0.8889,0.4167

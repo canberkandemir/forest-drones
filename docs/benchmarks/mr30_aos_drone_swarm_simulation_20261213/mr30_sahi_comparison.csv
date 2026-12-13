@@ -1,0 +1,13 @@
+condition,arm_id,arm_label,AP25,AP50,R25,FP25,FROC25_0425,FROC50_0425
+MR29_Static_50_70m_75deg,D_thermal_mv_mr25,Thermal Geometric MV (MR-25) — Full Frame,0.0099,0.0,0.037,0.4444,0.037,0.0
+MR29_Static_50_70m_75deg,D_thermal_mv_mr25_sahi2x2,Thermal Geometric MV (MR-25) + 2x2 SAHI,0.71,0.0457,0.7407,2.4444,0.6667,0.037
+MR29_Static_50_70m_75deg,F_mv_mm_max_recall,Max-Recall MV+MM (F) — Full Frame,0.0079,0.0,0.0,0.0,0.0,0.0
+MR29_Static_50_70m_75deg,F_mv_mm_max_recall_sahi2x2,Max-Recall MV+MM (F) + 2x2 SAHI,0.71,0.3296,0.6296,0.0,0.6667,0.1481
+MR29_Static_50_70m_75deg,H_mm_mv_max_loc,Max-Localization MM→MV (H) — Full Frame,0.0099,0.0,0.037,0.4444,0.037,0.0
+MR29_Static_50_70m_75deg,H_mm_mv_max_loc_sahi2x2,Max-Localization MM→MV (H) + 2x2 SAHI,0.71,0.5263,0.7407,2.4444,0.6667,0.5556
+MR30_Moving_1p2mps_50m,thermal_mv,Sync Thermal Swarm Full,0.0,0.0,0.0,1.0,0.0,0.0
+MR30_Moving_1p2mps_50m,thermal_mv,Sync Thermal Swarm + 2x2 SAHI,0.7723,0.1551,0.7778,2.3333,0.7778,0.1111
+MR30_Moving_1p2mps_50m,mv_mm_max_recall,Sync Swarm Max-Recall Full,0.0,0.0,0.0,0.0,0.0,0.0
+MR30_Moving_1p2mps_50m,mv_mm_max_recall,Sync Swarm Max-Recall + 2x2 SAHI,0.7723,0.6478,0.7778,0.0,0.7778,0.6667
+MR30_Moving_1p2mps_50m,mv_mm_max_loc,Sync Swarm Max-Loc Full,0.0,0.0,0.0,1.0,0.0,0.0
+MR30_Moving_1p2mps_50m,mv_mm_max_loc,Sync Swarm Max-Loc + 2x2 SAHI,0.7723,0.7723,0.7778,2.3333,0.7778,0.7778
