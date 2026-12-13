@@ -1,0 +1,44 @@
+{
+  "id": "mono_track",
+  "method": "Single thermal and ByteTrack-inspired association",
+  "status": "fallback",
+  "modality": "thermal",
+  "geometry": "single frame",
+  "operation": "T3_bytetrack_inspired",
+  "checkpoint_keys": "P",
+  "output": "observed identities and tracks",
+  "entry": "scripts/run_mr30_aos_drone_swarm_simulation.py:_fuse_view_subset_for_unit + src/forestpersons/mr20b_tracking.py:run_tracker_on_sequence",
+  "config": "configs/final_selection/mono_track.json",
+  "checkpoints": [
+    {
+      "key": "P",
+      "inference_entry": "scripts/run_mr25_geometric_multiview_detection.py:run_or_load_all_model_caches",
+      "identifier": "dino_unet_pseudo_16c7",
+      "backbone": "DINOv3 ViT-S/16",
+      "head": "Dino U-Net",
+      "training_set": "ForestPersonsIR",
+      "training": "400, thermal pseudo masks, 10 epochs AdamW 0.0003",
+      "preprocessing": "thermal gray repeated 320 x 256 bilinear, divide 255, FP32",
+      "path": "outputs/phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+      "sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "probabilities": "FP32",
+    "mask_threshold": 0.3,
+    "min_area_input": 64,
+    "score": "p90",
+    "fit": "12 simulated calibration scenes, frozen IoU25 only",
+    "threshold": 0.9999989867210388,
+    "stream": "thermal_single",
+    "low_thr": 0.25,
+    "min_hits": 1,
+    "max_age": 3
+  },
+  "operating_metric": "",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "mr30_temporal_tracking_analysis#6",
+  "dependencies": "MR29 simulator calibration, MR30 schedule, tracking and stream caches"
+}

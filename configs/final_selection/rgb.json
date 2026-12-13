@@ -1,0 +1,36 @@
+{
+  "id": "rgb",
+  "method": "YOLO11s train5000",
+  "status": "reference",
+  "modality": "RGB",
+  "geometry": "single frame",
+  "operation": "frame",
+  "checkpoint_keys": "Y",
+  "output": "scored boxes and observation validity",
+  "entry": "scripts/run_mr24_historical_sar_reevaluation.py:main",
+  "config": "configs/final_selection/rgb.json",
+  "checkpoints": [
+    {
+      "key": "Y",
+      "inference_entry": "scripts/run_mr20b_through_foliage_tracking.py:_run_yolo_rgb_on_images",
+      "identifier": "rgb_yolo11s_train5000",
+      "backbone": "YOLO11s",
+      "head": "YOLO detection",
+      "training_set": "ForestPersons RGB",
+      "training": "5000 images, 640, batch 8, best epoch 47",
+      "preprocessing": "RGB 640 stride-padded",
+      "path": "outputs/yolo11_finetune/train_runs/yolo11s_forestpersons_train5000_seed20261012_img640_b8_e50/weights/best.pt",
+      "sha256": "cf30fae2b6fc08c84a26c9310114fb15fe60e844b6e510d09003372f785cf896",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "threshold": "0.04",
+    "fit": "historical source calibration, IoU50"
+  },
+  "operating_metric": "FP50",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "mr24_sar_all_families#2",
+  "dependencies": "MR24 saved outputs, manifests, MR23 workbook and historical calibration summaries"
+}

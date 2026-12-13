@@ -1,0 +1,39 @@
+{
+  "id": "box",
+  "method": "Dino U-Net box mask",
+  "status": "alternative",
+  "modality": "thermal",
+  "geometry": "single frame",
+  "operation": "frame",
+  "checkpoint_keys": "B",
+  "output": "scored boxes and observation validity",
+  "entry": "scripts/run_mr24_historical_sar_reevaluation.py:main",
+  "config": "configs/final_selection/box.json",
+  "checkpoints": [
+    {
+      "key": "B",
+      "inference_entry": "scripts/run_mr25_geometric_multiview_detection.py:run_or_load_all_model_caches",
+      "identifier": "dino_unet_box_16c7",
+      "backbone": "DINOv3 ViT-S/16",
+      "head": "Dino U-Net",
+      "training_set": "ForestPersonsIR",
+      "training": "400, rectangle masks, 10 epochs AdamW 0.0003",
+      "preprocessing": "thermal gray repeated 320 x 256 bilinear, divide 255, FP32",
+      "path": "outputs/phase16c6_dino_unet_thermal/dino_unet_box_mask/dino_unet_trainable.pt",
+      "sha256": "4810e3633e019fa84ba8d9c1e01309258080520439a8d1ef6374d1d3ccc92b15",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "threshold": "0.97",
+    "fit": "historical source calibration, IoU50",
+    "mask_threshold": 0.8,
+    "min_area": 64,
+    "score": "mean"
+  },
+  "operating_metric": "FP50",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "mr24_sar_all_families#36",
+  "dependencies": "MR24 saved outputs, manifests, MR23 workbook and historical calibration summaries"
+}

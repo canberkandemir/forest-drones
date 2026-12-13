@@ -1,0 +1,36 @@
+{
+  "id": "rgb_lora",
+  "method": "DINOv3 LoRA Full-MVR FCOS",
+  "status": "component",
+  "modality": "RGB",
+  "geometry": "single frame",
+  "operation": "frame",
+  "checkpoint_keys": "L",
+  "output": "scored boxes and observation validity",
+  "entry": "scripts/run_mr24_historical_sar_reevaluation.py:main",
+  "config": "configs/final_selection/rgb_lora.json",
+  "checkpoints": [
+    {
+      "key": "L",
+      "inference_entry": "scripts/run_mr20b_through_foliage_tracking.py:_run_mvr_rgb_on_images",
+      "identifier": "rgb_lora_full_mvr",
+      "backbone": "DINOv3 ViT-S/16",
+      "head": "Full-MVR FCOS",
+      "training_set": "ForestPersons RGB",
+      "training": "5000, rank 4 q/v, two epoch continuation",
+      "preprocessing": "RGB bicubic short side 672, pad to 16, processor mean/std",
+      "path": "outputs/dinov3_mvr/frozen_vs_lora/train5000_lora_r4_qv_mvr_cont_e2_seed20261012/final.pt",
+      "sha256": "67cca34f29ae99d11a6b945203a4820d33e942442aa4502d961875a211807400",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "threshold": "0.59",
+    "fit": "historical source calibration, IoU50"
+  },
+  "operating_metric": "FP50",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "mr24_sar_all_families#4",
+  "dependencies": "MR24 saved outputs, manifests, MR23 workbook and historical calibration summaries"
+}

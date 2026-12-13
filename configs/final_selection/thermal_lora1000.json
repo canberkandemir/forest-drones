@@ -1,0 +1,36 @@
+{
+  "id": "thermal_lora1000",
+  "method": "DINOv3 LoRA Full-MVR FCOS 1000",
+  "status": "alternative",
+  "modality": "thermal",
+  "geometry": "single frame",
+  "operation": "frame",
+  "checkpoint_keys": "A",
+  "output": "scored boxes and observation validity",
+  "entry": "scripts/run_mr24_historical_sar_reevaluation.py:main",
+  "config": "configs/final_selection/thermal_lora1000.json",
+  "checkpoints": [
+    {
+      "key": "A",
+      "inference_entry": "scripts/evaluate_forestpersons_ir_zero_shot.py:main",
+      "identifier": "train1000_lora",
+      "backbone": "DINOv3 ViT-S/16",
+      "head": "Full-MVR FCOS",
+      "training_set": "ForestPersonsIR",
+      "training": "1000 images, 750 steps, rank 4 q/v",
+      "preprocessing": "thermal gray repeated bicubic short side 672, pad to 16, processor mean/std",
+      "path": "outputs/forestpersons_ir/phase5_thermal_scaling_20261116/train1000_lora_r4_steps750/final.pt",
+      "sha256": "d1e7c46dc4a242f561b20383c5dac0b8ba9f5ed1af20c985e38b61ea5ffb5993",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "threshold": "0.59",
+    "fit": "historical source calibration, IoU50"
+  },
+  "operating_metric": "FP50",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "mr24_sar_all_families#28",
+  "dependencies": "MR24 saved outputs, manifests, MR23 workbook and historical calibration summaries"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "coverage",
+  "method": "Geometric coverage and baseline diversity",
+  "status": "diagnostic",
+  "modality": "thermal",
+  "geometry": "16 views, intrinsics, poses and validated plane",
+  "operation": "D_geom_coverage",
+  "checkpoint_keys": "P",
+  "output": "coverage and uncertainty",
+  "entry": "scripts/run_mr22_simulation_coverage.py:run_stage3_and_4_detectors_and_adaptive",
+  "config": "configs/final_selection/coverage.json",
+  "checkpoints": [
+    {
+      "key": "P",
+      "inference_entry": "scripts/run_mr25_geometric_multiview_detection.py:run_or_load_all_model_caches",
+      "identifier": "dino_unet_pseudo_16c7",
+      "backbone": "DINOv3 ViT-S/16",
+      "head": "Dino U-Net",
+      "training_set": "ForestPersonsIR",
+      "training": "400, thermal pseudo masks, 10 epochs AdamW 0.0003",
+      "preprocessing": "thermal gray repeated 320 x 256 bilinear, divide 255, FP32",
+      "path": "outputs/phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+      "sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "probabilities": "FP32",
+    "mask_threshold": 0.3,
+    "min_area_input": 64,
+    "score": "p90",
+    "views": 16,
+    "geometry": "center_scale",
+    "method": "F_mv_consensus",
+    "assoc_iou": 0.25,
+    "center_dist_px": 18,
+    "baseline_length_scale": 0.65,
+    "min_distinct_views": 2,
+    "source_conf_floor": 0.5,
+    "single_view_rescue_conf": 0.995,
+    "threshold": "0.88732",
+    "fit": "MR22 simulation calibration only"
+  },
+  "operating_metric": "FP25",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "mr22_adaptive_viewpoint_selection#21",
+  "dependencies": "MR22 synthetic geometry, sensor settings and simulator seed"
+}

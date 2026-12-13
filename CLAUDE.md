@@ -1,5 +1,10 @@
 # Claude Code Repository Instructions (LogXY)
 
+## Handover sequence
+
+Stages 1–9 are complete. Wait for researcher review and explicit initiation of **10.1 Complete Literature & Bibliography Audit**. Follow the [ordered 10.1–10.11 handover plan](docs/planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md#handover-sequence) and [permanent report writing standards](docs/planning/REPORT_WRITING_STANDARDS.md). Keep paper preparation and submission outside scope.
+
+
 This repository investigates aerial person detection under dense vegetation
 across RGB and thermal modalities (LogXY computer vision research).
 

@@ -1,0 +1,31 @@
+id,method,protocol,limitation,status,result_id
+rgb,YOLO11s train5000,"ForestPersons holdout1200, calibration200, exposed image-disjoint",Exposed folders and poor aerial transfer,reference,mr24_sar_all_families#2
+rgb_frozen,DINOv3 frozen Full-MVR FCOS,"ForestPersons holdout1200, calibration200, exposed image-disjoint",Lower AP50 than YOLO,comparator,mr24_sar_all_families#3
+rgb_lora,DINOv3 LoRA Full-MVR FCOS,"ForestPersons holdout1200, calibration200, exposed image-disjoint",No viable raw RGB-only AOS calibration,component,mr24_sar_all_families#4
+selective,YOLO11s plus LoRA FCOS rule B,"ForestPersons independent1200, frozen rule B at IoU50","Lower ranked AP and AR, separate historical recipe",optional,legacy
+thermal,DINOv3 LoRA Full-MVR FCOS 3000,"ForestPersonsIR val600, calibration100",Less FP margin and weak AOS transfer,reference,mr24_sar_all_families#31
+thermal_quiet,DINOv3 frozen Full-MVR FCOS 3000,"ForestPersonsIR val600, calibration100",Lower strict localization,alternative,mr24_sar_all_families#30
+thermal_compact,DINOv3 frozen Full-MVR FCOS 1000,"ForestPersonsIR val600, calibration100",Transfer needs calibration,alternative,mr24_sar_all_families#27
+thermal_lora1000,DINOv3 LoRA Full-MVR FCOS 1000,"ForestPersonsIR val600, calibration100",Higher FP50,alternative,mr24_sar_all_families#28
+thermal_yolo,Thermal YOLO11s 1000,"ForestPersonsIR val600, calibration100",FP50 exceeds budget,diagnostic,mr24_sar_all_families#29
+box,Dino U-Net box mask,"ForestPersonsIR val600, calibration100",Weak geometric AOS transfer,alternative,mr24_sar_all_families#36
+pseudo,Dino U-Net pseudo mask,"ForestPersonsIR val600, calibration100",Mask supervision is approximate,component,mr24_sar_all_families#37
+single,Dino U-Net pseudo single view,"Real AOS 4024677, 6 positive LOSO folds, 30 positive references, 192 repeated GT, 10 empty references. Pooled ranked curves.","Empty FP exceeds target, folds not exported",fallback,mr28_pipeline_comparison#3
+geometry,Thermal geometric consensus,"Real AOS 4024677, 6 positive LOSO folds, 30 positive references, 192 repeated GT, 10 empty references. Pooled ranked curves.",Plane and motion sensitive,reference,mr28_pipeline_comparison#6
+rescue,Thermal consensus then RGB rescue,"Real AOS 4024677, 6 positive LOSO folds, 30 positive references, 192 repeated GT, 10 empty references. Pooled ranked curves.",No published rescue fold cutoffs or paired interval,reference,mr28_pipeline_comparison#13
+weighted,Alignment-tolerant weighted boxes,"Real AOS 4024677, 6 positive LOSO folds, 30 positive references, 192 repeated GT, 10 empty references. Pooled ranked curves.",Only 0.025 FP margin,alternative,mr28_pipeline_comparison#12
+localize,RGB refinement then box consensus,"Real AOS 4024677, 6 positive LOSO folds, 30 positive references, 192 repeated GT, 10 empty references. Pooled ranked curves.",Locked FP25 exceeds target,conditional,mr28_pipeline_comparison#8
+tiles,Tiled thermal consensus and RGB rescue,"Simulated high altitude or wide FoV, 9 scenes, 27 GT","Synthetic subset, FP50 over budget",conditional,mr29_sahi_high_altitude#23
+contrast,Alignment-tolerant weighted boxes in heat,"Simulated 310 K, 3 scenes, 9 GT",No locked hits at 310 K,diagnostic,mr29_environmental_sensitivity#63
+sync_weighted,Synchronized weighted boxes,"Simulated 1.2 m/s, 6 paired worlds, 18 moving GT",Six synthetic worlds,conditional,mr30_final_candidate_comparison#8
+sync,Synchronized thermal consensus,"Simulated 1.2 m/s, 6 paired worlds, 18 moving GT",Needs simultaneous calibrated views,conditional,mr30_final_candidate_comparison#5
+sync_localize,Synchronized per-view refinement,"Simulated 1.2 m/s, 6 paired worlds, 18 moving GT",No exported moving AP75,conditional,mr30_final_candidate_comparison#9
+sync_rescue,Synchronized RGB rescue,"Simulated 1.2 m/s, 6 paired worlds, 18 moving GT",11 hits versus 14 with WBF,alternative,mr30_final_candidate_comparison#7
+sequential,Sequential full aperture,"Simulated 1.2 m/s, 6 paired worlds, 18 moving GT",21 ghosts,reject,mr30_final_candidate_comparison#4
+short,Four-frame thermal prefix,"Simulated straight 1.2 m/s, first four views in 0.45 s, 3 scenes",Only three straight-path scenes,conditional,mr30_swarm_configuration_benchmark#54
+kalman,Thermal consensus and Kalman centers,"Simulated observed-only tracking, two 10-frame episodes at 2 Hz","Two episodes, no decisive ranking",conditional,mr30_temporal_tracking_analysis#4
+byte,RGB rescue and ByteTrack-inspired association,"Simulated observed-only tracking, two 10-frame episodes at 2 Hz",Different detector stream,alternative,mr30_temporal_tracking_analysis#5
+mono_track,Single thermal and ByteTrack-inspired association,"Simulated observed-only tracking, two 10-frame episodes at 2 Hz",Lower identity continuity,fallback,mr30_temporal_tracking_analysis#6
+saai,Continuous hot thermal RX SAAI,"Real AOS 4024677, 6 positive LOSO folds, 30 positive references, 192 repeated GT, 10 empty references. Pooled ranked curves.",Clutter and empty alerts,diagnostic,aos_real_approaches_1_to_7#8
+adaptive,Uncertainty-based viewpoint selection,"Simulated selection at 16 views, oracle clear rays evaluation only","No gain at 16, closed canopy failure",diagnostic,mr22_adaptive_viewpoint_selection#26
+coverage,Geometric coverage and baseline diversity,"Simulated selection at 16 views, oracle clear rays evaluation only",Clear rays are oracle information,diagnostic,mr22_adaptive_viewpoint_selection#21

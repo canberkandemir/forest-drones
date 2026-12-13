@@ -1,0 +1,36 @@
+{
+  "thermal_geometry_froc25": {
+    "thermal_yolo11s": 0.40625,
+    "thermal_frozen_full_mvr": 0.19792,
+    "thermal_lora_full_mvr": 0.08854,
+    "dino_unet_pseudo_16c7": 0.99479,
+    "dino_unet_box_16c7": 0.17188
+  },
+  "snapshot": "480bada",
+  "historical_candidates": 18,
+  "profiles": 30,
+  "checkpoints": 11,
+  "roles": {
+    "reference": 4,
+    "comparator": 1,
+    "component": 2,
+    "optional": 1,
+    "alternative": 7,
+    "diagnostic": 5,
+    "fallback": 2,
+    "conditional": 7,
+    "reject": 1
+  },
+  "fp_budget": 0.425,
+  "routes": 20,
+  "run": "iyz4y6n0",
+  "prior_sheets": 110,
+  "added_sheets": 6,
+  "field_validated": false,
+  "asset_sha256": {
+    "outputs/mr18b_aos_visibility_optimization/real_optimization_per_viewpoint.csv": "f287c97931fbdf0dcbacaf04ceb9e377d4347c8c3a5e8454197bbe584d21ce2e",
+    "outputs/mr25_geometric_multiview_detection/pred_cache/dino_unet_pseudo_16c7.json": "8726d5ee743e0ce3697594fe2129d1b9da24d360e35d840598d9bc196cb7707a",
+    "outputs/mr28_multiview_multimodal/cache/rgb_int40_rgb_lora_full_mvr.json": "800f692f19993cea4373ed170e13dbfec58d83bdec2ba711a6ee1d00e7a21fd5",
+    "outputs/mr28_multiview_multimodal/cache/rgb_564_rgb_lora_full_mvr.json": "02e2bed6e487ec29de0dc072c3b6430a6236041b9b5059f24eab97a578b6c619"
+  }
+}

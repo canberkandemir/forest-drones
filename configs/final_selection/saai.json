@@ -1,0 +1,22 @@
+{
+  "id": "saai",
+  "method": "Continuous hot thermal RX SAAI",
+  "status": "diagnostic",
+  "modality": "thermal",
+  "geometry": "calibrated aperture and reference plane",
+  "operation": "4_saai_alone_D_continuous_rx_then_integrate",
+  "checkpoint_keys": "none",
+  "output": "anomaly alerts",
+  "entry": "scripts/run_mr21_saai_through_foliage.py:run_stage3a_aos_approaches_1_to_7",
+  "config": "configs/final_selection/saai.json",
+  "checkpoints": [],
+  "settings": {
+    "fit": "LOSO, median only",
+    "median_threshold": "0.87969"
+  },
+  "operating_metric": "FP25",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "aos_real_approaches_1_to_7#8",
+  "dependencies": "AOS thermal and projection inputs, MR25 context and MR21 historical assets"
+}

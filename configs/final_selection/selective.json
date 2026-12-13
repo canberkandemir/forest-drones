@@ -1,0 +1,56 @@
+{
+  "id": "selective",
+  "method": "YOLO11s plus LoRA FCOS rule B",
+  "status": "optional",
+  "modality": "RGB",
+  "geometry": "single frame",
+  "operation": "support",
+  "checkpoint_keys": "Y S",
+  "output": "scored boxes and observation validity",
+  "entry": "src/forestpersons/selective_fusion.py:supported_yolo_rescue",
+  "config": "configs/final_selection/selective.json",
+  "checkpoints": [
+    {
+      "key": "Y",
+      "inference_entry": "scripts/run_mr20b_through_foliage_tracking.py:_run_yolo_rgb_on_images",
+      "identifier": "rgb_yolo11s_train5000",
+      "backbone": "YOLO11s",
+      "head": "YOLO detection",
+      "training_set": "ForestPersons RGB",
+      "training": "5000 images, 640, batch 8, best epoch 47",
+      "preprocessing": "RGB 640 stride-padded",
+      "path": "outputs/yolo11_finetune/train_runs/yolo11s_forestpersons_train5000_seed20261012_img640_b8_e50/weights/best.pt",
+      "sha256": "cf30fae2b6fc08c84a26c9310114fb15fe60e844b6e510d09003372f785cf896",
+      "verified": true
+    },
+    {
+      "key": "S",
+      "inference_entry": "scripts/evaluate_forestpersons_framework.py:predict_dinov3_lora",
+      "identifier": "selective_b_fcos",
+      "backbone": "DINOv3 ViT-S/16",
+      "head": "LoRA FCOS",
+      "training_set": "ForestPersons RGB",
+      "training": "5000 images, rank 4 q/v, FCOS init, two epochs",
+      "preprocessing": "RGB bicubic short side 672, pad to 16, processor mean/std",
+      "path": "outputs/dinov3_lora/train5000_seed20261012_r4_qv_fcosinit_e2_rerun1/dinov3_lora_fcos.pt",
+      "sha256": "07f6c38b25f41de2a79961a383243390614d44f22de3f84a21c5808fc56bb1a5",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "threshold": 0,
+    "config": "experiments/fusion/configs/yolo_dino_selective_frozen_20261015.json",
+    "fit": "frozen calibration200 monotonic bins",
+    "yolo_keep": 0.1,
+    "yolo_rescue": 0.01,
+    "dino_support": 0.5,
+    "iou": 0.3,
+    "area_consistency": 0.25,
+    "nms": 0.5
+  },
+  "operating_metric": "FP50",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "legacy",
+  "dependencies": "Prior calibrated summaries, fixed manifests and saved predictions"
+}

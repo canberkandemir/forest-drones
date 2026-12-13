@@ -1,0 +1,50 @@
+{
+  "id": "short",
+  "method": "Four-frame thermal prefix",
+  "status": "conditional",
+  "modality": "thermal",
+  "geometry": "4 views, intrinsics, poses and validated plane",
+  "operation": "thermal_mv",
+  "checkpoint_keys": "P",
+  "output": "scored boxes and observation validity",
+  "entry": "scripts/run_mr30_aos_drone_swarm_simulation.py:_fuse_view_subset_for_unit",
+  "config": "configs/final_selection/short.json",
+  "checkpoints": [
+    {
+      "key": "P",
+      "inference_entry": "scripts/run_mr25_geometric_multiview_detection.py:run_or_load_all_model_caches",
+      "identifier": "dino_unet_pseudo_16c7",
+      "backbone": "DINOv3 ViT-S/16",
+      "head": "Dino U-Net",
+      "training_set": "ForestPersonsIR",
+      "training": "400, thermal pseudo masks, 10 epochs AdamW 0.0003",
+      "preprocessing": "thermal gray repeated 320 x 256 bilinear, divide 255, FP32",
+      "path": "outputs/phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+      "sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "probabilities": "FP32",
+    "mask_threshold": 0.3,
+    "min_area_input": 64,
+    "score": "p90",
+    "views": 4,
+    "geometry": "center_scale",
+    "method": "F_mv_consensus",
+    "assoc_iou": 0.25,
+    "center_dist_px": 18,
+    "baseline_length_scale": 0.65,
+    "min_distinct_views": 2,
+    "source_conf_floor": 0.5,
+    "single_view_rescue_conf": 0.995,
+    "fit": "12 simulated calibration scenes, frozen IoU25 only",
+    "threshold": 0.8311961335090035,
+    "stream": "thermal_mv"
+  },
+  "operating_metric": "FP25",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "mr30_swarm_configuration_benchmark#54",
+  "dependencies": "MR29 simulator calibration, MR30 schedule, tracking and stream caches"
+}

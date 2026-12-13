@@ -1,0 +1,36 @@
+{
+  "id": "thermal_yolo",
+  "method": "Thermal YOLO11s 1000",
+  "status": "diagnostic",
+  "modality": "thermal",
+  "geometry": "single frame",
+  "operation": "frame",
+  "checkpoint_keys": "U",
+  "output": "scored boxes and observation validity",
+  "entry": "scripts/run_mr24_historical_sar_reevaluation.py:main",
+  "config": "configs/final_selection/thermal_yolo.json",
+  "checkpoints": [
+    {
+      "key": "U",
+      "inference_entry": "scripts/run_mr25_geometric_multiview_detection.py:run_or_load_all_model_caches",
+      "identifier": "thermal_yolo11s",
+      "backbone": "YOLO11s",
+      "head": "YOLO detection",
+      "training_set": "ForestPersonsIR",
+      "training": "1000 images, 20 epochs, last",
+      "preprocessing": "thermal gray repeated 640 stride-padded",
+      "path": "outputs/forestpersons_ir/phase16a6_thermal_yolo_20261126/train1000_e20_seed20261116/weights/last.pt",
+      "sha256": "92258ecd8701c4f252e780ad55cfac4513cfab0d573dc6081b981b298f2e9245",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "threshold": "0.02",
+    "fit": "historical source calibration, IoU50"
+  },
+  "operating_metric": "FP50",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "mr24_sar_all_families#29",
+  "dependencies": "MR24 saved outputs, manifests, MR23 workbook and historical calibration summaries"
+}

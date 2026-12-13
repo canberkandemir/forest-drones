@@ -1,0 +1,39 @@
+{
+  "id": "pseudo",
+  "method": "Dino U-Net pseudo mask",
+  "status": "component",
+  "modality": "thermal",
+  "geometry": "single frame",
+  "operation": "frame",
+  "checkpoint_keys": "P",
+  "output": "scored boxes and observation validity",
+  "entry": "scripts/run_mr24_historical_sar_reevaluation.py:main",
+  "config": "configs/final_selection/pseudo.json",
+  "checkpoints": [
+    {
+      "key": "P",
+      "inference_entry": "scripts/run_mr25_geometric_multiview_detection.py:run_or_load_all_model_caches",
+      "identifier": "dino_unet_pseudo_16c7",
+      "backbone": "DINOv3 ViT-S/16",
+      "head": "Dino U-Net",
+      "training_set": "ForestPersonsIR",
+      "training": "400, thermal pseudo masks, 10 epochs AdamW 0.0003",
+      "preprocessing": "thermal gray repeated 320 x 256 bilinear, divide 255, FP32",
+      "path": "outputs/phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+      "sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "threshold": "0.99",
+    "fit": "historical source calibration, IoU50",
+    "mask_threshold": 0.3,
+    "min_area": 64,
+    "score": "p90"
+  },
+  "operating_metric": "FP50",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "mr24_sar_all_families#37",
+  "dependencies": "MR24 saved outputs, manifests, MR23 workbook and historical calibration summaries"
+}

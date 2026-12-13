@@ -131,7 +131,9 @@ def verify(d):
             else str(runner("25")) + ":run_or_load_all_model_caches"
         )
         if code == "S":
-            entry = "scripts/evaluate_selective_fusion_holdout.py (saved predictions only)"
+            entry = "scripts/evaluate_forestpersons_framework.py:predict_dinov3_lora"
+        if code in ("Q", "A"):
+            entry = "scripts/evaluate_forestpersons_ir_zero_shot.py:main"
         assert Path(entry.split(":")[0].split(" ")[0]).is_file()
         out[code] = dict(
             key=code,
@@ -324,7 +326,7 @@ def reproduce(tag, p, src, d):
         return (
             tool,
             cmd,
-            "scripts/evaluate_selective_fusion_holdout.py:supported_yolo_rescue",
+            "src/forestpersons/selective_fusion.py:supported_yolo_rescue",
             "Prior calibrated summaries, fixed manifests and saved predictions",
         )
     stage = {"heat": "29", "tracks": "30", "short": "30"}.get(tag, tag)

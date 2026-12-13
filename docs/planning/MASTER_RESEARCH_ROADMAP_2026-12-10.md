@@ -95,15 +95,146 @@ Following supervisor Dr. Davide Baroli's direction and completion of `MR-29`, th
 6. **`MR-30`** — AOS Drone Swarm Simulation — **COMPLETED** (2026-12-13, [technical report](../reports/mr30_aos_drone_swarm_simulation_2026-12-13.md), W&B `zqkt5yzp`)
 7. **`MR-27B`** — AOS Camera Compatibility & Geometric Robustness — **COMPLETED** (2026-12-13, [technical report](../reports/mr27b_camera_compatibility_2026-12-13.md), W&B `05035byl`)
 8. **`MR-13`** — Final Benchmark Consolidation — **COMPLETED** (2026-12-13, [technical report](../reports/mr13_final_benchmark_consolidation_2026-12-13.md), 110 sheets, W&B `za4goo6z`)
-9. **Final Model & Pipeline Selection** (evidence-backed operational reference selection)
-10. **`MR-15`** — Final Project Handover (reproducible repo, checkpoint inventory, cumulative W&B workbook, final report & slides)
+9. **Final Model & Pipeline Selection** — **COMPLETED** ([selection record](../reports/final_model_pipeline_selection_2026-12-13.md), 116 sheets, W&B `iyz4y6n0`)
+10. **`MR-15`** — Final Project Handover — **PLANNED**. Follow the [handover sequence](#handover-sequence).
 
 > **Archived / Outside Active Scope (per Supervisor Direction, Preserving All Completed Artifacts & Configs):**
 > HPC cluster training, full-dataset training (`MR-09`, `MR-10`, `MR-11`), retraining, memory optimization, INT8/FP16 quantization, latency optimization, physical drone experiments, and edge deployment (`MR-14`) are **outside active project scope**. All previously completed cluster handover documentation, Claude Code skill (`logxy-cluster`), `configs/hpc/*` templates, and full-dataset manifests/scripts remain preserved verbatim for reference.
 
 ---
 
-## 3. Master Ordered Research Roadmap (Priorities 0–9)
+## Handover sequence
+
+Nine of ten stages are complete. Stop after selection. The researcher must review the selection and explicitly initiate 10.1 before work resumes. Each sub-stage depends on completion of its predecessor. Apply the [permanent writing standards](REPORT_WRITING_STANDARDS.md) throughout. The following items are planned work only.
+
+### 10.1 Complete Literature & Bibliography Audit
+
+- Recover all papers from Davide's original internship research PDF.
+- Recover subsequently recommended academic papers and technical resources.
+- Include all papers studied, investigated, implemented or adapted throughout the project.
+- Include literature associated with unsuccessful experiments.
+- Include dataset papers and official dataset sources.
+- Include relevant GitHub repositories and camera documentation.
+- Verify titles, authors, publication years, DOI and official URLs.
+- Distinguish literature-only studies from implemented methods.
+- Build a complete shared `references.bib`.
+- Identify inaccessible or unverified sources explicitly.
+
+### 10.2 Complete Research History & Evidence Mapping
+
+- Map every major research topic to relevant literature.
+- Map experiments to code, checkpoints and configuration files.
+- Map conclusions to verified benchmark evidence.
+- Map figures and tables to source artifacts.
+- Include successful and unsuccessful research.
+- Include mathematical formulations and algorithm explanations.
+- Distinguish supervisor recommendations from project-specific investigations.
+- Prepare the complete report structure.
+
+### 10.3 Final Technical Research Report
+
+- Comprehensive English LaTeX research report for LogXY and Davide.
+- Flexible target of approximately 80–120 pages.
+- Cover the entire internship research.
+- Include comprehensive literature, datasets, methodology, architectures, experiments, results, limitations, negative findings and final pipeline selection.
+- Include mathematical formulations, algorithms, tables, charts and technical diagrams.
+- Include appendices and complete bibliography.
+- Produce compiled PDF and editable LaTeX sources.
+
+### 10.4 Official PoliTO Internship Report
+
+- Professional English LaTeX internship report.
+- Flexible target of approximately 20–30 pages or longer where justified.
+- Do not impose an arbitrary maximum length.
+- Verify current PoliTO and academic tutor requirements before finalizing.
+- Include company introduction, internship objectives, research background, methodology, experiments, results, acquired skills, final architecture and conclusions.
+- Derive the report from the comprehensive technical research report without unnecessary duplication.
+- Produce compiled PDF and editable LaTeX sources.
+
+### 10.5 Executive Summary
+
+- Professional 3–5-page report for LogXY management.
+- Research objectives.
+- Principal results.
+- Final architecture.
+- Technical contributions.
+- Scientific limitations.
+- Practical recommendations.
+
+### 10.6 Scientific and Technical Report Review
+
+- Verify all metrics, citations, equations and references.
+- Verify all tables, charts and diagrams.
+- Verify scientific claims against source evidence.
+- Validate LaTeX compilation.
+- Resolve missing references and cross-references.
+- Review typography, layout and academic English.
+- Clearly separate real-data and synthetic findings.
+
+### 10.7 Final Presentation and Speech
+
+- Comprehensive final research presentation for Davide.
+- Research objectives and methodology.
+- Principal successful experiments.
+- Unsuccessful approaches.
+- Final benchmark comparisons.
+- Selected models and pipelines.
+- Scientific limitations.
+- Final system architecture.
+- English speaker notes for every slide.
+
+### 10.8 Final GitHub Repository Cleanup
+
+- Organize existing repository.
+- Update README and technical documentation.
+- Provide checkpoint and dataset inventories.
+- Provide reproducibility and environment instructions.
+- Preserve historical research.
+- Remove unnecessary duplication only when proven safe.
+- Run final regression tests and GitHub Actions CI.
+
+### 10.9 Final W&B and Benchmark Delivery
+
+- Final W&B dashboard and verified evidence tables.
+- Final benchmark workbook.
+- Structured CSV and JSON exports.
+- Scientific visualizations.
+- Preserve failed and interrupted runs for provenance.
+- Document unresolved historical evidence.
+
+### 10.10 Claude Code Skill and Research Continuation
+
+- Project-specific Claude Code Skill.
+- Repository architecture.
+- Research history.
+- Selected model and pipeline descriptions.
+- Dataset and checkpoint requirements.
+- Benchmark protocols.
+- Reproducibility instructions.
+- Known limitations.
+- Research continuation documentation.
+
+### 10.11 Final Project Delivery and Internship Completion
+
+The handover package includes the following deliverables.
+
+- Official PoliTO Internship Report PDF.
+- Final Technical Research Report PDF.
+- Executive Summary PDF.
+- Final presentation and speaker notes.
+- Final benchmark workbook.
+- Structured benchmark exports.
+- Scientific visualizations.
+- GitHub repository.
+- Claude Code Skill.
+- W&B dashboard.
+- Complete LaTeX sources.
+- Verified shared bibliography.
+- Reproducibility documentation.
+
+Academic paper preparation and submission are explicitly outside the current project scope.
+
+## 3. Master Ordered Research Roadmap (Historical priorities and final stages)
 
 Full per-item specifications (15 fields each) live in [`docs/benchmarks/master_research_roadmap_2026-12-10.csv`](../benchmarks/master_research_roadmap_2026-12-10.csv).
 
@@ -136,9 +267,10 @@ Full per-item specifications (15 fields each) live in [`docs/benchmarks/master_r
 | **6E** | `MR-24` | **Historical Search-and-Rescue (SAR) Benchmark Re-evaluation** (saved-prediction IoU25/50/75 audit, localization error taxonomy & 10k/2k paired bootstrap across 49 non-TEST runs) | **COMPLETED (W&B `qh93g40r`; 49/49 REPRO OK; ZERO TRAINING/INFERENCE)** | Local CPU (`139.9 s`, done) | RGB `holdout1200` `YOLO−Frozen` gap drops `93.5%` (`AP75 +35.06 pp → AP25 +2.29 pp [-0.25,+5.04]`, `FROC25@0.425 +2.26 pp [-0.82,+5.33]`), while YOLO stays #1 in `vis=20%` (`85.3% vs 72.1%`) & `Clean-B400`; `99.7%` of RGB GTs have saved DINOv3 `IoU≥0.25` candidates (`+90` recovered at op, `58.9%` undersized); IR `Frozen t1000` (`100% FROC25`) & `DinoUNet Box 16C.7` (`99.83%@0.207 FP, 24ms`) lead in-domain; `DinoUNet Pseudo 16C.7` dominates cross-domain AOS (`AP25 0.8535 / R25 94.4% / +877 ppl`); protected `TEST` untouched |
 | **6F** | `MR-25` | **Geometric Multi-View Person Detection and Detection-Level Fusion** (bounded extension of `MR-08`/`MR-17`/`MR-18` on local AOS `TRAIN+VALID`, Methods `A–G`, `N∈{4,8,16,32}`, `R∈{2.0,3.5,5.5}`, 6 fixed thermal models) | **COMPLETED (W&B `2buwj9cj`; 6/6 MODELS GAIN OVER A & INTEGRAL B/C; ZERO RETRAINING)** | Local M4 MPS (`414 s` cached, done) / Single CUDA GPU | `6-fold LOSO R25` improved across all `6/6` detectors: `DinoUNet Pseudo 16C.7` `0.8352(A)/0.8862(C2)→0.9750` (`FP25 0.333`, pooled `FROC25@0.425 0.9948` [`191/192`], `0.0` empty FP w/ `E_proj_wbf_N16_R55`, `420 ms/vp` `1.87×` faster than `C2`); `MR-23 Arm C` `→0.9633` (`O6 0.9091`); `YOLO11s` rescued from integral blur (`0.2176 A / 0.0660 C1 → 0.4267`, `112 ms`); negative: MR-18C GLV pose corr hurt `16/18` pairs (`+0.4–0.8 px`), `D_proj_nms` exploded FP (`72.4`), `corners` proj boosted tight-mask `AP50` `+10.9–16.0 pp`; protected `TEST` untouched; 17-flight raw-RGB stays gated in `MR-08` |
 | **7** | `MR-12` | Retained original architecture baselines (DEIMv2-L DINOv3 ViT-S, RT-DETR-L 2-seed replication, D-FINE-S, Thermal YOLO `train3000`, DETR-R50 / DCN Faster R-CNN, RF-DETR-S, NOMAD) | **DEFERRED BEHIND P1–P6 (INCLUDING `MR-23`)** | External CUDA GPU(s) | Lower priority than supervisor-requested HPO, WiSARD, AOS, full-dataset core models, and `MR-23` joint FCOS + Dino U-Net study; license/quota gates remain enforced |
-| **8A** | `MR-13` | Final Comprehensive Benchmark Consolidation and Scientific Evidence Audit | **COMPLETED** (2026-12-13) | Local CPU | 215 registry entries, 7,133 source records, 365 historical runs. Model selection remains separate and pending. |
+| **8A** | `MR-13` | Final Comprehensive Benchmark Consolidation and Scientific Evidence Audit | **COMPLETED** (2026-12-13) | Local CPU | 215 registry entries, 7,133 source records, 365 historical runs. Selection is recorded separately in stage 9. |
 | **8B** | `MR-14` | Phase 18 — Optimization & Deployment (CUDA/edge profiling, FP16/BF16, INT8 quantization, distillation/pruning, ONNX/TensorRT, Jetson) | **ARCHIVED — OUTSIDE ACTIVE SCOPE (PER SUPERVISOR DIRECTION)** | External CUDA / Edge (archived) | Archived per supervisor direction (2026-12-13); memory optimization, quantization, latency optimization, and edge deployment are no longer active scope |
-| **9** | `MR-15` | Final Deliverables & Project Handover (reproducible repo, final checkpoint inventory, technical report, cumulative W&B workbook, slides, supervisor handover) | **PLANNED ACTIVE (FINAL STEP)** | Local | Full auditability, verified W&B dashboards, clean GitHub history |
+| **9** | Selection | Final Model & Pipeline Selection | **COMPLETED** | Local CPU | 18 original candidates, 30 profiles, 11 verified checkpoint hashes |
+| **10** | `MR-15` | Final Deliverables & Project Handover (reproducible repo, final checkpoint inventory, technical report, cumulative W&B workbook, slides, supervisor handover) | **PLANNED ACTIVE (FINAL STEP)** | Local | Full auditability, verified W&B dashboards, clean GitHub history |
 | **Cond.** | `MR-16` | Conditional MALA / Weekend Large-Scale Test Cases (*"hige case"*) | **ON HOLD (AWAITING SUPERVISOR INPUT)** | TBD | Keep isolated from CV pipeline until Davide specifies exact files, domain, and objective |
 
 ---

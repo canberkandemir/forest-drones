@@ -1,0 +1,46 @@
+{
+  "id": "single",
+  "method": "Dino U-Net pseudo single view",
+  "status": "fallback",
+  "modality": "thermal",
+  "geometry": "single frame",
+  "operation": "single",
+  "checkpoint_keys": "P",
+  "output": "scored boxes and observation validity",
+  "entry": "scripts/run_mr28_multiview_multimodal_fusion.py:main",
+  "config": "configs/final_selection/single.json",
+  "checkpoints": [
+    {
+      "key": "P",
+      "inference_entry": "scripts/run_mr25_geometric_multiview_detection.py:run_or_load_all_model_caches",
+      "identifier": "dino_unet_pseudo_16c7",
+      "backbone": "DINOv3 ViT-S/16",
+      "head": "Dino U-Net",
+      "training_set": "ForestPersonsIR",
+      "training": "400, thermal pseudo masks, 10 epochs AdamW 0.0003",
+      "preprocessing": "thermal gray repeated 320 x 256 bilinear, divide 255, FP32",
+      "path": "outputs/phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+      "sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+      "verified": true
+    }
+  ],
+  "settings": {
+    "probabilities": "FP32",
+    "mask_threshold": 0.3,
+    "min_area_input": 64,
+    "score": "p90",
+    "held_scene_thresholds_rounded": {},
+    "fit": "IoU25 atomic on remaining references, six folds. No universal threshold.",
+    "threshold": null
+  },
+  "operating_metric": "FP25",
+  "fp_budget": 0.425,
+  "field_validated": false,
+  "source": "mr28_pipeline_comparison#3",
+  "dependencies": [
+    "outputs/mr18b_aos_visibility_optimization/real_optimization_per_viewpoint.csv",
+    "outputs/mr25_geometric_multiview_detection/pred_cache/dino_unet_pseudo_16c7.json",
+    "outputs/mr28_multiview_multimodal/cache/rgb_int40_rgb_lora_full_mvr.json",
+    "outputs/mr28_multiview_multimodal/cache/rgb_564_rgb_lora_full_mvr.json"
+  ]
+}
