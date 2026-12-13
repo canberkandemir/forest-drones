@@ -1,0 +1,10 @@
+pipeline,minimum_inputs,gate,fallback_or_output
+Visible single frame,Color and image contract,Validated RGB threshold required,Ranked RGB candidates only if threshold infeasible
+Thermal single frame,Thermal and image contract,Thermal range and contrast valid,Single-frame boxes
+Thermal geometric consensus,Thermal sequence with optics pose and reference plane,Distinct baselines and low reprojection error on static scene,Use thermal single on failure
+Thermal-primary RGB rescue,Registered RGB plus thermal and fixed score calibration,Both observations valid,Thermal-only if RGB missing
+Weighted boxes,Paired registered sources,Quality and overlap checks,Conditional RGB support at low contrast remains inconsistent
+Localization before geometric consensus,Paired sources at every pose,Spatial and temporal residual within validated envelope,Retain original thermal coordinates
+Synchronized multimodal,Paired time-stamped multiple viewpoints,Check clock drift and motion over entire aperture,Per-frame tracking if observations stale
+Tiled 2 x 2,Small-target evidence and inverse tile map,Validate operating FP at deployment scale,Full frame if unsupported
+Coverage and tracking,Frame times / poses / quality flags / observations,Report extrapolated separately,Unknown coverage where rays are blocked

@@ -1,0 +1,17 @@
+component,parameter,value,status,source
+L-BLAST 1000,Sensor,CMOS 4/3 inch format and 10 micrometre pitch,Published,LB p1
+L-BLAST 1000,Full frame,1920 x 1080 at up to 1000 frames/s,Published,QD + LB p1
+L-BLAST 1000,Reduced height rate limits,900 rows 1200 fps / 720 rows 1500 / 512 rows 2080 / 256 rows 4000 / 128 rows 7410 / 16 rows 29200,Published vertical crop table,LB p1
+L-BLAST 1000,Sensor variants,Color or monochrome. No documented thermal channel,Published options,QD + LB p1
+L-BLAST 1000,Dynamic range,10 bits. Export packing and effective precision unspecified,Published range only,QD + LB p1
+L-BLAST 1000,Exposure,Global shutter from 2 microseconds to one frame period. Three gain settings. Auto exposure with compensation,Published,LB pp1–2
+L-BLAST 1000,Sensitivity,Mono ISO 8000. Color ISO 3600 in prose versus 6000 in table and QD page,Conflicting color values,QD + LB p1
+L-BLAST 1000,Optics,C mount with optional F adapter,Published,LB p2
+L-BLAST 1000,Installed optics and calibration,Lens focal length / FoV / distortion / measured K unavailable,Unspecified,LB
+L-BLAST 1000,Synchronization,Camera sync input and output and falling edge recording trigger. No skew guarantee,Published interfaces,LB p2
+L-BLAST 1000,Storage and transport,Circular buffer and CFast. Gigabit Ethernet data and HDMI live display with optional overlays,Published,LB p2
+L-BLAST 1000,Frame timing and metadata,Per-frame timestamp semantics / GPS / IMU / exposure log / dropped-frame indices unavailable,Unspecified,QD + LB
+Imaging Studio V4,Export options,AVI / MP4 / individual images. Exact raw camera export format unknown,Software capability,IS + LB
+MAP2 DRNKIT-2,Kit function,Remote converter plus mounting plate and cables. Channel 1 trigger and channel 2 power and arm,Published,QD + LB p2
+MAP2 DRNKIT-2,Rig configuration,No specified RGB plus thermal bundle or calibrated dual-stream timebase,Unspecified,QD + LB
+Example only,Horizontal FoV,19.2 mm active width implies about 51.3 degrees at 20 mm focal length under ideal pinhole,Derived example only,LB p1 pitch times columns

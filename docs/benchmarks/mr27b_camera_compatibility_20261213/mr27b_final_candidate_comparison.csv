@@ -1,0 +1,16 @@
+domain,parameter,value,unit,method,n_images,n_gt,threshold,AP25,AP50,AP75,COCO_AP,AR100,R25,P25,FP25,R50,FP50,R75,FROC25_0425,FROC50_0425,FROC75_0425,mean_iou25,extra_hits_vs_thermal,lost_hits_vs_thermal,calibration_feasible
+Real O6 validation,nominal,0,baseline,Thermal Dino U-Net single,5,22,0.9997170567512512,0.6803,0.0611,0.0,0.0064,0.0273,0.7273,0.7619,1.0,0.2273,3.2,0.0,0.3636,0.0455,0.0,0.4344,0,6,True
+Real O6 validation,nominal,0,baseline,RGB LoRA FCOS single,5,22,1.0,0.0338,0.0062,0.0,0.0019,0.0136,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,22,False
+Real O6 validation,nominal,0,baseline,Thermal geometric consensus,5,22,0.999908447265625,0.8735,0.251,0.0,0.0291,0.0864,1.0,0.8148,1.0,0.5,3.2,0.0,0.3182,0.0,0.0,0.4697,0,0,True
+Real O6 validation,nominal,0,baseline,RGB localization then geometric consensus,5,22,0.999908447265625,0.8534,0.757,0.0342,0.207,0.3364,0.9545,0.8077,1.0,0.9091,1.2,0.1818,0.3182,0.2727,0.0,0.6437,0,1,True
+Real O6 validation,nominal,0,baseline,Tiled thermal geometric consensus,5,22,0.9997515976428986,0.8959,0.3596,0.0022,0.0455,0.1182,0.8636,0.7917,1.0,0.4545,2.8,0.0455,0.5455,0.1818,0.0,0.4998,0,3,True
+Real O6 validation,nominal,0,baseline,Thermal-primary RGB geometric rescue,5,22,0.7750735242036311,0.8735,0.4146,0.0028,0.0724,0.1545,1.0,0.8148,1.0,0.5909,2.8,0.0455,0.3182,0.2727,0.0,0.5304,0,0,True
+Real O6 validation,nominal,0,baseline,Thermal-primary matched RGB integral rescue,5,22,0.7949826191484578,0.8735,0.3198,0.0,0.0646,0.1636,1.0,0.8148,1.0,0.5909,2.8,0.0,0.3182,0.1364,0.0,0.5373,0,0,True
+Real O6 validation,nominal,0,baseline,Alignment-tolerant weighted boxes,5,22,0.6359860953187663,0.8591,0.4098,0.0031,0.094,0.1636,1.0,0.8148,1.0,0.5909,2.8,0.0455,0.3182,0.2273,0.0,0.5379,0,0,True
+Simulated 35 m,nominal,0,baseline,Thermal Dino U-Net single,6,18,0.9999989867210388,0.505,0.0832,0.0,0.0083,0.0111,0.4444,1.0,0.0,0.1111,1.0,0.0,0.5,0.0556,0.0,0.4394,0,6,True
+Simulated 35 m,nominal,0,baseline,RGB LoRA FCOS single,6,18,0.5674,0.0567,0.0332,0.0,0.007,0.0611,0.0,0.0,0.3333,0.0,0.3333,0.0,0.0,0.0,0.0,0.0,0,14,True
+Simulated 35 m,nominal,0,baseline,Thermal geometric consensus,6,18,0.8311961335090035,0.7723,0.0099,0.0,0.002,0.0111,0.7778,1.0,0.0,0.0556,2.1667,0.0,0.7778,0.0,0.0,0.4009,0,0,True
+Simulated 35 m,nominal,0,baseline,RGB localization then geometric consensus,6,18,0.8311961335090035,0.7723,0.5949,0.0216,0.2413,0.2833,0.7778,1.0,0.0,0.6111,0.5,0.1111,0.7778,0.6111,0.0,0.6471,0,0,True
+Simulated 35 m,nominal,0,baseline,Thermal-primary RGB geometric rescue,6,18,0.27590137860717917,0.7723,0.2337,0.0,0.0367,0.0556,0.7778,1.0,0.0,0.2778,1.5,0.0,0.7778,0.2778,0.0,0.4792,0,0,True
+Simulated 35 m,nominal,0,baseline,Thermal-primary matched RGB integral rescue,6,18,0.6800909487701625,0.8317,0.3585,0.0,0.0812,0.1167,0.6667,1.0,0.0,0.3889,0.8333,0.0,0.8333,0.2778,0.0,0.5216,0,2,True
+Simulated 35 m,nominal,0,baseline,Alignment-tolerant weighted boxes,6,18,0.2219922020077456,0.8185,0.2337,0.0,0.0528,0.0722,0.7778,1.0,0.0,0.2778,1.5,0.0,0.7778,0.2778,0.0,0.4958,0,0,True

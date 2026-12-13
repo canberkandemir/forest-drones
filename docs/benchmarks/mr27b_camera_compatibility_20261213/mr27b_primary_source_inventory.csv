@@ -1,0 +1,6 @@
+source,publisher,document,url,scope
+QD,Quantum Design Europe,High-speed cameras for UAV,https://qd-europe.com/hu/en/product/high-speed-cameras-for-drones/,Product summary and MAP2 control
+LB,Quantum Design Europe,L-BLAST 1000 and MAP2 leaflet,https://qd-europe.com/fileadmin/Mediapool/products/AOS/pdf/L-BLAST_1000.pdf,Page 1 optical and rate tables. Page 2 interfaces and mounting
+IS,AOS Technologies,Imaging Studio V4,https://www.aostechnologies.com/fileadmin/user_upload/accessories_leaflets/AOS_Imaging_Studio_V4.pdf,Software exports only
+RAW,JKU AOS,Person classification raw data,https://doi.org/10.5281/zenodo.4024677,Real Sony and FLIR proxy. Approved training and validation only
+SW,JKU AOS,Swarm scenarios,https://doi.org/10.5281/zenodo.7472380,Context only. Moving streams from internal MR-30

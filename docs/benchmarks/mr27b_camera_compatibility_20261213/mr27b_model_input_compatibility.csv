@@ -1,0 +1,12 @@
+method,sensor,preprocessing,compatibility,evidence
+YOLO11s RGB,Visible color,Decode RGB with correct channel order. Ultralytics imgsz 640 stride-aligned letterbox and unit scaling,Existing weights accept color. Confirm decode and domain,Prior MR-28 inference and MR-20B wrapper
+DINOv3 frozen FCOS Full-MVR,Visible color,RGB bicubic short side 672 nearest multiple of 16 per axis and processor mean/std,Existing weights accept color. No native flight test,MR-28 cache and detector code
+DINOv3 LoRA FCOS Full-MVR,Visible color,Same grid and normalization. Invert x and y scale separately,Color input tested. Replicated luma is a proxy only,MR-27B single frame checks
+DINOv3 Dino U-Net pseudo-mask 16C.7,Separate thermal,Normalize sensor to grayscale then 320 x 256 bilinear. Divide by 255 and repeat three times. FP32 sigmoid,Requires aligned real thermal source,MR-27B inference
+DINOv3 thermal FCOS Full-MVR,Separate thermal,Repeat normalized gray into RGB then FCOS patch grid and processor normalization,Requires real thermal. No mono substitution,MR-29 thermal wrapper
+Continuous thermal SAAI,Separate thermal,Consistent scalar thermal frames and anomaly normalization then calibrated warps,Training-free diagnostic requiring thermal and geometry,MR-21
+Thermal geometric consensus,Separate thermal,Map detections to rectified coordinates then project to reference,Requires multiple calibrated views,MR-27B
+Thermal-primary RGB rescue,Paired,Calibrate modality scores separately then register boxes,Requires aligned pair and viable thermal evidence,MR-27B
+Alignment-tolerant weighted boxes,Paired,Registered scores and weighted coordinates,Bounded mismatch only,MR-27B
+RGB localization then geometric consensus,Paired per view,Refine coordinates at thermal confidence before projection,Requires per-view registration,MR-27B
+Synchronized multimodal consensus,Paired per view and round,Associate timestamps and poses before either fusion order,Needs clock agreement and motion checks,MR-30 and MR-27B lag probe

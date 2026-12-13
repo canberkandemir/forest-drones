@@ -1,0 +1,10 @@
+group,required_fields,units_or_direction,failure_action
+Image,sensor ID / frame ID / modality / shape / bit depth / packing / black and white levels,native pixels and counts,Reject ambiguous streams
+Exposure,exposure midpoint / duration / gain / clock domain / sequence gaps,seconds with uncertainty,No temporal pairing without verified clock
+Optics,lens model / distortion coefficients / focus / zoom / K / active ROI,pixels before and after rectification,Recalibrate on mode change
+Pose,timestamped R and t or camera center / covariance / coordinate convention,world to camera in shared scale,Single frame if missing
+Rig,RGB and thermal K and rigid transform / lever arm / time offset,thermal camera to RGB camera and seconds,Disable cross-modal fusion
+Reference,reference frame ID / focus distance / normal / terrain source and vertical datum,same length unit as camera baselines,Estimate without labels or reject multi-view
+Navigation,GPS or visual trajectory / IMU orientation / boresight / clock offset,document CRS units and timebase,Optional when calibrated visual poses exist
+Transforms,crop / resize / pad / tiles / validity mask / inverse map,source and destination pixels,Reject inconsistent mappings
+Coverage,per-view footprint / visible support / calibration residual,reference grid,Mark unseen areas unknown
