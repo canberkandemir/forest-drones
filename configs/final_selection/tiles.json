@@ -54,12 +54,16 @@
     "fit": "12 simulated calibration scenes, frozen IoU25 only",
     "threshold": 0.6812109199048958,
     "stream": "F_mv_mm_max_recall",
-    "score_calibration": "simulation calibration predictions only",
+    "score_calibration": "separate simulation Platt fits at IoU25",
+    "rgb_input": "matched integral for nominal 16 views, geometric RGB if unavailable",
     "w_th": 0.78,
     "loc_w_th": 0.55,
     "iou_match": 0.15,
     "center_tol_px": 18,
     "rgb_rescue_floor": 0.55,
+    "thermal_tiles": "scripts/run_mr29_multiview_multimodal_simulation.py:_run_dino_unet_pseudo_cached",
+    "rgb_tiles": "scripts/run_mr29_multiview_multimodal_simulation.py:_run_mvr_rgb_sahi_2x2_cached",
+    "rgb_merge_iou": 0.45,
     "grid": [
       2,
       2

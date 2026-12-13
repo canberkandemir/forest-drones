@@ -101,13 +101,13 @@ z
     </g>
    </g>
    <g id="text_7">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="400.667063" y="101.176519" transform="rotate(-0 400.667063 101.176519)">0.9062</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="401.954255" y="101.176519" transform="rotate(-0 401.954255 101.176519)">0.9062</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="391.768575" y="154.823375" transform="rotate(-0 391.768575 154.823375)">0.8371</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="393.055767" y="154.823375" transform="rotate(-0 393.055767 154.823375)">0.8371</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="392.032836" y="208.470231" transform="rotate(-0 392.032836 208.470231)">0.8392</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="393.320028" y="208.470231" transform="rotate(-0 393.320028 208.470231)">0.8392</text>
    </g>
    <g id="text_10">
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="280.8" y="71.4144" transform="rotate(-0 280.8 71.4144)">Recall at IoU 50%</text>
@@ -178,13 +178,13 @@ z
     </g>
    </g>
    <g id="text_14">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="623.669879" y="101.176519" transform="rotate(-0 623.669879 101.176519)">0.9027</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="624.957072" y="101.176519" transform="rotate(-0 624.957072 101.176519)">0.9027</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="612.161095" y="154.823375" transform="rotate(-0 612.161095 154.823375)">0.8133</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="613.448287" y="154.823375" transform="rotate(-0 613.448287 154.823375)">0.8133</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="613.008582" y="208.470231" transform="rotate(-0 613.008582 208.470231)">0.8199</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="614.295774" y="208.470231" transform="rotate(-0 614.295774 208.470231)">0.8199</text>
    </g>
    <g id="text_17">
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="504.256552" y="71.4144" transform="rotate(-0 504.256552 71.4144)">Ranked AP50</text>
@@ -260,13 +260,13 @@ L 832.916305 77.4144
 " clip-path="url(#p748c007ccc)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #aa491a; stroke-width: 1.4"/>
    </g>
    <g id="text_21">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="814.268605" y="101.176519" transform="rotate(-0 814.268605 101.176519)">0.3367</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="837.421478" y="101.176519" transform="rotate(-0 837.421478 101.176519)">0.3367</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="823.757438" y="154.823375" transform="rotate(-0 823.757438 154.823375)">0.3750</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="837.421478" y="154.823375" transform="rotate(-0 837.421478 154.823375)">0.3750</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="828.295533" y="208.470231" transform="rotate(-0 828.295533 208.470231)">0.3933</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="837.421478" y="208.470231" transform="rotate(-0 837.421478 208.470231)">0.3933</text>
    </g>
    <g id="text_24">
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #143653" x="727.713103" y="71.4144" transform="rotate(-0 727.713103 71.4144)">Actual FP / image</text>

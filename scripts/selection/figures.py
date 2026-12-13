@@ -212,7 +212,8 @@ for key, title, ids, metric, cost in [
         if i == 2:
             ax.axvline(BUDGET, color=rust, ls="--", lw=1.4)
         for j, v in enumerate(vals):
-            ax.text(v + 0.025 * span, j, f"{v:.4f}", va="center", size=10)
+            offset = max(v, BUDGET) if i == 2 else v
+            ax.text(offset + 0.035 * span, j, f"{v:.4f}", va="center", size=10)
         ax.set(
             yticks=range(len(vals)),
             yticklabels=[] if i else [x["method"] for x in group],

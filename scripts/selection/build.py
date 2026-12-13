@@ -256,14 +256,27 @@ def settings(tag, p, r):
             threshold=thresholds[key]["threshold"],
             stream=key,
         )
-        if "L" in p["weights"]:
-            cfg.update(score_calibration="simulation calibration predictions only")
+        if key == "mv_mm_max_loc":
+            cfg.update(
+                loc_w_th=0.55,
+                iou_match=0.15,
+                center_tol_px=18,
+                confidence="preserve thermal",
+                rgb_input="registered per-view boxes",
+            )
         if key in ["mv_mm_max_recall", "mv_mm_wbf", "F_mv_mm_max_recall", "G_mv_mm_wbf_align_tol"]:
+            cfg.update(
+                score_calibration="separate simulation Platt fits at IoU25",
+                rgb_input="matched integral for nominal 16 views, geometric RGB if unavailable",
+            )
             cfg.update(w_th=0.78, loc_w_th=0.55, iou_match=0.15, center_tol_px=18, rgb_rescue_floor=0.55)
         if tag == "tracks":
             cfg.update(low_thr=0.25, min_hits=1, max_age=3)
         if tag == "29":
             cfg.update(
+                thermal_tiles=str(runner("29")) + ":_run_dino_unet_pseudo_cached",
+                rgb_tiles=str(runner("29")) + ":_run_mvr_rgb_sahi_2x2_cached",
+                rgb_merge_iou=0.45,
                 grid=[2, 2],
                 overlap=0.20,
                 merge="thermal Hann maps, RGB box WBF",

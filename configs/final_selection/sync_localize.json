@@ -54,7 +54,11 @@
     "fit": "12 simulated calibration scenes, frozen IoU25 only",
     "threshold": 0.8311961335090035,
     "stream": "mv_mm_max_loc",
-    "score_calibration": "simulation calibration predictions only"
+    "loc_w_th": 0.55,
+    "iou_match": 0.15,
+    "center_tol_px": 18,
+    "confidence": "preserve thermal",
+    "rgb_input": "registered per-view boxes"
   },
   "operating_metric": "FP25",
   "fp_budget": 0.425,

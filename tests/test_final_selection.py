@@ -60,3 +60,18 @@ def test_export_integrity():
             assert sha(Path(row["source"])) == row["sha256"]
     assert float(decisions["localize"]["margin"]) < 0 and decisions["localize"]["status"] == "conditional"
     assert float(decisions["weighted"]["margin"]) < float(decisions["rescue"]["margin"])
+
+
+def test_fusion_order_parameters():
+    import json
+    from pathlib import Path
+
+    def params(name):
+        return json.loads(Path(f"configs/final_selection/{name}.json").read_text())["settings"]
+
+    assert params("localize")["loc_w_th"] == 0.60
+    assert params("sync_localize")["loc_w_th"] == 0.55
+    assert params("sync_localize")["confidence"] == "preserve thermal"
+    assert params("tiles")["rgb_merge_iou"] == 0.45
+    assert params("rescue")["w_th"] == 0.8
+    assert params("sync_rescue")["w_th"] == 0.78
