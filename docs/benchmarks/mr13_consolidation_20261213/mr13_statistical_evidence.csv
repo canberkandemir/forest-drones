@@ -1,0 +1,129 @@
+comparison,sample,metric,unit,estimate,low95,high95,source,limits
+F_P1_mm_then_mv_loc minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,R25,percentage points,-2.0908,-4.7575,0.0,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P1_mm_then_mv_loc minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,R50,percentage points,37.746,26.97,47.0223,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P1_mm_then_mv_loc minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,FP25,per 100 images,13.3333,3.3333,26.6667,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P2a_loc_refine minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,R25,percentage points,-3.6035,-6.0607,-1.255,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P2a_loc_refine minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,R50,percentage points,-0.4795,-3.8483,3.1523,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P2a_loc_refine minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,FP25,per 100 images,20.0,6.6667,33.3333,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P2b_loc_refine minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,R25,percentage points,-1.0908,-2.6058,0.0,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P2b_loc_refine minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,R50,percentage points,6.9177,0.3347,13.3178,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P2b_loc_refine minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,FP25,per 100 images,6.6667,0.0,13.3333,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P2b_wbf_align_tol minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,R25,percentage points,1.3265,-1.0205,5.0,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P2b_wbf_align_tol minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,R50,percentage points,18.1722,12.122,25.1513,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P2b_wbf_align_tol minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,FP25,per 100 images,6.6667,0.0,13.3333,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P3_joint_mv_mm minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,R25,percentage points,-27.2955,-48.4077,-8.2652,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P3_joint_mv_mm minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,R50,percentage points,0.7665,-14.8032,15.9573,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+F_P3_joint_mv_mm minus thermal geometry,6 LOSO scenes / 30 views / 192 annotations,FP25,per 100 images,20.0,-33.3333,83.3333,mr28_scene_breakdown,"46656 ordered scene resamples, shared calibration folds, rounded inputs. Exploratory."
+yolo11s minus frozen_mvr,rgb_holdout1200 / 50 groups,AP25,percentage points,2.29,-0.254,5.043,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_holdout1200 / 50 groups,AP,percentage points,20.817,16.877,24.597,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_holdout1200 / 50 groups,AP50,percentage points,8.941,4.511,13.347,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_holdout1200 / 50 groups,AP75,percentage points,35.061,28.658,40.909,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_holdout1200 / 50 groups,FROC25_0.3,percentage points,3.422,-0.305,7.082,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_holdout1200 / 50 groups,FROC25_0.425,percentage points,2.259,-0.825,5.329,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_holdout1200 / 50 groups,FROC50_0.3,percentage points,8.077,3.597,12.197,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_holdout1200 / 50 groups,FROC50_0.425,percentage points,6.845,3.228,10.306,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_holdout1200 / 50 groups,AP25,percentage points,2.087,-0.617,4.865,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_holdout1200 / 50 groups,AP,percentage points,20.5,16.59,24.41,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_holdout1200 / 50 groups,AP50,percentage points,8.283,3.703,13.181,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_holdout1200 / 50 groups,AP75,percentage points,35.893,29.524,42.299,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_holdout1200 / 50 groups,FROC25_0.3,percentage points,3.559,-0.341,7.476,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_holdout1200 / 50 groups,FROC25_0.425,percentage points,2.396,-0.665,5.571,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_holdout1200 / 50 groups,FROC50_0.3,percentage points,8.077,3.525,12.465,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_holdout1200 / 50 groups,FROC50_0.425,percentage points,6.776,3.087,10.45,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_holdout1200 / 50 groups,AP25,percentage points,0.204,-0.21,0.621,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_holdout1200 / 50 groups,AP,percentage points,0.317,-0.373,0.905,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_holdout1200 / 50 groups,AP50,percentage points,0.658,-0.5,1.717,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_holdout1200 / 50 groups,AP75,percentage points,-0.832,-2.922,0.912,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_holdout1200 / 50 groups,FROC25_0.3,percentage points,-0.137,-0.898,0.574,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_holdout1200 / 50 groups,FROC25_0.425,percentage points,-0.137,-0.714,0.422,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_holdout1200 / 50 groups,FROC50_0.3,percentage points,0.0,-1.077,0.942,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_holdout1200 / 50 groups,FROC50_0.425,percentage points,0.068,-0.906,0.974,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_val600 / 55 groups,AP25,percentage points,4.125,1.86,6.647,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_val600 / 55 groups,AP,percentage points,20.104,16.503,23.446,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_val600 / 55 groups,AP50,percentage points,8.621,4.528,12.228,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_val600 / 55 groups,AP75,percentage points,33.224,27.138,38.935,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_val600 / 55 groups,FROC25_0.3,percentage points,5.467,1.803,8.983,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_val600 / 55 groups,FROC25_0.425,percentage points,2.933,0.0,5.943,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_val600 / 55 groups,FROC50_0.3,percentage points,8.4,4.663,12.363,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus frozen_mvr,rgb_val600 / 55 groups,FROC50_0.425,percentage points,6.133,2.991,9.531,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_val600 / 55 groups,AP25,percentage points,3.251,1.043,5.725,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_val600 / 55 groups,AP,percentage points,18.886,15.29,22.341,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_val600 / 55 groups,AP50,percentage points,7.923,3.702,11.994,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_val600 / 55 groups,AP75,percentage points,29.623,23.558,35.295,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_val600 / 55 groups,FROC25_0.3,percentage points,4.4,0.963,8.033,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_val600 / 55 groups,FROC25_0.425,percentage points,2.133,-0.534,4.972,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_val600 / 55 groups,FROC50_0.3,percentage points,8.267,4.324,12.448,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo11s minus lora_mvr,rgb_val600 / 55 groups,FROC50_0.425,percentage points,5.333,1.948,9.043,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_val600 / 55 groups,AP25,percentage points,0.874,0.245,1.414,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_val600 / 55 groups,AP,percentage points,1.218,0.455,1.859,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_val600 / 55 groups,AP50,percentage points,0.698,-0.69,1.743,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_val600 / 55 groups,AP75,percentage points,3.601,0.871,6.511,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_val600 / 55 groups,FROC25_0.3,percentage points,1.067,-0.268,2.487,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_val600 / 55 groups,FROC25_0.425,percentage points,0.8,-0.133,1.75,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_val600 / 55 groups,FROC50_0.3,percentage points,0.133,-1.302,1.813,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_mvr minus frozen_mvr,rgb_val600 / 55 groups,FROC50_0.425,percentage points,0.8,-0.394,1.998,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_b400 minus frozen_b400,rgb_clean_b400 / 55 groups,AP25,percentage points,13.218,9.274,16.794,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_b400 minus frozen_b400,rgb_clean_b400 / 55 groups,AP,percentage points,20.812,16.796,24.81,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_b400 minus frozen_b400,rgb_clean_b400 / 55 groups,AP50,percentage points,18.449,13.23,23.859,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_b400 minus frozen_b400,rgb_clean_b400 / 55 groups,AP75,percentage points,31.907,25.349,37.828,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_b400 minus frozen_b400,rgb_clean_b400 / 55 groups,FROC25_0.3,percentage points,16.133,10.828,21.008,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_b400 minus frozen_b400,rgb_clean_b400 / 55 groups,FROC25_0.425,percentage points,13.733,8.776,18.314,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_b400 minus frozen_b400,rgb_clean_b400 / 55 groups,FROC50_0.3,percentage points,18.0,12.866,23.044,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_b400 minus frozen_b400,rgb_clean_b400 / 55 groups,FROC50_0.425,percentage points,17.467,12.855,21.958,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus frozen_t1000,ir_val600 / 600 groups,AP25,percentage points,1.466,0.703,2.318,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus frozen_t1000,ir_val600 / 600 groups,AP,percentage points,23.609,21.586,25.303,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus frozen_t1000,ir_val600 / 600 groups,AP50,percentage points,1.666,0.346,2.704,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus frozen_t1000,ir_val600 / 600 groups,AP75,percentage points,38.129,32.313,43.06,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus frozen_t1000,ir_val600 / 600 groups,FROC25_0.3,percentage points,-0.333,-1.0,0.167,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus frozen_t1000,ir_val600 / 600 groups,FROC25_0.425,percentage points,-0.5,-1.167,0.0,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus frozen_t1000,ir_val600 / 600 groups,FROC50_0.3,percentage points,-0.333,-1.167,0.5,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus frozen_t1000,ir_val600 / 600 groups,FROC50_0.425,percentage points,-0.5,-1.333,0.167,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus lora_t3000,ir_val600 / 600 groups,AP25,percentage points,1.091,0.24,1.963,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus lora_t3000,ir_val600 / 600 groups,AP,percentage points,20.16,18.317,21.64,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus lora_t3000,ir_val600 / 600 groups,AP50,percentage points,0.563,-0.335,1.673,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus lora_t3000,ir_val600 / 600 groups,AP75,percentage points,33.401,27.112,38.054,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus lora_t3000,ir_val600 / 600 groups,FROC25_0.3,percentage points,-0.333,-1.0,0.167,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus lora_t3000,ir_val600 / 600 groups,FROC25_0.425,percentage points,-0.333,-1.0,0.167,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus lora_t3000,ir_val600 / 600 groups,FROC50_0.3,percentage points,-0.5,-1.333,0.167,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus lora_t3000,ir_val600 / 600 groups,FROC50_0.425,percentage points,-0.5,-1.333,0.167,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus dino_unet_pseudo,ir_val600 / 600 groups,AP25,percentage points,2.767,1.743,3.978,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus dino_unet_pseudo,ir_val600 / 600 groups,AP,percentage points,9.875,7.473,12.133,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus dino_unet_pseudo,ir_val600 / 600 groups,AP50,percentage points,6.621,4.431,9.094,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus dino_unet_pseudo,ir_val600 / 600 groups,AP75,percentage points,13.158,9.116,16.725,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus dino_unet_pseudo,ir_val600 / 600 groups,FROC25_0.3,percentage points,1.333,0.167,2.5,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus dino_unet_pseudo,ir_val600 / 600 groups,FROC25_0.425,percentage points,0.5,-0.5,1.5,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus dino_unet_pseudo,ir_val600 / 600 groups,FROC50_0.3,percentage points,4.5,2.833,6.333,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+yolo_t1000 minus dino_unet_pseudo,ir_val600 / 600 groups,FROC50_0.425,percentage points,4.167,2.5,6.0,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus frozen_t1000,ir_val600 / 600 groups,AP25,percentage points,-1.301,-2.728,-0.078,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus frozen_t1000,ir_val600 / 600 groups,AP,percentage points,13.735,10.849,16.42,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus frozen_t1000,ir_val600 / 600 groups,AP50,percentage points,-4.955,-7.837,-2.666,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus frozen_t1000,ir_val600 / 600 groups,AP75,percentage points,24.971,18.811,31.003,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus frozen_t1000,ir_val600 / 600 groups,FROC25_0.3,percentage points,-1.667,-2.833,-0.667,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus frozen_t1000,ir_val600 / 600 groups,FROC25_0.425,percentage points,-1.0,-1.833,-0.333,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus frozen_t1000,ir_val600 / 600 groups,FROC50_0.3,percentage points,-4.833,-6.667,-3.0,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus frozen_t1000,ir_val600 / 600 groups,FROC50_0.425,percentage points,-4.667,-6.5,-3.0,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus lora_t3000,ir_val600 / 600 groups,AP25,percentage points,-1.676,-3.261,-0.375,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus lora_t3000,ir_val600 / 600 groups,AP,percentage points,10.285,7.394,13.007,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus lora_t3000,ir_val600 / 600 groups,AP50,percentage points,-6.058,-8.74,-3.541,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus lora_t3000,ir_val600 / 600 groups,AP75,percentage points,20.242,13.612,25.751,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus lora_t3000,ir_val600 / 600 groups,FROC25_0.3,percentage points,-1.667,-2.833,-0.667,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus lora_t3000,ir_val600 / 600 groups,FROC25_0.425,percentage points,-0.833,-1.667,0.0,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus lora_t3000,ir_val600 / 600 groups,FROC50_0.3,percentage points,-5.0,-6.833,-3.333,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+dino_unet_pseudo minus lora_t3000,ir_val600 / 600 groups,FROC50_0.425,percentage points,-4.667,-6.5,-3.0,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_t3000 minus frozen_t1000,ir_val600 / 600 groups,AP25,percentage points,0.375,-0.343,1.15,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_t3000 minus frozen_t1000,ir_val600 / 600 groups,AP,percentage points,3.449,2.096,4.827,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_t3000 minus frozen_t1000,ir_val600 / 600 groups,AP50,percentage points,1.103,-0.18,1.898,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_t3000 minus frozen_t1000,ir_val600 / 600 groups,AP75,percentage points,4.728,0.271,9.906,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_t3000 minus frozen_t1000,ir_val600 / 600 groups,FROC25_0.3,percentage points,0.0,0.0,0.0,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_t3000 minus frozen_t1000,ir_val600 / 600 groups,FROC25_0.425,percentage points,-0.167,-0.5,0.0,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_t3000 minus frozen_t1000,ir_val600 / 600 groups,FROC50_0.3,percentage points,0.167,0.0,0.5,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+lora_t3000 minus frozen_t1000,ir_val600 / 600 groups,FROC50_0.425,percentage points,0.0,-0.5,0.5,mr24_paired_bootstrap_gaps,Historical group bootstrap. See simultaneous intervals in source.
+Single-View RGB (LoRA Full-MVR) minus sequential thermal,6 matched worlds / 18 moving targets,locked R25,fraction,-0.1667,-0.3889,0.0,mr30_final_candidate_comparison,"12 calibration scenes. Synthetic only, trajectories share settings."
+Single-View Thermal (DinoUNet Pseudo) minus sequential thermal,6 matched worlds / 18 moving targets,locked R25,fraction,0.2222,-0.0556,0.4444,mr30_final_candidate_comparison,"12 calibration scenes. Synthetic only, trajectories share settings."
+Sequential Single-Drone Thermal Geometric MV minus sequential thermal,6 matched worlds / 18 moving targets,locked R25,fraction,0.0,0.0,0.0,mr30_final_candidate_comparison,"12 calibration scenes. Synthetic only, trajectories share settings."
+Synchronized Thermal Swarm Geometric MV minus sequential thermal,6 matched worlds / 18 moving targets,locked R25,fraction,0.5556,0.2778,0.7778,mr30_final_candidate_comparison,"12 calibration scenes. Synthetic only, trajectories share settings."
+Sequential Single-Drone MV+MM (Max-Recall) minus sequential thermal,6 matched worlds / 18 moving targets,locked R25,fraction,0.0556,-0.1111,0.2222,mr30_final_candidate_comparison,"12 calibration scenes. Synthetic only, trajectories share settings."
+Synchronized Swarm MV+MM (Max-Recall Thermal-Primary Rescue) minus sequential thermal,6 matched worlds / 18 moving targets,locked R25,fraction,0.4444,0.2222,0.7222,mr30_final_candidate_comparison,"12 calibration scenes. Synthetic only, trajectories share settings."
+Synchronized Swarm MV+MM (Low-Contrast Alignment-Tol WBF) minus sequential thermal,6 matched worlds / 18 moving targets,locked R25,fraction,0.6111,0.3333,0.8889,mr30_final_candidate_comparison,"12 calibration scenes. Synthetic only, trajectories share settings."
+Synchronized Swarm MM->MV (Max-Localization Box Consensus) minus sequential thermal,6 matched worlds / 18 moving targets,locked R25,fraction,0.5556,0.2778,0.7778,mr30_final_candidate_comparison,"12 calibration scenes. Synthetic only, trajectories share settings."
+Adaptive Swarm MV+MM (baseline formation on turns) minus sequential thermal,6 matched worlds / 18 moving targets,locked R25,fraction,0.3889,0.2222,0.5556,mr30_final_candidate_comparison,"12 calibration scenes. Synthetic only, trajectories share settings."

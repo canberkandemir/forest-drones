@@ -78,3 +78,47 @@ def test_legacy_inventory_is_subset():
     historic = read(next(b.glob("phase1_experiment_inventory*csv")))
     current = read("docs/experiment_registry/experiments.csv")
     assert {r["experiment"] for r in historic} <= {r["experiment"] for r in current}
+
+
+def test_export_integrity():
+    import json, hashlib
+    from scripts.mr13.consolidate import read
+
+    out = Path("docs/benchmarks/mr13_consolidation_20261213")
+
+    def rows(key):
+        return read(out / f"mr13_{key}.csv")
+
+    s = json.loads((out / "mr13_summary.json").read_text())
+    assert len(rows("complete_experiment_inventory")) == s["registry"]
+    norm = rows("normalized_benchmark")
+    ids = {r["result_id"] for r in norm}
+    assert len(ids) == len(norm) == s["normalized_source_records"]
+    for r in rows("result_provenance"):
+        assert hashlib.sha256(Path(r["path"]).read_bytes()).hexdigest() == r["sha256"]
+    assert all(r["result_id"] in ids for r in rows("final_candidate_matrix"))
+    assert len(rows("wandb_reconciliation")) == sum(s["states"].values())
+    assert not any("nomad" in r["dataset"].lower() for r in norm)
+    assert all(r["git_commit"] and r["source"] for r in norm)
+    assert all(r["category"] in ("A", "B", "C", "D") for r in norm)
+    assert not any(r["source_digest_prefix"] and r["checkpoint"] == r["source_digest_prefix"] for r in norm)
+
+
+def test_source_cross_checks():
+    from scripts.mr13.consolidate import read
+
+    checks = read("docs/benchmarks/mr13_consolidation_20261213/mr13_numerical_checks.csv")
+    for key in ("workbook", "json", "wandb"):
+        present = [r for r in checks if r[key]]
+        assert present and all(abs(float(r["csv"]) - float(r[key])) <= 0.00001 for r in present)
+    assert all(r["workbook"] for r in checks)
+
+
+def test_budget_and_domain_separation():
+    from scripts.mr13.consolidate import read
+
+    matrix = read("docs/benchmarks/mr13_consolidation_20261213/mr13_final_candidate_matrix.csv")
+    loc = next(r for r in matrix if r["family"] == "Maximum localization")
+    assert float(loc["FP25"]) > 0.425
+    assert all(not r["AP75"] for r in matrix if r["benchmark"] == "Simulated moving")
+    assert all(r["quality"].endswith("synthetic") for r in matrix if r["benchmark"].startswith("Simulated"))

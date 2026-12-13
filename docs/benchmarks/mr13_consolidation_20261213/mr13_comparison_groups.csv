@@ -1,0 +1,433 @@
+group,category,source,method,evidence
+RGB detection,A,mr24_sar_all_families#2,YOLO11s,training_budget=RGB train5000 (47ep) | AP=0.570952 | AP25=0.933332 | AP50=0.902704 | AP75=0.624671 | R25=0.933607 | FP25_img=0.303333 | R50=0.906229 | FROC25_0425=0.944559 | FROC50_0425=0.913758
+RGB detection,A,mr24_sar_all_families#3,Frozen Full-MVR,training_budget=RGB train5000 (20ep) | AP=0.362786 | AP25=0.910428 | AP50=0.813294 | AP75=0.27406 | R25=0.8987 | FP25_img=0.3 | R50=0.837098 | FROC25_0425=0.921971 | FROC50_0425=0.845311
+RGB detection,A,mr24_sar_all_families#4,LoRA Full-MVR,training_budget=RGB train5000 (r4 q/v) | AP=0.365953 | AP25=0.912463 | AP50=0.819878 | AP75=0.265737 | R25=0.900068 | FP25_img=0.319167 | R50=0.839151 | FROC25_0425=0.920602 | FROC50_0425=0.845996
+Thermal detection,B,mr24_sar_all_families#24,Thermal Frozen MVR (t400),training_budget=IR train400 | AP=0.466174 | AP25=0.91809 | AP50=0.905344 | AP75=0.424214 | R25=1.0 | FP25_img=0.518333 | R50=0.99 | FROC25_0425=0.996667 | FROC50_0425=0.986667
+Thermal detection,B,mr24_sar_all_families#25,Thermal LoRA MVR (t400),training_budget=IR train400 (r4 q/v) | AP=0.494882 | AP25=0.93169 | AP50=0.917603 | AP75=0.467915 | R25=1.0 | FP25_img=0.618333 | R50=0.99 | FROC25_0425=0.998333 | FROC50_0425=0.986667
+Thermal detection,B,mr24_sar_all_families#26,Thermal YOLO11s (t400),training_budget=IR train400 (20ep) | AP=0.698562 | AP25=0.92118 | AP50=0.915018 | AP75=0.835228 | R25=0.938333 | FP25_img=0.405 | R50=0.938333 | FROC25_0425=0.941667 | FROC50_0425=0.94
+Thermal detection,B,mr24_sar_all_families#27,Thermal Frozen MVR (t1000),training_budget=IR train1000 | AP=0.543542 | AP25=0.977127 | AP50=0.969841 | AP75=0.562243 | R25=0.995 | FP25_img=0.223333 | R50=0.993333 | FROC25_0425=1.0 | FROC50_0425=0.998333
+Thermal detection,B,mr24_sar_all_families#28,Thermal LoRA MVR (t1000),training_budget=IR train1000 (r4 q/v) | AP=0.546434 | AP25=0.976366 | AP50=0.96876 | AP75=0.561939 | R25=0.998333 | FP25_img=0.368333 | R50=0.995 | FROC25_0425=0.998333 | FROC50_0425=0.995
+Thermal detection,B,mr24_sar_all_families#29,Thermal YOLO11s (t1000),training_budget=IR train1000 (20ep) | AP=0.779635 | AP25=0.991785 | AP50=0.986503 | AP75=0.943533 | R25=0.995 | FP25_img=0.48 | R50=0.993333 | FROC25_0425=0.995 | FROC50_0425=0.993333
+YOLO and DINOv3,B,mr28_model_pair_comparison#2,YOLO11s (RGB+T),mv_thermal_FROC25_0425=0.40625 | p2b_fused_FROC25_0425=0.40625
+YOLO and DINOv3,B,mr28_model_pair_comparison#3,Frozen MVR (RGB+T),mv_thermal_FROC25_0425=0.19792 | p2b_fused_FROC25_0425=0.16667
+YOLO and DINOv3,B,mr28_model_pair_comparison#4,LoRA MVR (RGB+T),mv_thermal_FROC25_0425=0.08854 | p2b_fused_FROC25_0425=0.06771
+YOLO and DINOv3,B,mr28_model_pair_comparison#5,RGB YOLO + DinoUNet Pseudo,mv_thermal_FROC25_0425=0.99479 | p2b_fused_FROC25_0425=0.97917
+YOLO and DINOv3,B,mr28_model_pair_comparison#6,RGB Frozen MVR + DinoUNet Pseudo,mv_thermal_FROC25_0425=0.99479 | p2b_fused_FROC25_0425=0.89583
+YOLO and DINOv3,B,mr28_model_pair_comparison#7,RGB LoRA MVR + DinoUNet Pseudo,mv_thermal_FROC25_0425=0.99479 | p2b_fused_FROC25_0425=0.98438
+YOLO and DINOv3,B,mr28_model_pair_comparison#8,RGB LoRA MVR + DinoUNet Box,mv_thermal_FROC25_0425=0.17188 | p2b_fused_FROC25_0425=0.1875
+Frozen and LoRA,B,mr24_sar_all_families#3,Frozen Full-MVR,training_budget=RGB train5000 (20ep) | AP=0.362786 | AP25=0.910428 | AP50=0.813294 | AP75=0.27406 | R25=0.8987 | FP25_img=0.3 | R50=0.837098 | FROC25_0425=0.921971 | FROC50_0425=0.845311
+Frozen and LoRA,B,mr24_sar_all_families#4,LoRA Full-MVR,training_budget=RGB train5000 (r4 q/v) | AP=0.365953 | AP25=0.912463 | AP50=0.819878 | AP75=0.265737 | R25=0.900068 | FP25_img=0.319167 | R50=0.839151 | FROC25_0425=0.920602 | FROC50_0425=0.845996
+Frozen and LoRA,B,mr24_sar_all_families#24,Thermal Frozen MVR (t400),training_budget=IR train400 | AP=0.466174 | AP25=0.91809 | AP50=0.905344 | AP75=0.424214 | R25=1.0 | FP25_img=0.518333 | R50=0.99 | FROC25_0425=0.996667 | FROC50_0425=0.986667
+Frozen and LoRA,B,mr24_sar_all_families#25,Thermal LoRA MVR (t400),training_budget=IR train400 (r4 q/v) | AP=0.494882 | AP25=0.93169 | AP50=0.917603 | AP75=0.467915 | R25=1.0 | FP25_img=0.618333 | R50=0.99 | FROC25_0425=0.998333 | FROC50_0425=0.986667
+Frozen and LoRA,B,mr24_sar_all_families#27,Thermal Frozen MVR (t1000),training_budget=IR train1000 | AP=0.543542 | AP25=0.977127 | AP50=0.969841 | AP75=0.562243 | R25=0.995 | FP25_img=0.223333 | R50=0.993333 | FROC25_0425=1.0 | FROC50_0425=0.998333
+Frozen and LoRA,B,mr24_sar_all_families#28,Thermal LoRA MVR (t1000),training_budget=IR train1000 (r4 q/v) | AP=0.546434 | AP25=0.976366 | AP50=0.96876 | AP75=0.561939 | R25=0.998333 | FP25_img=0.368333 | R50=0.995 | FROC25_0425=0.998333 | FROC50_0425=0.995
+Frozen and LoRA,B,mr24_sar_all_families#30,Thermal Frozen MVR (t3000),training_budget=IR train3000 | AP=0.548502 | AP25=0.980781 | AP50=0.980781 | AP75=0.546122 | R25=0.998333 | FP25_img=0.231667 | R50=0.998333 | FROC25_0425=1.0 | FROC50_0425=1.0
+Frozen and LoRA,B,mr24_sar_all_families#31,Thermal LoRA MVR (t3000),training_budget=IR train3000 (r4 q/v) | AP=0.578036 | AP25=0.980876 | AP50=0.980876 | AP75=0.609527 | R25=0.998333 | FP25_img=0.365 | R50=0.998333 | FROC25_0425=0.998333 | FROC50_0425=0.998333
+FCOS and Dino U-Net,B,mr24_sar_all_families#27,Thermal Frozen MVR (t1000),training_budget=IR train1000 | AP=0.543542 | AP25=0.977127 | AP50=0.969841 | AP75=0.562243 | R25=0.995 | FP25_img=0.223333 | R50=0.993333 | FROC25_0425=1.0 | FROC50_0425=0.998333
+FCOS and Dino U-Net,B,mr24_sar_all_families#28,Thermal LoRA MVR (t1000),training_budget=IR train1000 (r4 q/v) | AP=0.546434 | AP25=0.976366 | AP50=0.96876 | AP75=0.561939 | R25=0.998333 | FP25_img=0.368333 | R50=0.995 | FROC25_0425=0.998333 | FROC50_0425=0.995
+FCOS and Dino U-Net,B,mr24_sar_all_families#36,DinoUNetInspired Box-Mask (16C.7 HPO),training_budget=IR train400 (16C.7 cal<=0.425) | AP=0.486634 | AP25=0.987125 | AP50=0.974002 | AP75=0.397126 | R25=0.998333 | FP25_img=0.206667 | R50=0.981667 | FROC25_0425=0.998333 | FROC50_0425=0.981667
+FCOS and Dino U-Net,B,mr24_sar_all_families#37,DinoUNetInspired Pseudo-Mask (16C.7 HPO),training_budget=IR train400 (16C.7 cal<=0.425) | AP=0.667327 | AP25=0.976403 | AP50=0.923656 | AP75=0.793775 | R25=0.991667 | FP25_img=0.27 | R50=0.955 | FROC25_0425=0.991667 | FROC50_0425=0.955
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#2,arm_a_full_mvr_fcos,AP=0.1975 | AP25=0.6819 | AP50=0.544 | AP75=0.0801 | R25=0.855 | FP25_img=1.8883 | R50=0.7217 | FROC25_0425=0.6183 | FROC50_0425=0.535
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#3,arm_b_dino_unet_fcos,AP=0.2056 | AP25=0.5162 | AP50=0.4921 | AP75=0.1138 | R25=0.7783 | FP25_img=1.6517 | R50=0.76 | FROC25_0425=0.52 | FROC50_0425=0.5117
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#4,arm_c_dino_unet_seg,AP=0.6866 | AP25=0.9673 | AP50=0.9439 | AP75=0.8278 | R25=0.9867 | FP25_img=0.2433 | R50=0.96 | FROC25_0425=0.995 | FROC50_0425=0.9683
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#5,arm_d_joint_lam0.0,AP=0.2056 | AP25=0.5162 | AP50=0.4921 | AP75=0.1138 | R25=0.7783 | FP25_img=1.6517 | R50=0.76 | FROC25_0425=0.52 | FROC50_0425=0.5117
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#6,arm_d_joint_lam0.1,AP=0.236 | AP25=0.6699 | AP50=0.6064 | AP75=0.1086 | R25=0.9217 | FP25_img=2.5567 | R50=0.8267 | FROC25_0425=0.685 | FROC50_0425=0.6467
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#7,arm_d_joint_lam0.1,AP=0.5858 | AP25=0.9497 | AP50=0.9131 | AP75=0.7054 | R25=0.9767 | FP25_img=0.75 | R50=0.9367 | FROC25_0425=0.9667 | FROC50_0425=0.9317
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#8,arm_d_joint_lam0.1,AP=0.2421 | AP25=0.6981 | AP50=0.6265 | AP75=0.1101 | R25=0.965 | FP25_img=2.9283 | R50=0.8483 | FROC25_0425=0.7233 | FROC50_0425=0.685
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#9,arm_d_joint_lam0.1,AP=0.3118 | AP25=0.6708 | AP50=0.6481 | AP75=0.258 | R25=0.9217 | FP25_img=2.5567 | R50=0.89 | FROC25_0425=0.6867 | FROC50_0425=0.6767
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#10,arm_d_joint_lam0.1,AP=0.5063 | AP25=0.9302 | AP50=0.9066 | AP75=0.5496 | R25=0.98 | FP25_img=2.4633 | R50=0.95 | FROC25_0425=0.9317 | FROC50_0425=0.9167
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#11,arm_d_joint_lam0.5,AP=0.2999 | AP25=0.7172 | AP50=0.6487 | AP75=0.2135 | R25=0.9067 | FP25_img=1.325 | R50=0.8233 | FROC25_0425=0.675 | FROC50_0425=0.6267
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#12,arm_d_joint_lam0.5,AP=0.5855 | AP25=0.9398 | AP50=0.9047 | AP75=0.6914 | R25=0.97 | FP25_img=1.35 | R50=0.9333 | FROC25_0425=0.9617 | FROC50_0425=0.9317
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#13,arm_d_joint_lam0.5,AP=0.2368 | AP25=0.5874 | AP50=0.5283 | AP75=0.1596 | R25=0.965 | FP25_img=2.98 | R50=0.865 | FROC25_0425=0.67 | FROC50_0425=0.6583
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#14,arm_d_joint_lam0.5,AP=0.3879 | AP25=0.7205 | AP50=0.6956 | AP75=0.3985 | R25=0.9083 | FP25_img=1.3233 | R50=0.8817 | FROC25_0425=0.675 | FROC50_0425=0.6667
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#15,arm_d_joint_lam0.5,AP=0.5649 | AP25=0.9343 | AP50=0.9102 | AP75=0.6483 | R25=0.9767 | FP25_img=2.3233 | R50=0.9533 | FROC25_0425=0.96 | FROC50_0425=0.9367
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#16,arm_d_joint_lam1.0,AP=0.3066 | AP25=0.7286 | AP50=0.6697 | AP75=0.2058 | R25=0.9067 | FP25_img=1.3533 | R50=0.8283 | FROC25_0425=0.6917 | FROC50_0425=0.6583
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#17,arm_d_joint_lam1.0,AP=0.6017 | AP25=0.9416 | AP50=0.9059 | AP75=0.7312 | R25=0.9783 | FP25_img=0.8267 | R50=0.9367 | FROC25_0425=0.9717 | FROC50_0425=0.9333
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#18,arm_d_joint_lam1.0,AP=0.2368 | AP25=0.5633 | AP50=0.5201 | AP75=0.1542 | R25=0.965 | FP25_img=4.29 | R50=0.8683 | FROC25_0425=0.6167 | FROC50_0425=0.6083
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#19,arm_d_joint_lam1.0,AP=0.3924 | AP25=0.7286 | AP50=0.7128 | AP75=0.4355 | R25=0.9067 | FP25_img=1.3533 | R50=0.8867 | FROC25_0425=0.6917 | FROC50_0425=0.6867
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#20,arm_d_joint_lam1.0,AP=0.5645 | AP25=0.9273 | AP50=0.9042 | AP75=0.6745 | R25=0.9833 | FP25_img=2.52 | R50=0.9533 | FROC25_0425=0.9633 | FROC50_0425=0.9383
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#21,arm_a_full_mvr_fcos,AP=0.1975 | AP25=0.6819 | AP50=0.544 | AP75=0.0801 | R25=0.7583 | FP25_img=1.1217 | R50=0.65 | FROC25_0425=0.6183 | FROC50_0425=0.535
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#22,arm_b_dino_unet_fcos,AP=0.2056 | AP25=0.5162 | AP50=0.4921 | AP75=0.1138 | R25=0.7217 | FP25_img=1.205 | R50=0.7117 | FROC25_0425=0.52 | FROC50_0425=0.5117
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#23,arm_c_dino_unet_seg,AP=0.6866 | AP25=0.9673 | AP50=0.9439 | AP75=0.8278 | R25=0.9867 | FP25_img=0.2433 | R50=0.96 | FROC25_0425=0.995 | FROC50_0425=0.9683
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#24,arm_d_joint_lam0.0,AP=0.2056 | AP25=0.5162 | AP50=0.4921 | AP75=0.1138 | R25=0.7217 | FP25_img=1.205 | R50=0.7117 | FROC25_0425=0.52 | FROC50_0425=0.5117
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#25,arm_d_joint_lam0.1,AP=0.236 | AP25=0.6699 | AP50=0.6064 | AP75=0.1086 | R25=0.8917 | FP25_img=1.9567 | R50=0.8117 | FROC25_0425=0.685 | FROC50_0425=0.6467
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#26,arm_d_joint_lam0.1,AP=0.5858 | AP25=0.9497 | AP50=0.9131 | AP75=0.7054 | R25=0.9767 | FP25_img=0.75 | R50=0.9367 | FROC25_0425=0.9667 | FROC50_0425=0.9317
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#27,arm_d_joint_lam0.1,AP=0.2421 | AP25=0.6981 | AP50=0.6265 | AP75=0.1101 | R25=0.9333 | FP25_img=2.04 | R50=0.8333 | FROC25_0425=0.7233 | FROC50_0425=0.685
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#28,arm_d_joint_lam0.1,AP=0.3118 | AP25=0.6708 | AP50=0.6481 | AP75=0.258 | R25=0.8933 | FP25_img=1.955 | R50=0.8667 | FROC25_0425=0.6867 | FROC50_0425=0.6767
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#29,arm_d_joint_lam0.1,AP=0.5633 | AP25=0.9423 | AP50=0.9137 | AP75=0.6672 | R25=0.9717 | FP25_img=0.9317 | R50=0.9383 | FROC25_0425=0.9467 | FROC50_0425=0.9267
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#30,arm_d_joint_lam0.5,AP=0.2999 | AP25=0.7172 | AP50=0.6487 | AP75=0.2135 | R25=0.8883 | FP25_img=1.0533 | R50=0.81 | FROC25_0425=0.675 | FROC50_0425=0.6267
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#31,arm_d_joint_lam0.5,AP=0.5855 | AP25=0.9398 | AP50=0.9047 | AP75=0.6914 | R25=0.97 | FP25_img=1.35 | R50=0.9333 | FROC25_0425=0.9617 | FROC50_0425=0.9317
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#32,arm_d_joint_lam0.5,AP=0.3153 | AP25=0.7728 | AP50=0.6906 | AP75=0.2211 | R25=0.9667 | FP25_img=1.5083 | R50=0.865 | FROC25_0425=0.79 | FROC50_0425=0.7167
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#33,arm_d_joint_lam0.5,AP=0.3879 | AP25=0.7205 | AP50=0.6956 | AP75=0.3985 | R25=0.89 | FP25_img=1.0517 | R50=0.8633 | FROC25_0425=0.675 | FROC50_0425=0.6667
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#34,arm_d_joint_lam0.5,AP=0.5649 | AP25=0.9343 | AP50=0.9102 | AP75=0.6483 | R25=0.9717 | FP25_img=1.7517 | R50=0.9433 | FROC25_0425=0.96 | FROC50_0425=0.9367
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#35,arm_d_joint_lam1.0,AP=0.3066 | AP25=0.7286 | AP50=0.6697 | AP75=0.2058 | R25=0.8767 | FP25_img=1.0767 | R50=0.8083 | FROC25_0425=0.6917 | FROC50_0425=0.6583
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#36,arm_d_joint_lam1.0,AP=0.6017 | AP25=0.9416 | AP50=0.9059 | AP75=0.7312 | R25=0.9783 | FP25_img=0.8267 | R50=0.9367 | FROC25_0425=0.9717 | FROC50_0425=0.9333
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#37,arm_d_joint_lam1.0,AP=0.1679 | AP25=0.3947 | AP50=0.3642 | AP75=0.1108 | R25=0.8933 | FP25_img=3.415 | R50=0.8283 | FROC25_0425=0.4167 | FROC50_0425=0.4117
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#38,arm_d_joint_lam1.0,AP=0.3924 | AP25=0.7286 | AP50=0.7128 | AP75=0.4355 | R25=0.8767 | FP25_img=1.0767 | R50=0.86 | FROC25_0425=0.6917 | FROC50_0425=0.6867
+Boxes and segmentation,B,mr23_four_arm_and_joint_modes#39,arm_d_joint_lam1.0,AP=0.5645 | AP25=0.9273 | AP50=0.9042 | AP75=0.6745 | R25=0.98 | FP25_img=1.8667 | R50=0.95 | FROC25_0425=0.9633 | FROC50_0425=0.9383
+Shared and decoupled,B,E098,Frozen Full-MVR shared versus decoupled FCOS two-epoch pilot,Shared/decoupled AP 0.3427/0.3535 AP75 0.2254/0.2356 AR100 0.4810/0.4776 IoU75 coverage 316/319; nominal calibration-0.425 recall 0.8251/0.8558 R20 0.6034/0.6494 but actual FP/image 0.4233/0.4900; no meaningful localization gain over source checkpoint; NO-GO for 20 epochs
+Shared and decoupled,B,E161,DINOv3 Full-MVR lightweight U-Net decoder two-epoch pilot,Matched shared/decoder AP 0.3427/0.2768 AP75 0.2254/0.1546 AR100 0.4810/0.4372 recall 0.8251/0.6929 R20 0.6034/0.4713 R40 0.7941/0.6353 FP/image 0.4233/0.3300. Raw IoU75 527/533 but post-NMS 316/262; gained/lost 16/115. Params 0.924M/1.867M head latency 10.56/29.43 ms. 19 tests; W&B kdfgvcab/aagbhasq. NO-GO
+Data scaling,B,mr24_sar_all_families#10,Frozen MVR (nested b100),training_budget=Phase13 nested b100 | AP=0.084416 | AP25=0.533036 | AP50=0.308132 | AP75=0.015117 | R25=0.432 | FP25_img=0.26 | R50=0.322667 | FROC25_0425=0.497333 | FROC50_0425=0.329333
+Data scaling,B,mr24_sar_all_families#11,Frozen MVR (nested b400),training_budget=Phase13 nested b400 | AP=0.173364 | AP25=0.7395 | AP50=0.527459 | AP75=0.054653 | R25=0.646667 | FP25_img=0.246667 | R50=0.545333 | FROC25_0425=0.705333 | FROC50_0425=0.562667
+Data scaling,B,mr24_sar_all_families#12,Frozen MVR (nested b1000),training_budget=Phase13 nested b1000 | AP=0.267182 | AP25=0.834669 | AP50=0.7068 | AP75=0.128961 | R25=0.813333 | FP25_img=0.345 | R50=0.741333 | FROC25_0425=0.838667 | FROC50_0425=0.736
+Data scaling,B,mr24_sar_all_families#13,Frozen MVR (nested b3000),training_budget=Phase13 nested b3000 | AP=0.334657 | AP25=0.880403 | AP50=0.765799 | AP75=0.20878 | R25=0.914667 | FP25_img=0.438333 | R50=0.842667 | FROC25_0425=0.905333 | FROC50_0425=0.821333
+Data scaling,B,mr24_sar_all_families#14,Frozen MVR (nested b5000),training_budget=Phase13 nested b5000 | AP=0.334939 | AP25=0.902193 | AP50=0.775001 | AP75=0.216922 | R25=0.916 | FP25_img=0.39 | R50=0.834667 | FROC25_0425=0.926667 | FROC50_0425=0.825333
+Localization and confidence,B,E104,Frozen Full-MVR predicted-IoU centerness quality-scoring pilot,Geometry/predicted-IoU centerness AP 0.3427/0.3613 AP75 0.2254/0.2691 AR100 0.4810/0.4874 raw IoU75 527/533 score-IoU Spearman 0.4095/0.4676; locked recall 0.8251/0.8465 R20 0.6034/0.6724 R40 0.7941/0.8176 but FP/image 0.4233/0.4550; genuine ranking gains but budget failure; NO-GO for further training
+Localization and confidence,B,E105,Full-MVR size-stride-visibility localization audit,Scale errors dominate strict failures (43/45); visibility-20 IoU75 coverage 41/174 versus 126/212 at visibility 100; raw/post coverage 527/323 IoU75; stride-8 and FPN are prior NO-GO pilots; recommend only a resolution-only short-side-1008 train400 feasibility pilot
+Localization and confidence,B,E165,DINOv3 lightweight U-Net saved-prediction postprocessing audit,Raw IoU50/75 coverage control 734/527 and decoder 730/533; saved post-floor/top300/NMS 702/316 and 682/262. Incorrect-score median worsened 0.166 to 0.316. Locked recall/R20/R40 0.8251/0.6034/0.7941 versus 0.6929/0.4713/0.6353. Val-only diagnostic decoder optimum under 0.425 FP/image reached only 0.7196 recall. Exact NMS-only attribution unavailable because pre/post candidate identities were not retained. NO-GO for postprocessing-only rescue
+Localization and confidence,B,E177,ForestPersonsIR thermal confidence calibration and localization analysis,Historical frozen/LoRA val600 AP75 0.5622/0.6095 and FP/image 0.2250/0.3650 remain strongest operating points. Monotonic Platt reduced ECE to 0.0332/0.0229 without changing AP; tune50-selected alternatives did not robustly improve FP control. Baseline NMS lost 105/102 IoU75-covered GT while preserving IoU50 coverage. W&B 7wef4j9d/nzut3xni/p31x0oyg/yqau8e4p; exploratory development evidence only
+Localization and confidence,B,E178,ForestPersonsIR thermal NMS and localization-quality refinement,"Exact baseline reproduction passed. Hard NMS retains frozen/LoRA IoU75 coverage 442/461 from raw 547/563. Gaussian Soft-NMS recovers 498/508 and raises AR100 0.6372/0.6605 to 0.6627/0.6795, but AP75 only 0.5622/0.6095 to 0.5652/0.6176; frozen FP/image0.3433 passes while LoRA0.5850 fails. Local consensus gives small gains. W&B lwogxcjy/u7k32o0t/ch12vf6z/jkc0vb0e; exploratory only"
+Localization and confidence,B,E179,ForestPersonsIR learned localization-quality prediction and quality-aware NMS,Frozen historical/MLP-hard AP75 0.5622/0.5740 at FP/image0.2250/0.3683; post-IoU75 442/433 and R20 1.0/0.9953. LoRA AP75 improves 0.6095 to 0.6319 but learned methods exceed budget (minimum 0.4717). Frozen predictor candidates detector-out-of-sample; LoRA in-sample limitation. W&B kh6kgcua/7p2kypi6/2zwhd3zy/pai56s5h; exploratory only
+Anomaly detection,C,E111,Anomaly-detection complementarity reassessment,"Patch-kNN/RX are patch-level only; no saved anomaly boxes or per-patch arrays, so matched-FP and visibility complementarity is unsupported; EfficientAD blocked by no reliable normal-only training data; prepare one offline proposalization study"
+Anomaly detection,C,phase14_alternative_detectors_efficientad#2,frozen_dinov3_vits16_full_mvr_fcos,model=frozen_dinov3_vits16_full_mvr_fcos | AP=0.1734661158 | AP50=0.5280409889 | AP75=0.0546530790 | recall=0.5460614152
+Anomaly detection,C,phase14_alternative_detectors_efficientad#3,rtdetr_l,model=rtdetr_l | AP=0.4443349429 | AP50=0.7861036501 | AP75=0.4432796998 | recall=0.7957276368
+Anomaly detection,C,phase14_alternative_detectors_efficientad#4,masked_background_efficientad_s,model=masked_background_efficientad_s | AP=0 | AP50=0 | AP75=0 | recall=0
+Anomaly detection,C,aos_real_approaches_1_to_7#2,pure_saai_thermal_1d_hot,model=pure_saai_thermal_1d_hot | approach=4_saai_alone_A_single_rx
+Anomaly detection,C,aos_real_approaches_1_to_7#3,pure_saai_thermal_1d_hot,model=pure_saai_thermal_1d_hot | approach=4_saai_alone_A_single_rx
+Anomaly detection,C,aos_real_approaches_1_to_7#4,pure_saai_thermal_1d_hot,model=pure_saai_thermal_1d_hot | approach=4_saai_alone_B_integral_then_rx
+Anomaly detection,C,aos_real_approaches_1_to_7#5,pure_saai_thermal_1d_hot,model=pure_saai_thermal_1d_hot | approach=4_saai_alone_B_integral_then_rx
+Anomaly detection,C,aos_real_approaches_1_to_7#6,pure_saai_thermal_1d_hot,model=pure_saai_thermal_1d_hot | approach=4_saai_alone_C_binary_rx_then_integrate
+Anomaly detection,C,aos_real_approaches_1_to_7#7,pure_saai_thermal_1d_hot,model=pure_saai_thermal_1d_hot | approach=4_saai_alone_C_binary_rx_then_integrate
+Anomaly detection,C,aos_real_approaches_1_to_7#8,pure_saai_thermal_1d_hot,model=pure_saai_thermal_1d_hot | approach=4_saai_alone_D_continuous_rx_then_integrate
+Anomaly detection,C,aos_real_approaches_1_to_7#9,pure_saai_thermal_1d_hot,model=pure_saai_thermal_1d_hot | approach=4_saai_alone_D_continuous_rx_then_integrate
+Anomaly detection,C,aos_real_approaches_1_to_7#10,pure_saai_thermal_1d_hot,model=pure_saai_thermal_1d_hot | approach=4_saai_alone_E_robust_diversity_weighted_saai
+Anomaly detection,C,aos_real_approaches_1_to_7#11,pure_saai_thermal_1d_hot,model=pure_saai_thermal_1d_hot | approach=4_saai_alone_E_robust_diversity_weighted_saai
+Anomaly detection,C,aos_real_approaches_1_to_7#12,pure_saai_thermal_1d_abs,model=pure_saai_thermal_1d_abs | approach=4_saai_alone_A_single_rx
+Anomaly detection,C,aos_real_approaches_1_to_7#13,pure_saai_thermal_1d_abs,model=pure_saai_thermal_1d_abs | approach=4_saai_alone_A_single_rx
+Anomaly detection,C,aos_real_approaches_1_to_7#14,pure_saai_thermal_1d_abs,model=pure_saai_thermal_1d_abs | approach=4_saai_alone_B_integral_then_rx
+Anomaly detection,C,aos_real_approaches_1_to_7#15,pure_saai_thermal_1d_abs,model=pure_saai_thermal_1d_abs | approach=4_saai_alone_B_integral_then_rx
+Anomaly detection,C,aos_real_approaches_1_to_7#16,pure_saai_thermal_1d_abs,model=pure_saai_thermal_1d_abs | approach=4_saai_alone_C_binary_rx_then_integrate
+Anomaly detection,C,aos_real_approaches_1_to_7#17,pure_saai_thermal_1d_abs,model=pure_saai_thermal_1d_abs | approach=4_saai_alone_C_binary_rx_then_integrate
+Anomaly detection,C,aos_real_approaches_1_to_7#18,pure_saai_thermal_1d_abs,model=pure_saai_thermal_1d_abs | approach=4_saai_alone_D_continuous_rx_then_integrate
+Anomaly detection,C,aos_real_approaches_1_to_7#19,pure_saai_thermal_1d_abs,model=pure_saai_thermal_1d_abs | approach=4_saai_alone_D_continuous_rx_then_integrate
+Anomaly detection,C,aos_real_approaches_1_to_7#20,pure_saai_thermal_1d_abs,model=pure_saai_thermal_1d_abs | approach=4_saai_alone_E_robust_diversity_weighted_saai
+Anomaly detection,C,aos_real_approaches_1_to_7#21,pure_saai_thermal_1d_abs,model=pure_saai_thermal_1d_abs | approach=4_saai_alone_E_robust_diversity_weighted_saai
+Anomaly detection,C,aos_real_approaches_1_to_7#22,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#23,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#24,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#25,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#26,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#27,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#28,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#29,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#30,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#31,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#32,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#33,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#34,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#35,dino_unet_pseudo_16c7,model=dino_unet_pseudo_16c7 | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#36,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#37,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#38,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#39,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#40,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#41,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#42,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#43,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#44,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#45,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#46,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#47,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#48,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#49,dino_unet_box_16c7,model=dino_unet_box_16c7 | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#50,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#51,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#52,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#53,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#54,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#55,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#56,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#57,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#58,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#59,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#60,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#61,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#62,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#63,mr23_arm_c_pseudo,model=mr23_arm_c_pseudo | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#64,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#65,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#66,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#67,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#68,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#69,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#70,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#71,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#72,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#73,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#74,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#75,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#76,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#77,thermal_frozen_full_mvr,model=thermal_frozen_full_mvr | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#78,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#79,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#80,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#81,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#82,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#83,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#84,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#85,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#86,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#87,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#88,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#89,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#90,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#91,thermal_lora_full_mvr,model=thermal_lora_full_mvr | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#92,thermal_yolo11s,model=thermal_yolo11s | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#93,thermal_yolo11s,model=thermal_yolo11s | approach=1_sup_single_view
+Anomaly detection,C,aos_real_approaches_1_to_7#94,thermal_yolo11s,model=thermal_yolo11s | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#95,thermal_yolo11s,model=thermal_yolo11s | approach=2_sup_integral
+Anomaly detection,C,aos_real_approaches_1_to_7#96,thermal_yolo11s,model=thermal_yolo11s | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#97,thermal_yolo11s,model=thermal_yolo11s | approach=3_exact_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#98,thermal_yolo11s,model=thermal_yolo11s | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#99,thermal_yolo11s,model=thermal_yolo11s | approach=5a_saai_D_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#100,thermal_yolo11s,model=thermal_yolo11s | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#101,thermal_yolo11s,model=thermal_yolo11s | approach=5b_saai_C_rerank_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#102,thermal_yolo11s,model=thermal_yolo11s | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#103,thermal_yolo11s,model=thermal_yolo11s | approach=6_saai_D_rescue_mr25
+Anomaly detection,C,aos_real_approaches_1_to_7#104,thermal_yolo11s,model=thermal_yolo11s | approach=7_saai_D_prop_sup_verify
+Anomaly detection,C,aos_real_approaches_1_to_7#105,thermal_yolo11s,model=thermal_yolo11s | approach=7_saai_D_prop_sup_verify
+RGB thermal fusion,B,mr07_fusion_benchmark#87,RGB LoRA MVR + DinoUNet Pseudo,method=A_rgb_only | AP=0.01827 | AP25=0.29706 | AP50=0.08268 | AP75=0.00088 | FROC25_0425=0.05071 | FROC50_0425=0.01852
+RGB thermal fusion,B,mr07_fusion_benchmark#88,RGB LoRA MVR + DinoUNet Pseudo,method=A_thermal_only | AP=0.05696 | AP25=0.90351 | AP50=0.31942 | AP75=0.00155 | FROC25_0425=0.83995 | FROC50_0425=0.04718
+RGB thermal fusion,B,mr07_fusion_benchmark#90,RGB LoRA MVR + DinoUNet Pseudo,method=C_agree_iou_strict | AP=0.07815 | AP25=0.44849 | AP50=0.31498 | AP75=0.01381 | FROC25_0425=0.4903 | FROC50_0425=0.21517
+RGB thermal fusion,B,mr07_fusion_benchmark#95,RGB LoRA MVR + DinoUNet Pseudo,method=D_weighted_rgb_primary | AP=0.03867 | AP25=0.64889 | AP50=0.22085 | AP75=0.00102 | FROC25_0425=0.18607 | FROC50_0425=0.02822
+RGB thermal fusion,B,mr07_fusion_benchmark#100,RGB LoRA MVR + DinoUNet Pseudo,method=F_th_primary_rgb_rescue | AP=0.08518 | AP25=0.90507 | AP50=0.42384 | AP75=0.0088 | FROC25_0425=0.79718 | FROC50_0425=0.07187
+RGB thermal fusion,B,mr07_fusion_benchmark#206,RGB LoRA MVR + DinoUNet Pseudo,method=A_rgb_only | AP=0.00055 | AP25=0.03443 | AP50=0.00266 | AP75=0.0001 | FROC25_0425=0.0 | FROC50_0425=0.0
+RGB thermal fusion,B,mr07_fusion_benchmark#207,RGB LoRA MVR + DinoUNet Pseudo,method=A_thermal_only | AP=0.05764 | AP25=0.87546 | AP50=0.33011 | AP75=9e-05 | FROC25_0425=0.86458 | FROC50_0425=0.10938
+RGB thermal fusion,B,mr07_fusion_benchmark#209,RGB LoRA MVR + DinoUNet Pseudo,method=C_agree_iou_strict | AP=0.01763 | AP25=0.08054 | AP50=0.05727 | AP75=0.00248 | FROC25_0425=0.10417 | FROC50_0425=0.07292
+RGB thermal fusion,B,mr07_fusion_benchmark#214,RGB LoRA MVR + DinoUNet Pseudo,method=D_weighted_rgb_primary | AP=0.0531 | AP25=0.79974 | AP50=0.31378 | AP75=8e-05 | FROC25_0425=0.63021 | FROC50_0425=0.13021
+RGB thermal fusion,B,mr07_fusion_benchmark#219,RGB LoRA MVR + DinoUNet Pseudo,method=F_th_primary_rgb_rescue | AP=0.06776 | AP25=0.88155 | AP50=0.34892 | AP75=0.01008 | FROC25_0425=0.875 | FROC50_0425=0.125
+Single vs multi-view,B,mr28_pipeline_comparison#3,B: Single-View Thermal (DinoUNet Pseudo),AP=0.05708 | AP25=0.86157 | AP50=0.32643 | AP75=8e-05 | LOSO_R25=0.83516 | LOSO_FP25=0.36667 | FROC25_0425=0.82292 | FROC50_0425=0.11458
+Single vs multi-view,B,mr28_pipeline_comparison#6,D: Multi-View Thermal — Exact Canonical MR-25,AP=0.04314 | AP25=0.98367 | AP50=0.31429 | AP75=0.0 | LOSO_R25=0.975 | LOSO_FP25=0.33333 | FROC25_0425=0.99479 | FROC50_0425=0.08854
+Thermal vs multimodal multi-view,B,mr28_pipeline_comparison#6,D: Multi-View Thermal — Exact Canonical MR-25,AP=0.04314 | AP25=0.98367 | AP50=0.31429 | AP75=0.0 | LOSO_R25=0.975 | LOSO_FP25=0.33333 | FROC25_0425=0.99479 | FROC50_0425=0.08854
+Thermal vs multimodal multi-view,B,mr28_pipeline_comparison#12,"F-P2b: MV->MM (Exact MR-25 + RGB Integral, E_wbf)",AP=0.16589 | AP25=0.96141 | AP50=0.58471 | AP75=0.04302 | LOSO_R25=0.98827 | LOSO_FP25=0.4 | FROC25_0425=0.99479 | FROC50_0425=0.36458
+Thermal vs multimodal multi-view,B,mr28_pipeline_comparison#13,"F-P2b: MV->MM (Exact MR-25 + RGB Integral, F_rescue)",AP=0.14632 | AP25=0.97931 | AP50=0.55583 | AP75=0.01973 | LOSO_R25=0.98827 | LOSO_FP25=0.33333 | FROC25_0425=0.99479 | FROC50_0425=0.28646
+Fusion order,B,mr28_pipeline_comparison#2,A: Single-View RGB (LoRA MVR),AP=0.00047 | AP25=0.02962 | AP50=0.00227 | AP75=8e-05 | LOSO_R25=0.0 | LOSO_FP25=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Fusion order,B,mr28_pipeline_comparison#3,B: Single-View Thermal (DinoUNet Pseudo),AP=0.05708 | AP25=0.86157 | AP50=0.32643 | AP75=8e-05 | LOSO_R25=0.83516 | LOSO_FP25=0.36667 | FROC25_0425=0.82292 | FROC50_0425=0.11458
+Fusion order,B,mr28_pipeline_comparison#4,C1: Multi-View RGB Geom (LoRA MVR N=16),AP=2e-05 | AP25=0.03255 | AP50=0.00013 | AP75=0.0 | LOSO_R25=0.0 | LOSO_FP25=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Fusion order,B,mr28_pipeline_comparison#5,C2: Matched AOS RGB Integral (LoRA MVR N=16),AP=0.00313 | AP25=0.12947 | AP50=0.01387 | AP75=0.00014 | LOSO_R25=0.04361 | LOSO_FP25=0.43333 | FROC25_0425=0.04688 | FROC50_0425=0.01042
+Fusion order,B,mr28_pipeline_comparison#6,D: Multi-View Thermal — Exact Canonical MR-25,AP=0.04314 | AP25=0.98367 | AP50=0.31429 | AP75=0.0 | LOSO_R25=0.975 | LOSO_FP25=0.33333 | FROC25_0425=0.99479 | FROC50_0425=0.08854
+Fusion order,B,mr28_pipeline_comparison#7,E: Single-View RGB+T (MR-07 Loc-Refine),AP=0.05388 | AP25=0.79803 | AP50=0.26371 | AP75=0.00455 | LOSO_R25=0.68522 | LOSO_FP25=0.46667 | FROC25_0425=0.70312 | FROC50_0425=0.10938
+Fusion order,B,mr28_pipeline_comparison#8,F-P1a: MM->MV Box Consensus (Loc-Refine),AP=0.25658 | AP25=0.95528 | AP50=0.908 | AP75=0.07096 | LOSO_R25=0.95409 | LOSO_FP25=0.46667 | FROC25_0425=0.96875 | FROC50_0425=0.85417
+Fusion order,B,mr28_pipeline_comparison#9,F-P1b: MM->MV Box Consensus (WBF Align-Tol),AP=0.25148 | AP25=0.81683 | AP50=0.74307 | AP75=0.09943 | LOSO_R25=0.26983 | LOSO_FP25=0.6 | FROC25_0425=0.29167 | FROC50_0425=0.26042
+Fusion order,B,mr28_pipeline_comparison#10,"F-P2a: MV->MM (Exact MR-25 + MV RGB Geom, Loc-Ref)",AP=0.04453 | AP25=0.91693 | AP50=0.28741 | AP75=0.00031 | LOSO_R25=0.93897 | LOSO_FP25=0.53333 | FROC25_0425=0.96354 | FROC50_0425=0.05729
+Fusion order,B,mr28_pipeline_comparison#11,"F-P2b: MV->MM (Exact MR-25 + RGB Integral, Loc-Ref)",AP=0.08471 | AP25=0.96231 | AP50=0.40547 | AP75=0.00843 | LOSO_R25=0.96409 | LOSO_FP25=0.4 | FROC25_0425=0.98438 | FROC50_0425=0.07812
+Fusion order,B,mr28_pipeline_comparison#12,"F-P2b: MV->MM (Exact MR-25 + RGB Integral, E_wbf)",AP=0.16589 | AP25=0.96141 | AP50=0.58471 | AP75=0.04302 | LOSO_R25=0.98827 | LOSO_FP25=0.4 | FROC25_0425=0.99479 | FROC50_0425=0.36458
+Fusion order,B,mr28_pipeline_comparison#13,"F-P2b: MV->MM (Exact MR-25 + RGB Integral, F_rescue)",AP=0.14632 | AP25=0.97931 | AP50=0.55583 | AP75=0.01973 | LOSO_R25=0.98827 | LOSO_FP25=0.33333 | FROC25_0425=0.99479 | FROC50_0425=0.28646
+Fusion order,B,mr28_pipeline_comparison#14,F-P3: Joint Geometric MV+MM (View-ID Dedup),AP=0.13932 | AP25=0.92092 | AP50=0.54786 | AP75=0.01955 | LOSO_R25=0.70205 | LOSO_FP25=0.53333 | FROC25_0425=0.75521 | FROC50_0425=0.1875
+Altitude and tiny targets,B,mr29_sahi_high_altitude#2,D_thermal_mv_mr25,regime=alt_50m_occ40 | arm=D_thermal_mv_mr25 | AP25=0.0594 | AP50=0.0 | AP75=0.0 | R25=0.1111 | FP25=0.6667 | R50=0.0 | FROC25_0425=0.1111 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#3,D_thermal_mv_mr25_sahi2x2,regime=alt_50m_occ40 | arm=D_thermal_mv_mr25_sahi2x2 | AP25=0.8515 | AP50=0.0911 | AP75=0.0396 | R25=0.8889 | FP25=2.6667 | R50=0.2222 | FROC25_0425=0.7778 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#4,F_mv_mm_max_recall,regime=alt_50m_occ40 | arm=F_mv_mm_max_recall | AP25=0.0396 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#5,F_mv_mm_max_recall_sahi2x2,regime=alt_50m_occ40 | arm=F_mv_mm_max_recall_sahi2x2 | AP25=0.8515 | AP50=0.1683 | AP75=0.0396 | R25=0.6667 | FP25=0.0 | R50=0.3333 | FROC25_0425=0.7778 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#6,H_mm_mv_max_loc,regime=alt_50m_occ40 | arm=H_mm_mv_max_loc | AP25=0.0594 | AP50=0.0 | AP75=0.0 | R25=0.1111 | FP25=0.6667 | R50=0.0 | FROC25_0425=0.1111 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#7,H_mm_mv_max_loc_sahi2x2,regime=alt_50m_occ40 | arm=H_mm_mv_max_loc_sahi2x2 | AP25=0.8515 | AP50=0.5182 | AP75=0.0396 | R25=0.8889 | FP25=2.6667 | R50=0.5556 | FROC25_0425=0.7778 | FROC50_0425=0.5556
+Altitude and tiny targets,B,mr29_sahi_high_altitude#8,D_thermal_mv_mr25,regime=alt_70m_occ40 | arm=D_thermal_mv_mr25 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.6667 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#9,D_thermal_mv_mr25_sahi2x2,regime=alt_70m_occ40 | arm=D_thermal_mv_mr25_sahi2x2 | AP25=0.5545 | AP50=0.1188 | AP75=0.0 | R25=0.5556 | FP25=4.0 | R50=0.1111 | FROC25_0425=0.5556 | FROC50_0425=0.1111
+Altitude and tiny targets,B,mr29_sahi_high_altitude#10,F_mv_mm_max_recall,regime=alt_70m_occ40 | arm=F_mv_mm_max_recall | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#11,F_mv_mm_max_recall_sahi2x2,regime=alt_70m_occ40 | arm=F_mv_mm_max_recall_sahi2x2 | AP25=0.5545 | AP50=0.5545 | AP75=0.0 | R25=0.5556 | FP25=0.0 | R50=0.5556 | FROC25_0425=0.5556 | FROC50_0425=0.5556
+Altitude and tiny targets,B,mr29_sahi_high_altitude#12,H_mm_mv_max_loc,regime=alt_70m_occ40 | arm=H_mm_mv_max_loc | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.6667 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#13,H_mm_mv_max_loc_sahi2x2,regime=alt_70m_occ40 | arm=H_mm_mv_max_loc_sahi2x2 | AP25=0.5545 | AP50=0.3802 | AP75=0.1733 | R25=0.5556 | FP25=4.0 | R50=0.4444 | FROC25_0425=0.5556 | FROC50_0425=0.4444
+Altitude and tiny targets,B,mr29_sahi_high_altitude#14,D_thermal_mv_mr25,regime=fov_75deg_occ40 | arm=D_thermal_mv_mr25 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#15,D_thermal_mv_mr25_sahi2x2,regime=fov_75deg_occ40 | arm=D_thermal_mv_mr25_sahi2x2 | AP25=0.7587 | AP50=0.0297 | AP75=0.0 | R25=0.7778 | FP25=0.6667 | R50=0.1111 | FROC25_0425=0.7778 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#16,F_mv_mm_max_recall,regime=fov_75deg_occ40 | arm=F_mv_mm_max_recall | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#17,F_mv_mm_max_recall_sahi2x2,regime=fov_75deg_occ40 | arm=F_mv_mm_max_recall_sahi2x2 | AP25=0.7587 | AP50=0.4773 | AP75=0.0 | R25=0.6667 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.7778 | FROC50_0425=0.3333
+Altitude and tiny targets,B,mr29_sahi_high_altitude#18,H_mm_mv_max_loc,regime=fov_75deg_occ40 | arm=H_mm_mv_max_loc | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#19,H_mm_mv_max_loc_sahi2x2,regime=fov_75deg_occ40 | arm=H_mm_mv_max_loc_sahi2x2 | AP25=0.7587 | AP50=0.6634 | AP75=0.0396 | R25=0.7778 | FP25=0.6667 | R50=0.6667 | FROC25_0425=0.7778 | FROC50_0425=0.6667
+Altitude and tiny targets,B,mr29_sahi_high_altitude#20,D_thermal_mv_mr25,regime=POOLED_HIGH_ALT_WIDE_FOV | arm=D_thermal_mv_mr25 | AP25=0.0099 | AP50=0.0 | AP75=0.0 | R25=0.037 | FP25=0.4444 | R50=0.0 | FROC25_0425=0.037 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#21,D_thermal_mv_mr25_sahi2x2,regime=POOLED_HIGH_ALT_WIDE_FOV | arm=D_thermal_mv_mr25_sahi2x2 | AP25=0.71 | AP50=0.0457 | AP75=0.004 | R25=0.7407 | FP25=2.4444 | R50=0.1481 | FROC25_0425=0.6667 | FROC50_0425=0.037
+Altitude and tiny targets,B,mr29_sahi_high_altitude#22,F_mv_mm_max_recall,regime=POOLED_HIGH_ALT_WIDE_FOV | arm=F_mv_mm_max_recall | AP25=0.0079 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#23,F_mv_mm_max_recall_sahi2x2,regime=POOLED_HIGH_ALT_WIDE_FOV | arm=F_mv_mm_max_recall_sahi2x2 | AP25=0.71 | AP50=0.3296 | AP75=0.0044 | R25=0.6296 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.6667 | FROC50_0425=0.1481
+Altitude and tiny targets,B,mr29_sahi_high_altitude#24,H_mm_mv_max_loc,regime=POOLED_HIGH_ALT_WIDE_FOV | arm=H_mm_mv_max_loc | AP25=0.0099 | AP50=0.0 | AP75=0.0 | R25=0.037 | FP25=0.4444 | R50=0.0 | FROC25_0425=0.037 | FROC50_0425=0.0
+Altitude and tiny targets,B,mr29_sahi_high_altitude#25,H_mm_mv_max_loc_sahi2x2,regime=POOLED_HIGH_ALT_WIDE_FOV | arm=H_mm_mv_max_loc_sahi2x2 | AP25=0.71 | AP50=0.5263 | AP75=0.0462 | R25=0.7407 | FP25=2.4444 | R50=0.5556 | FROC25_0425=0.6667 | FROC50_0425=0.5556
+Static vs moving,B,mr30_sequential_vs_synchronized#2,thermal_mv,AP25=0.6634 | AP50=0.0198 | AP75=0.0198 | R25=0.6667 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.6667 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#3,Synchronized Swarm MV+MM (Max-Recall Thermal-Primary Rescue),AP25=0.6634 | AP50=0.0759 | AP75=0.0198 | R25=0.3333 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.6667 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#4,mv_mm_wbf,AP25=0.6634 | AP50=0.0911 | AP75=0.0238 | R25=0.6667 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.6667 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#5,mv_mm_max_loc,AP25=0.6634 | AP50=0.4238 | AP75=0.0 | R25=0.6667 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.6667 | FROC50_0425=0.4444
+Static vs moving,B,mr30_sequential_vs_synchronized#6,thermal_mv,AP25=0.6634 | AP50=0.0198 | AP75=0.0198 | R25=0.6667 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.6667 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#7,Synchronized Swarm MV+MM (Max-Recall Thermal-Primary Rescue),AP25=0.6634 | AP50=0.0759 | AP75=0.0198 | R25=0.3333 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.6667 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#8,mv_mm_wbf,AP25=0.6634 | AP50=0.0911 | AP75=0.0238 | R25=0.6667 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.6667 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#9,mv_mm_max_loc,AP25=0.6634 | AP50=0.4238 | AP75=0.0 | R25=0.6667 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.6667 | FROC50_0425=0.4444
+Static vs moving,B,mr30_sequential_vs_synchronized#10,thermal_mv,AP25=0.5545 | AP50=0.0297 | AP75=0.0 | R25=0.5556 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.5556 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#11,Synchronized Swarm MV+MM (Max-Recall Thermal-Primary Rescue),AP25=0.5182 | AP50=0.2172 | AP75=0.0238 | R25=0.2222 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.5556 | FROC50_0425=0.2222
+Static vs moving,B,mr30_sequential_vs_synchronized#12,mv_mm_wbf,AP25=0.6273 | AP50=0.2815 | AP75=0.0442 | R25=0.5556 | FP25=0.0 | R50=0.3333 | FROC25_0425=0.5556 | FROC50_0425=0.3333
+Static vs moving,B,mr30_sequential_vs_synchronized#13,mv_mm_max_loc,AP25=0.5545 | AP50=0.4455 | AP75=0.1733 | R25=0.5556 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.5556 | FROC50_0425=0.4444
+Static vs moving,B,mr30_sequential_vs_synchronized#14,thermal_mv,AP25=0.0108 | AP50=0.0108 | AP75=0.0 | R25=0.0 | FP25=3.3333 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#15,Synchronized Swarm MV+MM (Max-Recall Thermal-Primary Rescue),AP25=0.1782 | AP50=0.0108 | AP75=0.0 | R25=0.1111 | FP25=1.6667 | R50=0.0 | FROC25_0425=0.1111 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#16,mv_mm_wbf,AP25=0.1782 | AP50=0.0108 | AP75=0.0 | R25=0.2222 | FP25=2.6667 | R50=0.0 | FROC25_0425=0.1111 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#17,mv_mm_max_loc,AP25=0.5327 | AP50=0.0 | AP75=0.0 | R25=0.6667 | FP25=1.6667 | R50=0.0 | FROC25_0425=0.3333 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#18,thermal_mv,AP25=0.8812 | AP50=0.2277 | AP75=0.0 | R25=0.7778 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.8889 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#19,Synchronized Swarm MV+MM (Max-Recall Thermal-Primary Rescue),AP25=0.8812 | AP50=0.4092 | AP75=0.0 | R25=0.6667 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.8889 | FROC50_0425=0.3333
+Static vs moving,B,mr30_sequential_vs_synchronized#20,mv_mm_wbf,AP25=0.8812 | AP50=0.4773 | AP75=0.0 | R25=0.8889 | FP25=0.0 | R50=0.5556 | FROC25_0425=0.8889 | FROC50_0425=0.3333
+Static vs moving,B,mr30_sequential_vs_synchronized#21,mv_mm_max_loc,AP25=0.8812 | AP50=0.8812 | AP75=0.1188 | R25=0.7778 | FP25=0.0 | R50=0.7778 | FROC25_0425=0.8889 | FROC50_0425=0.8889
+Static vs moving,B,mr30_sequential_vs_synchronized#22,thermal_mv,AP25=0.8812 | AP50=0.2277 | AP75=0.0 | R25=0.7778 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.8889 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#23,Synchronized Swarm MV+MM (Max-Recall Thermal-Primary Rescue),AP25=0.8812 | AP50=0.4773 | AP75=0.0 | R25=0.6667 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.8889 | FROC50_0425=0.3333
+Static vs moving,B,mr30_sequential_vs_synchronized#24,mv_mm_wbf,AP25=0.8812 | AP50=0.4773 | AP75=0.0 | R25=0.8889 | FP25=0.0 | R50=0.5556 | FROC25_0425=0.8889 | FROC50_0425=0.3333
+Static vs moving,B,mr30_sequential_vs_synchronized#25,mv_mm_max_loc,AP25=0.8812 | AP50=0.8812 | AP75=0.0 | R25=0.7778 | FP25=0.0 | R50=0.7778 | FROC25_0425=0.8889 | FROC50_0425=0.8889
+Static vs moving,B,mr30_sequential_vs_synchronized#26,thermal_mv,AP25=0.8812 | AP50=0.2277 | AP75=0.0 | R25=0.8889 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.8889 | FROC50_0425=0.0
+Static vs moving,B,mr30_sequential_vs_synchronized#27,Synchronized Swarm MV+MM (Max-Recall Thermal-Primary Rescue),AP25=0.8812 | AP50=0.5817 | AP75=0.0 | R25=0.5556 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.8889 | FROC50_0425=0.5556
+Static vs moving,B,mr30_sequential_vs_synchronized#28,mv_mm_wbf,AP25=0.8812 | AP50=0.6011 | AP75=0.0198 | R25=0.8889 | FP25=0.0 | R50=0.6667 | FROC25_0425=0.8889 | FROC50_0425=0.6667
+Static vs moving,B,mr30_sequential_vs_synchronized#29,mv_mm_max_loc,AP25=0.8812 | AP50=0.8812 | AP75=0.103 | R25=0.8889 | FP25=0.0 | R50=0.8889 | FROC25_0425=0.8889 | FROC50_0425=0.8889
+Sequential vs synchronous,B,mr30_final_candidate_comparison#2,Single-View RGB (LoRA Full-MVR),moving_R25=0.0 | moving_FP25=0.6667 | moving_AP50=0.0168
+Sequential vs synchronous,B,mr30_final_candidate_comparison#3,Single-View Thermal (DinoUNet Pseudo),moving_R25=0.3889 | moving_FP25=0.0 | moving_AP50=0.0535
+Sequential vs synchronous,B,mr30_final_candidate_comparison#4,Sequential Single-Drone Thermal Geometric MV,moving_R25=0.1667 | moving_FP25=3.5 | moving_AP50=0.0024
+Sequential vs synchronous,B,mr30_final_candidate_comparison#5,Synchronized Thermal Swarm Geometric MV,moving_R25=0.7222 | moving_FP25=0.0 | moving_AP50=0.1914
+Sequential vs synchronous,B,mr30_final_candidate_comparison#6,Sequential Single-Drone MV+MM (Max-Recall),moving_R25=0.2222 | moving_FP25=1.3333 | moving_AP50=0.0725
+Sequential vs synchronous,B,mr30_final_candidate_comparison#7,Synchronized Swarm MV+MM (Max-Recall Thermal-Primary Rescue),moving_R25=0.6111 | moving_FP25=0.0 | moving_AP50=0.3354
+Sequential vs synchronous,B,mr30_final_candidate_comparison#8,Synchronized Swarm MV+MM (Low-Contrast Alignment-Tol WBF),moving_R25=0.7778 | moving_FP25=0.0 | moving_AP50=0.3755
+Sequential vs synchronous,B,mr30_final_candidate_comparison#9,Synchronized Swarm MM->MV (Max-Localization Box Consensus),moving_R25=0.7222 | moving_FP25=0.0 | moving_AP50=0.7723
+Sequential vs synchronous,B,mr30_final_candidate_comparison#10,Adaptive Swarm MV+MM (baseline formation on turns),moving_R25=0.5556 | moving_FP25=0.0 | moving_AP50=0.418
+Tracking,B,mr30_temporal_tracking_analysis#2,Sequential Single-Drone MV (No Tracking),obs_IDF1=0.0779
+Tracking,B,mr30_temporal_tracking_analysis#3,Synchronized Swarm MV+MM (No Tracking),obs_IDF1=0.1051
+Tracking,B,mr30_temporal_tracking_analysis#4,Synchronized Swarm Thermal MV + Kalman Center (T1),obs_IDF1=0.7651
+Tracking,B,mr30_temporal_tracking_analysis#5,Synchronized Swarm MV+MM + ByteTrack-inspired (T3),obs_IDF1=0.7617
+Tracking,B,mr30_temporal_tracking_analysis#6,Single-Frame Thermal Fallback + ByteTrack-inspired (T3),obs_IDF1=0.5746
+Tracking,B,mr30_temporal_tracking_analysis#7,"Stationary Camera IAOS + Radon Reference (W=10, Ref t=0)",
+Geometry,B,mr27b_altitude_depth_robustness#2,Thermal Dino U-Net single,method=Thermal Dino U-Net single | AP25=0.6803 | AP50=0.0611 | AP75=0.0 | R25=0.7273 | FP25=1.0 | R50=0.2273 | FROC25_0425=0.3636 | FROC50_0425=0.0455
+Geometry,B,mr27b_altitude_depth_robustness#3,RGB LoRA FCOS single,method=RGB LoRA FCOS single | AP25=0.0338 | AP50=0.0062 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#4,Thermal geometric consensus,method=Thermal geometric consensus | AP25=0.8735 | AP50=0.251 | AP75=0.0 | R25=1.0 | FP25=1.0 | R50=0.5 | FROC25_0425=0.3182 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#5,RGB localization then geometric consensus,method=RGB localization then geometric consensus | AP25=0.8534 | AP50=0.757 | AP75=0.0342 | R25=0.9545 | FP25=1.0 | R50=0.9091 | FROC25_0425=0.3182 | FROC50_0425=0.2727
+Geometry,B,mr27b_altitude_depth_robustness#6,Tiled thermal geometric consensus,method=Tiled thermal geometric consensus | AP25=0.8959 | AP50=0.3596 | AP75=0.0022 | R25=0.8636 | FP25=1.0 | R50=0.4545 | FROC25_0425=0.5455 | FROC50_0425=0.1818
+Geometry,B,mr27b_altitude_depth_robustness#7,Thermal-primary RGB geometric rescue,method=Thermal-primary RGB geometric rescue | AP25=0.8735 | AP50=0.4146 | AP75=0.0028 | R25=1.0 | FP25=1.0 | R50=0.5909 | FROC25_0425=0.3182 | FROC50_0425=0.2727
+Geometry,B,mr27b_altitude_depth_robustness#8,Thermal-primary matched RGB integral rescue,method=Thermal-primary matched RGB integral rescue | AP25=0.8735 | AP50=0.3198 | AP75=0.0 | R25=1.0 | FP25=1.0 | R50=0.5909 | FROC25_0425=0.3182 | FROC50_0425=0.1364
+Geometry,B,mr27b_altitude_depth_robustness#9,Alignment-tolerant weighted boxes,method=Alignment-tolerant weighted boxes | AP25=0.8591 | AP50=0.4098 | AP75=0.0031 | R25=1.0 | FP25=1.0 | R50=0.5909 | FROC25_0425=0.3182 | FROC50_0425=0.2273
+Geometry,B,mr27b_altitude_depth_robustness#10,Thermal Dino U-Net single,method=Thermal Dino U-Net single | AP25=0.6803 | AP50=0.0611 | AP75=0.0 | R25=0.7273 | FP25=1.0 | R50=0.2273 | FROC25_0425=0.3636 | FROC50_0425=0.0455
+Geometry,B,mr27b_altitude_depth_robustness#11,RGB LoRA FCOS single,method=RGB LoRA FCOS single | AP25=0.0338 | AP50=0.0062 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#12,Thermal geometric consensus,method=Thermal geometric consensus | AP25=0.1886 | AP50=0.0258 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0455 | FROC50_0425=0.0455
+Geometry,B,mr27b_altitude_depth_robustness#13,RGB localization then geometric consensus,method=RGB localization then geometric consensus | AP25=0.3964 | AP50=0.0429 | AP75=0.0 | R25=0.0455 | FP25=0.6 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#14,Tiled thermal geometric consensus,method=Tiled thermal geometric consensus | AP25=0.1451 | AP50=0.0324 | AP75=0.0165 | R25=0.0 | FP25=0.2 | R50=0.0 | FROC25_0425=0.0455 | FROC50_0425=0.0455
+Geometry,B,mr27b_altitude_depth_robustness#15,Thermal-primary RGB geometric rescue,method=Thermal-primary RGB geometric rescue | AP25=0.1579 | AP50=0.0035 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#16,Thermal-primary matched RGB integral rescue,method=Thermal-primary matched RGB integral rescue | AP25=0.4212 | AP50=0.1462 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0909 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#17,Alignment-tolerant weighted boxes,method=Alignment-tolerant weighted boxes | AP25=0.1241 | AP50=0.0018 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#18,Thermal Dino U-Net single,method=Thermal Dino U-Net single | AP25=0.6803 | AP50=0.0611 | AP75=0.0 | R25=0.7273 | FP25=1.0 | R50=0.2273 | FROC25_0425=0.3636 | FROC50_0425=0.0455
+Geometry,B,mr27b_altitude_depth_robustness#19,RGB LoRA FCOS single,method=RGB LoRA FCOS single | AP25=0.0338 | AP50=0.0062 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#20,Thermal geometric consensus,method=Thermal geometric consensus | AP25=0.7599 | AP50=0.0291 | AP75=0.0 | R25=0.6364 | FP25=1.0 | R50=0.0909 | FROC25_0425=0.2273 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#21,RGB localization then geometric consensus,method=RGB localization then geometric consensus | AP25=0.7304 | AP50=0.4598 | AP75=0.009 | R25=0.7273 | FP25=1.2 | R50=0.5909 | FROC25_0425=0.2273 | FROC50_0425=0.1364
+Geometry,B,mr27b_altitude_depth_robustness#22,Tiled thermal geometric consensus,method=Tiled thermal geometric consensus | AP25=0.7484 | AP50=0.1393 | AP75=0.0026 | R25=0.5455 | FP25=1.0 | R50=0.1364 | FROC25_0425=0.3636 | FROC50_0425=0.0909
+Geometry,B,mr27b_altitude_depth_robustness#23,Thermal-primary RGB geometric rescue,method=Thermal-primary RGB geometric rescue | AP25=0.7166 | AP50=0.0641 | AP75=0.0 | R25=0.6364 | FP25=1.0 | R50=0.1364 | FROC25_0425=0.2273 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#24,Thermal-primary matched RGB integral rescue,method=Thermal-primary matched RGB integral rescue | AP25=0.7898 | AP50=0.0862 | AP75=0.0 | R25=0.6364 | FP25=1.0 | R50=0.1364 | FROC25_0425=0.2273 | FROC50_0425=0.0455
+Geometry,B,mr27b_altitude_depth_robustness#25,Alignment-tolerant weighted boxes,method=Alignment-tolerant weighted boxes | AP25=0.6728 | AP50=0.0599 | AP75=0.0 | R25=0.6364 | FP25=1.0 | R50=0.1364 | FROC25_0425=0.2273 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#26,Thermal Dino U-Net single,method=Thermal Dino U-Net single | AP25=0.6803 | AP50=0.0611 | AP75=0.0 | R25=0.7273 | FP25=1.0 | R50=0.2273 | FROC25_0425=0.3636 | FROC50_0425=0.0455
+Geometry,B,mr27b_altitude_depth_robustness#27,RGB LoRA FCOS single,method=RGB LoRA FCOS single | AP25=0.0338 | AP50=0.0062 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#28,Thermal geometric consensus,method=Thermal geometric consensus | AP25=0.7636 | AP50=0.054 | AP75=0.0 | R25=0.8182 | FP25=1.0 | R50=0.2273 | FROC25_0425=0.1818 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#29,RGB localization then geometric consensus,method=RGB localization then geometric consensus | AP25=0.8432 | AP50=0.3857 | AP75=0.0 | R25=0.9091 | FP25=1.0 | R50=0.5909 | FROC25_0425=0.2727 | FROC50_0425=0.1364
+Geometry,B,mr27b_altitude_depth_robustness#30,Tiled thermal geometric consensus,method=Tiled thermal geometric consensus | AP25=0.8221 | AP50=0.143 | AP75=0.0 | R25=0.7273 | FP25=1.0 | R50=0.2727 | FROC25_0425=0.5 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#31,Thermal-primary RGB geometric rescue,method=Thermal-primary RGB geometric rescue | AP25=0.7266 | AP50=0.1233 | AP75=0.0 | R25=0.8182 | FP25=1.0 | R50=0.3182 | FROC25_0425=0.1818 | FROC50_0425=0.0909
+Geometry,B,mr27b_altitude_depth_robustness#32,Thermal-primary matched RGB integral rescue,method=Thermal-primary matched RGB integral rescue | AP25=0.777 | AP50=0.2 | AP75=0.0 | R25=0.8182 | FP25=1.0 | R50=0.4091 | FROC25_0425=0.1818 | FROC50_0425=0.0909
+Geometry,B,mr27b_altitude_depth_robustness#33,Alignment-tolerant weighted boxes,method=Alignment-tolerant weighted boxes | AP25=0.7027 | AP50=0.1393 | AP75=0.0 | R25=0.8182 | FP25=1.0 | R50=0.3182 | FROC25_0425=0.1818 | FROC50_0425=0.0455
+Geometry,B,mr27b_altitude_depth_robustness#34,Thermal Dino U-Net single,method=Thermal Dino U-Net single | AP25=0.6803 | AP50=0.0611 | AP75=0.0 | R25=0.7273 | FP25=1.0 | R50=0.2273 | FROC25_0425=0.3636 | FROC50_0425=0.0455
+Geometry,B,mr27b_altitude_depth_robustness#35,RGB LoRA FCOS single,method=RGB LoRA FCOS single | AP25=0.0338 | AP50=0.0062 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#36,Thermal geometric consensus,method=Thermal geometric consensus | AP25=0.3165 | AP50=0.0024 | AP75=0.0 | R25=0.0455 | FP25=0.2 | R50=0.0 | FROC25_0425=0.1364 | FROC50_0425=0.0
+Geometry,B,mr27b_altitude_depth_robustness#37,RGB localization then geometric consensus,method=RGB localization then geometric consensus | AP25=0.5372 | AP50=0.1515 | AP75=0.0 | R25=0.2273 | FP25=0.6 | R50=0.1364 | FROC25_0425=0.1818 | FROC50_0425=0.1364
+Geometry,B,mr27b_altitude_depth_robustness#38,Tiled thermal geometric consensus,method=Tiled thermal geometric consensus | AP25=0.3042 | AP50=0.0577 | AP75=0.0005 | R25=0.0455 | FP25=0.4 | R50=0.0455 | FROC25_0425=0.0455 | FROC50_0425=0.0455
+Geometry,B,mr27b_altitude_depth_robustness#39,Thermal-primary RGB geometric rescue,method=Thermal-primary RGB geometric rescue | AP25=0.3112 | AP50=0.0011 | AP75=0.0 | R25=0.0455 | FP25=0.2 | R50=0.0 | FROC25_0425=0.1364 | FROC50_0425=0.0
+Cross-dataset,C,phase15_cross_dataset_generalization#2,Frozen DINOv3 Full-MVR FCOS train1000,model=Frozen DINOv3 Full-MVR FCOS train1000 | AP=0.3678056252 | AP50=0.8231091234 | AP75=0.2813164673 | recall=0.8693722257
+Cross-dataset,C,phase15_cross_dataset_generalization#3,LoRA DINOv3 Full-MVR FCOS train3000,model=LoRA DINOv3 Full-MVR FCOS train3000 | AP=0.3768648618 | AP50=0.8132787804 | AP75=0.3334528744 | recall=0.8662016487
+Cross-dataset,C,phase15_cross_dataset_generalization#4,Frozen DINOv3 Full-MVR FCOS train1000,model=Frozen DINOv3 Full-MVR FCOS train1000 | AP=0.0121677172 | AP50=0.0207601244 | AP75=0.0116535676 | recall=0.0538043478
+Cross-dataset,C,phase15_cross_dataset_generalization#5,Frozen DINOv3 Full-MVR FCOS train1000,model=Frozen DINOv3 Full-MVR FCOS train1000 | AP=0.0121677172 | AP50=0.0207601244 | AP75=0.0116535676 | recall=0.0494565217
+Cross-dataset,C,phase15_cross_dataset_generalization#6,LoRA DINOv3 Full-MVR FCOS train3000,model=LoRA DINOv3 Full-MVR FCOS train3000 | AP=0.0127778450 | AP50=0.0224916729 | AP75=0.0129586488 | recall=0.0543478261
+Cross-dataset,C,phase15_cross_dataset_generalization#7,LoRA DINOv3 Full-MVR FCOS train3000,model=LoRA DINOv3 Full-MVR FCOS train3000 | AP=0.0127778450 | AP50=0.0224916729 | AP75=0.0129586488 | recall=0.0456521739
+Cross-dataset,C,phase15_cross_dataset_generalization#8,YOLO11s train5000,model=YOLO11s train5000 | AP=0.0052206674 | AP50=0.0160985664 | AP75=0.0002223569 | recall=0.0786885246
+Cross-dataset,C,phase15_cross_dataset_generalization#9,LoRA DINOv3 Full-MVR FCOS train5000,model=LoRA DINOv3 Full-MVR FCOS train5000 | AP=0.0160386953 | AP50=0.0367431305 | AP75=0.0090232689 | recall=0.1311475410
+Cross-dataset,C,phase15_cross_dataset_generalization#10,RT-DETR-L train400,model=RT-DETR-L train400 | AP=0.0019394577 | AP50=0.0069939170 | AP75=0.0005247569 | recall=0.0524590164
+Cross-dataset,C,phase15_cross_dataset_generalization#11,YOLO11s train5000,model=YOLO11s train5000 | AP=0.0127801670 | AP50=0.0380371874 | AP75=0.0014144272 | recall=0.0606060606
+Cross-dataset,C,phase15_cross_dataset_generalization#12,LoRA DINOv3 Full-MVR FCOS train5000,model=LoRA DINOv3 Full-MVR FCOS train5000 | AP=0.0062613651 | AP50=0.0333675048 | AP75=0.0001941371 | recall=0.0303030303
+Cross-dataset,C,E194,NOMAD zero-shot cross-dataset generalization benchmark,"Official JSONs verified:42825 images/43487 boxes/100 actors/10 visibility bins. Deterministic 1000-image manifest frozen. Official Drive returned quota-exceeded HTML for selected images after eight retries; no mirror used, no inference/calibration/W&B metrics. Status PREPARED/BLOCKED, not completed"
+Occlusion,B,mr29_occlusion_sensitivity#2,RGB Single-View (A),regime=occ_00 | AP25=1.0 | AP50=0.8812 | AP75=0.0569 | R25=1.0 | FP25=0.0 | R50=0.8889 | FROC25_0425=1.0 | FROC50_0425=0.8889
+Occlusion,B,mr29_occlusion_sensitivity#3,Thermal Single-View (B),regime=occ_00 | AP25=1.0 | AP50=0.2167 | AP75=0.0238 | R25=1.0 | FP25=0.0 | R50=0.4444 | FROC25_0425=1.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#4,RGB Geometric Multi-View (C),regime=occ_00 | AP25=1.0 | AP50=0.8812 | AP75=0.1262 | R25=1.0 | FP25=0.0 | R50=0.8889 | FROC25_0425=1.0 | FROC50_0425=0.8889
+Occlusion,B,mr29_occlusion_sensitivity#5,RGB Matched AOS Integral (C2),regime=occ_00 | AP25=1.0 | AP50=0.8812 | AP75=0.2228 | R25=0.6667 | FP25=0.0 | R50=0.6667 | FROC25_0425=1.0 | FROC50_0425=0.8889
+Occlusion,B,mr29_occlusion_sensitivity#6,Thermal Geometric MV — Exact MR-25 (D),regime=occ_00 | AP25=1.0 | AP50=0.1274 | AP75=0.0238 | R25=1.0 | FP25=0.0 | R50=0.3333 | FROC25_0425=1.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#7,Single-View RGB-Thermal Fusion (E),regime=occ_00 | AP25=1.0 | AP50=1.0 | AP75=0.0638 | R25=1.0 | FP25=0.0 | R50=1.0 | FROC25_0425=1.0 | FROC50_0425=1.0
+Occlusion,B,mr29_occlusion_sensitivity#8,Max-Recall MV+MM Thermal-Primary Rescue (F),regime=occ_00 | AP25=1.0 | AP50=1.0 | AP75=0.0132 | R25=1.0 | FP25=0.0 | R50=1.0 | FROC25_0425=1.0 | FROC50_0425=1.0
+Occlusion,B,mr29_occlusion_sensitivity#9,Alignment-Tolerant WBF MV+MM (G),regime=occ_00 | AP25=1.0 | AP50=1.0 | AP75=0.0506 | R25=1.0 | FP25=0.0 | R50=1.0 | FROC25_0425=1.0 | FROC50_0425=1.0
+Occlusion,B,mr29_occlusion_sensitivity#10,Max-Localization MM→MV Box Consensus (H),regime=occ_00 | AP25=1.0 | AP50=1.0 | AP75=0.2167 | R25=1.0 | FP25=0.0 | R50=1.0 | FROC25_0425=1.0 | FROC50_0425=1.0
+Occlusion,B,mr29_occlusion_sensitivity#11,RGB Single-View (A),regime=occ_20 | AP25=0.0178 | AP50=0.0108 | AP75=0.0 | R25=0.0 | FP25=0.3333 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#12,Thermal Single-View (B),regime=occ_20 | AP25=0.4455 | AP50=0.1139 | AP75=0.0 | R25=0.2222 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.4444 | FROC50_0425=0.1111
+Occlusion,B,mr29_occlusion_sensitivity#13,RGB Geometric Multi-View (C),regime=occ_20 | AP25=0.0371 | AP50=0.0238 | AP75=0.0238 | R25=0.0 | FP25=0.3333 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#14,RGB Matched AOS Integral (C2),regime=occ_20 | AP25=0.3729 | AP50=0.2247 | AP75=0.0066 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.2222 | FROC50_0425=0.1111
+Occlusion,B,mr29_occlusion_sensitivity#15,Thermal Geometric MV — Exact MR-25 (D),regime=occ_20 | AP25=0.6634 | AP50=0.3251 | AP75=0.0 | R25=0.6667 | FP25=5.0 | R50=0.4444 | FROC25_0425=0.6667 | FROC50_0425=0.1111
+Occlusion,B,mr29_occlusion_sensitivity#16,Single-View RGB-Thermal Fusion (E),regime=occ_20 | AP25=0.4455 | AP50=0.3094 | AP75=0.0 | R25=0.2222 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.4444 | FROC50_0425=0.3333
+Occlusion,B,mr29_occlusion_sensitivity#17,Max-Recall MV+MM Thermal-Primary Rescue (F),regime=occ_20 | AP25=0.6634 | AP50=0.5363 | AP75=0.1188 | R25=0.6667 | FP25=0.0 | R50=0.5556 | FROC25_0425=0.6667 | FROC50_0425=0.5556
+Occlusion,B,mr29_occlusion_sensitivity#18,Alignment-Tolerant WBF MV+MM (G),regime=occ_20 | AP25=0.6634 | AP50=0.5363 | AP75=0.1188 | R25=0.6667 | FP25=5.6667 | R50=0.5556 | FROC25_0425=0.6667 | FROC50_0425=0.5556
+Occlusion,B,mr29_occlusion_sensitivity#19,Max-Localization MM→MV Box Consensus (H),regime=occ_20 | AP25=0.6634 | AP50=0.5545 | AP75=0.0396 | R25=0.6667 | FP25=4.6667 | R50=0.5556 | FROC25_0425=0.6667 | FROC50_0425=0.5556
+Occlusion,B,mr29_occlusion_sensitivity#20,RGB Single-View (A),regime=occ_40 | AP25=0.0207 | AP50=0.0207 | AP75=0.0 | R25=0.0 | FP25=0.3333 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#21,Thermal Single-View (B),regime=occ_40 | AP25=0.4455 | AP50=0.1914 | AP75=0.0 | R25=0.3333 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.4444 | FROC50_0425=0.2222
+Occlusion,B,mr29_occlusion_sensitivity#22,RGB Geometric Multi-View (C),regime=occ_40 | AP25=0.1421 | AP50=0.0228 | AP75=0.0 | R25=0.0 | FP25=0.3333 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#23,RGB Matched AOS Integral (C2),regime=occ_40 | AP25=0.5746 | AP50=0.2277 | AP75=0.0 | R25=0.1111 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.3333 | FROC50_0425=0.1111
+Occlusion,B,mr29_occlusion_sensitivity#24,Thermal Geometric MV — Exact MR-25 (D),regime=occ_40 | AP25=0.7723 | AP50=0.0594 | AP75=0.0 | R25=0.7778 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.7778 | FROC50_0425=0.1111
+Occlusion,B,mr29_occlusion_sensitivity#25,Single-View RGB-Thermal Fusion (E),regime=occ_40 | AP25=0.4455 | AP50=0.3366 | AP75=0.0 | R25=0.3333 | FP25=0.0 | R50=0.3333 | FROC25_0425=0.4444 | FROC50_0425=0.3333
+Occlusion,B,mr29_occlusion_sensitivity#26,Max-Recall MV+MM Thermal-Primary Rescue (F),regime=occ_40 | AP25=0.8812 | AP50=0.4798 | AP75=0.0 | R25=0.6667 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.8889 | FROC50_0425=0.4444
+Occlusion,B,mr29_occlusion_sensitivity#27,Alignment-Tolerant WBF MV+MM (G),regime=occ_40 | AP25=0.948 | AP50=0.47 | AP75=0.0 | R25=0.7778 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.8889 | FROC50_0425=0.4444
+Occlusion,B,mr29_occlusion_sensitivity#28,Max-Localization MM→MV Box Consensus (H),regime=occ_40 | AP25=0.7723 | AP50=0.5182 | AP75=0.0 | R25=0.7778 | FP25=0.0 | R50=0.5556 | FROC25_0425=0.7778 | FROC50_0425=0.5556
+Occlusion,B,mr29_occlusion_sensitivity#29,RGB Single-View (A),regime=occ_60 | AP25=0.1343 | AP50=0.068 | AP75=0.0 | R25=0.0 | FP25=0.3333 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#30,Thermal Single-View (B),regime=occ_60 | AP25=0.5545 | AP50=0.0 | AP75=0.0 | R25=0.5556 | FP25=0.0 | R50=0.0 | FROC25_0425=0.5556 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#31,RGB Geometric Multi-View (C),regime=occ_60 | AP25=0.247 | AP50=0.0228 | AP75=0.007 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#32,RGB Matched AOS Integral (C2),regime=occ_60 | AP25=0.7314 | AP50=0.6628 | AP75=0.0 | R25=0.4444 | FP25=0.0 | R50=0.4444 | FROC25_0425=0.7778 | FROC50_0425=0.5556
+Occlusion,B,mr29_occlusion_sensitivity#33,Thermal Geometric MV — Exact MR-25 (D),regime=occ_60 | AP25=0.7723 | AP50=0.0 | AP75=0.0 | R25=0.7778 | FP25=0.0 | R50=0.0 | FROC25_0425=0.7778 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#34,Single-View RGB-Thermal Fusion (E),regime=occ_60 | AP25=0.5545 | AP50=0.2277 | AP75=0.0 | R25=0.5556 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.5556 | FROC50_0425=0.2222
+Occlusion,B,mr29_occlusion_sensitivity#35,Max-Recall MV+MM Thermal-Primary Rescue (F),regime=occ_60 | AP25=0.7723 | AP50=0.3094 | AP75=0.0 | R25=0.6667 | FP25=0.0 | R50=0.3333 | FROC25_0425=0.7778 | FROC50_0425=0.3333
+Occlusion,B,mr29_occlusion_sensitivity#36,Alignment-Tolerant WBF MV+MM (G),regime=occ_60 | AP25=0.7723 | AP50=0.3094 | AP75=0.0 | R25=0.7778 | FP25=0.0 | R50=0.3333 | FROC25_0425=0.7778 | FROC50_0425=0.3333
+Occlusion,B,mr29_occlusion_sensitivity#37,Max-Localization MM→MV Box Consensus (H),regime=occ_60 | AP25=0.7723 | AP50=0.6634 | AP75=0.0911 | R25=0.7778 | FP25=0.0 | R50=0.6667 | FROC25_0425=0.7778 | FROC50_0425=0.6667
+Occlusion,B,mr29_occlusion_sensitivity#38,RGB Single-View (A),regime=occ_75 | AP25=0.146 | AP50=0.0 | AP75=0.0 | R25=0.1111 | FP25=1.3333 | R50=0.0 | FROC25_0425=0.1111 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#39,Thermal Single-View (B),regime=occ_75 | AP25=0.1188 | AP50=0.1188 | AP75=0.0 | R25=0.1111 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.1111 | FROC50_0425=0.1111
+Occlusion,B,mr29_occlusion_sensitivity#40,RGB Geometric Multi-View (C),regime=occ_75 | AP25=0.0339 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.3333 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#41,RGB Matched AOS Integral (C2),regime=occ_75 | AP25=0.202 | AP50=0.103 | AP75=0.0 | R25=0.1111 | FP25=0.6667 | R50=0.1111 | FROC25_0425=0.1111 | FROC50_0425=0.1111
+Occlusion,B,mr29_occlusion_sensitivity#42,Thermal Geometric MV — Exact MR-25 (D),regime=occ_75 | AP25=0.3366 | AP50=0.2277 | AP75=0.0 | R25=0.2222 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.3333 | FROC50_0425=0.2222
+Occlusion,B,mr29_occlusion_sensitivity#43,Single-View RGB-Thermal Fusion (E),regime=occ_75 | AP25=0.2277 | AP50=0.1188 | AP75=0.1188 | R25=0.1111 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.2222 | FROC50_0425=0.1111
+Occlusion,B,mr29_occlusion_sensitivity#44,Max-Recall MV+MM Thermal-Primary Rescue (F),regime=occ_75 | AP25=0.2822 | AP50=0.1914 | AP75=0.1188 | R25=0.1111 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.3333 | FROC50_0425=0.2222
+Occlusion,B,mr29_occlusion_sensitivity#45,Alignment-Tolerant WBF MV+MM (G),regime=occ_75 | AP25=0.3366 | AP50=0.2277 | AP75=0.1188 | R25=0.3333 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.3333 | FROC50_0425=0.2222
+Occlusion,B,mr29_occlusion_sensitivity#46,Max-Localization MM→MV Box Consensus (H),regime=occ_75 | AP25=0.3366 | AP50=0.1914 | AP75=0.0 | R25=0.2222 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.3333 | FROC50_0425=0.2222
+Occlusion,B,mr29_occlusion_sensitivity#47,RGB Single-View (A),regime=occ_85 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#48,Thermal Single-View (B),regime=occ_85 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#49,RGB Geometric Multi-View (C),regime=occ_85 | AP25=0.0494 | AP50=0.0042 | AP75=0.0 | R25=0.0 | FP25=1.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#50,RGB Matched AOS Integral (C2),regime=occ_85 | AP25=0.2713 | AP50=0.2677 | AP75=0.0 | R25=0.1111 | FP25=0.0 | R50=0.1111 | FROC25_0425=0.1111 | FROC50_0425=0.1111
+Occlusion,B,mr29_occlusion_sensitivity#51,Thermal Geometric MV — Exact MR-25 (D),regime=occ_85 | AP25=0.2277 | AP50=0.0 | AP75=0.0 | R25=0.2222 | FP25=0.0 | R50=0.0 | FROC25_0425=0.2222 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#52,Single-View RGB-Thermal Fusion (E),regime=occ_85 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#53,Max-Recall MV+MM Thermal-Primary Rescue (F),regime=occ_85 | AP25=0.2277 | AP50=0.2277 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.2222 | FROC50_0425=0.2222
+Occlusion,B,mr29_occlusion_sensitivity#54,Alignment-Tolerant WBF MV+MM (G),regime=occ_85 | AP25=0.3149 | AP50=0.3112 | AP75=0.0 | R25=0.2222 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.2222 | FROC50_0425=0.2222
+Occlusion,B,mr29_occlusion_sensitivity#55,Max-Localization MM→MV Box Consensus (H),regime=occ_85 | AP25=0.2277 | AP50=0.2277 | AP75=0.0 | R25=0.2222 | FP25=0.0 | R50=0.2222 | FROC25_0425=0.2222 | FROC50_0425=0.2222
+Occlusion,B,mr29_occlusion_sensitivity#56,RGB Single-View (A),regime=occ_95 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=1.6667 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#57,Thermal Single-View (B),regime=occ_95 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#58,RGB Geometric Multi-View (C),regime=occ_95 | AP25=0.0011 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=3.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#59,RGB Matched AOS Integral (C2),regime=occ_95 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.6667 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#60,Thermal Geometric MV — Exact MR-25 (D),regime=occ_95 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#61,Single-View RGB-Thermal Fusion (E),regime=occ_95 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#62,Max-Recall MV+MM Thermal-Primary Rescue (F),regime=occ_95 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#63,Alignment-Tolerant WBF MV+MM (G),regime=occ_95 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Occlusion,B,mr29_occlusion_sensitivity#64,Max-Localization MM→MV Box Consensus (H),regime=occ_95 | AP25=0.0 | AP50=0.0 | AP75=0.0 | R25=0.0 | FP25=0.0 | R50=0.0 | FROC25_0425=0.0 | FROC50_0425=0.0
+Search coverage,B,mr22_adaptive_viewpoint_selection#2,A_random,strategy=A_random | oracle_blind_0=0.8189
+Search coverage,B,mr22_adaptive_viewpoint_selection#3,A_random,strategy=A_random | oracle_blind_0=0.7309
+Search coverage,B,mr22_adaptive_viewpoint_selection#4,A_random,strategy=A_random | oracle_blind_0=0.6917
+Search coverage,B,mr22_adaptive_viewpoint_selection#5,A_random,strategy=A_random | oracle_blind_0=0.6713
+Search coverage,B,mr22_adaptive_viewpoint_selection#6,A_random,strategy=A_random | oracle_blind_0=0.6718
+Search coverage,B,mr22_adaptive_viewpoint_selection#7,B_uniform_spatial,strategy=B_uniform_spatial | oracle_blind_0=0.8189
+Search coverage,B,mr22_adaptive_viewpoint_selection#8,B_uniform_spatial,strategy=B_uniform_spatial | oracle_blind_0=0.7274
+Search coverage,B,mr22_adaptive_viewpoint_selection#9,B_uniform_spatial,strategy=B_uniform_spatial | oracle_blind_0=0.6671
+Search coverage,B,mr22_adaptive_viewpoint_selection#10,B_uniform_spatial,strategy=B_uniform_spatial | oracle_blind_0=0.6667
+Search coverage,B,mr22_adaptive_viewpoint_selection#11,B_uniform_spatial,strategy=B_uniform_spatial | oracle_blind_0=0.6539
+Search coverage,B,mr22_adaptive_viewpoint_selection#12,C_baseline_diverse,strategy=C_baseline_diverse | oracle_blind_0=0.8189
+Search coverage,B,mr22_adaptive_viewpoint_selection#13,C_baseline_diverse,strategy=C_baseline_diverse | oracle_blind_0=0.6892
+Search coverage,B,mr22_adaptive_viewpoint_selection#14,C_baseline_diverse,strategy=C_baseline_diverse | oracle_blind_0=0.651
+Search coverage,B,mr22_adaptive_viewpoint_selection#15,C_baseline_diverse,strategy=C_baseline_diverse | oracle_blind_0=0.6424
+Search coverage,B,mr22_adaptive_viewpoint_selection#16,C_baseline_diverse,strategy=C_baseline_diverse | oracle_blind_0=0.6369
+Search coverage,B,mr22_adaptive_viewpoint_selection#17,D_geom_coverage,strategy=D_geom_coverage | oracle_blind_0=0.8189
+Search coverage,B,mr22_adaptive_viewpoint_selection#18,D_geom_coverage,strategy=D_geom_coverage | oracle_blind_0=0.6892
+Search coverage,B,mr22_adaptive_viewpoint_selection#19,D_geom_coverage,strategy=D_geom_coverage | oracle_blind_0=0.645
+Search coverage,B,mr22_adaptive_viewpoint_selection#20,D_geom_coverage,strategy=D_geom_coverage | oracle_blind_0=0.6284
+Search coverage,B,mr22_adaptive_viewpoint_selection#21,D_geom_coverage,strategy=D_geom_coverage | oracle_blind_0=0.6237
+Search coverage,B,mr22_adaptive_viewpoint_selection#22,E_uncertainty_adaptive,strategy=E_uncertainty_adaptive | oracle_blind_0=0.8189
+Search coverage,B,mr22_adaptive_viewpoint_selection#23,E_uncertainty_adaptive,strategy=E_uncertainty_adaptive | oracle_blind_0=0.6892
+Search coverage,B,mr22_adaptive_viewpoint_selection#24,E_uncertainty_adaptive,strategy=E_uncertainty_adaptive | oracle_blind_0=0.651
+Search coverage,B,mr22_adaptive_viewpoint_selection#25,E_uncertainty_adaptive,strategy=E_uncertainty_adaptive | oracle_blind_0=0.6424
+Search coverage,B,mr22_adaptive_viewpoint_selection#26,E_uncertainty_adaptive,strategy=E_uncertainty_adaptive | oracle_blind_0=0.6369
+Search coverage,B,mr22_adaptive_viewpoint_selection#27,O_oracle_upper_bound,strategy=O_oracle_upper_bound | oracle_blind_0=0.8189
+Search coverage,B,mr22_adaptive_viewpoint_selection#28,O_oracle_upper_bound,strategy=O_oracle_upper_bound | oracle_blind_0=0.6849
+Search coverage,B,mr22_adaptive_viewpoint_selection#29,O_oracle_upper_bound,strategy=O_oracle_upper_bound | oracle_blind_0=0.6412
+Search coverage,B,mr22_adaptive_viewpoint_selection#30,O_oracle_upper_bound,strategy=O_oracle_upper_bound | oracle_blind_0=0.6267
+Search coverage,B,mr22_adaptive_viewpoint_selection#31,O_oracle_upper_bound,strategy=O_oracle_upper_bound | oracle_blind_0=0.6216
+Historical compute,C,E079,DINOv3 MVR hybrid ANN2SNN val600,Fixed conf 0.63; ANN AP50 0.8162 recall 0.8077 R20 0.5862; T4 0.7622/0.7156/0.4425; T8 0.8002/0.7891/0.5632; T16 0.8083/0.7997/0.5862; T16 3.77x slower than ANN in dense MPS simulation; spike activity is not energy
+Historical compute,C,E086,DINOv3 Full-MVR hybrid ANN2SNN V2 T1/T2/T4,Partial six-ReLU Full-MVR conversion; at calibration-locked 0.425 target ANN AP/recall/R20/FPimg 0.3571/0.8248/0.6012/0.4358; T1 0.0035/0.0253/0.0088/0.3817; T2 0.0579/0.2341/0.0821/0.3925; T4 0.2847/0.7262/0.4751/0.3792; T4 head latency 22.25 ms versus ANN 7.68 ms; peak run MPS 2.31 GiB; sparse activity is not energy; NO-GO
+Historical compute,C,E147,Lightweight backbone and reduced-depth DINOv3 feasibility,Depth9 retained 384-dim stride16 features and reduced backbone median latency 395.53->297.36 ms Forest (24.8%) and 208.23->158.57 ms thermal (23.9%); parameters 21.60M->16.27M. Peak driver memory changed only 0.5%/2.8%. Local YOLO11n backbone is 1.365M and 7.16 ms in a non-matched smoke but is not Full-MVR checkpoint-compatible. Recommend one matched depth9 MVR-3 pilot; no training or detection evaluation performed
+Historical compute,C,E007,"MR-26B MR-25 baseline causal reconciliation, matched small-component rescue (Arms A-E), and Dino U-Net higher-resolution & segmentation SAHI pilot on POP","Zero retraining; zero downloads; TEST locked. Part 1 (AOS): Step 5 reproduced MR-25 bit-for-bit from live FP32 maps (pseudo: LOSO R25 0.9750, FP25 0.3333, R50 0.5514, pooled FROC25 0.9948, AP25 0.9837, empty_FP@sel 0.000, 0/6 infeasible; arm_c: 0.9633/0.6000/0.9740). Causal waterfall decomposed MR-26 gap (0.6346->0.9750): baseline_length_scale=1.5->0.65 & assoc 0.20/20px->0.25/18px (+23.22pp LOSO R25), coarse 10-pt grid->exact atomic sweep (+11.49pp), FP16->FP32 (-28.6% FP25, empty_FP 0.150->0.000, FROC25 0.9844->0.9948). Matched Arms B-E on exact MR-25 gave 0 LOSO R25 gain while worsening pseudo FP25 (0.3333->0.5333) & R50 (0.5514->0.4404), proving A_exact_mr25 stays canonical. Part 2 (POP cal200->dev200, 542 GTs): D_3x3_M2_prob_hann (222.7ms, Hann cut seams ~2x: 4.23 vs 8.66 mean) slashed missing_activation 76-83% (pseudo 147->35, box 173->30, arm_c 138->30) and boosted pseudo FROC25@0.425 3.26x (0.1292->0.4207), AP25 3.59x (0.1295->0.4655), R25 (0.1513->0.5590), 50m FROC25 (0.009->0.448), 70m R25 (0.000->0.325), and small_R25 (0.000->0.3067 [0.3467 w/ Mode F]). 2x2 tiling (95.4-121.4ms, 1314MiB) doubled full-image 512x640 (0.402 vs 0.201, 70m 0.233 vs 0.000) by preserving trained 256x320 scale; Box-WBF (M1) gave tighter FP (pseudo D_3x3_M1 FP25 0.485, box 0.395<=0.425) and beat M2 on arm_c (0.360 vs 0.221) & box. 8 charts; 63-sheet workbook; W&B pf4qou3f"
+Missing evidence,D,E134,RTMDet-inspired lightweight Full-MVR head assessment,SKIP. RTMDet's distinct 5x5 depthwise blocks are backbone/neck mechanisms and its shared head assumes multiple feature scales; transplanting them into the frozen single-scale head would be unfaithful and overlap Full-MVR contextual aggregation. Dynamic soft assignment task-specific branches and IoU-family losses overlap completed NO-GO work. No implementation training or inference
+Missing evidence,D,E160,Dino U-Net-inspired decoder feasibility,"Paper is segmentation not detection and full official adapter is not MPS-compatible. Feasibility report was superseded by the completed lightweight semantic-skip pilot, which was NO-GO; see the adjacent completed pilot registry row"
+Missing evidence,D,E164,DINOv3 detection-decoder family feasibility audit,DEIMv2-S is the only locally executable candidate but is DINOv3-distilled and remains conditional on non-commercial licensing plus mandatory online W&B integration. Official DINOv3 detector is modified Plain-DETR with ViT-L+/7B only and missing local weights; RF-DETR officially uses DINOv2; Mask2Former is blocked by masks/CUDA/model size; Dino U-Net remains NO-GO. No execution performed

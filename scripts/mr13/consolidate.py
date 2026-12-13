@@ -843,6 +843,9 @@ def build(snapshot_file):
             )
         )
     assert len(original) == len(norm)
+    from metadata import enrich
+
+    enrich(norm, original, B)
     write("normalized_benchmark", norm)
     write("result_provenance", manifest)
     write(

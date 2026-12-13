@@ -1,0 +1,24 @@
+metric,definition,unit,boundary
+AP25,Area under ranked precision recall at IoU 0.25,fraction,coarse overlap
+AP50,Ranked precision recall area at IoU 0.50,fraction,localization
+AP75,Ranked precision recall area at IoU 0.75,fraction,strict localization
+COCO_AP,Average AP across IoU 0.50 through 0.95 by 0.05,fraction,use only explicit COCO protocol
+AP_native,AP as labeled in original,source,no implicit IoU
+R25,Matched GT fraction at IoU 0.25,fraction,operating point in source
+R50,Matched GT fraction at IoU 0.50,fraction,operating point in source
+R75,Matched GT fraction at IoU 0.75,fraction,operating point in source
+legacy_recall,Recall with original source semantics,source,do not infer IoU
+R20 R40 R70 R100,Visibility strata,fraction,not IoU
+AR100,Average recall up to 100 detections,fraction,COCO protocol where stated
+FROC25_0425,Ranked recall at at most 0.425 false positives per image at IoU 0.25,fraction,"pooled curve, not fixed threshold"
+FROC50_0425,"Same budget, IoU 0.50",fraction,ranked
+FROC75_0425,"Same budget, IoU 0.75",fraction,ranked
+FP25 FP50,Unmatched predictions per evaluated image at indicated IoU,count/image,"actual, not a budget"
+empty_FP,False detections per empty reference,count/image,separate denominator
+Locked recall,Apply threshold frozen before evaluation,fraction,actual FP can exceed calibration target
+LOSO_R25 LOSO_R50,Mean held-out scene recalls using other scenes for calibration,fraction,"macro average, shared folds"
+Candidate ceiling,GT matchable before final scoring or filtering,fraction,diagnostic upper bound
+IDF1,Identity F1 over tracks,fraction,observed separate from extrapolation
+Blind fraction,Fraction of sampled cells with zero clear rays,fraction,oracle geometry only
+Dice,Twice mask intersection divided by summed areas,fraction,supervision must match
+Missing,"Blank, unavailable, NaN or null in native data",unknown,never substitute zero

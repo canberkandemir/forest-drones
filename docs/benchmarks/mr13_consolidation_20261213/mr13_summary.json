@@ -1,0 +1,46 @@
+{
+  "snapshot": "d54372c",
+  "registry": 215,
+  "report_table_rows": 2029,
+  "completed_status": 190,
+  "research_records": 206,
+  "states": {
+    "finished": 344,
+    "failed": 14,
+    "crashed": 3,
+    "killed": 4
+  },
+  "roles": {
+    "smoke test": 43,
+    "primary accepted": 129,
+    "failed or crashed": 17,
+    "unverified": 101,
+    "diagnostic": 39,
+    "interrupted": 17,
+    "retrospective aggregation": 18,
+    "superseded": 1
+  },
+  "legacy_primary": 100,
+  "normalized_source_records": 7133,
+  "sources": 261,
+  "checks": 720,
+  "workbook_checks": 720,
+  "json_checks": 217,
+  "wandb_checks": 46,
+  "comparison_groups": 24,
+  "candidate_rows": 18,
+  "negative_and_scope_records": 98,
+  "historical_worksheets": 81,
+  "normalized_categories": {
+    "A": 3,
+    "B": 77,
+    "C": 6279,
+    "D": 774
+  },
+  "tracking_run": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/za4goo6z",
+  "workbook": "LogXY_Benchmark_20261213_mr13.xlsx",
+  "total_sheets": 110,
+  "new_sheets": 29,
+  "figure_panels": 27,
+  "counts_note": "Source records include diagnostics and repeated settings. Registry entries include support work. Tracking excludes this retrospective run."
+}

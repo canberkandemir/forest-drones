@@ -1,0 +1,13 @@
+record,issue,evidence,resolution
+Dec 8 recovery,Summary B9 reported zero,"Boolean COUNTIF over 100 text True and 210 text False flags, no cached formula result. Export manifest and catalog IDs agree.",100 historical flags. Formula type mismatch explains risk. No proof of original spreadsheet engine behavior.
+Current W&B,Finished state includes aborted attempts,E008 E010 E011 E012 E014 name prior aborted IDs,Keep state and evidence role separate
+MR28 rescue,Claim of improvement across metrics,"AP25 0.98367 to 0.97931, AP50 0.31429 to 0.55583, FROC25 unchanged",AP25 minus 0.436 pp. AP50 plus 24.154 pp or 76.85 percent relative
+MR28 WBF,Recall tie conceals FP increase,LOSO FP25 0.33333 to 0.40000 and AP25 0.96141,"Within target, no dominance"
+MR28 localization,Best AP50 exceeds FP target,0.46667 minus 0.425 equals 0.04167. AP50 ratio 2.889,Do not present as compliant
+MR28 model pair,Heterogeneous P2b table shows 0.98438,Localization refinement versus rescue 0.99479,"Use named pipeline, avoid pair-only joins"
+MR29 thermal,FROC25 rescue improvement is not locked improvement,0.4444 to 0.5333 while R25 0.5333 to 0.4222,"8.89 pp ranked, minus 11.11 pp locked"
+MR29 heat,WBF ranked rescue overstates operating performance,"310 K FROC25 0.4444, R25 zero",Only ranked recovery
+MR30,Three-scene straight slice differs from six-scene moving table,moving fields in final candidate table include turns,Use final moving columns only
+MR27B,Nominal FP 1 applies to selected configurations,RGB single has zero hits and zero FP,Report selected pipelines only
+MR26B,Cached reproduction row is zero and six infeasible folds,Waterfall step 5 FP32 reproduces. Step 6 export is unusable.,Use live FP32 step 5 and independent MR28 check
+NOMAD,800 is a plan,quota block and unavailable metrics,No scored observations

@@ -1,0 +1,19 @@
+family,method,benchmark,inputs,geometry,strength,failure_or_limit,quality,result_id,recall25,recall50,AP50,AP75,FROC25_0425,FROC50_0425,FP25,FP50,IDF1,blind_fraction
+RGB,YOLO11s train5000,ForestPersons holdout1200,RGB,single,Localization and recall,Sequence overlap,A exposed,mr24_sar_all_families#2,0.933607,0.906229,0.902704,0.624671,0.944559,0.913758,0.303333,0.336667,,
+RGB,DINOv3 LoRA Full-MVR FCOS,ForestPersons holdout1200,RGB,single,Recall over frozen,AP75 below YOLO,A exposed,mr24_sar_all_families#4,0.900068,0.839151,0.819878,0.265737,0.920602,0.845996,0.319167,0.393333,,
+Thermal,Frozen Full-MVR FCOS 1000,ForestPersonsIR val600,thermal,single,Low FP50,AOS shift,B pilot,mr24_sar_all_families#27,0.995,0.993333,0.969841,0.562243,1.0,0.998333,0.223333,0.225,,
+Thermal,YOLO11s 1000,ForestPersonsIR val600,thermal,single,AP50,FP50 exceeds budget,B pilot,mr24_sar_all_families#29,0.995,0.993333,0.986503,0.943533,0.995,0.993333,0.48,0.481667,,
+Thermal,Dino U-Net box mask calibrated,ForestPersonsIR val600,thermal,single,AP50 and FP50,Weak raw AOS transfer,B pilot,mr24_sar_all_families#36,0.998333,0.981667,0.974002,0.397126,0.998333,0.981667,0.206667,0.223333,,
+Thermal geometry,Dino U-Net pseudo-mask consensus,AOS LOSO,thermal FP32,16 calibrated views,Recall25,Plane bias,B six scenes,mr28_pipeline_comparison#6,0.975,0.55134,0.31429,0.0,0.99479,0.08854,0.33333,,,
+Maximum recall,Thermal consensus then RGB rescue,AOS LOSO,thermal and RGB integral,16 registered,Recall25,AP25 loss,B six scenes,mr28_pipeline_comparison#13,0.98827,0.72966,0.55583,0.01973,0.99479,0.28646,0.33333,,,
+Maximum recall,Alignment-tolerant WBF,AOS LOSO,thermal and RGB integral,16 registered,AP50 and Recall25,FP rises,B six scenes,mr28_pipeline_comparison#12,0.98827,0.73306,0.58471,0.04302,0.99479,0.36458,0.4,,,
+Maximum localization,RGB refinement then consensus,AOS LOSO,paired RGB and thermal,16 registered,AP50,Over FP25 budget,B six scenes,mr28_pipeline_comparison#8,0.95409,0.9288,0.908,0.07096,0.96875,0.85417,0.46667,,,
+High altitude,Tiled thermal consensus with RGB rescue,Simulated altitude and wide FoV,2×2 tiles,16 calibrated views,Tiny targets,"Conditional, compute cost",B synthetic,mr29_sahi_high_altitude#23,0.6296,0.4444,0.3296,0.0044,0.6667,0.1481,0.0,0.5556,,
+Low contrast,Alignment-tolerant weighted boxes,Simulated hot 310 K,RGB and thermal,registered,Ranked recovery,Zero locked hits,B synthetic,mr29_environmental_sensitivity#63,0.0,0.0,0.4878,0.0091,0.4444,0.0,0.0,0.0,,
+Moving,Synchronized WBF,Simulated moving,paired simultaneous,16 views,Moving recall,Temporal offset,B synthetic,mr30_final_candidate_comparison#8,0.7778,0.5,0.3755,,0.7778,,0.0,,,
+Synchronized,Thermal consensus,Simulated moving,simultaneous thermal,16 views,Ghost suppression,Motion during scan,B synthetic,mr30_final_candidate_comparison#5,0.7222,0.2222,0.1914,,0.7778,,0.0,,,
+Moving localization,Synchronized RGB refinement,Simulated moving,paired simultaneous,16 views,AP50,No moving AP75 export,B synthetic,mr30_final_candidate_comparison#9,0.7222,0.7222,0.7723,,0.7778,,0.0,,,
+Tracking,Thermal consensus and Kalman,Two synthetic episodes,thermal sequence,time and pose,Identity continuity,Short episodes,C pilot,mr30_temporal_tracking_analysis#4,,,,,,,,,0.7651,
+Training free,Continuous hot thermal RX SAAI,AOS LOSO,thermal,projected aperture,No trained weights,Empty alarms,B six scenes,aos_real_approaches_1_to_7#8,0.778,0.7519,,,0.8021,,0.4,,,
+Adaptive selection,Uncertainty adaptive,Simulated canopy,ordered views,known poses,Baseline diversity,No gain at 16,B synthetic,mr22_adaptive_viewpoint_selection#26,0.4444,,,,0.4444,,0.0,,,0.6369
+Coverage,Geometric coverage,Simulated canopy,camera footprints,poses and plane,Lower oracle blind area,Cannot see true occlusion,B synthetic,mr22_adaptive_viewpoint_selection#21,0.4444,,,,0.4444,,0.0,,,0.6237

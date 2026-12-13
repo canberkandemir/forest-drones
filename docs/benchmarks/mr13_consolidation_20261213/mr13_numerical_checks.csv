@@ -1,0 +1,721 @@
+result_id,method,condition,metric,csv,json,wandb,run,scalar,workbook
+mr28_pipeline_comparison#2,A_single_rgb, ,LOSO_R25,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#2,A_single_rgb, ,LOSO_R50,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#2,A_single_rgb, ,LOSO_FP25,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#2,A_single_rgb, ,AP25,0.02962,0.02962,,pjtfkxn9,,0.02962
+mr28_pipeline_comparison#2,A_single_rgb, ,AP50,0.00227,0.00227,,pjtfkxn9,,0.00227
+mr28_pipeline_comparison#2,A_single_rgb, ,FROC25_0425,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#2,A_single_rgb, ,FROC50_0425,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#2,A_single_rgb, ,empty_FP_at_sel_thr,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#3,B_single_thermal, ,LOSO_R25,0.83516,0.83516,,pjtfkxn9,,0.83516
+mr28_pipeline_comparison#3,B_single_thermal, ,LOSO_R50,0.48545,0.48545,,pjtfkxn9,,0.48545
+mr28_pipeline_comparison#3,B_single_thermal, ,LOSO_FP25,0.36667,0.36667,,pjtfkxn9,,0.36667
+mr28_pipeline_comparison#3,B_single_thermal, ,AP25,0.86157,0.86157,,pjtfkxn9,,0.86157
+mr28_pipeline_comparison#3,B_single_thermal, ,AP50,0.32643,0.32643,,pjtfkxn9,,0.32643
+mr28_pipeline_comparison#3,B_single_thermal, ,FROC25_0425,0.82292,0.82292,,pjtfkxn9,,0.82292
+mr28_pipeline_comparison#3,B_single_thermal, ,FROC50_0425,0.11458,0.11458,,pjtfkxn9,,0.11458
+mr28_pipeline_comparison#3,B_single_thermal, ,empty_FP_at_sel_thr,0.48333,0.48333,,pjtfkxn9,,0.48333
+mr28_pipeline_comparison#4,C1_mv_rgb_geom, ,LOSO_R25,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#4,C1_mv_rgb_geom, ,LOSO_R50,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#4,C1_mv_rgb_geom, ,LOSO_FP25,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#4,C1_mv_rgb_geom, ,AP25,0.03255,0.03255,,pjtfkxn9,,0.03255
+mr28_pipeline_comparison#4,C1_mv_rgb_geom, ,AP50,0.00013,0.00013,,pjtfkxn9,,0.00013
+mr28_pipeline_comparison#4,C1_mv_rgb_geom, ,FROC25_0425,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#4,C1_mv_rgb_geom, ,FROC50_0425,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#4,C1_mv_rgb_geom, ,empty_FP_at_sel_thr,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#5,C2_rgb_integral, ,LOSO_R25,0.04361,0.04361,,pjtfkxn9,,0.04361
+mr28_pipeline_comparison#5,C2_rgb_integral, ,LOSO_R50,0.01515,0.01515,,pjtfkxn9,,0.01515
+mr28_pipeline_comparison#5,C2_rgb_integral, ,LOSO_FP25,0.43333,0.43333,,pjtfkxn9,,0.43333
+mr28_pipeline_comparison#5,C2_rgb_integral, ,AP25,0.12947,0.12947,,pjtfkxn9,,0.12947
+mr28_pipeline_comparison#5,C2_rgb_integral, ,AP50,0.01387,0.01387,,pjtfkxn9,,0.01387
+mr28_pipeline_comparison#5,C2_rgb_integral, ,FROC25_0425,0.04688,0.04688,,pjtfkxn9,,0.04688
+mr28_pipeline_comparison#5,C2_rgb_integral, ,FROC50_0425,0.01042,0.01042,,pjtfkxn9,,0.01042
+mr28_pipeline_comparison#5,C2_rgb_integral, ,empty_FP_at_sel_thr,0.15,0.15,,pjtfkxn9,,0.15
+mr28_pipeline_comparison#6,D_exact_mr25, ,LOSO_R25,0.975,0.975,0.975,pjtfkxn9,mr25_exact_LOSO_R25,0.975
+mr28_pipeline_comparison#6,D_exact_mr25, ,LOSO_R50,0.55134,0.55134,,pjtfkxn9,,0.55134
+mr28_pipeline_comparison#6,D_exact_mr25, ,LOSO_FP25,0.33333,0.33333,,pjtfkxn9,,0.33333
+mr28_pipeline_comparison#6,D_exact_mr25, ,AP25,0.98367,0.98367,,pjtfkxn9,,0.98367
+mr28_pipeline_comparison#6,D_exact_mr25, ,AP50,0.31429,0.31429,0.31429,pjtfkxn9,mr25_exact_AP50,0.31429
+mr28_pipeline_comparison#6,D_exact_mr25, ,FROC25_0425,0.99479,0.99479,0.99479,pjtfkxn9,mr25_exact_FROC25_0425,0.99479
+mr28_pipeline_comparison#6,D_exact_mr25, ,FROC50_0425,0.08854,0.08854,0.08854,pjtfkxn9,mr25_exact_FROC50_0425,0.08854
+mr28_pipeline_comparison#6,D_exact_mr25, ,empty_FP_at_sel_thr,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#7,E_single_mm_mr07, ,LOSO_R25,0.68522,0.68522,,pjtfkxn9,,0.68522
+mr28_pipeline_comparison#7,E_single_mm_mr07, ,LOSO_R50,0.37342,0.37342,,pjtfkxn9,,0.37342
+mr28_pipeline_comparison#7,E_single_mm_mr07, ,LOSO_FP25,0.46667,0.46667,,pjtfkxn9,,0.46667
+mr28_pipeline_comparison#7,E_single_mm_mr07, ,AP25,0.79803,0.79803,,pjtfkxn9,,0.79803
+mr28_pipeline_comparison#7,E_single_mm_mr07, ,AP50,0.26371,0.26371,,pjtfkxn9,,0.26371
+mr28_pipeline_comparison#7,E_single_mm_mr07, ,FROC25_0425,0.70312,0.70312,,pjtfkxn9,,0.70312
+mr28_pipeline_comparison#7,E_single_mm_mr07, ,FROC50_0425,0.10938,0.10938,,pjtfkxn9,,0.10938
+mr28_pipeline_comparison#7,E_single_mm_mr07, ,empty_FP_at_sel_thr,0.38333,0.38333,,pjtfkxn9,,0.38333
+mr28_pipeline_comparison#8,F_P1_mm_then_mv_loc, ,LOSO_R25,0.95409,0.95409,0.95409,pjtfkxn9,mr28_best_LOSO_R25,0.95409
+mr28_pipeline_comparison#8,F_P1_mm_then_mv_loc, ,LOSO_R50,0.9288,0.9288,,pjtfkxn9,,0.9288
+mr28_pipeline_comparison#8,F_P1_mm_then_mv_loc, ,LOSO_FP25,0.46667,0.46667,,pjtfkxn9,,0.46667
+mr28_pipeline_comparison#8,F_P1_mm_then_mv_loc, ,AP25,0.95528,0.95528,,pjtfkxn9,,0.95528
+mr28_pipeline_comparison#8,F_P1_mm_then_mv_loc, ,AP50,0.908,0.908,0.908,pjtfkxn9,mr28_best_AP50,0.908
+mr28_pipeline_comparison#8,F_P1_mm_then_mv_loc, ,FROC25_0425,0.96875,0.96875,0.96875,pjtfkxn9,mr28_best_FROC25_0425,0.96875
+mr28_pipeline_comparison#8,F_P1_mm_then_mv_loc, ,FROC50_0425,0.85417,0.85417,0.85417,pjtfkxn9,mr28_best_FROC50_0425,0.85417
+mr28_pipeline_comparison#8,F_P1_mm_then_mv_loc, ,empty_FP_at_sel_thr,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#9,F_P1_mm_then_mv_wbf, ,LOSO_R25,0.26983,0.26983,,pjtfkxn9,,0.26983
+mr28_pipeline_comparison#9,F_P1_mm_then_mv_wbf, ,LOSO_R50,0.24301,0.24301,,pjtfkxn9,,0.24301
+mr28_pipeline_comparison#9,F_P1_mm_then_mv_wbf, ,LOSO_FP25,0.6,0.6,,pjtfkxn9,,0.6
+mr28_pipeline_comparison#9,F_P1_mm_then_mv_wbf, ,AP25,0.81683,0.81683,,pjtfkxn9,,0.81683
+mr28_pipeline_comparison#9,F_P1_mm_then_mv_wbf, ,AP50,0.74307,0.74307,,pjtfkxn9,,0.74307
+mr28_pipeline_comparison#9,F_P1_mm_then_mv_wbf, ,FROC25_0425,0.29167,0.29167,,pjtfkxn9,,0.29167
+mr28_pipeline_comparison#9,F_P1_mm_then_mv_wbf, ,FROC50_0425,0.26042,0.26042,,pjtfkxn9,,0.26042
+mr28_pipeline_comparison#9,F_P1_mm_then_mv_wbf, ,empty_FP_at_sel_thr,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#10,F_P2a_loc_refine, ,LOSO_R25,0.93897,0.93897,,pjtfkxn9,,0.93897
+mr28_pipeline_comparison#10,F_P2a_loc_refine, ,LOSO_R50,0.54655,0.54655,,pjtfkxn9,,0.54655
+mr28_pipeline_comparison#10,F_P2a_loc_refine, ,LOSO_FP25,0.53333,0.53333,,pjtfkxn9,,0.53333
+mr28_pipeline_comparison#10,F_P2a_loc_refine, ,AP25,0.91693,0.91693,,pjtfkxn9,,0.91693
+mr28_pipeline_comparison#10,F_P2a_loc_refine, ,AP50,0.28741,0.28741,,pjtfkxn9,,0.28741
+mr28_pipeline_comparison#10,F_P2a_loc_refine, ,FROC25_0425,0.96354,0.96354,,pjtfkxn9,,0.96354
+mr28_pipeline_comparison#10,F_P2a_loc_refine, ,FROC50_0425,0.05729,0.05729,,pjtfkxn9,,0.05729
+mr28_pipeline_comparison#10,F_P2a_loc_refine, ,empty_FP_at_sel_thr,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#11,F_P2b_loc_refine, ,LOSO_R25,0.96409,0.96409,,pjtfkxn9,,0.96409
+mr28_pipeline_comparison#11,F_P2b_loc_refine, ,LOSO_R50,0.62052,0.62052,,pjtfkxn9,,0.62052
+mr28_pipeline_comparison#11,F_P2b_loc_refine, ,LOSO_FP25,0.4,0.4,,pjtfkxn9,,0.4
+mr28_pipeline_comparison#11,F_P2b_loc_refine, ,AP25,0.96231,0.96231,,pjtfkxn9,,0.96231
+mr28_pipeline_comparison#11,F_P2b_loc_refine, ,AP50,0.40547,0.40547,,pjtfkxn9,,0.40547
+mr28_pipeline_comparison#11,F_P2b_loc_refine, ,FROC25_0425,0.98438,0.98438,,pjtfkxn9,,0.98438
+mr28_pipeline_comparison#11,F_P2b_loc_refine, ,FROC50_0425,0.07812,0.07812,,pjtfkxn9,,0.07812
+mr28_pipeline_comparison#11,F_P2b_loc_refine, ,empty_FP_at_sel_thr,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#12,F_P2b_wbf_align_tol, ,LOSO_R25,0.98827,0.98827,,pjtfkxn9,,0.98827
+mr28_pipeline_comparison#12,F_P2b_wbf_align_tol, ,LOSO_R50,0.73306,0.73306,,pjtfkxn9,,0.73306
+mr28_pipeline_comparison#12,F_P2b_wbf_align_tol, ,LOSO_FP25,0.4,0.4,,pjtfkxn9,,0.4
+mr28_pipeline_comparison#12,F_P2b_wbf_align_tol, ,AP25,0.96141,0.96141,,pjtfkxn9,,0.96141
+mr28_pipeline_comparison#12,F_P2b_wbf_align_tol, ,AP50,0.58471,0.58471,,pjtfkxn9,,0.58471
+mr28_pipeline_comparison#12,F_P2b_wbf_align_tol, ,FROC25_0425,0.99479,0.99479,,pjtfkxn9,,0.99479
+mr28_pipeline_comparison#12,F_P2b_wbf_align_tol, ,FROC50_0425,0.36458,0.36458,,pjtfkxn9,,0.36458
+mr28_pipeline_comparison#12,F_P2b_wbf_align_tol, ,empty_FP_at_sel_thr,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#13,F_P2b_f_rescue, ,LOSO_R25,0.98827,0.98827,,pjtfkxn9,,0.98827
+mr28_pipeline_comparison#13,F_P2b_f_rescue, ,LOSO_R50,0.72966,0.72966,,pjtfkxn9,,0.72966
+mr28_pipeline_comparison#13,F_P2b_f_rescue, ,LOSO_FP25,0.33333,0.33333,,pjtfkxn9,,0.33333
+mr28_pipeline_comparison#13,F_P2b_f_rescue, ,AP25,0.97931,0.97931,,pjtfkxn9,,0.97931
+mr28_pipeline_comparison#13,F_P2b_f_rescue, ,AP50,0.55583,0.55583,,pjtfkxn9,,0.55583
+mr28_pipeline_comparison#13,F_P2b_f_rescue, ,FROC25_0425,0.99479,0.99479,,pjtfkxn9,,0.99479
+mr28_pipeline_comparison#13,F_P2b_f_rescue, ,FROC50_0425,0.28646,0.28646,,pjtfkxn9,,0.28646
+mr28_pipeline_comparison#13,F_P2b_f_rescue, ,empty_FP_at_sel_thr,0.0,0.0,,pjtfkxn9,,0
+mr28_pipeline_comparison#14,F_P3_joint_mv_mm, ,LOSO_R25,0.70205,0.70205,,pjtfkxn9,,0.70205
+mr28_pipeline_comparison#14,F_P3_joint_mv_mm, ,LOSO_R50,0.55901,0.55901,,pjtfkxn9,,0.55901
+mr28_pipeline_comparison#14,F_P3_joint_mv_mm, ,LOSO_FP25,0.53333,0.53333,,pjtfkxn9,,0.53333
+mr28_pipeline_comparison#14,F_P3_joint_mv_mm, ,AP25,0.92092,0.92092,,pjtfkxn9,,0.92092
+mr28_pipeline_comparison#14,F_P3_joint_mv_mm, ,AP50,0.54786,0.54786,,pjtfkxn9,,0.54786
+mr28_pipeline_comparison#14,F_P3_joint_mv_mm, ,FROC25_0425,0.75521,0.75521,,pjtfkxn9,,0.75521
+mr28_pipeline_comparison#14,F_P3_joint_mv_mm, ,FROC50_0425,0.1875,0.1875,,pjtfkxn9,,0.1875
+mr28_pipeline_comparison#14,F_P3_joint_mv_mm, ,empty_FP_at_sel_thr,0.0,0.0,,pjtfkxn9,,0
+mr29_final_candidate_comparison#2,A_rgb_single, ,AP50,0.0072,0.0072,,r8w4sb31,,0.0072
+mr29_final_candidate_comparison#2,A_rgb_single, ,FROC25_0425,0.0222,0.0222,,r8w4sb31,,0.0222
+mr29_final_candidate_comparison#2,A_rgb_single, ,FROC50_0425,0.0,0.0,,r8w4sb31,,0
+mr29_final_candidate_comparison#2,A_rgb_single, ,R25,0.0222,0.0222,,r8w4sb31,,0.0222
+mr29_final_candidate_comparison#2,A_rgb_single, ,FP25,0.4667,0.4667,,r8w4sb31,,0.4667
+mr29_final_candidate_comparison#3,B_thermal_single, ,AP50,0.0799,0.0799,,r8w4sb31,,0.0799
+mr29_final_candidate_comparison#3,B_thermal_single, ,FROC25_0425,0.3111,0.3111,,r8w4sb31,,0.3111
+mr29_final_candidate_comparison#3,B_thermal_single, ,FROC50_0425,0.0889,0.0889,,r8w4sb31,,0.0889
+mr29_final_candidate_comparison#3,B_thermal_single, ,R25,0.2444,0.2444,,r8w4sb31,,0.2444
+mr29_final_candidate_comparison#3,B_thermal_single, ,FP25,0.0,0.0,,r8w4sb31,,0
+mr29_final_candidate_comparison#4,C_rgb_mv_geom, ,AP50,0.0072,0.0072,,r8w4sb31,,0.0072
+mr29_final_candidate_comparison#4,C_rgb_mv_geom, ,FROC25_0425,0.0,0.0,,r8w4sb31,,0
+mr29_final_candidate_comparison#4,C_rgb_mv_geom, ,FROC50_0425,0.0,0.0,,r8w4sb31,,0
+mr29_final_candidate_comparison#4,C_rgb_mv_geom, ,R25,0.0,0.0,,r8w4sb31,,0
+mr29_final_candidate_comparison#4,C_rgb_mv_geom, ,FP25,0.4,0.4,,r8w4sb31,,0.4
+mr29_final_candidate_comparison#5,C2_rgb_integral, ,AP50,0.2537,0.2537,,r8w4sb31,,0.2537
+mr29_final_candidate_comparison#5,C2_rgb_integral, ,FROC25_0425,0.2667,0.2667,,r8w4sb31,,0.2667
+mr29_final_candidate_comparison#5,C2_rgb_integral, ,FROC50_0425,0.1778,0.1778,,r8w4sb31,,0.1778
+mr29_final_candidate_comparison#5,C2_rgb_integral, ,R25,0.1556,0.1556,,r8w4sb31,,0.1556
+mr29_final_candidate_comparison#5,C2_rgb_integral, ,FP25,0.1333,0.1333,,r8w4sb31,,0.1333
+mr29_final_candidate_comparison#6,D_thermal_mv_mr25, ,AP50,0.0536,0.0536,0.0536,r8w4sb31,mr29/mr25_syn_ap50,0.0536
+mr29_final_candidate_comparison#6,D_thermal_mv_mr25, ,FROC25_0425,0.4444,0.4444,0.4444,r8w4sb31,mr29/mr25_syn_froc25,0.4444
+mr29_final_candidate_comparison#6,D_thermal_mv_mr25, ,FROC50_0425,0.0667,0.0667,,r8w4sb31,,0.0667
+mr29_final_candidate_comparison#6,D_thermal_mv_mr25, ,R25,0.5333,0.5333,0.5333,r8w4sb31,mr29/mr25_syn_r25,0.5333
+mr29_final_candidate_comparison#6,D_thermal_mv_mr25, ,FP25,1.0,1.0,,r8w4sb31,,1
+mr29_final_candidate_comparison#7,E_single_rgbt, ,AP50,0.1854,0.1854,,r8w4sb31,,0.1854
+mr29_final_candidate_comparison#7,E_single_rgbt, ,FROC25_0425,0.3111,0.3111,,r8w4sb31,,0.3111
+mr29_final_candidate_comparison#7,E_single_rgbt, ,FROC50_0425,0.2,0.2,,r8w4sb31,,0.2
+mr29_final_candidate_comparison#7,E_single_rgbt, ,R25,0.2444,0.2444,,r8w4sb31,,0.2444
+mr29_final_candidate_comparison#7,E_single_rgbt, ,FP25,0.0,0.0,,r8w4sb31,,0
+mr29_final_candidate_comparison#8,F_mv_mm_max_recall, ,AP50,0.3046,0.3046,0.3046,r8w4sb31,mr29/max_recall_F_syn_ap50,0.3046
+mr29_final_candidate_comparison#8,F_mv_mm_max_recall, ,FROC25_0425,0.5333,0.5333,0.5333,r8w4sb31,mr29/max_recall_F_syn_froc25,0.5333
+mr29_final_candidate_comparison#8,F_mv_mm_max_recall, ,FROC50_0425,0.3111,0.3111,,r8w4sb31,,0.3111
+mr29_final_candidate_comparison#8,F_mv_mm_max_recall, ,R25,0.4222,0.4222,0.4222,r8w4sb31,mr29/max_recall_F_syn_r25,0.4222
+mr29_final_candidate_comparison#8,F_mv_mm_max_recall, ,FP25,0.0,0.0,,r8w4sb31,,0
+mr29_final_candidate_comparison#9,G_mv_mm_wbf_align_tol, ,AP50,0.307,0.307,0.307,r8w4sb31,mr29/wbf_G_syn_ap50,0.307
+mr29_final_candidate_comparison#9,G_mv_mm_wbf_align_tol, ,FROC25_0425,0.5333,0.5333,0.5333,r8w4sb31,mr29/wbf_G_syn_froc25,0.5333
+mr29_final_candidate_comparison#9,G_mv_mm_wbf_align_tol, ,FROC50_0425,0.3111,0.3111,,r8w4sb31,,0.3111
+mr29_final_candidate_comparison#9,G_mv_mm_wbf_align_tol, ,R25,0.5556,0.5556,,r8w4sb31,,0.5556
+mr29_final_candidate_comparison#9,G_mv_mm_wbf_align_tol, ,FP25,1.1333,1.1333,,r8w4sb31,,1.1333
+mr29_final_candidate_comparison#10,H_mm_mv_max_loc, ,AP50,0.4166,0.4166,0.4166,r8w4sb31,mr29/max_loc_H_syn_ap50,0.4166
+mr29_final_candidate_comparison#10,H_mm_mv_max_loc, ,FROC25_0425,0.5111,0.5111,,r8w4sb31,,0.5111
+mr29_final_candidate_comparison#10,H_mm_mv_max_loc, ,FROC50_0425,0.4,0.4,0.4,r8w4sb31,mr29/max_loc_H_syn_froc50,0.4
+mr29_final_candidate_comparison#10,H_mm_mv_max_loc, ,R25,0.5333,0.5333,0.5333,r8w4sb31,mr29/max_loc_H_syn_r25,0.5333
+mr29_final_candidate_comparison#10,H_mm_mv_max_loc, ,FP25,0.9333,0.9333,,r8w4sb31,,0.9333
+mr30_final_candidate_comparison#2,A_rgb_single, ,moving_R25,0.0,0.0,,zqkt5yzp,,0
+mr30_final_candidate_comparison#2,A_rgb_single, ,moving_FP25,0.6667,0.6667,,zqkt5yzp,,0.6667
+mr30_final_candidate_comparison#2,A_rgb_single, ,moving_FROC25,0.0,0.0,,zqkt5yzp,,0
+mr30_final_candidate_comparison#2,A_rgb_single, ,moving_AP50,0.0168,0.0168,,zqkt5yzp,,0.0168
+mr30_final_candidate_comparison#3,B_thermal_single, ,moving_R25,0.3889,0.3889,,zqkt5yzp,,0.3889
+mr30_final_candidate_comparison#3,B_thermal_single, ,moving_FP25,0.0,0.0,,zqkt5yzp,,0
+mr30_final_candidate_comparison#3,B_thermal_single, ,moving_FROC25,0.4444,0.4444,,zqkt5yzp,,0.4444
+mr30_final_candidate_comparison#3,B_thermal_single, ,moving_AP50,0.0535,0.0535,,zqkt5yzp,,0.0535
+mr30_final_candidate_comparison#4,C_seq_thermal_mv, ,moving_R25,0.1667,0.1667,0.1667,zqkt5yzp,mr30/seq_moving_recall_locked,0.1667
+mr30_final_candidate_comparison#4,C_seq_thermal_mv, ,moving_FP25,3.5,3.5,,zqkt5yzp,,3.5
+mr30_final_candidate_comparison#4,C_seq_thermal_mv, ,moving_FROC25,0.0556,0.0556,0.0556,zqkt5yzp,mr30/seq_th_moving_froc25,0.0556
+mr30_final_candidate_comparison#4,C_seq_thermal_mv, ,moving_AP50,0.0024,0.0024,,zqkt5yzp,,0.0024
+mr30_final_candidate_comparison#5,D_sync_thermal_swarm, ,moving_R25,0.7222,0.7222,0.7222,zqkt5yzp,mr30/sync_moving_recall_locked,0.7222
+mr30_final_candidate_comparison#5,D_sync_thermal_swarm, ,moving_FP25,0.0,0.0,,zqkt5yzp,,0
+mr30_final_candidate_comparison#5,D_sync_thermal_swarm, ,moving_FROC25,0.7778,0.7778,0.7778,zqkt5yzp,mr30/sync_th_swarm_moving_froc25,0.7778
+mr30_final_candidate_comparison#5,D_sync_thermal_swarm, ,moving_AP50,0.1914,0.1914,,zqkt5yzp,,0.1914
+mr30_final_candidate_comparison#6,E_seq_mv_mm_rescue, ,moving_R25,0.2222,0.2222,,zqkt5yzp,,0.2222
+mr30_final_candidate_comparison#6,E_seq_mv_mm_rescue, ,moving_FP25,1.3333,1.3333,,zqkt5yzp,,1.3333
+mr30_final_candidate_comparison#6,E_seq_mv_mm_rescue, ,moving_FROC25,0.2222,0.2222,,zqkt5yzp,,0.2222
+mr30_final_candidate_comparison#6,E_seq_mv_mm_rescue, ,moving_AP50,0.0725,0.0725,,zqkt5yzp,,0.0725
+mr30_final_candidate_comparison#7,F1_sync_mv_mm_max_recall, ,moving_R25,0.6111,0.6111,,zqkt5yzp,,0.6111
+mr30_final_candidate_comparison#7,F1_sync_mv_mm_max_recall, ,moving_FP25,0.0,0.0,,zqkt5yzp,,0
+mr30_final_candidate_comparison#7,F1_sync_mv_mm_max_recall, ,moving_FROC25,0.7778,0.7778,,zqkt5yzp,,0.7778
+mr30_final_candidate_comparison#7,F1_sync_mv_mm_max_recall, ,moving_AP50,0.3354,0.3354,,zqkt5yzp,,0.3354
+mr30_final_candidate_comparison#8,F2_sync_mv_mm_wbf, ,moving_R25,0.7778,0.7778,,zqkt5yzp,,0.7778
+mr30_final_candidate_comparison#8,F2_sync_mv_mm_wbf, ,moving_FP25,0.0,0.0,,zqkt5yzp,,0
+mr30_final_candidate_comparison#8,F2_sync_mv_mm_wbf, ,moving_FROC25,0.7778,0.7778,,zqkt5yzp,,0.7778
+mr30_final_candidate_comparison#8,F2_sync_mv_mm_wbf, ,moving_AP50,0.3755,0.3755,,zqkt5yzp,,0.3755
+mr30_final_candidate_comparison#9,F3_sync_mv_mm_max_loc, ,moving_R25,0.7222,0.7222,,zqkt5yzp,,0.7222
+mr30_final_candidate_comparison#9,F3_sync_mv_mm_max_loc, ,moving_FP25,0.0,0.0,,zqkt5yzp,,0
+mr30_final_candidate_comparison#9,F3_sync_mv_mm_max_loc, ,moving_FROC25,0.7778,0.7778,,zqkt5yzp,,0.7778
+mr30_final_candidate_comparison#9,F3_sync_mv_mm_max_loc, ,moving_AP50,0.7723,0.7723,0.7723,zqkt5yzp,mr30/sync_max_loc_moving_ap50,0.7723
+mr30_final_candidate_comparison#10,G_adaptive_swarm_mv_mm, ,moving_R25,0.5556,0.5556,,zqkt5yzp,,0.5556
+mr30_final_candidate_comparison#10,G_adaptive_swarm_mv_mm, ,moving_FP25,0.0,0.0,,zqkt5yzp,,0
+mr30_final_candidate_comparison#10,G_adaptive_swarm_mv_mm, ,moving_FROC25,0.7778,0.7778,,zqkt5yzp,,0.7778
+mr30_final_candidate_comparison#10,G_adaptive_swarm_mv_mm, ,moving_AP50,0.418,0.418,,zqkt5yzp,,0.418
+mr27b_altitude_depth_robustness#2,Thermal Dino U-Net single,nominal 0,R25,0.7273,0.7273,,05035byl,,0.7273
+mr27b_altitude_depth_robustness#2,Thermal Dino U-Net single,nominal 0,FP25,1.0,1.0,,05035byl,,1
+mr27b_altitude_depth_robustness#2,Thermal Dino U-Net single,nominal 0,AP50,0.0611,0.0611,,05035byl,,0.0611
+mr27b_altitude_depth_robustness#2,Thermal Dino U-Net single,nominal 0,FROC25_0425,0.3636,0.3636,,05035byl,,0.3636
+mr27b_altitude_depth_robustness#3,RGB LoRA FCOS single,nominal 0,R25,0.0,0.0,,05035byl,,0
+mr27b_altitude_depth_robustness#3,RGB LoRA FCOS single,nominal 0,FP25,0.0,0.0,,05035byl,,0
+mr27b_altitude_depth_robustness#3,RGB LoRA FCOS single,nominal 0,AP50,0.0062,0.0062,,05035byl,,0.0062
+mr27b_altitude_depth_robustness#3,RGB LoRA FCOS single,nominal 0,FROC25_0425,0.0,0.0,,05035byl,,0
+mr27b_altitude_depth_robustness#4,Thermal geometric consensus,nominal 0,R25,1.0,1.0,1,05035byl,mr27b/Real_0_R25,1
+mr27b_altitude_depth_robustness#4,Thermal geometric consensus,nominal 0,FP25,1.0,1.0,1,05035byl,mr27b/Real_0_FP25,1
+mr27b_altitude_depth_robustness#4,Thermal geometric consensus,nominal 0,AP50,0.251,0.251,0.251,05035byl,mr27b/Real_0_AP50,0.251
+mr27b_altitude_depth_robustness#4,Thermal geometric consensus,nominal 0,FROC25_0425,0.3182,0.3182,0.3182,05035byl,mr27b/Real_0_FROC25_0425,0.3182
+mr27b_altitude_depth_robustness#5,RGB localization then geometric consensus,nominal 0,R25,0.9545,0.9545,0.9545,05035byl,mr27b/Real_2_R25,0.9545
+mr27b_altitude_depth_robustness#5,RGB localization then geometric consensus,nominal 0,FP25,1.0,1.0,1,05035byl,mr27b/Real_2_FP25,1
+mr27b_altitude_depth_robustness#5,RGB localization then geometric consensus,nominal 0,AP50,0.757,0.757,0.757,05035byl,mr27b/Real_2_AP50,0.757
+mr27b_altitude_depth_robustness#5,RGB localization then geometric consensus,nominal 0,FROC25_0425,0.3182,0.3182,0.3182,05035byl,mr27b/Real_2_FROC25_0425,0.3182
+mr27b_altitude_depth_robustness#6,Tiled thermal geometric consensus,nominal 0,R25,0.8636,0.8636,,05035byl,,0.8636
+mr27b_altitude_depth_robustness#6,Tiled thermal geometric consensus,nominal 0,FP25,1.0,1.0,,05035byl,,1
+mr27b_altitude_depth_robustness#6,Tiled thermal geometric consensus,nominal 0,AP50,0.3596,0.3596,,05035byl,,0.3596
+mr27b_altitude_depth_robustness#6,Tiled thermal geometric consensus,nominal 0,FROC25_0425,0.5455,0.5455,,05035byl,,0.5455
+mr27b_altitude_depth_robustness#7,Thermal-primary RGB geometric rescue,nominal 0,R25,1.0,1.0,1,05035byl,mr27b/Real_1_R25,1
+mr27b_altitude_depth_robustness#7,Thermal-primary RGB geometric rescue,nominal 0,FP25,1.0,1.0,1,05035byl,mr27b/Real_1_FP25,1
+mr27b_altitude_depth_robustness#7,Thermal-primary RGB geometric rescue,nominal 0,AP50,0.4146,0.4146,0.4146,05035byl,mr27b/Real_1_AP50,0.4146
+mr27b_altitude_depth_robustness#7,Thermal-primary RGB geometric rescue,nominal 0,FROC25_0425,0.3182,0.3182,0.3182,05035byl,mr27b/Real_1_FROC25_0425,0.3182
+mr27b_altitude_depth_robustness#8,Thermal-primary matched RGB integral rescue,nominal 0,R25,1.0,1.0,,05035byl,,1
+mr27b_altitude_depth_robustness#8,Thermal-primary matched RGB integral rescue,nominal 0,FP25,1.0,1.0,,05035byl,,1
+mr27b_altitude_depth_robustness#8,Thermal-primary matched RGB integral rescue,nominal 0,AP50,0.3198,0.3198,,05035byl,,0.3198
+mr27b_altitude_depth_robustness#8,Thermal-primary matched RGB integral rescue,nominal 0,FROC25_0425,0.3182,0.3182,,05035byl,,0.3182
+mr27b_altitude_depth_robustness#9,Alignment-tolerant weighted boxes,nominal 0,R25,1.0,1.0,,05035byl,,1
+mr27b_altitude_depth_robustness#9,Alignment-tolerant weighted boxes,nominal 0,FP25,1.0,1.0,,05035byl,,1
+mr27b_altitude_depth_robustness#9,Alignment-tolerant weighted boxes,nominal 0,AP50,0.4098,0.4098,,05035byl,,0.4098
+mr27b_altitude_depth_robustness#9,Alignment-tolerant weighted boxes,nominal 0,FROC25_0425,0.3182,0.3182,,05035byl,,0.3182
+mr27b_altitude_depth_robustness#10,Thermal Dino U-Net single,altitude_pct -10,R25,0.7273,,,05035byl,,0.7273
+mr27b_altitude_depth_robustness#10,Thermal Dino U-Net single,altitude_pct -10,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#10,Thermal Dino U-Net single,altitude_pct -10,AP50,0.0611,,,05035byl,,0.0611
+mr27b_altitude_depth_robustness#10,Thermal Dino U-Net single,altitude_pct -10,FROC25_0425,0.3636,,,05035byl,,0.3636
+mr27b_altitude_depth_robustness#11,RGB LoRA FCOS single,altitude_pct -10,R25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#11,RGB LoRA FCOS single,altitude_pct -10,FP25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#11,RGB LoRA FCOS single,altitude_pct -10,AP50,0.0062,,,05035byl,,0.0062
+mr27b_altitude_depth_robustness#11,RGB LoRA FCOS single,altitude_pct -10,FROC25_0425,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#12,Thermal geometric consensus,altitude_pct -10,R25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#12,Thermal geometric consensus,altitude_pct -10,FP25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#12,Thermal geometric consensus,altitude_pct -10,AP50,0.0258,,,05035byl,,0.0258
+mr27b_altitude_depth_robustness#12,Thermal geometric consensus,altitude_pct -10,FROC25_0425,0.0455,,,05035byl,,0.0455
+mr27b_altitude_depth_robustness#13,RGB localization then geometric consensus,altitude_pct -10,R25,0.0455,,,05035byl,,0.0455
+mr27b_altitude_depth_robustness#13,RGB localization then geometric consensus,altitude_pct -10,FP25,0.6,,,05035byl,,0.6
+mr27b_altitude_depth_robustness#13,RGB localization then geometric consensus,altitude_pct -10,AP50,0.0429,,,05035byl,,0.0429
+mr27b_altitude_depth_robustness#13,RGB localization then geometric consensus,altitude_pct -10,FROC25_0425,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#14,Tiled thermal geometric consensus,altitude_pct -10,R25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#14,Tiled thermal geometric consensus,altitude_pct -10,FP25,0.2,,,05035byl,,0.2
+mr27b_altitude_depth_robustness#14,Tiled thermal geometric consensus,altitude_pct -10,AP50,0.0324,,,05035byl,,0.0324
+mr27b_altitude_depth_robustness#14,Tiled thermal geometric consensus,altitude_pct -10,FROC25_0425,0.0455,,,05035byl,,0.0455
+mr27b_altitude_depth_robustness#15,Thermal-primary RGB geometric rescue,altitude_pct -10,R25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#15,Thermal-primary RGB geometric rescue,altitude_pct -10,FP25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#15,Thermal-primary RGB geometric rescue,altitude_pct -10,AP50,0.0035,,,05035byl,,0.0035
+mr27b_altitude_depth_robustness#15,Thermal-primary RGB geometric rescue,altitude_pct -10,FROC25_0425,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#16,Thermal-primary matched RGB integral rescue,altitude_pct -10,R25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#16,Thermal-primary matched RGB integral rescue,altitude_pct -10,FP25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#16,Thermal-primary matched RGB integral rescue,altitude_pct -10,AP50,0.1462,,,05035byl,,0.1462
+mr27b_altitude_depth_robustness#16,Thermal-primary matched RGB integral rescue,altitude_pct -10,FROC25_0425,0.0909,,,05035byl,,0.0909
+mr27b_altitude_depth_robustness#17,Alignment-tolerant weighted boxes,altitude_pct -10,R25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#17,Alignment-tolerant weighted boxes,altitude_pct -10,FP25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#17,Alignment-tolerant weighted boxes,altitude_pct -10,AP50,0.0018,,,05035byl,,0.0018
+mr27b_altitude_depth_robustness#17,Alignment-tolerant weighted boxes,altitude_pct -10,FROC25_0425,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#18,Thermal Dino U-Net single,altitude_pct -5,R25,0.7273,,,05035byl,,0.7273
+mr27b_altitude_depth_robustness#18,Thermal Dino U-Net single,altitude_pct -5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#18,Thermal Dino U-Net single,altitude_pct -5,AP50,0.0611,,,05035byl,,0.0611
+mr27b_altitude_depth_robustness#18,Thermal Dino U-Net single,altitude_pct -5,FROC25_0425,0.3636,,,05035byl,,0.3636
+mr27b_altitude_depth_robustness#19,RGB LoRA FCOS single,altitude_pct -5,R25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#19,RGB LoRA FCOS single,altitude_pct -5,FP25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#19,RGB LoRA FCOS single,altitude_pct -5,AP50,0.0062,,,05035byl,,0.0062
+mr27b_altitude_depth_robustness#19,RGB LoRA FCOS single,altitude_pct -5,FROC25_0425,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#20,Thermal geometric consensus,altitude_pct -5,R25,0.6364,,,05035byl,,0.6364
+mr27b_altitude_depth_robustness#20,Thermal geometric consensus,altitude_pct -5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#20,Thermal geometric consensus,altitude_pct -5,AP50,0.0291,,,05035byl,,0.0291
+mr27b_altitude_depth_robustness#20,Thermal geometric consensus,altitude_pct -5,FROC25_0425,0.2273,,,05035byl,,0.2273
+mr27b_altitude_depth_robustness#21,RGB localization then geometric consensus,altitude_pct -5,R25,0.7273,,,05035byl,,0.7273
+mr27b_altitude_depth_robustness#21,RGB localization then geometric consensus,altitude_pct -5,FP25,1.2,,,05035byl,,1.2
+mr27b_altitude_depth_robustness#21,RGB localization then geometric consensus,altitude_pct -5,AP50,0.4598,,,05035byl,,0.4598
+mr27b_altitude_depth_robustness#21,RGB localization then geometric consensus,altitude_pct -5,FROC25_0425,0.2273,,,05035byl,,0.2273
+mr27b_altitude_depth_robustness#22,Tiled thermal geometric consensus,altitude_pct -5,R25,0.5455,,,05035byl,,0.5455
+mr27b_altitude_depth_robustness#22,Tiled thermal geometric consensus,altitude_pct -5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#22,Tiled thermal geometric consensus,altitude_pct -5,AP50,0.1393,,,05035byl,,0.1393
+mr27b_altitude_depth_robustness#22,Tiled thermal geometric consensus,altitude_pct -5,FROC25_0425,0.3636,,,05035byl,,0.3636
+mr27b_altitude_depth_robustness#23,Thermal-primary RGB geometric rescue,altitude_pct -5,R25,0.6364,,,05035byl,,0.6364
+mr27b_altitude_depth_robustness#23,Thermal-primary RGB geometric rescue,altitude_pct -5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#23,Thermal-primary RGB geometric rescue,altitude_pct -5,AP50,0.0641,,,05035byl,,0.0641
+mr27b_altitude_depth_robustness#23,Thermal-primary RGB geometric rescue,altitude_pct -5,FROC25_0425,0.2273,,,05035byl,,0.2273
+mr27b_altitude_depth_robustness#24,Thermal-primary matched RGB integral rescue,altitude_pct -5,R25,0.6364,,,05035byl,,0.6364
+mr27b_altitude_depth_robustness#24,Thermal-primary matched RGB integral rescue,altitude_pct -5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#24,Thermal-primary matched RGB integral rescue,altitude_pct -5,AP50,0.0862,,,05035byl,,0.0862
+mr27b_altitude_depth_robustness#24,Thermal-primary matched RGB integral rescue,altitude_pct -5,FROC25_0425,0.2273,,,05035byl,,0.2273
+mr27b_altitude_depth_robustness#25,Alignment-tolerant weighted boxes,altitude_pct -5,R25,0.6364,,,05035byl,,0.6364
+mr27b_altitude_depth_robustness#25,Alignment-tolerant weighted boxes,altitude_pct -5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#25,Alignment-tolerant weighted boxes,altitude_pct -5,AP50,0.0599,,,05035byl,,0.0599
+mr27b_altitude_depth_robustness#25,Alignment-tolerant weighted boxes,altitude_pct -5,FROC25_0425,0.2273,,,05035byl,,0.2273
+mr27b_altitude_depth_robustness#26,Thermal Dino U-Net single,altitude_pct 5,R25,0.7273,,,05035byl,,0.7273
+mr27b_altitude_depth_robustness#26,Thermal Dino U-Net single,altitude_pct 5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#26,Thermal Dino U-Net single,altitude_pct 5,AP50,0.0611,,,05035byl,,0.0611
+mr27b_altitude_depth_robustness#26,Thermal Dino U-Net single,altitude_pct 5,FROC25_0425,0.3636,,,05035byl,,0.3636
+mr27b_altitude_depth_robustness#27,RGB LoRA FCOS single,altitude_pct 5,R25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#27,RGB LoRA FCOS single,altitude_pct 5,FP25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#27,RGB LoRA FCOS single,altitude_pct 5,AP50,0.0062,,,05035byl,,0.0062
+mr27b_altitude_depth_robustness#27,RGB LoRA FCOS single,altitude_pct 5,FROC25_0425,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#28,Thermal geometric consensus,altitude_pct 5,R25,0.8182,,,05035byl,,0.8182
+mr27b_altitude_depth_robustness#28,Thermal geometric consensus,altitude_pct 5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#28,Thermal geometric consensus,altitude_pct 5,AP50,0.054,,,05035byl,,0.054
+mr27b_altitude_depth_robustness#28,Thermal geometric consensus,altitude_pct 5,FROC25_0425,0.1818,,,05035byl,,0.1818
+mr27b_altitude_depth_robustness#29,RGB localization then geometric consensus,altitude_pct 5,R25,0.9091,,,05035byl,,0.9091
+mr27b_altitude_depth_robustness#29,RGB localization then geometric consensus,altitude_pct 5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#29,RGB localization then geometric consensus,altitude_pct 5,AP50,0.3857,,,05035byl,,0.3857
+mr27b_altitude_depth_robustness#29,RGB localization then geometric consensus,altitude_pct 5,FROC25_0425,0.2727,,,05035byl,,0.2727
+mr27b_altitude_depth_robustness#30,Tiled thermal geometric consensus,altitude_pct 5,R25,0.7273,,,05035byl,,0.7273
+mr27b_altitude_depth_robustness#30,Tiled thermal geometric consensus,altitude_pct 5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#30,Tiled thermal geometric consensus,altitude_pct 5,AP50,0.143,,,05035byl,,0.143
+mr27b_altitude_depth_robustness#30,Tiled thermal geometric consensus,altitude_pct 5,FROC25_0425,0.5,,,05035byl,,0.5
+mr27b_altitude_depth_robustness#31,Thermal-primary RGB geometric rescue,altitude_pct 5,R25,0.8182,,,05035byl,,0.8182
+mr27b_altitude_depth_robustness#31,Thermal-primary RGB geometric rescue,altitude_pct 5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#31,Thermal-primary RGB geometric rescue,altitude_pct 5,AP50,0.1233,,,05035byl,,0.1233
+mr27b_altitude_depth_robustness#31,Thermal-primary RGB geometric rescue,altitude_pct 5,FROC25_0425,0.1818,,,05035byl,,0.1818
+mr27b_altitude_depth_robustness#32,Thermal-primary matched RGB integral rescue,altitude_pct 5,R25,0.8182,,,05035byl,,0.8182
+mr27b_altitude_depth_robustness#32,Thermal-primary matched RGB integral rescue,altitude_pct 5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#32,Thermal-primary matched RGB integral rescue,altitude_pct 5,AP50,0.2,,,05035byl,,0.2
+mr27b_altitude_depth_robustness#32,Thermal-primary matched RGB integral rescue,altitude_pct 5,FROC25_0425,0.1818,,,05035byl,,0.1818
+mr27b_altitude_depth_robustness#33,Alignment-tolerant weighted boxes,altitude_pct 5,R25,0.8182,,,05035byl,,0.8182
+mr27b_altitude_depth_robustness#33,Alignment-tolerant weighted boxes,altitude_pct 5,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#33,Alignment-tolerant weighted boxes,altitude_pct 5,AP50,0.1393,,,05035byl,,0.1393
+mr27b_altitude_depth_robustness#33,Alignment-tolerant weighted boxes,altitude_pct 5,FROC25_0425,0.1818,,,05035byl,,0.1818
+mr27b_altitude_depth_robustness#34,Thermal Dino U-Net single,altitude_pct 10,R25,0.7273,,,05035byl,,0.7273
+mr27b_altitude_depth_robustness#34,Thermal Dino U-Net single,altitude_pct 10,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#34,Thermal Dino U-Net single,altitude_pct 10,AP50,0.0611,,,05035byl,,0.0611
+mr27b_altitude_depth_robustness#34,Thermal Dino U-Net single,altitude_pct 10,FROC25_0425,0.3636,,,05035byl,,0.3636
+mr27b_altitude_depth_robustness#35,RGB LoRA FCOS single,altitude_pct 10,R25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#35,RGB LoRA FCOS single,altitude_pct 10,FP25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#35,RGB LoRA FCOS single,altitude_pct 10,AP50,0.0062,,,05035byl,,0.0062
+mr27b_altitude_depth_robustness#35,RGB LoRA FCOS single,altitude_pct 10,FROC25_0425,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#36,Thermal geometric consensus,altitude_pct 10,R25,0.0455,,,05035byl,,0.0455
+mr27b_altitude_depth_robustness#36,Thermal geometric consensus,altitude_pct 10,FP25,0.2,,,05035byl,,0.2
+mr27b_altitude_depth_robustness#36,Thermal geometric consensus,altitude_pct 10,AP50,0.0024,,,05035byl,,0.0024
+mr27b_altitude_depth_robustness#36,Thermal geometric consensus,altitude_pct 10,FROC25_0425,0.1364,,,05035byl,,0.1364
+mr27b_altitude_depth_robustness#37,RGB localization then geometric consensus,altitude_pct 10,R25,0.2273,,,05035byl,,0.2273
+mr27b_altitude_depth_robustness#37,RGB localization then geometric consensus,altitude_pct 10,FP25,0.6,,,05035byl,,0.6
+mr27b_altitude_depth_robustness#37,RGB localization then geometric consensus,altitude_pct 10,AP50,0.1515,,,05035byl,,0.1515
+mr27b_altitude_depth_robustness#37,RGB localization then geometric consensus,altitude_pct 10,FROC25_0425,0.1818,,,05035byl,,0.1818
+mr27b_altitude_depth_robustness#38,Tiled thermal geometric consensus,altitude_pct 10,R25,0.0455,,,05035byl,,0.0455
+mr27b_altitude_depth_robustness#38,Tiled thermal geometric consensus,altitude_pct 10,FP25,0.4,,,05035byl,,0.4
+mr27b_altitude_depth_robustness#38,Tiled thermal geometric consensus,altitude_pct 10,AP50,0.0577,,,05035byl,,0.0577
+mr27b_altitude_depth_robustness#38,Tiled thermal geometric consensus,altitude_pct 10,FROC25_0425,0.0455,,,05035byl,,0.0455
+mr27b_altitude_depth_robustness#39,Thermal-primary RGB geometric rescue,altitude_pct 10,R25,0.0455,,,05035byl,,0.0455
+mr27b_altitude_depth_robustness#39,Thermal-primary RGB geometric rescue,altitude_pct 10,FP25,0.2,,,05035byl,,0.2
+mr27b_altitude_depth_robustness#39,Thermal-primary RGB geometric rescue,altitude_pct 10,AP50,0.0011,,,05035byl,,0.0011
+mr27b_altitude_depth_robustness#39,Thermal-primary RGB geometric rescue,altitude_pct 10,FROC25_0425,0.1364,,,05035byl,,0.1364
+mr27b_altitude_depth_robustness#40,Thermal-primary matched RGB integral rescue,altitude_pct 10,R25,0.0455,,,05035byl,,0.0455
+mr27b_altitude_depth_robustness#40,Thermal-primary matched RGB integral rescue,altitude_pct 10,FP25,0.2,,,05035byl,,0.2
+mr27b_altitude_depth_robustness#40,Thermal-primary matched RGB integral rescue,altitude_pct 10,AP50,0.1802,,,05035byl,,0.1802
+mr27b_altitude_depth_robustness#40,Thermal-primary matched RGB integral rescue,altitude_pct 10,FROC25_0425,0.0909,,,05035byl,,0.0909
+mr27b_altitude_depth_robustness#41,Alignment-tolerant weighted boxes,altitude_pct 10,R25,0.0455,,,05035byl,,0.0455
+mr27b_altitude_depth_robustness#41,Alignment-tolerant weighted boxes,altitude_pct 10,FP25,0.2,,,05035byl,,0.2
+mr27b_altitude_depth_robustness#41,Alignment-tolerant weighted boxes,altitude_pct 10,AP50,0.0009,,,05035byl,,0.0009
+mr27b_altitude_depth_robustness#41,Alignment-tolerant weighted boxes,altitude_pct 10,FROC25_0425,0.1364,,,05035byl,,0.1364
+mr27b_altitude_depth_robustness#90,Thermal Dino U-Net single,sparse 0,R25,0.7273,,,05035byl,,0.7273
+mr27b_altitude_depth_robustness#90,Thermal Dino U-Net single,sparse 0,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#90,Thermal Dino U-Net single,sparse 0,AP50,0.0611,,,05035byl,,0.0611
+mr27b_altitude_depth_robustness#90,Thermal Dino U-Net single,sparse 0,FROC25_0425,0.3636,,,05035byl,,0.3636
+mr27b_altitude_depth_robustness#91,RGB LoRA FCOS single,sparse 0,R25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#91,RGB LoRA FCOS single,sparse 0,FP25,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#91,RGB LoRA FCOS single,sparse 0,AP50,0.0062,,,05035byl,,0.0062
+mr27b_altitude_depth_robustness#91,RGB LoRA FCOS single,sparse 0,FROC25_0425,0.0,,,05035byl,,0
+mr27b_altitude_depth_robustness#92,Thermal geometric consensus,sparse 0,R25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#92,Thermal geometric consensus,sparse 0,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#92,Thermal geometric consensus,sparse 0,AP50,0.1768,,,05035byl,,0.1768
+mr27b_altitude_depth_robustness#92,Thermal geometric consensus,sparse 0,FROC25_0425,0.3182,,,05035byl,,0.3182
+mr27b_altitude_depth_robustness#93,RGB localization then geometric consensus,sparse 0,R25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#93,RGB localization then geometric consensus,sparse 0,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#93,RGB localization then geometric consensus,sparse 0,AP50,0.6244,,,05035byl,,0.6244
+mr27b_altitude_depth_robustness#93,RGB localization then geometric consensus,sparse 0,FROC25_0425,0.3182,,,05035byl,,0.3182
+mr27b_altitude_depth_robustness#94,Tiled thermal geometric consensus,sparse 0,R25,0.8636,,,05035byl,,0.8636
+mr27b_altitude_depth_robustness#94,Tiled thermal geometric consensus,sparse 0,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#94,Tiled thermal geometric consensus,sparse 0,AP50,0.3967,,,05035byl,,0.3967
+mr27b_altitude_depth_robustness#94,Tiled thermal geometric consensus,sparse 0,FROC25_0425,0.5455,,,05035byl,,0.5455
+mr27b_altitude_depth_robustness#95,Thermal-primary RGB geometric rescue,sparse 0,R25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#95,Thermal-primary RGB geometric rescue,sparse 0,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#95,Thermal-primary RGB geometric rescue,sparse 0,AP50,0.3583,,,05035byl,,0.3583
+mr27b_altitude_depth_robustness#95,Thermal-primary RGB geometric rescue,sparse 0,FROC25_0425,0.3182,,,05035byl,,0.3182
+mr27b_altitude_depth_robustness#96,Thermal-primary matched RGB integral rescue,sparse 0,R25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#96,Thermal-primary matched RGB integral rescue,sparse 0,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#96,Thermal-primary matched RGB integral rescue,sparse 0,AP50,0.3446,,,05035byl,,0.3446
+mr27b_altitude_depth_robustness#96,Thermal-primary matched RGB integral rescue,sparse 0,FROC25_0425,0.3182,,,05035byl,,0.3182
+mr27b_altitude_depth_robustness#97,Alignment-tolerant weighted boxes,sparse 0,R25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#97,Alignment-tolerant weighted boxes,sparse 0,FP25,1.0,,,05035byl,,1
+mr27b_altitude_depth_robustness#97,Alignment-tolerant weighted boxes,sparse 0,AP50,0.3838,,,05035byl,,0.3838
+mr27b_altitude_depth_robustness#97,Alignment-tolerant weighted boxes,sparse 0,FROC25_0425,0.3182,,,05035byl,,0.3182
+mr24_sar_all_families#2,YOLO11s,1_rgb_holdout1200,AP25,0.933332,,0.9333322723244073,qh93g40r,rgb_h1200/yolo_AP25,0.933332
+mr24_sar_all_families#2,YOLO11s,1_rgb_holdout1200,AP50,0.902704,,,qh93g40r,,0.902704
+mr24_sar_all_families#2,YOLO11s,1_rgb_holdout1200,AP75,0.624671,,,qh93g40r,,0.624671
+mr24_sar_all_families#2,YOLO11s,1_rgb_holdout1200,R25,0.933607,,,qh93g40r,,0.933607
+mr24_sar_all_families#2,YOLO11s,1_rgb_holdout1200,R50,0.906229,,,qh93g40r,,0.906229
+mr24_sar_all_families#2,YOLO11s,1_rgb_holdout1200,FP50_img,0.336667,,,qh93g40r,,0.336667
+mr24_sar_all_families#2,YOLO11s,1_rgb_holdout1200,FROC25_0425,0.944559,,0.944558521560575,qh93g40r,rgb_h1200/yolo_FROC25_0425,0.944559
+mr24_sar_all_families#3,Frozen Full-MVR,1_rgb_holdout1200,AP25,0.910428,,0.9104277545303366,qh93g40r,rgb_h1200/frozen_AP25,0.910428
+mr24_sar_all_families#3,Frozen Full-MVR,1_rgb_holdout1200,AP50,0.813294,,,qh93g40r,,0.813294
+mr24_sar_all_families#3,Frozen Full-MVR,1_rgb_holdout1200,AP75,0.27406,,,qh93g40r,,0.27406
+mr24_sar_all_families#3,Frozen Full-MVR,1_rgb_holdout1200,R25,0.8987,,,qh93g40r,,0.8987
+mr24_sar_all_families#3,Frozen Full-MVR,1_rgb_holdout1200,R50,0.837098,,,qh93g40r,,0.837098
+mr24_sar_all_families#3,Frozen Full-MVR,1_rgb_holdout1200,FP50_img,0.375,,,qh93g40r,,0.375
+mr24_sar_all_families#3,Frozen Full-MVR,1_rgb_holdout1200,FROC25_0425,0.921971,,0.9219712525667351,qh93g40r,rgb_h1200/frozen_FROC25_0425,0.921971
+mr24_sar_all_families#4,LoRA Full-MVR,1_rgb_holdout1200,AP25,0.912463,,0.9124631497143149,qh93g40r,rgb_h1200/lora_AP25,0.912463
+mr24_sar_all_families#4,LoRA Full-MVR,1_rgb_holdout1200,AP50,0.819878,,,qh93g40r,,0.819878
+mr24_sar_all_families#4,LoRA Full-MVR,1_rgb_holdout1200,AP75,0.265737,,,qh93g40r,,0.265737
+mr24_sar_all_families#4,LoRA Full-MVR,1_rgb_holdout1200,R25,0.900068,,,qh93g40r,,0.900068
+mr24_sar_all_families#4,LoRA Full-MVR,1_rgb_holdout1200,R50,0.839151,,,qh93g40r,,0.839151
+mr24_sar_all_families#4,LoRA Full-MVR,1_rgb_holdout1200,FP50_img,0.393333,,,qh93g40r,,0.393333
+mr24_sar_all_families#4,LoRA Full-MVR,1_rgb_holdout1200,FROC25_0425,0.920602,,0.920602327173169,qh93g40r,rgb_h1200/lora_FROC25_0425,0.920602
+mr24_sar_all_families#5,YOLO11s,2_rgb_val600,AP25,0.938369,,,qh93g40r,,0.938369
+mr24_sar_all_families#5,YOLO11s,2_rgb_val600,AP50,0.893443,,,qh93g40r,,0.893443
+mr24_sar_all_families#5,YOLO11s,2_rgb_val600,AP75,0.568468,,,qh93g40r,,0.568468
+mr24_sar_all_families#5,YOLO11s,2_rgb_val600,R25,0.941333,,,qh93g40r,,0.941333
+mr24_sar_all_families#5,YOLO11s,2_rgb_val600,R50,0.902667,,,qh93g40r,,0.902667
+mr24_sar_all_families#5,YOLO11s,2_rgb_val600,FP50_img,0.346667,,,qh93g40r,,0.346667
+mr24_sar_all_families#5,YOLO11s,2_rgb_val600,FROC25_0425,0.949333,,,qh93g40r,,0.949333
+mr24_sar_all_families#6,Frozen Full-MVR,2_rgb_val600,AP25,0.897122,,,qh93g40r,,0.897122
+mr24_sar_all_families#6,Frozen Full-MVR,2_rgb_val600,AP50,0.807234,,,qh93g40r,,0.807234
+mr24_sar_all_families#6,Frozen Full-MVR,2_rgb_val600,AP75,0.236224,,,qh93g40r,,0.236224
+mr24_sar_all_families#6,Frozen Full-MVR,2_rgb_val600,R25,0.902667,,,qh93g40r,,0.902667
+mr24_sar_all_families#6,Frozen Full-MVR,2_rgb_val600,R50,0.849333,,,qh93g40r,,0.849333
+mr24_sar_all_families#6,Frozen Full-MVR,2_rgb_val600,FP50_img,0.416667,,,qh93g40r,,0.416667
+mr24_sar_all_families#6,Frozen Full-MVR,2_rgb_val600,FROC25_0425,0.92,,,qh93g40r,,0.92
+mr24_sar_all_families#7,LoRA Full-MVR,2_rgb_val600,AP25,0.905863,,,qh93g40r,,0.905863
+mr24_sar_all_families#7,LoRA Full-MVR,2_rgb_val600,AP50,0.814218,,,qh93g40r,,0.814218
+mr24_sar_all_families#7,LoRA Full-MVR,2_rgb_val600,AP75,0.272236,,,qh93g40r,,0.272236
+mr24_sar_all_families#7,LoRA Full-MVR,2_rgb_val600,R25,0.906667,,,qh93g40r,,0.906667
+mr24_sar_all_families#7,LoRA Full-MVR,2_rgb_val600,R50,0.852,,,qh93g40r,,0.852
+mr24_sar_all_families#7,LoRA Full-MVR,2_rgb_val600,FP50_img,0.4,,,qh93g40r,,0.4
+mr24_sar_all_families#7,LoRA Full-MVR,2_rgb_val600,FROC25_0425,0.928,,,qh93g40r,,0.928
+mr24_sar_all_families#8,DINOv3 FCOS (block12),2_rgb_val600,AP25,0.862827,,,qh93g40r,,0.862827
+mr24_sar_all_families#8,DINOv3 FCOS (block12),2_rgb_val600,AP50,0.755464,,,qh93g40r,,0.755464
+mr24_sar_all_families#8,DINOv3 FCOS (block12),2_rgb_val600,AP75,0.17378,,,qh93g40r,,0.17378
+mr24_sar_all_families#8,DINOv3 FCOS (block12),2_rgb_val600,R25,0.842667,,,qh93g40r,,0.842667
+mr24_sar_all_families#8,DINOv3 FCOS (block12),2_rgb_val600,R50,0.777333,,,qh93g40r,,0.777333
+mr24_sar_all_families#8,DINOv3 FCOS (block12),2_rgb_val600,FP50_img,0.391667,,,qh93g40r,,0.391667
+mr24_sar_all_families#8,DINOv3 FCOS (block12),2_rgb_val600,FROC25_0425,0.872,,,qh93g40r,,0.872
+mr24_sar_all_families#9,RT-DETR-L (sys baseline),2_rgb_val600,AP25,0.877676,,,qh93g40r,,0.877676
+mr24_sar_all_families#9,RT-DETR-L (sys baseline),2_rgb_val600,AP50,0.78551,,,qh93g40r,,0.78551
+mr24_sar_all_families#9,RT-DETR-L (sys baseline),2_rgb_val600,AP75,0.442785,,,qh93g40r,,0.442785
+mr24_sar_all_families#9,RT-DETR-L (sys baseline),2_rgb_val600,R25,0.861333,,,qh93g40r,,0.861333
+mr24_sar_all_families#9,RT-DETR-L (sys baseline),2_rgb_val600,R50,0.794667,,,qh93g40r,,0.794667
+mr24_sar_all_families#9,RT-DETR-L (sys baseline),2_rgb_val600,FP50_img,0.461667,,,qh93g40r,,0.461667
+mr24_sar_all_families#9,RT-DETR-L (sys baseline),2_rgb_val600,FROC25_0425,0.866667,,,qh93g40r,,0.866667
+mr24_sar_all_families#10,Frozen MVR (nested b100),3_rgb_scaling_val600,AP25,0.533036,,,qh93g40r,,0.533036
+mr24_sar_all_families#10,Frozen MVR (nested b100),3_rgb_scaling_val600,AP50,0.308132,,,qh93g40r,,0.308132
+mr24_sar_all_families#10,Frozen MVR (nested b100),3_rgb_scaling_val600,AP75,0.015117,,,qh93g40r,,0.015117
+mr24_sar_all_families#10,Frozen MVR (nested b100),3_rgb_scaling_val600,R25,0.432,,,qh93g40r,,0.432
+mr24_sar_all_families#10,Frozen MVR (nested b100),3_rgb_scaling_val600,R50,0.322667,,,qh93g40r,,0.322667
+mr24_sar_all_families#10,Frozen MVR (nested b100),3_rgb_scaling_val600,FP50_img,0.396667,,,qh93g40r,,0.396667
+mr24_sar_all_families#10,Frozen MVR (nested b100),3_rgb_scaling_val600,FROC25_0425,0.497333,,,qh93g40r,,0.497333
+mr24_sar_all_families#11,Frozen MVR (nested b400),3_rgb_scaling_val600,AP25,0.7395,,,qh93g40r,,0.7395
+mr24_sar_all_families#11,Frozen MVR (nested b400),3_rgb_scaling_val600,AP50,0.527459,,,qh93g40r,,0.527459
+mr24_sar_all_families#11,Frozen MVR (nested b400),3_rgb_scaling_val600,AP75,0.054653,,,qh93g40r,,0.054653
+mr24_sar_all_families#11,Frozen MVR (nested b400),3_rgb_scaling_val600,R25,0.646667,,,qh93g40r,,0.646667
+mr24_sar_all_families#11,Frozen MVR (nested b400),3_rgb_scaling_val600,R50,0.545333,,,qh93g40r,,0.545333
+mr24_sar_all_families#11,Frozen MVR (nested b400),3_rgb_scaling_val600,FP50_img,0.373333,,,qh93g40r,,0.373333
+mr24_sar_all_families#11,Frozen MVR (nested b400),3_rgb_scaling_val600,FROC25_0425,0.705333,,,qh93g40r,,0.705333
+mr24_sar_all_families#12,Frozen MVR (nested b1000),3_rgb_scaling_val600,AP25,0.834669,,,qh93g40r,,0.834669
+mr24_sar_all_families#12,Frozen MVR (nested b1000),3_rgb_scaling_val600,AP50,0.7068,,,qh93g40r,,0.7068
+mr24_sar_all_families#12,Frozen MVR (nested b1000),3_rgb_scaling_val600,AP75,0.128961,,,qh93g40r,,0.128961
+mr24_sar_all_families#12,Frozen MVR (nested b1000),3_rgb_scaling_val600,R25,0.813333,,,qh93g40r,,0.813333
+mr24_sar_all_families#12,Frozen MVR (nested b1000),3_rgb_scaling_val600,R50,0.741333,,,qh93g40r,,0.741333
+mr24_sar_all_families#12,Frozen MVR (nested b1000),3_rgb_scaling_val600,FP50_img,0.435,,,qh93g40r,,0.435
+mr24_sar_all_families#12,Frozen MVR (nested b1000),3_rgb_scaling_val600,FROC25_0425,0.838667,,,qh93g40r,,0.838667
+mr24_sar_all_families#13,Frozen MVR (nested b3000),3_rgb_scaling_val600,AP25,0.880403,,,qh93g40r,,0.880403
+mr24_sar_all_families#13,Frozen MVR (nested b3000),3_rgb_scaling_val600,AP50,0.765799,,,qh93g40r,,0.765799
+mr24_sar_all_families#13,Frozen MVR (nested b3000),3_rgb_scaling_val600,AP75,0.20878,,,qh93g40r,,0.20878
+mr24_sar_all_families#13,Frozen MVR (nested b3000),3_rgb_scaling_val600,R25,0.914667,,,qh93g40r,,0.914667
+mr24_sar_all_families#13,Frozen MVR (nested b3000),3_rgb_scaling_val600,R50,0.842667,,,qh93g40r,,0.842667
+mr24_sar_all_families#13,Frozen MVR (nested b3000),3_rgb_scaling_val600,FP50_img,0.528333,,,qh93g40r,,0.528333
+mr24_sar_all_families#13,Frozen MVR (nested b3000),3_rgb_scaling_val600,FROC25_0425,0.905333,,,qh93g40r,,0.905333
+mr24_sar_all_families#14,Frozen MVR (nested b5000),3_rgb_scaling_val600,AP25,0.902193,,,qh93g40r,,0.902193
+mr24_sar_all_families#14,Frozen MVR (nested b5000),3_rgb_scaling_val600,AP50,0.775001,,,qh93g40r,,0.775001
+mr24_sar_all_families#14,Frozen MVR (nested b5000),3_rgb_scaling_val600,AP75,0.216922,,,qh93g40r,,0.216922
+mr24_sar_all_families#14,Frozen MVR (nested b5000),3_rgb_scaling_val600,R25,0.916,,,qh93g40r,,0.916
+mr24_sar_all_families#14,Frozen MVR (nested b5000),3_rgb_scaling_val600,R50,0.834667,,,qh93g40r,,0.834667
+mr24_sar_all_families#14,Frozen MVR (nested b5000),3_rgb_scaling_val600,FP50_img,0.491667,,,qh93g40r,,0.491667
+mr24_sar_all_families#14,Frozen MVR (nested b5000),3_rgb_scaling_val600,FROC25_0425,0.926667,,,qh93g40r,,0.926667
+mr24_sar_all_families#15,LoRA MVR (nested b100),3_rgb_scaling_val600,AP25,0.701278,,,qh93g40r,,0.701278
+mr24_sar_all_families#15,LoRA MVR (nested b100),3_rgb_scaling_val600,AP50,0.48118,,,qh93g40r,,0.48118
+mr24_sar_all_families#15,LoRA MVR (nested b100),3_rgb_scaling_val600,AP75,0.025906,,,qh93g40r,,0.025906
+mr24_sar_all_families#15,LoRA MVR (nested b100),3_rgb_scaling_val600,R25,0.644,,,qh93g40r,,0.644
+mr24_sar_all_families#15,LoRA MVR (nested b100),3_rgb_scaling_val600,R50,0.512,,,qh93g40r,,0.512
+mr24_sar_all_families#15,LoRA MVR (nested b100),3_rgb_scaling_val600,FP50_img,0.47,,,qh93g40r,,0.47
+mr24_sar_all_families#15,LoRA MVR (nested b100),3_rgb_scaling_val600,FROC25_0425,0.701333,,,qh93g40r,,0.701333
+mr24_sar_all_families#16,YOLO11s (nested b100),3_rgb_scaling_val600,AP25,0.762828,,,qh93g40r,,0.762828
+mr24_sar_all_families#16,YOLO11s (nested b100),3_rgb_scaling_val600,AP50,0.615099,,,qh93g40r,,0.615099
+mr24_sar_all_families#16,YOLO11s (nested b100),3_rgb_scaling_val600,AP75,0.239477,,,qh93g40r,,0.239477
+mr24_sar_all_families#16,YOLO11s (nested b100),3_rgb_scaling_val600,R25,0.712,,,qh93g40r,,0.712
+mr24_sar_all_families#16,YOLO11s (nested b100),3_rgb_scaling_val600,R50,0.621333,,,qh93g40r,,0.621333
+mr24_sar_all_families#16,YOLO11s (nested b100),3_rgb_scaling_val600,FP50_img,0.51,,,qh93g40r,,0.51
+mr24_sar_all_families#16,YOLO11s (nested b100),3_rgb_scaling_val600,FROC25_0425,0.721333,,,qh93g40r,,0.721333
+mr24_sar_all_families#17,YOLO11s (nested b1000),3_rgb_scaling_val600,AP25,0.92487,,,qh93g40r,,0.92487
+mr24_sar_all_families#17,YOLO11s (nested b1000),3_rgb_scaling_val600,AP50,0.84467,,,qh93g40r,,0.84467
+mr24_sar_all_families#17,YOLO11s (nested b1000),3_rgb_scaling_val600,AP75,0.42999,,,qh93g40r,,0.42999
+mr24_sar_all_families#17,YOLO11s (nested b1000),3_rgb_scaling_val600,R25,0.933333,,,qh93g40r,,0.933333
+mr24_sar_all_families#17,YOLO11s (nested b1000),3_rgb_scaling_val600,R50,0.877333,,,qh93g40r,,0.877333
+mr24_sar_all_families#17,YOLO11s (nested b1000),3_rgb_scaling_val600,FP50_img,0.528333,,,qh93g40r,,0.528333
+mr24_sar_all_families#17,YOLO11s (nested b1000),3_rgb_scaling_val600,FROC25_0425,0.929333,,,qh93g40r,,0.929333
+mr24_sar_all_families#18,Frozen MVR (Clean-B400),3b_rgb_clean_b400_val600,AP25,0.761979,,,qh93g40r,,0.761979
+mr24_sar_all_families#18,Frozen MVR (Clean-B400),3b_rgb_clean_b400_val600,AP50,0.603148,,,qh93g40r,,0.603148
+mr24_sar_all_families#18,Frozen MVR (Clean-B400),3b_rgb_clean_b400_val600,AP75,0.063488,,,qh93g40r,,0.063488
+mr24_sar_all_families#18,Frozen MVR (Clean-B400),3b_rgb_clean_b400_val600,R25,0.706667,,,qh93g40r,,0.706667
+mr24_sar_all_families#18,Frozen MVR (Clean-B400),3b_rgb_clean_b400_val600,R50,0.617333,,,qh93g40r,,0.617333
+mr24_sar_all_families#18,Frozen MVR (Clean-B400),3b_rgb_clean_b400_val600,FP50_img,0.396667,,,qh93g40r,,0.396667
+mr24_sar_all_families#18,Frozen MVR (Clean-B400),3b_rgb_clean_b400_val600,FROC25_0425,0.757333,,,qh93g40r,,0.757333
+mr24_sar_all_families#19,YOLO11s (Clean-B400),3b_rgb_clean_b400_val600,AP25,0.894158,,,qh93g40r,,0.894158
+mr24_sar_all_families#19,YOLO11s (Clean-B400),3b_rgb_clean_b400_val600,AP50,0.787636,,,qh93g40r,,0.787636
+mr24_sar_all_families#19,YOLO11s (Clean-B400),3b_rgb_clean_b400_val600,AP75,0.382562,,,qh93g40r,,0.382562
+mr24_sar_all_families#19,YOLO11s (Clean-B400),3b_rgb_clean_b400_val600,R25,0.88,,,qh93g40r,,0.88
+mr24_sar_all_families#19,YOLO11s (Clean-B400),3b_rgb_clean_b400_val600,R50,0.797333,,,qh93g40r,,0.797333
+mr24_sar_all_families#19,YOLO11s (Clean-B400),3b_rgb_clean_b400_val600,FP50_img,0.431667,,,qh93g40r,,0.431667
+mr24_sar_all_families#19,YOLO11s (Clean-B400),3b_rgb_clean_b400_val600,FROC25_0425,0.894667,,,qh93g40r,,0.894667
+mr24_sar_all_families#20,Frozen MVR (Image-Disjoint),4_rgb_scene_disjoint_eval200,AP25,0.724371,,,qh93g40r,,0.724371
+mr24_sar_all_families#20,Frozen MVR (Image-Disjoint),4_rgb_scene_disjoint_eval200,AP50,0.568455,,,qh93g40r,,0.568455
+mr24_sar_all_families#20,Frozen MVR (Image-Disjoint),4_rgb_scene_disjoint_eval200,AP75,0.110033,,,qh93g40r,,0.110033
+mr24_sar_all_families#20,Frozen MVR (Image-Disjoint),4_rgb_scene_disjoint_eval200,R25,0.726027,,,qh93g40r,,0.726027
+mr24_sar_all_families#20,Frozen MVR (Image-Disjoint),4_rgb_scene_disjoint_eval200,R50,0.625571,,,qh93g40r,,0.625571
+mr24_sar_all_families#20,Frozen MVR (Image-Disjoint),4_rgb_scene_disjoint_eval200,FP50_img,0.56,,,qh93g40r,,0.56
+mr24_sar_all_families#20,Frozen MVR (Image-Disjoint),4_rgb_scene_disjoint_eval200,FROC25_0425,0.721461,,,qh93g40r,,0.721461
+mr24_sar_all_families#21,Frozen MVR (Scene-Disjoint),4_rgb_scene_disjoint_eval200,AP25,0.679067,,,qh93g40r,,0.679067
+mr24_sar_all_families#21,Frozen MVR (Scene-Disjoint),4_rgb_scene_disjoint_eval200,AP50,0.45575,,,qh93g40r,,0.45575
+mr24_sar_all_families#21,Frozen MVR (Scene-Disjoint),4_rgb_scene_disjoint_eval200,AP75,0.049118,,,qh93g40r,,0.049118
+mr24_sar_all_families#21,Frozen MVR (Scene-Disjoint),4_rgb_scene_disjoint_eval200,R25,0.652968,,,qh93g40r,,0.652968
+mr24_sar_all_families#21,Frozen MVR (Scene-Disjoint),4_rgb_scene_disjoint_eval200,R50,0.525114,,,qh93g40r,,0.525114
+mr24_sar_all_families#21,Frozen MVR (Scene-Disjoint),4_rgb_scene_disjoint_eval200,FP50_img,0.605,,,qh93g40r,,0.605
+mr24_sar_all_families#21,Frozen MVR (Scene-Disjoint),4_rgb_scene_disjoint_eval200,FROC25_0425,0.634703,,,qh93g40r,,0.634703
+mr24_sar_all_families#22,Zero-shot RGB Frozen MVR,5_ir_thermal_val600,AP25,0.869809,,,qh93g40r,,0.869809
+mr24_sar_all_families#22,Zero-shot RGB Frozen MVR,5_ir_thermal_val600,AP50,0.663377,,,qh93g40r,,0.663377
+mr24_sar_all_families#22,Zero-shot RGB Frozen MVR,5_ir_thermal_val600,AP75,0.095242,,,qh93g40r,,0.095242
+mr24_sar_all_families#22,Zero-shot RGB Frozen MVR,5_ir_thermal_val600,R25,0.911667,,,qh93g40r,,0.911667
+mr24_sar_all_families#22,Zero-shot RGB Frozen MVR,5_ir_thermal_val600,R50,0.788333,,,qh93g40r,,0.788333
+mr24_sar_all_families#22,Zero-shot RGB Frozen MVR,5_ir_thermal_val600,FP50_img,0.34,,,qh93g40r,,0.34
+mr24_sar_all_families#22,Zero-shot RGB Frozen MVR,5_ir_thermal_val600,FROC25_0425,0.971667,,,qh93g40r,,0.971667
+mr24_sar_all_families#23,Zero-shot RGB YOLO11s,5_ir_thermal_val600,AP25,0.969241,,,qh93g40r,,0.969241
+mr24_sar_all_families#23,Zero-shot RGB YOLO11s,5_ir_thermal_val600,AP50,0.957102,,,qh93g40r,,0.957102
+mr24_sar_all_families#23,Zero-shot RGB YOLO11s,5_ir_thermal_val600,AP75,0.777471,,,qh93g40r,,0.777471
+mr24_sar_all_families#23,Zero-shot RGB YOLO11s,5_ir_thermal_val600,R25,0.981667,,,qh93g40r,,0.981667
+mr24_sar_all_families#23,Zero-shot RGB YOLO11s,5_ir_thermal_val600,R50,0.975,,,qh93g40r,,0.975
+mr24_sar_all_families#23,Zero-shot RGB YOLO11s,5_ir_thermal_val600,FP50_img,0.755,,,qh93g40r,,0.755
+mr24_sar_all_families#23,Zero-shot RGB YOLO11s,5_ir_thermal_val600,FROC25_0425,0.971667,,,qh93g40r,,0.971667
+mr24_sar_all_families#24,Thermal Frozen MVR (t400),5_ir_thermal_val600,AP25,0.91809,,,qh93g40r,,0.91809
+mr24_sar_all_families#24,Thermal Frozen MVR (t400),5_ir_thermal_val600,AP50,0.905344,,,qh93g40r,,0.905344
+mr24_sar_all_families#24,Thermal Frozen MVR (t400),5_ir_thermal_val600,AP75,0.424214,,,qh93g40r,,0.424214
+mr24_sar_all_families#24,Thermal Frozen MVR (t400),5_ir_thermal_val600,R25,1.0,,,qh93g40r,,1
+mr24_sar_all_families#24,Thermal Frozen MVR (t400),5_ir_thermal_val600,R50,0.99,,,qh93g40r,,0.99
+mr24_sar_all_families#24,Thermal Frozen MVR (t400),5_ir_thermal_val600,FP50_img,0.528333,,,qh93g40r,,0.528333
+mr24_sar_all_families#24,Thermal Frozen MVR (t400),5_ir_thermal_val600,FROC25_0425,0.996667,,,qh93g40r,,0.996667
+mr24_sar_all_families#25,Thermal LoRA MVR (t400),5_ir_thermal_val600,AP25,0.93169,,,qh93g40r,,0.93169
+mr24_sar_all_families#25,Thermal LoRA MVR (t400),5_ir_thermal_val600,AP50,0.917603,,,qh93g40r,,0.917603
+mr24_sar_all_families#25,Thermal LoRA MVR (t400),5_ir_thermal_val600,AP75,0.467915,,,qh93g40r,,0.467915
+mr24_sar_all_families#25,Thermal LoRA MVR (t400),5_ir_thermal_val600,R25,1.0,,,qh93g40r,,1
+mr24_sar_all_families#25,Thermal LoRA MVR (t400),5_ir_thermal_val600,R50,0.99,,,qh93g40r,,0.99
+mr24_sar_all_families#25,Thermal LoRA MVR (t400),5_ir_thermal_val600,FP50_img,0.628333,,,qh93g40r,,0.628333
+mr24_sar_all_families#25,Thermal LoRA MVR (t400),5_ir_thermal_val600,FROC25_0425,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#26,Thermal YOLO11s (t400),5_ir_thermal_val600,AP25,0.92118,,,qh93g40r,,0.92118
+mr24_sar_all_families#26,Thermal YOLO11s (t400),5_ir_thermal_val600,AP50,0.915018,,,qh93g40r,,0.915018
+mr24_sar_all_families#26,Thermal YOLO11s (t400),5_ir_thermal_val600,AP75,0.835228,,,qh93g40r,,0.835228
+mr24_sar_all_families#26,Thermal YOLO11s (t400),5_ir_thermal_val600,R25,0.938333,,,qh93g40r,,0.938333
+mr24_sar_all_families#26,Thermal YOLO11s (t400),5_ir_thermal_val600,R50,0.938333,,,qh93g40r,,0.938333
+mr24_sar_all_families#26,Thermal YOLO11s (t400),5_ir_thermal_val600,FP50_img,0.405,,,qh93g40r,,0.405
+mr24_sar_all_families#26,Thermal YOLO11s (t400),5_ir_thermal_val600,FROC25_0425,0.941667,,,qh93g40r,,0.941667
+mr24_sar_all_families#27,Thermal Frozen MVR (t1000),5_ir_thermal_val600,AP25,0.977127,,0.9771273015353172,qh93g40r,ir_val600/frozen_t1000_AP25,0.977127
+mr24_sar_all_families#27,Thermal Frozen MVR (t1000),5_ir_thermal_val600,AP50,0.969841,,,qh93g40r,,0.969841
+mr24_sar_all_families#27,Thermal Frozen MVR (t1000),5_ir_thermal_val600,AP75,0.562243,,,qh93g40r,,0.562243
+mr24_sar_all_families#27,Thermal Frozen MVR (t1000),5_ir_thermal_val600,R25,0.995,,,qh93g40r,,0.995
+mr24_sar_all_families#27,Thermal Frozen MVR (t1000),5_ir_thermal_val600,R50,0.993333,,,qh93g40r,,0.993333
+mr24_sar_all_families#27,Thermal Frozen MVR (t1000),5_ir_thermal_val600,FP50_img,0.225,,,qh93g40r,,0.225
+mr24_sar_all_families#27,Thermal Frozen MVR (t1000),5_ir_thermal_val600,FROC25_0425,1.0,,,qh93g40r,,1
+mr24_sar_all_families#28,Thermal LoRA MVR (t1000),5_ir_thermal_val600,AP25,0.976366,,,qh93g40r,,0.976366
+mr24_sar_all_families#28,Thermal LoRA MVR (t1000),5_ir_thermal_val600,AP50,0.96876,,,qh93g40r,,0.96876
+mr24_sar_all_families#28,Thermal LoRA MVR (t1000),5_ir_thermal_val600,AP75,0.561939,,,qh93g40r,,0.561939
+mr24_sar_all_families#28,Thermal LoRA MVR (t1000),5_ir_thermal_val600,R25,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#28,Thermal LoRA MVR (t1000),5_ir_thermal_val600,R50,0.995,,,qh93g40r,,0.995
+mr24_sar_all_families#28,Thermal LoRA MVR (t1000),5_ir_thermal_val600,FP50_img,0.371667,,,qh93g40r,,0.371667
+mr24_sar_all_families#28,Thermal LoRA MVR (t1000),5_ir_thermal_val600,FROC25_0425,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#29,Thermal YOLO11s (t1000),5_ir_thermal_val600,AP25,0.991785,,0.9917853989453411,qh93g40r,ir_val600/yolo_t1000_AP25,0.991785
+mr24_sar_all_families#29,Thermal YOLO11s (t1000),5_ir_thermal_val600,AP50,0.986503,,,qh93g40r,,0.986503
+mr24_sar_all_families#29,Thermal YOLO11s (t1000),5_ir_thermal_val600,AP75,0.943533,,,qh93g40r,,0.943533
+mr24_sar_all_families#29,Thermal YOLO11s (t1000),5_ir_thermal_val600,R25,0.995,,,qh93g40r,,0.995
+mr24_sar_all_families#29,Thermal YOLO11s (t1000),5_ir_thermal_val600,R50,0.993333,,,qh93g40r,,0.993333
+mr24_sar_all_families#29,Thermal YOLO11s (t1000),5_ir_thermal_val600,FP50_img,0.481667,,,qh93g40r,,0.481667
+mr24_sar_all_families#29,Thermal YOLO11s (t1000),5_ir_thermal_val600,FROC25_0425,0.995,,,qh93g40r,,0.995
+mr24_sar_all_families#30,Thermal Frozen MVR (t3000),5_ir_thermal_val600,AP25,0.980781,,,qh93g40r,,0.980781
+mr24_sar_all_families#30,Thermal Frozen MVR (t3000),5_ir_thermal_val600,AP50,0.980781,,,qh93g40r,,0.980781
+mr24_sar_all_families#30,Thermal Frozen MVR (t3000),5_ir_thermal_val600,AP75,0.546122,,,qh93g40r,,0.546122
+mr24_sar_all_families#30,Thermal Frozen MVR (t3000),5_ir_thermal_val600,R25,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#30,Thermal Frozen MVR (t3000),5_ir_thermal_val600,R50,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#30,Thermal Frozen MVR (t3000),5_ir_thermal_val600,FP50_img,0.231667,,,qh93g40r,,0.231667
+mr24_sar_all_families#30,Thermal Frozen MVR (t3000),5_ir_thermal_val600,FROC25_0425,1.0,,,qh93g40r,,1
+mr24_sar_all_families#31,Thermal LoRA MVR (t3000),5_ir_thermal_val600,AP25,0.980876,,0.9808756871582328,qh93g40r,ir_val600/lora_t3000_AP25,0.980876
+mr24_sar_all_families#31,Thermal LoRA MVR (t3000),5_ir_thermal_val600,AP50,0.980876,,,qh93g40r,,0.980876
+mr24_sar_all_families#31,Thermal LoRA MVR (t3000),5_ir_thermal_val600,AP75,0.609527,,,qh93g40r,,0.609527
+mr24_sar_all_families#31,Thermal LoRA MVR (t3000),5_ir_thermal_val600,R25,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#31,Thermal LoRA MVR (t3000),5_ir_thermal_val600,R50,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#31,Thermal LoRA MVR (t3000),5_ir_thermal_val600,FP50_img,0.365,,,qh93g40r,,0.365
+mr24_sar_all_families#31,Thermal LoRA MVR (t3000),5_ir_thermal_val600,FROC25_0425,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#32,Legacy Thermal U-Net FCOS,5_ir_thermal_val600,AP25,0.86905,,,qh93g40r,,0.86905
+mr24_sar_all_families#32,Legacy Thermal U-Net FCOS,5_ir_thermal_val600,AP50,0.836635,,,qh93g40r,,0.836635
+mr24_sar_all_families#32,Legacy Thermal U-Net FCOS,5_ir_thermal_val600,AP75,0.212215,,,qh93g40r,,0.212215
+mr24_sar_all_families#32,Legacy Thermal U-Net FCOS,5_ir_thermal_val600,R25,0.921667,,,qh93g40r,,0.921667
+mr24_sar_all_families#32,Legacy Thermal U-Net FCOS,5_ir_thermal_val600,R50,0.895,,,qh93g40r,,0.895
+mr24_sar_all_families#32,Legacy Thermal U-Net FCOS,5_ir_thermal_val600,FP50_img,1.076667,,,qh93g40r,,1.076667
+mr24_sar_all_families#32,Legacy Thermal U-Net FCOS,5_ir_thermal_val600,FROC25_0425,0.845,,,qh93g40r,,0.845
+mr24_sar_all_families#33,Legacy Thermal nnU-Net FCOS,5_ir_thermal_val600,AP25,0.842157,,,qh93g40r,,0.842157
+mr24_sar_all_families#33,Legacy Thermal nnU-Net FCOS,5_ir_thermal_val600,AP50,0.819363,,,qh93g40r,,0.819363
+mr24_sar_all_families#33,Legacy Thermal nnU-Net FCOS,5_ir_thermal_val600,AP75,0.20768,,,qh93g40r,,0.20768
+mr24_sar_all_families#33,Legacy Thermal nnU-Net FCOS,5_ir_thermal_val600,R25,0.865,,,qh93g40r,,0.865
+mr24_sar_all_families#33,Legacy Thermal nnU-Net FCOS,5_ir_thermal_val600,R50,0.851667,,,qh93g40r,,0.851667
+mr24_sar_all_families#33,Legacy Thermal nnU-Net FCOS,5_ir_thermal_val600,FP50_img,0.513333,,,qh93g40r,,0.513333
+mr24_sar_all_families#33,Legacy Thermal nnU-Net FCOS,5_ir_thermal_val600,FROC25_0425,0.855,,,qh93g40r,,0.855
+mr24_sar_all_families#34,DinoUNetInspired Box-Mask (16C.6),5_ir_thermal_val600,AP25,0.984848,,,qh93g40r,,0.984848
+mr24_sar_all_families#34,DinoUNetInspired Box-Mask (16C.6),5_ir_thermal_val600,AP50,0.963342,,,qh93g40r,,0.963342
+mr24_sar_all_families#34,DinoUNetInspired Box-Mask (16C.6),5_ir_thermal_val600,AP75,0.344942,,,qh93g40r,,0.344942
+mr24_sar_all_families#34,DinoUNetInspired Box-Mask (16C.6),5_ir_thermal_val600,R25,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#34,DinoUNetInspired Box-Mask (16C.6),5_ir_thermal_val600,R50,0.978333,,,qh93g40r,,0.978333
+mr24_sar_all_families#34,DinoUNetInspired Box-Mask (16C.6),5_ir_thermal_val600,FP50_img,1.026667,,,qh93g40r,,1.026667
+mr24_sar_all_families#34,DinoUNetInspired Box-Mask (16C.6),5_ir_thermal_val600,FROC25_0425,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#35,DinoUNetInspired Pseudo-Mask (16C.6),5_ir_thermal_val600,AP25,0.96412,,0.9641201129503828,qh93g40r,ir_val600/dino_unet_pseudo_16c6_AP25,0.96412
+mr24_sar_all_families#35,DinoUNetInspired Pseudo-Mask (16C.6),5_ir_thermal_val600,AP50,0.920293,,,qh93g40r,,0.920293
+mr24_sar_all_families#35,DinoUNetInspired Pseudo-Mask (16C.6),5_ir_thermal_val600,AP75,0.811948,,,qh93g40r,,0.811948
+mr24_sar_all_families#35,DinoUNetInspired Pseudo-Mask (16C.6),5_ir_thermal_val600,R25,0.995,,,qh93g40r,,0.995
+mr24_sar_all_families#35,DinoUNetInspired Pseudo-Mask (16C.6),5_ir_thermal_val600,R50,0.955,,,qh93g40r,,0.955
+mr24_sar_all_families#35,DinoUNetInspired Pseudo-Mask (16C.6),5_ir_thermal_val600,FP50_img,2.77,,,qh93g40r,,2.77
+mr24_sar_all_families#35,DinoUNetInspired Pseudo-Mask (16C.6),5_ir_thermal_val600,FROC25_0425,0.99,,,qh93g40r,,0.99
+mr24_sar_all_families#36,DinoUNetInspired Box-Mask (16C.7 HPO),5_ir_thermal_val600,AP25,0.987125,,,qh93g40r,,0.987125
+mr24_sar_all_families#36,DinoUNetInspired Box-Mask (16C.7 HPO),5_ir_thermal_val600,AP50,0.974002,,,qh93g40r,,0.974002
+mr24_sar_all_families#36,DinoUNetInspired Box-Mask (16C.7 HPO),5_ir_thermal_val600,AP75,0.397126,,,qh93g40r,,0.397126
+mr24_sar_all_families#36,DinoUNetInspired Box-Mask (16C.7 HPO),5_ir_thermal_val600,R25,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#36,DinoUNetInspired Box-Mask (16C.7 HPO),5_ir_thermal_val600,R50,0.981667,,,qh93g40r,,0.981667
+mr24_sar_all_families#36,DinoUNetInspired Box-Mask (16C.7 HPO),5_ir_thermal_val600,FP50_img,0.223333,,,qh93g40r,,0.223333
+mr24_sar_all_families#36,DinoUNetInspired Box-Mask (16C.7 HPO),5_ir_thermal_val600,FROC25_0425,0.998333,,,qh93g40r,,0.998333
+mr24_sar_all_families#37,DinoUNetInspired Pseudo-Mask (16C.7 HPO),5_ir_thermal_val600,AP25,0.976403,,,qh93g40r,,0.976403
+mr24_sar_all_families#37,DinoUNetInspired Pseudo-Mask (16C.7 HPO),5_ir_thermal_val600,AP50,0.923656,,,qh93g40r,,0.923656
+mr24_sar_all_families#37,DinoUNetInspired Pseudo-Mask (16C.7 HPO),5_ir_thermal_val600,AP75,0.793775,,,qh93g40r,,0.793775
+mr24_sar_all_families#37,DinoUNetInspired Pseudo-Mask (16C.7 HPO),5_ir_thermal_val600,R25,0.991667,,,qh93g40r,,0.991667
+mr24_sar_all_families#37,DinoUNetInspired Pseudo-Mask (16C.7 HPO),5_ir_thermal_val600,R50,0.955,,,qh93g40r,,0.955
+mr24_sar_all_families#37,DinoUNetInspired Pseudo-Mask (16C.7 HPO),5_ir_thermal_val600,FP50_img,0.306667,,,qh93g40r,,0.306667
+mr24_sar_all_families#37,DinoUNetInspired Pseudo-Mask (16C.7 HPO),5_ir_thermal_val600,FROC25_0425,0.991667,,,qh93g40r,,0.991667
+mr24_sar_all_families#38,Thermal Frozen (POP Zero-Shot),6a_pop_adaptation_val400,AP25,0.295101,,,qh93g40r,,0.295101
+mr24_sar_all_families#38,Thermal Frozen (POP Zero-Shot),6a_pop_adaptation_val400,AP50,0.142106,,,qh93g40r,,0.142106
+mr24_sar_all_families#38,Thermal Frozen (POP Zero-Shot),6a_pop_adaptation_val400,AP75,0.022354,,,qh93g40r,,0.022354
+mr24_sar_all_families#38,Thermal Frozen (POP Zero-Shot),6a_pop_adaptation_val400,R25,0.184937,,,qh93g40r,,0.184937
+mr24_sar_all_families#38,Thermal Frozen (POP Zero-Shot),6a_pop_adaptation_val400,R50,0.139749,,,qh93g40r,,0.139749
+mr24_sar_all_families#38,Thermal Frozen (POP Zero-Shot),6a_pop_adaptation_val400,FP50_img,0.44,,,qh93g40r,,0.44
+mr24_sar_all_families#38,Thermal Frozen (POP Zero-Shot),6a_pop_adaptation_val400,FROC25_0425,0.205021,,,qh93g40r,,0.205021
+mr24_sar_all_families#39,Thermal Frozen (POP Adapt100),6a_pop_adaptation_val400,AP25,0.746458,,,qh93g40r,,0.746458
+mr24_sar_all_families#39,Thermal Frozen (POP Adapt100),6a_pop_adaptation_val400,AP50,0.640132,,,qh93g40r,,0.640132
+mr24_sar_all_families#39,Thermal Frozen (POP Adapt100),6a_pop_adaptation_val400,AP75,0.148655,,,qh93g40r,,0.148655
+mr24_sar_all_families#39,Thermal Frozen (POP Adapt100),6a_pop_adaptation_val400,R25,0.45272,,,qh93g40r,,0.45272
+mr24_sar_all_families#39,Thermal Frozen (POP Adapt100),6a_pop_adaptation_val400,R50,0.429289,,,qh93g40r,,0.429289
+mr24_sar_all_families#39,Thermal Frozen (POP Adapt100),6a_pop_adaptation_val400,FP50_img,0.2775,,,qh93g40r,,0.2775
+mr24_sar_all_families#39,Thermal Frozen (POP Adapt100),6a_pop_adaptation_val400,FROC25_0425,0.572385,,,qh93g40r,,0.572385
+mr24_sar_all_families#40,Thermal Frozen (POP Mixed 1:1),6a_pop_adaptation_val400,AP25,0.750167,,,qh93g40r,,0.750167
+mr24_sar_all_families#40,Thermal Frozen (POP Mixed 1:1),6a_pop_adaptation_val400,AP50,0.624764,,,qh93g40r,,0.624764
+mr24_sar_all_families#40,Thermal Frozen (POP Mixed 1:1),6a_pop_adaptation_val400,AP75,0.128111,,,qh93g40r,,0.128111
+mr24_sar_all_families#40,Thermal Frozen (POP Mixed 1:1),6a_pop_adaptation_val400,R25,0.415063,,,qh93g40r,,0.415063
+mr24_sar_all_families#40,Thermal Frozen (POP Mixed 1:1),6a_pop_adaptation_val400,R50,0.391632,,,qh93g40r,,0.391632
+mr24_sar_all_families#40,Thermal Frozen (POP Mixed 1:1),6a_pop_adaptation_val400,FP50_img,0.2025,,,qh93g40r,,0.2025
+mr24_sar_all_families#40,Thermal Frozen (POP Mixed 1:1),6a_pop_adaptation_val400,FROC25_0425,0.589121,,,qh93g40r,,0.589121
+mr24_sar_all_families#41,Frozen Source — Full Frame,6b_pop_sahi_dev200,AP25,0.323743,,,qh93g40r,,0.323743
+mr24_sar_all_families#41,Frozen Source — Full Frame,6b_pop_sahi_dev200,AP50,0.163123,,,qh93g40r,,0.163123
+mr24_sar_all_families#41,Frozen Source — Full Frame,6b_pop_sahi_dev200,AP75,0.016223,,,qh93g40r,,0.016223
+mr24_sar_all_families#41,Frozen Source — Full Frame,6b_pop_sahi_dev200,R25,0.217712,,,qh93g40r,,0.217712
+mr24_sar_all_families#41,Frozen Source — Full Frame,6b_pop_sahi_dev200,R50,0.162362,,,qh93g40r,,0.162362
+mr24_sar_all_families#41,Frozen Source — Full Frame,6b_pop_sahi_dev200,FP50_img,0.5,,,qh93g40r,,0.5
+mr24_sar_all_families#41,Frozen Source — Full Frame,6b_pop_sahi_dev200,FROC25_0425,0.234317,,,qh93g40r,,0.234317
+mr24_sar_all_families#42,Frozen Source — Tiled 2x2,6b_pop_sahi_dev200,AP25,0.552331,,,qh93g40r,,0.552331
+mr24_sar_all_families#42,Frozen Source — Tiled 2x2,6b_pop_sahi_dev200,AP50,0.413596,,,qh93g40r,,0.413596
+mr24_sar_all_families#42,Frozen Source — Tiled 2x2,6b_pop_sahi_dev200,AP75,0.094196,,,qh93g40r,,0.094196
+mr24_sar_all_families#42,Frozen Source — Tiled 2x2,6b_pop_sahi_dev200,R25,0.416974,,,qh93g40r,,0.416974
+mr24_sar_all_families#42,Frozen Source — Tiled 2x2,6b_pop_sahi_dev200,R50,0.356089,,,qh93g40r,,0.356089
+mr24_sar_all_families#42,Frozen Source — Tiled 2x2,6b_pop_sahi_dev200,FP50_img,0.705,,,qh93g40r,,0.705
+mr24_sar_all_families#42,Frozen Source — Tiled 2x2,6b_pop_sahi_dev200,FROC25_0425,0.387454,,,qh93g40r,,0.387454
+mr24_sar_all_families#43,Frozen Source — Full+Tiled 2x2,6b_pop_sahi_dev200,AP25,0.535074,,,qh93g40r,,0.535074
+mr24_sar_all_families#43,Frozen Source — Full+Tiled 2x2,6b_pop_sahi_dev200,AP50,0.409842,,,qh93g40r,,0.409842
+mr24_sar_all_families#43,Frozen Source — Full+Tiled 2x2,6b_pop_sahi_dev200,AP75,0.096713,,,qh93g40r,,0.096713
+mr24_sar_all_families#43,Frozen Source — Full+Tiled 2x2,6b_pop_sahi_dev200,R25,0.416974,,,qh93g40r,,0.416974
+mr24_sar_all_families#43,Frozen Source — Full+Tiled 2x2,6b_pop_sahi_dev200,R50,0.359779,,,qh93g40r,,0.359779
+mr24_sar_all_families#43,Frozen Source — Full+Tiled 2x2,6b_pop_sahi_dev200,FP50_img,0.745,,,qh93g40r,,0.745
+mr24_sar_all_families#43,Frozen Source — Full+Tiled 2x2,6b_pop_sahi_dev200,FROC25_0425,0.374539,,,qh93g40r,,0.374539
+mr24_sar_all_families#44,Mixed 1:1 — Full Frame,6b_pop_sahi_dev200,AP25,0.722642,,,qh93g40r,,0.722642
+mr24_sar_all_families#44,Mixed 1:1 — Full Frame,6b_pop_sahi_dev200,AP50,0.602994,,,qh93g40r,,0.602994
+mr24_sar_all_families#44,Mixed 1:1 — Full Frame,6b_pop_sahi_dev200,AP75,0.147749,,,qh93g40r,,0.147749
+mr24_sar_all_families#44,Mixed 1:1 — Full Frame,6b_pop_sahi_dev200,R25,0.608856,,,qh93g40r,,0.608856
+mr24_sar_all_families#44,Mixed 1:1 — Full Frame,6b_pop_sahi_dev200,R50,0.562731,,,qh93g40r,,0.562731
+mr24_sar_all_families#44,Mixed 1:1 — Full Frame,6b_pop_sahi_dev200,FP50_img,0.645,,,qh93g40r,,0.645
+mr24_sar_all_families#44,Mixed 1:1 — Full Frame,6b_pop_sahi_dev200,FROC25_0425,0.564576,,,qh93g40r,,0.564576
+mr24_sar_all_families#45,Mixed 1:1 — Tiled 2x2,6b_pop_sahi_dev200,AP25,0.702654,,,qh93g40r,,0.702654
+mr24_sar_all_families#45,Mixed 1:1 — Tiled 2x2,6b_pop_sahi_dev200,AP50,0.597873,,,qh93g40r,,0.597873
+mr24_sar_all_families#45,Mixed 1:1 — Tiled 2x2,6b_pop_sahi_dev200,AP75,0.16852,,,qh93g40r,,0.16852
+mr24_sar_all_families#45,Mixed 1:1 — Tiled 2x2,6b_pop_sahi_dev200,R25,0.531365,,,qh93g40r,,0.531365
+mr24_sar_all_families#45,Mixed 1:1 — Tiled 2x2,6b_pop_sahi_dev200,R50,0.483395,,,qh93g40r,,0.483395
+mr24_sar_all_families#45,Mixed 1:1 — Tiled 2x2,6b_pop_sahi_dev200,FP50_img,0.45,,,qh93g40r,,0.45
+mr24_sar_all_families#45,Mixed 1:1 — Tiled 2x2,6b_pop_sahi_dev200,FROC25_0425,0.588561,,,qh93g40r,,0.588561
+mr24_sar_all_families#46,Mixed 1:1 — Full+Tiled 2x2,6b_pop_sahi_dev200,AP25,0.707422,,,qh93g40r,,0.707422
+mr24_sar_all_families#46,Mixed 1:1 — Full+Tiled 2x2,6b_pop_sahi_dev200,AP50,0.63022,,,qh93g40r,,0.63022
+mr24_sar_all_families#46,Mixed 1:1 — Full+Tiled 2x2,6b_pop_sahi_dev200,AP75,0.199035,,,qh93g40r,,0.199035
+mr24_sar_all_families#46,Mixed 1:1 — Full+Tiled 2x2,6b_pop_sahi_dev200,R25,0.553506,,,qh93g40r,,0.553506
+mr24_sar_all_families#46,Mixed 1:1 — Full+Tiled 2x2,6b_pop_sahi_dev200,R50,0.51845,,,qh93g40r,,0.51845
+mr24_sar_all_families#46,Mixed 1:1 — Full+Tiled 2x2,6b_pop_sahi_dev200,FP50_img,0.455,,,qh93g40r,,0.455
+mr24_sar_all_families#46,Mixed 1:1 — Full+Tiled 2x2,6b_pop_sahi_dev200,FROC25_0425,0.597786,,,qh93g40r,,0.597786
+mr24_sar_all_families#47,Thermal Frozen MVR (AOS Slice A),7_aos_mr18a_slice_a,AP25,0.601575,,,qh93g40r,,0.601575
+mr24_sar_all_families#47,Thermal Frozen MVR (AOS Slice A),7_aos_mr18a_slice_a,AP50,0.20853,,,qh93g40r,,0.20853
+mr24_sar_all_families#47,Thermal Frozen MVR (AOS Slice A),7_aos_mr18a_slice_a,AP75,0.013666,,,qh93g40r,,0.013666
+mr24_sar_all_families#47,Thermal Frozen MVR (AOS Slice A),7_aos_mr18a_slice_a,R25,0.332892,,,qh93g40r,,0.332892
+mr24_sar_all_families#47,Thermal Frozen MVR (AOS Slice A),7_aos_mr18a_slice_a,R50,0.202381,,,qh93g40r,,0.202381
+mr24_sar_all_families#47,Thermal Frozen MVR (AOS Slice A),7_aos_mr18a_slice_a,FP50_img,1.31713,,,qh93g40r,,1.31713
+mr24_sar_all_families#47,Thermal Frozen MVR (AOS Slice A),7_aos_mr18a_slice_a,FROC25_0425,0.24515,,,qh93g40r,,0.24515
+mr24_sar_all_families#48,Thermal LoRA MVR (AOS Slice A),7_aos_mr18a_slice_a,AP25,0.674784,,,qh93g40r,,0.674784
+mr24_sar_all_families#48,Thermal LoRA MVR (AOS Slice A),7_aos_mr18a_slice_a,AP50,0.264489,,,qh93g40r,,0.264489
+mr24_sar_all_families#48,Thermal LoRA MVR (AOS Slice A),7_aos_mr18a_slice_a,AP75,0.014676,,,qh93g40r,,0.014676
+mr24_sar_all_families#48,Thermal LoRA MVR (AOS Slice A),7_aos_mr18a_slice_a,R25,0.44224,,,qh93g40r,,0.44224
+mr24_sar_all_families#48,Thermal LoRA MVR (AOS Slice A),7_aos_mr18a_slice_a,R50,0.268959,,,qh93g40r,,0.268959
+mr24_sar_all_families#48,Thermal LoRA MVR (AOS Slice A),7_aos_mr18a_slice_a,FP50_img,1.488426,,,qh93g40r,,1.488426
+mr24_sar_all_families#48,Thermal LoRA MVR (AOS Slice A),7_aos_mr18a_slice_a,FROC25_0425,0.330688,,,qh93g40r,,0.330688
+mr24_sar_all_families#49,Thermal YOLO11s (AOS Slice A),7_aos_mr18a_slice_a,AP25,0.001125,,,qh93g40r,,0.001125
+mr24_sar_all_families#49,Thermal YOLO11s (AOS Slice A),7_aos_mr18a_slice_a,AP50,0.000732,,,qh93g40r,,0.000732
+mr24_sar_all_families#49,Thermal YOLO11s (AOS Slice A),7_aos_mr18a_slice_a,AP75,3e-06,,,qh93g40r,,3e-06
+mr24_sar_all_families#49,Thermal YOLO11s (AOS Slice A),7_aos_mr18a_slice_a,R25,0.004409,,,qh93g40r,,0.004409
+mr24_sar_all_families#49,Thermal YOLO11s (AOS Slice A),7_aos_mr18a_slice_a,R50,0.004409,,,qh93g40r,,0.004409
+mr24_sar_all_families#49,Thermal YOLO11s (AOS Slice A),7_aos_mr18a_slice_a,FP50_img,5.87963,,,qh93g40r,,5.87963
+mr24_sar_all_families#49,Thermal YOLO11s (AOS Slice A),7_aos_mr18a_slice_a,FROC25_0425,0.0,,,qh93g40r,,0
+mr24_sar_all_families#50,DinoUNet Pseudo 16C.7 (AOS Slice A),7_aos_mr18a_slice_a,AP25,0.853451,,,qh93g40r,,0.853451
+mr24_sar_all_families#50,DinoUNet Pseudo 16C.7 (AOS Slice A),7_aos_mr18a_slice_a,AP50,0.295196,,,qh93g40r,,0.295196
+mr24_sar_all_families#50,DinoUNet Pseudo 16C.7 (AOS Slice A),7_aos_mr18a_slice_a,AP75,0.001385,,,qh93g40r,,0.001385
+mr24_sar_all_families#50,DinoUNet Pseudo 16C.7 (AOS Slice A),7_aos_mr18a_slice_a,R25,0.944004,,,qh93g40r,,0.944004
+mr24_sar_all_families#50,DinoUNet Pseudo 16C.7 (AOS Slice A),7_aos_mr18a_slice_a,R50,0.557319,,,qh93g40r,,0.557319
+mr24_sar_all_families#50,DinoUNet Pseudo 16C.7 (AOS Slice A),7_aos_mr18a_slice_a,FP50_img,4.157407,,,qh93g40r,,4.157407
+mr24_sar_all_families#50,DinoUNet Pseudo 16C.7 (AOS Slice A),7_aos_mr18a_slice_a,FROC25_0425,0.647266,,,qh93g40r,,0.647266

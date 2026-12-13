@@ -1,0 +1,25 @@
+comparison,category,allowed_scope,restriction,records
+RGB detection,A,Holdout1200 identical ranked metrics and per-model calibration,"Previously seen folders, different training recipes",mr24_sar_all_families#[234]$
+Thermal detection,B,IR val600 within training size,Different adaptation and thresholds,mr24_sar_all_families#2[4-9]$
+YOLO and DINOv3,B,Compare within model-pair table by operation,Different supervision and checkpoints,mr28_model_pair
+Frozen and LoRA,B,Same target and training count,Separate zero shot and each budget,mr24_sar_all_families#(3~4~24~25~27~28~30~31)$
+FCOS and Dino U-Net,B,IR val600,Mask and box supervision differ,mr24_sar_all_families#(27~28~36~37)$
+Boxes and segmentation,B,Fixed joint evaluation,"Separate budgets, losses and modes",mr23_four
+Shared and decoupled,B,Shared checkpoint two epochs,FP differs,E098 E161
+Data scaling,B,Nested budget validation,Different sample counts,mr24_sar_all_families#1[0-4]$
+Localization and confidence,B,Within diagnostic only,Threshold versus candidate ceiling,E104 E105 E165 E177 E178 E179
+Anomaly detection,C,Within each dataset,Separate heatmap and detection metrics,E111 phase14_ aos_real_approaches
+RGB thermal fusion,B,Integral A or raw B separately,Pair and operating point fixed per contrast,mr07_fusion_benchmark#(8[78]~9[05]~100~20[679]~21[49])$
+Single vs multi-view,B,AOS same references,Different observation counts,mr28_pipeline_comparison#[36]$
+Thermal vs multimodal multi-view,B,AOS LOSO,Additional RGB,mr28_pipeline_comparison#(6~12~13)$
+Fusion order,B,Same references and score definition,Representation and clustering vary,mr28_pipeline
+Altitude and tiny targets,B,Within synthetic regime,Different resolution and tile count,mr29_sahi
+Static vs moving,B,Within schedule,Trajectory varies,mr30_sequential
+Sequential vs synchronous,B,Six matched moving scenes,Duration differs,mr30_final
+Tracking,B,Observed tracks only,"Two episodes, exclude extrapolation",mr30_temporal
+Geometry,B,O6 one-factor depth sweep,One flight,mr27b_altitude_depth_robustness#([2-9]~[123][0-9])$
+Cross-dataset,C,Per target only,Domain and prevalence differ,phase15_ E194
+Occlusion,B,Within simulated system,Nominal vs ray occlusion,mr29_occlusion
+Search coverage,B,Same geometry and K,Oracle unavailable in field,mr22_adaptive
+Historical compute,C,Within device and run only,No transfer of latency,E079 E086 E147 E007
+Missing evidence,D,Feasibility only,No comparable detector output,E134 E160 E164

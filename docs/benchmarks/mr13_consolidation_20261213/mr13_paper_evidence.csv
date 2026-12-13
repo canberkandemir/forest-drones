@@ -1,0 +1,8 @@
+claim,evidence,reused_method,project_adaptation,ablation,limit,needed
+RGB localization advantage for YOLO11s,MR24 paired folders and Phase16C1,YOLO and transformer FCOS,paired frozen thresholds,LoRA and budgets,previous exposure,independent acquisitions
+Thermal geometric recovery,MR25 MR26B MR28,planar projection and consensus,masked thermal FP32 voting,"view count, precision, floor",six positive scenes,independent forest and terrain
+Fusion order trades recall for localization,MR28 pipelines,WBF and box consensus,RGB refinement before projection vs rescue after,P1 P2 P3,FP and representations differ,predeclared matched budget validation
+Motion sensitivity,MR30 matched worlds,synchronized aperture,matched schedule and ghost counts,time offsets and trajectories,synthetic,real synchronized annotated movement
+Occlusion diagnostic,MR22 MR29,ray visibility,"compare oracle, deployable proxies and detection",density and aperture,oracle inaccessible,physical geometry validation
+Limits of training-free fusion,MR07 MR21,RX and feature averaging,same fixed detector tests,early intermediate late,specific checkpoints,trained controls and literature check
+Geometry fragility,MR27B O6,calibrated reprojection,controlled depth and registration stress,sparse plane and tilt,one flight,new sites and native sensors
