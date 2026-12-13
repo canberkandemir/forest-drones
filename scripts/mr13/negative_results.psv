@@ -1,0 +1,19 @@
+method|objective|benchmark|baseline|result|interpretation|status|relevance|evidence
+Selective YOLO plus FCOS|Recall|independent1200|YOLO 0.9062|B 0.9185 but lower AP and AR|18 extra GT and 20 FP|completed|recall only|E071
+Equal and selective feature fusion|Recover occluded targets|ForestPersons|single 0.8542|equal 0.6667, selective 0.8125|pretraining overlap confounds|completed|no generalization claim|E078
+Learned gate|Beat single|same pilot|0.8542|0.8542|no observed recall gain|completed|limited|E078
+Decoupled FCOS|Localization|val600|shared AP75 0.2254 FP 0.4233|0.2356 at FP 0.4900|budget exceeded|completed|trade-off|E098
+Light U-Net|Localization|val600|AP75 0.2254|0.1546|post-selection IoU75 coverage 316 to 262|completed|decoder caution|E161 E165
+ANN2SNN T4|Preserve AP50|val600|ANN 0.8162|0.7622|measured loss only|completed|historical|E079
+Quality and ranking|Recover tight boxes|IR|AP75 0.5622|0.5740, post coverage 442 to 433|better AP does not imply coverage|completed|trade-off|E179
+Postprocessing rescue|Close decoder gap|val600|0.8251|oracle threshold 0.7196|remaining candidate loss|completed|diagnostic|E165
+RGB primary and strict agreement|Fusion|raw AOS heterogeneous|thermal FROC25 0.86458|0.63021 and 0.10417|weak RGB support, mechanism uncertain|completed|avoid generalizing|mr07_fusion_benchmark#214 and 209
+Early blend and intermediate mean|Fusion|raw AOS|0.86458|0.32812 and 0.75521, empty FP 6.3 and 7.4|observed false alarms|completed|fixed weights only|mr07_error_analysis
+Four channel stem|Early fusion|AOS|three channels|unrun|incompatible weights|blocked|unverified|mr07_error_analysis
+Joint clustering|Fusion|AOS|0.99479|0.75521 FROC25|no causal isolation|completed|order matters|mr28_pipeline_comparison#14
+FP16 map|Preserve rankings|AOS|FP32 0.3333 FP|0.4667|precision ties measured|completed|retain FP32|E007
+Static aperture|Moving recall|simulation|sync 13 of 18|3 of 18 and 21 ghosts|temporal dispersion in simulator|completed|motion stress|mr30_final_candidate_comparison
+Canopy uncertainty|Select views|simulation|geometry blind fraction 0.6237|uncertainty 0.6369 at 16|same recall, blind area persists|completed|oracle only|mr22_adaptive_viewpoint_selection
+Low contrast|Detect in heat|310 K simulation|thermal|WBF still zero locked hits|no operating recovery|completed|ranking only|mr29_environmental_sensitivity#63
+Depth bias|Robust consensus|O6|1.0|minus 10 percent R25 zero|controlled projection error|completed|single flight|mr27b_altitude_depth_robustness#12
+EfficientAD|Box proposals|Phase14|detector|AP zero|component protocol failed|completed|specific conversion|phase14_alternative_detectors_efficientad
