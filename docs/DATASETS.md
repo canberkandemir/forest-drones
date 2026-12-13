@@ -1,5 +1,7 @@
 # Datasets
 
+The [MR-13 dataset inventory](benchmarks/mr13_consolidation_20261213/mr13_dataset_inventory.csv) separates actual subsets from resource audits and historical protected-split reports. Blank measurements are unavailable. No data permissions or partitions changed.
+
 No images, masks, thermal frames, annotations requiring redistribution
 permission, or archives are committed. Access and license approval remain the
 researcher's responsibility.
