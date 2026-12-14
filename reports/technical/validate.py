@@ -41,7 +41,23 @@ def inspect(directory):
             )
         for im in pg.get_image_info():
             x, y, u, v = im["bbox"]
-            assert x >= 0 and y >= 0 and u <= pg.rect.width and v <= pg.rect.height
+            if not (x >= 0 and y >= 0 and u <= pg.rect.width and v <= pg.rect.height):
+                # The trajectory panel uses a PDF clip rectangle on the archived composite.
+                # Check the effective viewport of that image, not its uncropped canvas.
+                assert "Observed identities and association quality" in pg.get_text()
+                pattern = rb"cm n ([.\d]+) ([.\d]+) ([.\d]+) ([.\d]+) re W n /Im\d+ Do"
+                (clip,) = re.findall(pattern, pg.read_contents())
+                left, bottom, width, height = map(float, clip)
+                assert 0 < left < left + width < 1 and 0 < bottom < bottom + height < 1
+                visible = pymupdf.Rect(
+                    x + left * (u - x), v - (bottom + height) * (v - y),
+                    x + (left + width) * (u - x), v - bottom * (v - y),
+                )
+                assert visible in pg.rect and min(visible.width, visible.height) > 160
+                assert any(
+                    abs(op["scissor"] - visible) < 0.1
+                    for op in pg.get_drawings(extended=True) if op["type"] == "clip"
+                )
         for link in pg.get_links():
             if link["kind"] == pymupdf.LINK_GOTO:
                 assert 0 <= link["page"] < len(doc)
@@ -85,7 +101,47 @@ def inspect(directory):
     ]:
         with (w / (name + ".csv")).open() as stream:
             assert len(list(csv.DictReader(stream))) == n
+    def records(name):
+        with (w / (name + ".csv")).open(encoding="utf-8-sig") as stream:
+            return list(csv.DictReader(stream))
+
+    for name, count in [
+        ("mathematical_formulation_inventory", 48), ("algorithm_inventory", 15),
+        ("missing_evidence_register", 26), ("final_checkpoint_manifest", 11),
+        ("literature_to_evidence_mapping", 349),
+    ]:
+        assert len(records(name)) == count, name
+    revision = {}
+    if (w / "revision_sources.csv").is_file():
+        review = records("citation_review")
+        assert len(review) == len({row["key"] for row in review}) == 225
+        assert {row["key"] for row in review if row["revised"] == "1"} == set(items)
+        assert all(row["revised"] == "1" for row in review if row["objectives"])
+        assert all(row["revised"] == "1" for row in review if row["previous"] == "1")
+        sources = records("revision_sources")
+        def exhibits(kind):
+            return {r["exhibit"] for r in sources if r["kind"] == kind}
+        assert len(exhibits("diagram")) == 17
+        assert len(exhibits("chart")) == 15
+        assert len(exhibits("redrawn chart")) == 4
+        assert len(exhibits("table")) == 7
+        assert {row["kind"][:3] + ":" + row["label"] for row in records("exhibits")
+                if row["kind"] != "cover"} == {l for l in labels if l.startswith(("fig:", "tab:"))}
+        for row in records("exhibits"):
+            files = [row["file"]]
+            digests = [row["tex_sha256"]]
+            if row["media"]:
+                files.extend(row["media"].split("|"))
+                digests.extend(row["media_sha256"].split("|"))
+            for file, digest in zip(files, digests, strict=True):
+                path = (w / file).resolve()
+                assert path.is_relative_to(w)
+                assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, file
+        revision = dict(revision=2, architecture_diagrams=24, new_vector_diagrams=17,
+                        new_benchmark_charts=15, redrawn_charts=4, added_tables=7,
+                        citation_review_records=225)
     result = dict(
+        **revision,
         stage="10.4",
         title="Detection of People Under Dense Vegetation from Aerial Imagery Using DINOv3, Geometric Multi-View and RGB–Thermal Fusion",
         author="Canberk Kandemir",

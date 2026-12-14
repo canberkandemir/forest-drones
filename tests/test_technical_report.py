@@ -49,3 +49,25 @@ def test_claims_match_original_rows():
                     r["result_id"],
                     key,
                 )
+
+
+def test_revision_inventory_and_ann_metric_labels():
+    summary = json.loads((REPORT / "summary.json").read_text())
+    assert summary["revision"] == 2
+    assert summary["architecture_diagrams"] == 7 + summary["new_vector_diagrams"]
+    assert summary["figures"] == 27 + summary["new_vector_diagrams"] + summary["new_benchmark_charts"]
+    assert summary["tables"] == 32 + summary["added_tables"]
+    assert summary["citation_review_records"] == len(
+        records(ROOT / "docs/literature/literature_inventory.csv")
+    )
+    pilot = ROOT / "docs/reports/dinov3_mvr_ann2snn_val600_2026-10-22.md"
+    rows = [line.strip("|").split("|") for line in pilot.read_text().splitlines()
+            if line.startswith(("| Mode |", "| ANN |", "| SNN T="))]
+    table = [[cell.strip() for cell in row[:3]] for row in rows]
+    assert table == [
+        ["Mode", "AP50", "Recall"],
+        ["ANN", "0.8162", "0.8077"],
+        ["SNN T=4", "0.7622", "0.7156"],
+        ["SNN T=8", "0.8002", "0.7891"],
+        ["SNN T=16", "0.8083", "0.7997"],
+    ]
