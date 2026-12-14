@@ -86,7 +86,7 @@ def inventory():
         ("hero/canopy.jpg", views.split(",")[0] + " + " + o2 + " + " + o3, "MR25 MR28"),
         ("aos/observations.jpg", o3, "MR18C MR28"),
         ("fusion/boxes.jpg", o3, "MR28"),
-        ("animations/geometry.gif", o2, "MR25"),
+        ("animations/geometry.gif", o2 + " + O2/20200108_152947.tiff", "MR25"),
         ("animations/fusion.gif", o3, "MR18C MR28"),
         ("animations/reveal.gif", views + " + " + o3, "MR18C MR28"),
         ("video_previews/overview.png", views, "O3 views"),

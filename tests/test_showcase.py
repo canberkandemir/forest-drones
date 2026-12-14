@@ -123,3 +123,20 @@ def test_commands():
                     or arg
                     in (BASE / "src/forestpersons/experiment_tracking.py").read_text()
                 )
+
+
+def test_handover_order():
+    plan = (BASE / "docs/planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md").read_text()
+    rows = [
+        r
+        for r in g.read(g.B / "master_research_roadmap_2026-12-10.csv")
+        if r["id"].startswith("MR-15.")
+    ]
+    assert len(rows) >= 12
+    for i, row in enumerate(rows, 1):
+        assert row["id"] == f"MR-15.{i}" and row["priority"] == f"10.{i}"
+        assert f"### 10.{i} " + row["research_question"] in plan
+        if i > 1:
+            assert row["dependencies"].startswith(f"10.{i-1}")
+    assert rows[2]["current_status"] == "COMPLETE_SHOWCASE"
+    assert rows[3]["research_question"] == "Final Technical Research Report"

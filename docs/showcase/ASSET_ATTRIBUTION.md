@@ -11,7 +11,7 @@ Only training scenes O2 and O3 appear. Raw visible frames come from RAW_lowresRG
 | Archived source under external outputs | Use and changes |
 |---|---|
 | `mr18c_aos_pose_correction/reconstructed_images` | O3 reference 00, R0_single_view and P_glv_N16_R35_mm. Project reconstruction and intensity scaling. |
-| `mr25_geometric_multiview_detection/visualizations/07_qualitative_multiview_projection_and_fusion.png` | O2 reference 00. Cropped false-color thermal projection and consensus panels. |
+| `mr25_geometric_multiview_detection/visualizations/07_qualitative_multiview_projection_and_fusion.png` | O2 reference 00 and neighboring thermal frame 20200108_152947, selected from the 3.5 m aperture. Cropped false-color thermal projection and consensus panels. |
 | `mr28_multiview_multimodal/visualizations/01_mr25_vs_mr28_visual_overlays_and_rgb_integral.png` | O3 reference 00. Registered RGB, integral, thermal consensus and post-consensus overlays. |
 | `mr30_aos_drone_swarm_simulation/visualizations/02_sequential_vs_synchronized_and_ghosts.png` | Entirely synthetic paired thermal crops. No official swarm dataset images. |
 

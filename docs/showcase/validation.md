@@ -8,9 +8,13 @@ The [offline checks](../../tests/test_showcase.py) reconstruct the five main com
 
 The [workbook verifier](../report_preparation/verify_local.py) confirmed the original digest, 116 sheets and all 53 shortlisted figure hashes and dimensions. No new detector outputs, threshold searches, tracking runs or TEST evaluations were used. Research commands were checked statically only.
 
+## Regression
+
+The full offline suite passed 852 tests with three skips and three warnings, including seven showcase checks. The lightweight CI workflow includes the showcase module. The roadmap test checks handover numbering and dependencies in Markdown and CSV.
+
 ## Display and rights
 
-GitHub's Markdown API returned seven tables and nine inline images. Local Chrome previews of that HTML at 390 and 1,024 pixels in light and dark themes loaded every image without page-level horizontal overflow. Wide tables scroll inside their own region. Open the vector or PNG links for small labels on phones. These previews approximate the site's stylesheet.
+GitHub's Markdown API returned seven tables and nine inline images. Local Chrome previews of that HTML at 390 and 1,024 pixels in light and dark themes loaded every image without page-level horizontal overflow. Wide tables scroll inside their own region. Open the vector or PNG links for small labels on phones. The live GitHub repository was also inspected in Chrome at 390 pixels in dark mode and 1,280 pixels in light mode. Both loaded all nine exhibits and seven tables, with document width equal to viewport width. The direct video link returned HTTP 200 as a file download.
 
 All selected reference links are drawn from the [canonical inventory](../literature/literature_inventory.csv). The Science Robotics publisher blocked automated access. Crossref confirmed the DOI and exact title. Two IEEE redirects returned HTTP 202. Bibliographic identity does not guarantee open full text.
 

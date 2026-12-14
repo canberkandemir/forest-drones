@@ -12,7 +12,7 @@ Use intrinsics and poses to intersect image rays with a plane estimated from spa
 
 ![O2 reference, reprojection and consensus](../../assets/showcase/animations/geometry.gif)
 
-O2 uses thermal false color. Green denotes annotations, orange projected boxes and white consensus. Compare the support from several cameras against the reference on the left.
+This earlier O2 illustration uses thermal false color and 16 views at radius 3.5 m. The first pair shows the reference and an independent neighboring view in yellow. The following panels project and combine boxes on the reference. The benchmark below uses the later 5.5 m configuration. Green denotes annotations, orange projected boxes and white consensus. Compare the support from several cameras against the reference on the left.
 ![Thermal geometric detector ablation](../../assets/showcase/aos/geometry.svg)
 
 [PNG version](../../assets/showcase/aos/geometry.png)
