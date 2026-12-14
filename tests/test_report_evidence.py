@@ -69,3 +69,17 @@ def test_reconciliation():
         for i in g["statistics"].split():
             s = b.old("statistical_evidence")[int(i) - 2]
             assert float(s["low95"]) <= float(s["high95"])
+
+
+def test_shared_baselines_preserve_all_comparisons():
+    _, groups, metrics = b.metrics()
+    assert metrics["mr24_sar_all_families#3"]["chapters"] == "7 9"
+    assert metrics["mr28_pipeline_comparison#6"]["groups"] == "C06 C07 C08 C09 C24"
+    for group in groups:
+        for key in group["records"].split():
+            row = metrics[key]
+            assert group["id"] in row["groups"].split()
+            native = b.read(row["source"])[int(row["row"]) - 2]
+            for item in row["values"].split():
+                field, value = item.split("=", 1)
+                assert native[field] == value == row[field.replace("loso_", "LOSO_")]

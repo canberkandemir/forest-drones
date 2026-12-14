@@ -502,6 +502,9 @@ def metrics():
             measures = " ".join(k + "=" + v for k, v in nums.items())
             values.append(pos + " " + measures)
             members.append(key)
+            if key in metrics:
+                assert metrics[key]["values"] == measures and metrics[key]["source"] == p
+                continue
             metrics[key] = dict(
                 result_id=key,
                 chapter=c,
@@ -582,6 +585,21 @@ def metrics():
             table="T25" if i < 27 else "T26",
             limits=limit,
         )
+
+    # Preserve the primary placement and every secondary comparison without
+    # multiplying source rows. LOSO case varies across historical releases.
+    def native_cells(row):
+        return {
+            k.replace("loso_", "LOSO_"): v for k, v in (item.split("=", 1) for item in row["values"].split())
+        }
+
+    fields = sorted({field for row in metrics.values() for field in native_cells(row)})
+    for key, row in metrics.items():
+        relevant = [g for g in groups if key in g["records"].split()]
+        row["groups"] = unique(g["id"] for g in relevant)
+        row["chapters"] = unique(str(g["chapter"]) for g in relevant)
+        cells = native_cells(row)
+        row.update({name: cells.get(name, "") for name in fields})
     emit("report_ready_metrics", list(metrics.values()))
     emit("report_comparability_groups", groups)
     emit("scientific_claims_ledger", claims)
