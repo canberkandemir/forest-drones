@@ -1,0 +1,18 @@
+component,keys,external,project_boundary
+Dense features,dinov3 dinoThreeCode,Pretrained patch representations,Layer selection and detector interfaces
+Full-MVR FCOS,dinoMVR fcos fpn,Medical readout and anchor-free detection,Multi-layer feature assembly and person detection head
+LoRA,lora,Low-rank updates,Layer and projection choices for few-shot adaptation
+Dino U-Net,dinoUnet unet nnunet,Encoder-decoder designs,Box-derived supervision and extraction of detections. No claim of dense ground truth
+Exact FP32 maps,dinoUnet,Decoder context only,Retention of unrounded probabilities for evaluation
+Thermal geometric consensus,sarAOS multipleView,Refocusing and projection geometry,Thermal map aggregation and decision rule
+Thermal-primary RGB rescue,multispectralFusion,Cross-modal precedent,"Thermal priority, rescue gates and calibration"
+Alignment-tolerant WBF,weightedBoxes,Weighted coordinates,Tolerance and modality logic
+Per-view RGB refinement,weightedBoxes multipleView,Localization and projection context,Refine before consensus. Separate budget failure from localization benefit
+Geometric Multi-View Box Consensus,multipleView sarAOS,Projection and aperture sampling,Cross-view grouping and support filters
+Conditional SAHI,sahi,Sliced inference,Trigger policy and thermal map stitching
+Synchronized fusion,swarmStrategy aosSwarm,Swarm observations,Synthetic synchronized comparison and ghost accounting
+Kalman tracking,kalman,State estimation,Observation and track management choices
+ByteTrack-inspired association,byteTrack,Low-confidence second pass,Local lifecycle and association thresholds
+Visibility and coverage,reciprocal fieldOfView,Visibility and aperture sampling,Simulator diagnostics and coverage measures
+ANN to SNN,hybridConversion dtss scaleAndFire,Conversion context and temporal masking,Separate rate-coded pilots from DTSS adaptation and deferred one-step conversion
+Temporal prediction,dinoWM,Latent prediction,Local feature prediction study does not demonstrate planning

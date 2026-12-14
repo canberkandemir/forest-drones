@@ -1,0 +1,38 @@
+key,source,recommendation,basis,scope
+dinov3,DINOv3,yes,"Original internship proposal, citation or named family / dataset",Dense feature backbone adapted for visible and thermal detection
+dinoMVR,DINO-MVR: Multi-View Readout of Frozen DINOv3 for Annotation-Efficient Medical Segmentation,no direct evidence,Associated project material only,Multi-layer medical readout adapted to detection with a new FCOS head
+lora,LoRA: Low-Rank Adaptation of Large Language Models,yes,"Original internship proposal, citation or named family / dataset",Low-rank query and value updates on frozen transformers
+convnext,A ConvNet for the 2020s,yes,"Original internship proposal, citation or named family / dataset",Proposed compact family without a certified edge trial
+detr,End-to-End Object Detection with Transformers,yes,"Original internship proposal, citation or named family / dataset",Bounded query-head adaptation. CUDA reproduction only prepared
+fasterRCNN,Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks,no direct evidence,Associated project material only,Two-stage baseline prepared
+nnunet,nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation,yes,PROGRESS.md and thermal registry,"Supervisor requested decoder family. Adapted principles only, no full automatic nnU-Net pipeline"
+dinoUnet,Dino U-Net: Exploiting High-Fidelity Dense Features from Foundation Models for Medical Image Segmentation,no direct evidence,Associated project material only,Medical decoder inspiration checked against implementation and adapted to thermal supervision
+rx,Adaptive multiple-band CFAR detection of an optical pattern with unknown spectral distribution,yes,"Original internship proposal, citation or named family / dataset",Reed and Yu spectral anomaly scoring baseline
+efficientAD,EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies,yes,"Original internship proposal, citation or named family / dataset",Masked-background adaptation after initial feasibility block
+forestPersons,ForestPersons: A Large-Scale Dataset for Under-Canopy Missing Person Detection,yes,"Original internship proposal, citation or named family / dataset",Under-canopy visibility and split protocol
+nomad,"NOMAD: A Natural, Occluded, Multi-scale Aerial Dataset, for Emergency Response Scenarios",yes,"Original internship proposal, citation or named family / dataset",Cross-dataset occlusion and scale comparison
+wisard,WiSARD: A Labeled Visual and Thermal Image Dataset for Wilderness Search and Rescue,yes,"Original internship proposal, citation or named family / dataset",Paired wilderness sample and registration audit
+heridal,Deep Learning Approach in Aerial Imagery for Supporting Land Search and Rescue Missions,yes,"Original internship proposal, citation or named family / dataset",Wilderness benchmark screened for transfer
+sard,Preliminary Evaluation of TinyYOLO on a New Dataset for Search-and-Rescue with Drones,no direct evidence,Associated project material only,Preliminary TinyYOLO publication. Distinguish the paper authors from the release creators.
+rgbtDrone,Drone-based RGBT tiny person detection,yes,"Original internship proposal, citation or named family / dataset",Paired tiny-person benchmark
+pop,An infrared dataset for partially occluded person detection in complex environment for search and rescue,yes,"Original internship proposal, citation or named family / dataset",Partially occluded infrared person dataset
+weitefeld,An aerial color image anomaly dataset for search missions in complex forested terrain,yes,"Original internship proposal, citation or named family / dataset",Weitefeld aerial anomaly benchmark
+autonomousSAR,An autonomous drone for search and rescue in forests using airborne optical sectioning,yes,"Original internship proposal, citation or named family / dataset",Autonomous person classification and field dataset
+sarAOS,Search and rescue with airborne optical sectioning,yes,"Original internship proposal, citation or named family / dataset",Original Forest SAR proposal and AOS refocusing benchmark
+forestRGB,ForestPersons,yes,"Original internship proposal, citation or named family / dataset",Repository or access audit for ForestPersons
+forestIR,ForestPersonsIR,yes,"Original internship proposal, citation or named family / dataset",Repository or access audit for ForestPersonsIR
+belongings,ForestBelongings,yes,ForestBelongings registry,Repository or access audit for ForestBelongings
+weitefeldData,An aerial color image anomaly dataset for search missions in complex forested terrain,yes,"Original internship proposal, citation or named family / dataset",Repository or access audit for Weitefeld
+nomadData,NOMAD,yes,"Original internship proposal, citation or named family / dataset",Repository or access audit for NOMAD
+wisardData,WiSARD,yes,"Original internship proposal, citation or named family / dataset",Repository or access audit for WiSARD
+sardData,Search-and-Rescue From Drones With Computer Vision,yes,"Original internship proposal, citation or named family / dataset",Repository or access audit for SARD
+popData,pop-infrared-dataset-for-search-and-rescue,yes,"Original internship proposal, citation or named family / dataset",Repository or access audit for POP
+rgbtData,RGBTDronePerson release and code,yes,"Original internship proposal, citation or named family / dataset",Repository or access audit for RGBTDronePerson release and code
+aosRaw,Data: Search and Rescue with Airborne Optical Sectioning,yes,WiSARD and AOS literature audit,Repository or access audit for AOS raw
+yolo11,Ultralytics YOLO11 model documentation,yes,"Original internship proposal, citation or named family / dataset",Ultralytics YOLO11 model documentation
+jkuAOS,JKU Airborne Optical Sectioning,no direct evidence,Associated project material only,JKU code and publication index. Separate from AOS Technologies hardware.
+jkuDataIndex,Official JKU AOS data index,no direct evidence,Associated project material only,Official JKU AOS data index
+malaCode,MALA source,yes,MALA feasibility report,MALA source
+quantumDesign,High-speed cameras for UAV,no direct evidence,Associated project material only,High-speed cameras for UAV
+lblastMAP,L-BLAST 1000 high-speed camera and MAP2 drone kit,no direct evidence,Associated project material only,L-BLAST 1000 high-speed camera and MAP2 drone kit
+imagingStudio,AOS Imaging Studio V4,no direct evidence,Associated project material only,AOS Imaging Studio V4

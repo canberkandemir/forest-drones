@@ -1,0 +1,44 @@
+key,dataset,repository,version,paper,scope,relationship
+forestRGB,ForestPersons,https://huggingface.co/datasets/etri/ForestPersons,Observed revision 56533206faf83aa424fd9ac6471f0b5ef23a7b37,forestPersons,Repository or access audit for ForestPersons,Related publication or study context
+forestIR,ForestPersonsIR,https://huggingface.co/datasets/etri/ForestPersonsIR,Observed revision 19ae63eadbaabf83e72ac499be3f9fb554f287a1,forestPersons,Repository or access audit for ForestPersonsIR,Related publication or study context
+belongings,ForestBelongings,https://huggingface.co/datasets/etri/ForestBelongings,Observed revision 380f4c82be633135bd73dcc477efa928d5738842,forestBelongings,Repository or access audit for ForestBelongings,Related publication or study context
+weitefeldData,Weitefeld,https://doi.org/10.5281/zenodo.15848419,,weitefeld,Repository or access audit for Weitefeld,Related publication or study context
+nomadData,NOMAD,https://github.com/ArtRuss/NOMAD,,nomad,Repository or access audit for NOMAD,Related publication or study context
+wisardData,WiSARD,https://sites.google.com/uw.edu/wisard/,,wisard,Repository or access audit for WiSARD,Related publication or study context
+heridalMirror,HERIDAL third-party conversion,https://doi.org/10.5281/zenodo.5662351,0.0.1,heridal,Repository or access audit for HERIDAL third-party conversion,Related publication or study context
+sardData,SARD,https://doi.org/10.5281/zenodo.3924925,v1.0,sard,Repository or access audit for SARD,Related publication or study context
+popData,POP,https://doi.org/10.17605/osf.io/kmcva,,pop,Repository or access audit for POP,Related publication or study context
+rgbtData,RGBTDronePerson release and code,https://github.com/NNNNerd/mmdet-rgbtdroneperson,,rgbtDrone,Repository or access audit for RGBTDronePerson release and code,Related publication or study context
+airesqData,AIResQ full,https://doi.org/10.5281/zenodo.19677785,v1.1,airesq,Repository or access audit for AIResQ full,Related publication or study context
+airesqBenchmark,AIResQ benchmark,https://doi.org/10.5281/zenodo.17405074,,airesq,Repository or access audit for AIResQ benchmark,Related publication or study context
+aosRaw,AOS raw,https://doi.org/10.5281/zenodo.4024677,,sarAOS,Repository or access audit for AOS raw,Related publication or study context
+aosIntegral,AOS integral,https://doi.org/10.5281/zenodo.6382373,,combinedAOS,Repository or access audit for AOS integral,Related publication or study context
+aosAutonomous,Autonomous person classification,https://doi.org/10.5281/zenodo.4349220,,autonomousSAR,Repository or access audit for Autonomous person classification,Related publication or study context
+aosCombined,Combined person classification,https://doi.org/10.5281/zenodo.5013640,v1.0,combinedAOS,Repository or access audit for Combined person classification,Related publication or study context
+aosArray,Camera arrays,https://doi.org/10.5281/zenodo.5680949,v1,foliageTracking,Repository or access audit for Camera arrays,Related publication or study context
+aosInverse,IAOS,https://doi.org/10.5281/zenodo.6966437,v1.0,inverseAOS,Repository or access audit for IAOS,Related publication or study context
+aosSwarm,Official AOS swarm simulation,https://doi.org/10.5281/zenodo.7472380,,swarmStrategy,Repository or access audit for Official AOS swarm simulation,Related publication or study context
+aosAnomaly,SAAI,https://doi.org/10.5281/zenodo.7867080,,saai,Repository or access audit for SAAI,Related publication or study context
+aosStereo,Stereoscopic AOS,https://doi.org/10.5281/zenodo.8423145,,stereoAOS,Repository or access audit for Stereoscopic AOS,Related publication or study context
+aosFusionFirst,Image fusion first deposit,https://doi.org/10.5281/zenodo.10210035,,singleIntegral,Repository or access audit for Image fusion first deposit,Related publication or study context
+aosFusionLater,Image fusion revised deposit,https://doi.org/10.5281/zenodo.10450971,,singleIntegral,Repository or access audit for Image fusion revised deposit,Related publication or study context
+aosSwarmField,Autonomous swarm release,https://doi.org/10.5281/zenodo.12720784,,swarmTracking,Repository or access audit for Autonomous swarm release,Related publication or study context
+deepForestData,DeepForest simulation,https://doi.org/10.5281/zenodo.14748447,,deepForest,Repository or access audit for DeepForest simulation,Related publication or study context
+nestingData,AOS nesting,https://doi.org/10.6084/m9.figshare.11836296,,nesting,Repository or access audit for AOS nesting,Related publication or study context
+aosSynthetic,AOS Simulation 33000 scenes,https://drive.google.com/drive/folders/1UC6sGGWkRpJjqyYOnqByaa_mxeucFmqJ,,,Repository or access audit for AOS Simulation 33000 scenes,No publication linked
+fireData,Wildfire release,https://doi.org/10.5281/zenodo.17476499,,wildfire,Additional official release for Wildfire release,Related publication or study context
+peeringData,Peering release,https://doi.org/10.5281/zenodo.18093179,,peering,Additional official release for Peering release,Related publication or study context
+isicMasks,ISIC 2016,https://challenge.isic-archive.com/landing/2016/,,isic2016,Repository or access audit for ISIC 2016,Related publication or study context
+isicLarger,ISIC 2018,https://challenge.isic-archive.com/landing/2018/,,isic2018,Repository or access audit for ISIC 2018,Related publication or study context
+uavData,UAVid,https://uavid.nl/,,uavid,Repository or access audit for UAVid,Related publication or study context
+semanticDrone,Semantic Drone Dataset,https://ivc.tugraz.at/research-project/semantic-drone-dataset/,,,Repository or access audit for Semantic Drone Dataset,No publication linked
+pstData,PST900,https://github.com/ShreyasSkandanS/pst900_thermal_rgb,,pst900,Repository or access audit for PST900,Related publication or study context
+mfData,MFNet,https://github.com/haqishen/MFNet-pytorch,,mfnet,Repository or access audit for MFNet,Related publication or study context
+hitData,HIT-UAV,https://doi.org/10.5281/zenodo.7633134,v1.2.1,hitUAV,Repository or access audit for HIT-UAV,Related publication or study context
+niiData,NII-CU MAPD,https://www.nii-cu-multispectral.org/,,niiCu,Repository or access audit for NII-CU MAPD,Related publication or study context
+vtData,VTUAV,https://github.com/zhang-pengyu/DUT-VTUAV,,vtUav,Repository or access audit for VTUAV,Related publication or study context
+llvipData,LLVIP,https://bupt-ai-cz.github.io/LLVIP/,,llvip,Repository or access audit for LLVIP,Related publication or study context
+kaistData,KAIST multispectral,https://soonminhwang.github.io/rgbt-ped-detection/,,kaist,Repository or access audit for KAIST multispectral,Related publication or study context
+droneVehicleData,DroneVehicle,https://github.com/VisDrone/DroneVehicle,,droneVehicle,Additional official release for DroneVehicle,Related publication or study context
+cocoData,COCO,https://cocodataset.org/,,coco,Repository or access audit for COCO,Related publication or study context
+imagenetteData,Imagenette,https://github.com/fastai/imagenette,,,Repository or access audit for Imagenette,No publication linked

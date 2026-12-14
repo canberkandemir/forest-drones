@@ -1,0 +1,52 @@
+key,resource,provider,url,version,paper,use
+yolo11,Ultralytics YOLO11 model documentation,Ultralytics,https://docs.ultralytics.com/models/yolo11,,yolo,Used as a baseline | Supervisor-recommended
+ultralytics,Ultralytics detector implementation,ultralytics,https://github.com/ultralytics/ultralytics,,yolo,Used as a baseline
+ultraRT,Ultralytics RT-DETR documentation,Ultralytics,https://docs.ultralytics.com/models/rtdetr,,rtDetr,Used as a baseline
+dinoCode,DINO self-supervision reference,facebookresearch,https://github.com/facebookresearch/dino,,dino,Supplementary foundational reference
+dinoTwoCode,DINOv2 encoders,facebookresearch,https://github.com/facebookresearch/dinov2,,dinov2,Supplementary foundational reference
+dinoThreeCode,DINOv3 model and dense evaluation interfaces,facebookresearch,https://github.com/facebookresearch/dinov3,,dinov3,Software dependency | Technical compatibility
+dinoWorldCode,DINO-WM architecture reference,gaoyuezhou,https://github.com/gaoyuezhou/dino_wm,,dinoWM,Methodological background
+dinoWorldSite,DINO-WM project description,DINO-WM,https://dino-wm.github.io/,,dinoWM,Methodological background
+torch,PyTorch stable documentation,PyTorch,https://docs.pytorch.org/docs/stable/,,,Software dependency | Technical compatibility
+torchMPS,Metal backend notes,PyTorch,https://docs.pytorch.org/docs/stable/notes/mps.html,,,Supplementary foundational reference
+torchvision,Torchvision detection operators,PyTorch,https://docs.pytorch.org/vision/stable/,,,Software dependency | Technical compatibility
+hfTransformers,Transformers model loading,huggingface,https://github.com/huggingface/transformers,,dinov3,Software dependency | Technical compatibility
+hfViTS,DINOv3 ViT-S/16 LVD-1689M model card,Meta,https://huggingface.co/facebook/dinov3-vits16-pretrain-lvd1689m,,dinov3,Software dependency | Technical compatibility
+hfViTL,DINOv3 ViT-L/16 LVD-1689M model card,Meta,https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m,,dinov3,Technical compatibility
+hfSat,DINOv3 ViT-L/16 SAT-493M model card,Meta,https://huggingface.co/facebook/dinov3-vitl16-pretrain-sat493m,,dinov3,Technical compatibility
+loraCode,Low-rank adaptation reference,microsoft,https://github.com/microsoft/LoRA,,lora,Supplementary foundational reference
+cocoAPI,COCO evaluation API,cocodataset,https://github.com/cocodataset/cocoapi,,coco,Software dependency | Technical compatibility
+mmDetection,MMDetection prepared workflows,open-mmlab,https://github.com/open-mmlab/mmdetection,,detr,Investigated but not implemented
+deimTwoCode,Official DEIMv2 implementation,Intellindust-AI-Lab,https://github.com/Intellindust-AI-Lab/DEIMv2,Commit 1d2ca42171570c713e78fc6a766ec5104b7f4724,deimv2,Used as a baseline
+hfDeimSmall,DEIMv2-S COCO checkpoint card,Intellindust,https://huggingface.co/Intellindust/DEIMv2_DINOv3_S_COCO,Revision cf0540f3f319bb8ecbe132624358a35a7beb86d5,deimv2,Technical compatibility
+hfDeimLarge,DEIMv2-L COCO checkpoint card,Intellindust,https://huggingface.co/Intellindust/DEIMv2_DINOv3_L_COCO,,deimv2,Technical compatibility
+hfDeimDocs,Transformers DEIMv2 reference,Hugging Face,https://huggingface.co/docs/transformers/model_doc/deimv2,,deimv2,Technical compatibility
+detrCode,Original DETR reference,facebookresearch,https://github.com/facebookresearch/detr,,detr,Supplementary foundational reference
+detectorDinoCode,DINO detection code,IDEA-Research,https://github.com/IDEA-Research/DINO,,dinoDetector,Investigated but not implemented
+dFineCode,D-FINE official code,Peterande,https://github.com/Peterande/D-FINE,,dfine,Investigated but not implemented
+rfCode,RF-DETR implementation,roboflow,https://github.com/roboflow/rf-detr,,rfDetr,Investigated but not implemented
+rtCode,RT-DETR implementation,lyuwenyu,https://github.com/lyuwenyu/RT-DETR,,rtDetr,Methodological background
+dinoUnetCode,Medical Dino U-Net implementation,yifangao112,https://github.com/yifangao112/DinoUNet,,dinoUnet,Methodological background
+nnUnetCode,Self-configuring medical framework,MIC-DKFZ,https://github.com/MIC-DKFZ/nnUNet,,nnunet,Methodological background
+sahiCode,Slicing library reference,obss,https://github.com/obss/sahi,,sahi,Supplementary foundational reference
+colmapCode,COLMAP sparse point format,colmap,https://github.com/colmap/colmap,,sfm,Technical compatibility
+colmapDocs,COLMAP geometry documentation,COLMAP,https://colmap.github.io/,,sfm,Supplementary foundational reference
+opencv,Camera calibration and 3D reconstruction,OpenCV,https://docs.opencv.org/4.13.0/d9/d0c/group__calib3d.html,,cameraCalibration,Supplementary foundational reference
+trackingDocs,Weights and Biases experiment tracking,Weights & Biases,https://docs.coreweave.com/products/wandb/track,,,Software dependency | Technical compatibility
+jkuAOS,JKU Airborne Optical Sectioning,JKU-ICG,https://github.com/JKU-ICG/AOS,stable_release,airborneSectioning,Technical compatibility
+jkuDataIndex,Official JKU AOS data index,JKU-ICG,https://raw.githubusercontent.com/JKU-ICG/AOS/stable_release/AOS%20Data/README.md,stable_release,airborneSectioning,Dataset selection
+jkuSimulation,Official JKU AOS simulation index,JKU-ICG,https://raw.githubusercontent.com/JKU-ICG/AOS/stable_release/AOS%20Simulation/README.md,stable_release,fieldOfView,Technical compatibility
+tensorware,Tensorware AOS simulation,tensorware,https://github.com/tensorware/aos-simulation,,fieldOfView,Investigated but not implemented
+tensorwareDemo,AOS simulator interface,Tensorware,https://aos.tensorware.app/,,fieldOfView,Technical compatibility
+gazebo,Gazebo simulation resource,bostelma,https://github.com/bostelma/gazebo_sim,,voidPoints,Investigated but not implemented
+malaCode,MALA source,mala-project,https://github.com/mala-project/mala,,mala,Investigated and rejected | Supervisor-recommended
+malaDocs,MALA framework documentation,MALA project,https://mala-project.github.io/mala/,,mala,Investigated and rejected
+optunaCode,Optuna framework,optuna,https://github.com/optuna/optuna,,optuna,Technical compatibility
+spikify,Spikify signal encoding review,neuromorphic-polito,https://github.com/neuromorphic-polito/spikify,,,Investigated but not implemented
+sardCode,SARD v1.0 labels,gvessio,https://github.com/gvessio/uav-search-and-rescue/tree/v1.0,"v1.0, 8961f735580b9127e24f1a8bad3ad8bbbe1a3d03",sard,Dataset selection
+quantumDesign,High-speed cameras for UAV,Quantum Design Europe,https://qd-europe.com/hu/en/product/high-speed-cameras-for-drones/,,,Technical compatibility
+lblastMAP,L-BLAST 1000 high-speed camera and MAP2 drone kit,AOS Technologies,https://qd-europe.com/fileadmin/Mediapool/products/AOS/pdf/L-BLAST_1000.pdf,,,Technical compatibility
+imagingStudio,AOS Imaging Studio V4,AOS Technologies,https://www.aostechnologies.com/fileadmin/user_upload/accessories_leaflets/AOS_Imaging_Studio_V4.pdf,,,Technical compatibility
+byteCode,ByteTrack reference association,FoundationVision,https://github.com/FoundationVision/ByteTrack,,byteTrack,Supplementary foundational reference
+maskTransformer,Mask2Former implementation,facebookresearch,https://github.com/facebookresearch/Mask2Former,,mask2former,Supplementary foundational reference
+giouSite,Generalized IoU project,Stanford University,https://giou.stanford.edu/,,giou,Methodological background

@@ -1,0 +1,81 @@
+{
+  "academic_types": {
+    "article": 50,
+    "book": 1,
+    "inproceedings": 67,
+    "misc": 13
+  },
+  "academic_without_doi": 27,
+  "access": {
+    "Bibliographic evidence only": 121,
+    "DataCite": 23,
+    "Local PDF text inspected": 10,
+    "Manufacturer PDF inspected": 2,
+    "Official landing page": 69
+  },
+  "baseline": 7,
+  "category": {
+    "Airborne optical sectioning": 48,
+    "Anomaly detection": 3,
+    "Camera compatibility": 3,
+    "Drone swarms": 6,
+    "Evaluation protocols": 3,
+    "Forest and aerial datasets": 33,
+    "Historical optimization": 9,
+    "Light-field background": 14,
+    "Localization and confidence": 13,
+    "Multi-view geometry": 7,
+    "Multimodal fusion": 8,
+    "Object detection": 29,
+    "Segmentation and decoders": 14,
+    "Small objects": 4,
+    "Software and tracking": 4,
+    "Temporal tracking": 6,
+    "Transfer learning": 6,
+    "Vision foundations": 12,
+    "World models": 3
+  },
+  "components": 17,
+  "duplicates": {
+    "Merged preprint": 69,
+    "Rejected identifier": 2,
+    "Retained version": 2
+  },
+  "gaps": 11,
+  "implemented": 26,
+  "investigated": 29,
+  "kind": {
+    "Academic": 131,
+    "Dataset": 43,
+    "Technical": 51
+  },
+  "mappings": 291,
+  "origin": {
+    "Historical": 192,
+    "Supplementary": 33
+  },
+  "preprints": 13,
+  "rejected": 3,
+  "supervisor": 28,
+  "total": 225,
+  "undated": 67,
+  "unsuccessful": 11,
+  "usage": {
+    "Dataset selection": 44,
+    "Dataset selection | Supervisor-recommended": 19,
+    "Directly implemented | Supervisor-recommended": 1,
+    "Implemented with project-specific adaptation": 20,
+    "Implemented with project-specific adaptation | Supervisor-recommended": 5,
+    "Investigated and rejected": 2,
+    "Investigated and rejected | Supervisor-recommended": 1,
+    "Investigated but not implemented": 28,
+    "Investigated but not implemented | Supervisor-recommended": 1,
+    "Methodological background": 44,
+    "Software dependency | Technical compatibility": 7,
+    "Supplementary foundational reference": 33,
+    "Technical compatibility": 13,
+    "Used as a baseline": 6,
+    "Used as a baseline | Supervisor-recommended": 1
+  },
+  "without_doi": 98
+}

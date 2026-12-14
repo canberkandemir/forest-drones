@@ -1,0 +1,12 @@
+case,available,evidence,missing,attempts,researcher_input,resolution
+Mail,Supervisor email,Proposal and project notes,Original recommendation threads,Gmail required reauthentication,Yes,Supply relevant messages or restore access
+Chat,WhatsApp recommendations,Project notes,Original links and dates,No connected archive,Yes,Supply relevant excerpts
+Meetings,Decoder and camera discussion,Thermal registry and MR-27B,Exact recommended papers and slides,Compared local decks and reports,Yes,Confirm original links and which resources were recommended
+SARD,2021 shorthand,Proposal,Intended paper,2020 TinyYOLO paper and release recovered,Yes,Confirm citation before associating the 2021 mention
+HERIDAL,Original university download,Dataset inventory,Working original link,"University database page failed, mirror and paper identified",No,Check publisher for replacement URL
+VTUAV-det,Detection derivative,Dataset audit,Canonical derivative record,Original VTUAV tracking release identified,If available,Obtain derivative release citation
+Reciprocal data,JKU index,jkuDataIndex,Matching dataset,Both Zenodo records describe image fusion,No,Seek corrected deposit from maintainers
+Weekend case,Unspecified optimization example,MALA feasibility report,Exact demonstration,Framework documentation checked,Yes,Supply original example
+Platt scaling,Calibration terminology,Uncertainty review,Specific historical citation,Related calibration papers recovered,If available,Verify original edition and usage
+Conversion,Hybrid rate coding,ANN2SNN reports,Direct paper provenance,Compared DTSS and supplementary conversion source,If available,Supply original notes before claiming reproduction
+Detector,Deformable R-CNN,Proposal,Specific variant,Checked Faster R-CNN and deformable layers separately,If available,Confirm intended configuration

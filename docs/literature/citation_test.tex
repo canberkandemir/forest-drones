@@ -1,0 +1,17 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[ItalicFont=lmroman10-italic.otf,BoldFont=lmroman10-bold.otf]
+\setmonofont{lmmono10-regular.otf}
+\usepackage{xurl}
+\usepackage[colorlinks=true,citecolor=blue,urlcolor=blue]{hyperref}
+\providecommand{\BIBdecl}{\raggedright}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\noindent\textbf{LogXY bibliography verification}\par
+\noindent Publication, dataset and software controls
+\cite{dinov3}, \cite{aosRaw}, \cite{yolo11}.
+\nocite{*}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,226 @@
+key,section,role,scope
+visionTransformer,Vision foundations,Methodological background,Transformer patch tokens and architecture lineage
+dino,Vision foundations,Methodological background,Self-supervised attention and representation lineage
+dinov2,Vision foundations,Methodological background,Study packet and temporal feature background
+dinov3,Vision foundations,Implemented with project-specific adaptation | Supervisor-recommended,Dense feature backbone adapted for visible and thermal detection
+dinoWM,World models,Implemented with project-specific adaptation,Action-free feature prediction pilot with restricted planning scope
+dinoMVR,Transfer learning,Implemented with project-specific adaptation,Multi-layer medical readout adapted to detection with a new FCOS head
+lora,Transfer learning,Implemented with project-specific adaptation | Supervisor-recommended,Low-rank query and value updates on frozen transformers
+convnext,Transfer learning,Investigated but not implemented | Supervisor-recommended,Proposed compact family without a certified edge trial
+adamW,Transfer learning,Methodological background,Decoupled weight decay in decoder training
+resnet,Vision foundations,Supplementary foundational reference,Supporting background for the proposed R50 comparator
+yolo,Object detection,Methodological background,Single-stage lineage only. YOLO11 uses separate documentation
+fcos,Object detection,Implemented with project-specific adaptation,"Anchor-free classification, regression and centerness"
+fpn,Object detection,Implemented with project-specific adaptation,Multiscale feature pyramid baseline for head design
+tood,Object detection,Implemented with project-specific adaptation,Lightweight task-aligned head pilot
+atss,Localization and confidence,Methodological background,Adaptive positive assignment reference
+rtmdet,Object detection,Investigated and rejected,Rejected redundant head after feasibility assessment
+detr,Object detection,Implemented with project-specific adaptation | Supervisor-recommended,Bounded query-head adaptation. CUDA reproduction only prepared
+deformableDetr,Object detection,Investigated but not implemented,Multi-scale attention feasibility
+dinoDetector,Object detection,Investigated but not implemented,Denoising query detector distinct from feature backbones
+plainDetr,Object detection,Investigated but not implemented,Single-scale DETR feasibility
+rfDetr,Object detection,Investigated but not implemented,External architecture review without a matched pilot
+deimv2,Object detection,Used as a baseline,Official S variant zero-shot pilot using distilled features
+deim,Object detection,Supplementary foundational reference,Matching background for DEIMv2
+dfine,Object detection,Investigated but not implemented,Distribution refinement literature
+rtDetr,Object detection,Used as a baseline,RT-DETR-L bounded detector pilot
+fasterRCNN,Object detection,Investigated but not implemented,Two-stage baseline prepared
+dcn,Object detection,Investigated but not implemented,Deformable regression feasibility only
+maskRCNN,Segmentation and decoders,Supplementary foundational reference,Instance-mask reference for supervision differences
+fullyConvolutional,Segmentation and decoders,Supplementary foundational reference,Pixel-level prediction background
+unet,Segmentation and decoders,Used as a baseline,Original U-Net baseline under box labels and genuine masks
+nnunet,Segmentation and decoders,Implemented with project-specific adaptation | Supervisor-recommended,"Supervisor requested decoder family. Adapted principles only, no full automatic nnU-Net pipeline"
+dinoUnet,Segmentation and decoders,Implemented with project-specific adaptation,Medical decoder inspiration checked against implementation and adapted to thermal supervision
+mask2former,Segmentation and decoders,Investigated but not implemented,Universal segmentation alternative
+boxinst,Segmentation and decoders,Supplementary foundational reference,Contrast box supervision with local rectangle and heat-derived masks
+focalLoss,Localization and confidence,Implemented with project-specific adaptation,Focal normalization controls
+generalizedFocal,Localization and confidence,Implemented with project-specific adaptation,Distributional regression branch only
+giou,Localization and confidence,Implemented with project-specific adaptation,Generalized overlap regression comparison
+diou,Localization and confidence,Methodological background,Distance and aspect-sensitive regression design
+iouNet,Localization and confidence,Methodological background,Localization confidence as context for quality scoring
+varifocal,Localization and confidence,Supplementary foundational reference,Comparison for quality-aware classification
+calibration,Localization and confidence,Supplementary foundational reference,Reliability and post-hoc calibration background
+softNms,Localization and confidence,Methodological background,Suppression alternatives in thermal refinement
+learnedNms,Localization and confidence,Supplementary foundational reference,Learned suppression as methodological context only
+weightedBoxes,Multimodal fusion,Implemented with project-specific adaptation,Confidence-weighted coordinates extended with registration tolerance and modality-specific rules
+randomErasing,Transfer learning,Implemented with project-specific adaptation,Occlusion-aware augmentation
+occludedPedestrian,Localization and confidence,Methodological background,Occlusion sensitivity in pedestrian detection
+rx,Anomaly detection,Directly implemented | Supervisor-recommended,Reed and Yu spectral anomaly scoring baseline
+efficientAD,Anomaly detection,Implemented with project-specific adaptation | Supervisor-recommended,Masked-background adaptation after initial feasibility block
+patchcore,Anomaly detection,Supplementary foundational reference,Nearest-neighbor patch memory background only
+sahi,Small objects,Implemented with project-specific adaptation,Slicing adapted for thermal probability stitching and RGB box merging
+spectralEnhancement,Small objects,Investigated but not implemented,Tiny target feature enhancement review
+gradientStabilization,Small objects,Investigated but not implemented,Small-object gradient stability review
+kalman,Temporal association,Implemented with project-specific adaptation,Motion filtering adapted to observed centers
+byteTrack,Temporal association,Implemented with project-specific adaptation,Low-score association inspiration with project-specific lifecycle
+sort,Temporal association,Supplementary foundational reference,Association and filtering background
+radon,Geometric fusion,Methodological background,Integral transform used in inverse sectioning. English translation
+sfm,Geometric fusion,Methodological background,COLMAP pose reconstruction and sparse points
+cameraCalibration,Geometric fusion,Supplementary foundational reference,Intrinsics and distortion background
+multipleView,Geometric fusion,Supplementary foundational reference,Homography and reference-plane foundations
+multispectralFusion,Multimodal fusion,Supplementary foundational reference,"Architecture-level early, intermediate and late fusion context"
+dtss,Historical feasibility studies,Implemented with project-specific adaptation,Temporal masking adapted to a detection head
+scaleAndFire,Historical feasibility studies,Investigated but not implemented,One-step conversion deferred
+coco,Evaluation design,Methodological background,COCO representation and evaluation conventions
+forestPersons,Datasets and protocols,Dataset selection | Supervisor-recommended,Under-canopy visibility and split protocol
+forestBelongings,Datasets and protocols,Supplementary foundational reference,Newly identified workshop citation on the ETRI card. Historical evidence concerns the dataset.
+nomad,Datasets and protocols,Dataset selection | Supervisor-recommended,Cross-dataset occlusion and scale comparison
+wisard,Datasets and protocols,Dataset selection | Supervisor-recommended,Paired wilderness sample and registration audit
+heridal,Datasets and protocols,Dataset selection | Supervisor-recommended,Wilderness benchmark screened for transfer
+sard,Datasets and protocols,Dataset selection,Preliminary TinyYOLO publication. Distinguish the paper authors from the release creators.
+rgbtDrone,Datasets and protocols,Dataset selection | Supervisor-recommended,Paired tiny-person benchmark
+pop,Datasets and protocols,Dataset selection | Supervisor-recommended,Partially occluded infrared person dataset
+airesq,Datasets and protocols,Dataset selection,External high-resolution thermal transfer
+hitUAV,Datasets and protocols,Dataset selection,Thermal-only compatibility screen
+niiCu,Datasets and protocols,Dataset selection,Multispectral registration and acquisition screen
+pst900,Datasets and protocols,Dataset selection,Semantic-mask dataset suitability
+mfnet,Datasets and protocols,Dataset selection,Road-scene segmentation reference
+uavid,Datasets and protocols,Dataset selection,Aerial semantic segmentation screen
+kaist,Multimodal fusion,Dataset selection,Background on multispectral pedestrian benchmarks
+llvip,Multimodal fusion,Dataset selection,Low-light pairing background
+droneVehicle,Multimodal fusion,Supplementary foundational reference,Vehicle-only multimodal contrast
+swarmPSO,Swarm simulation,Supplementary foundational reference,Additional JKU-linked thesis on adaptive aperture optimization
+vtUav,Temporal association,Dataset selection,Original tracking benchmark only. VTUAV-det provenance remains separate
+isic2016,Segmentation and decoders,Dataset selection,Genuine-mask control benchmark
+isic2018,Segmentation and decoders,Dataset selection,Larger alternative screened for segmentation
+mala,Historical feasibility studies,Supplementary foundational reference,Materials-specific framework rejected for direct CV reuse
+optuna,Historical feasibility studies,Supplementary foundational reference,Methodological context for the proposed HPO workflow
+hybridConversion,Historical feasibility studies,Supplementary foundational reference,Conversion and rate coding context only
+goodProbabilities,Localization and confidence,Supplementary foundational reference,Post-hoc probability calibration background only
+weitefeld,AOS and visibility,Dataset selection | Supervisor-recommended,Weitefeld aerial anomaly benchmark
+tract,AOS and visibility,Investigated but not implemented,Camera trap temporal revelation study
+reasoning,AOS and visibility,Investigated but not implemented,Vision reasoning alternative for refocusing
+singleIntegral,AOS and visibility,Methodological background,Single and integral image fusion precedents
+saai,AOS and visibility,Implemented with project-specific adaptation,Anomaly integration and continuous thermal control
+combinedAOS,AOS and visibility,Methodological background,Combined classification across views
+inverseAOS,AOS and visibility,Implemented with project-specific adaptation,Temporal alignment and moving-only anomaly recovery
+foliageTracking,AOS and visibility,Implemented with project-specific adaptation,Camera-array observations and temporal association
+autonomousSAR,AOS and visibility,Dataset selection | Supervisor-recommended,Autonomous person classification and field dataset
+sarAOS,AOS and visibility,Dataset selection | Supervisor-recommended,Original Forest SAR proposal and AOS refocusing benchmark
+thermalAOS,AOS and visibility,Methodological background,Thermal synthetic aperture imaging
+airborneSectioning,AOS and visibility,Methodological background,Synthetic aperture refocusing principle
+voidPoints,AOS and visibility,Investigated but not implemented,Simulation and visibility prediction limits
+deepForest,AOS and visibility,Methodological background,Volumetric sampling and occlusion context
+reciprocal,AOS and visibility,Investigated but not implemented,Guided sampling through vegetation
+stereoAOS,AOS and visibility,Investigated but not implemented,Depth perception user study
+colorAnomaly,AOS and visibility,Methodological background,Color anomaly scoring for multispectral imaging
+fieldOfView,AOS and visibility,Methodological background,Field of view and canopy visibility
+poseReduction,AOS and visibility,Implemented with project-specific adaptation,Pose correction and focus comparison
+fastVisibility,AOS and visibility,Implemented with project-specific adaptation,Image-based focus and tilt search
+statisticalAperture,AOS and visibility,Methodological background,Occlusion statistics
+syntheticDrones,AOS and visibility,Methodological background,Airborne synthetic sampling
+eventCameras,AOS and visibility,Investigated but not implemented,Event sensor simulation review
+peering,AOS and visibility,Investigated but not implemented,Alternate-platform visibility literature
+wildfire,AOS and visibility,Investigated but not implemented,Temperature reconstruction in obscured scenes
+swarmTracking,Swarm simulation,Methodological background,Autonomous anomaly tracking precedents
+swarmStrategy,Swarm simulation,Methodological background,Occluded targets and swarm sampling prior
+acceleration,Swarm simulation,Investigated but not implemented,Motion constraints background
+nesting,AOS and visibility,Investigated but not implemented,Non-person aerial data exclusion
+lightVoxelizingLightFieldRecordings,Related work,Methodological background,Historical category D metadata screen only. Context for Voxelizing Light-Field Recordings
+lightOptimizedSamplingForViewInterpolation,Related work,Methodological background,Historical category D metadata screen only. Context for Optimized sampling for view interpolation in light fields using local dictionaries
+lightOptimizedSamplingForViewInterpolationOverlapping,Related work,Methodological background,Historical category D metadata screen only. Context for Optimized Sampling for View Interpolation in Light Fields with Overlapping Patches
+lightNonuniformSpatialDeformationOfLight,Related work,Methodological background,Historical category D metadata screen only. Context for Nonuniform spatial deformation of light fields by locally linear transformations
+lightGeneralizedDepthOfFieldLight,Related work,Methodological background,Historical category D metadata screen only. Context for Generalized Depth-of-Field Light-Field Rendering
+lightActiveGuidanceForLightField,Related work,Methodological background,Historical category D metadata screen only. Context for Active guidance for light-field photography on smartphones
+lightCodedExposureHdrLightField,Related work,Methodological background,Historical category D metadata screen only. Context for Coded exposure HDR light-field video recording
+lightRenderingGigarayLightFields,Related work,Methodological background,Historical category D metadata screen only. Context for Rendering Gigaray Light Fields
+lightLightFieldSupportedFastVolume,Related work,Methodological background,Historical category D metadata screen only. Context for Light-field supported fast volume rendering
+lightLightFieldRetargeting,Related work,Methodological background,Historical category D metadata screen only. Context for Light‐Field Retargeting
+lightPanoramaLightFieldImaging,Related work,Methodological background,Historical category D metadata screen only. Context for Panorama light-field imaging
+lightAdaptiveCodedAperturePhotography,Related work,Methodological background,Historical category D metadata screen only. Context for Adaptive Coded Aperture Photography
+lightLightFieldCaching,Related work,Methodological background,Historical category D metadata screen only. Context for Light-field caching
+lightLightFieldRetargetingWithFocal,Related work,Methodological background,Historical category D metadata screen only. Context for Light-field retargeting with focal stack seam carving
+forestRGB,Datasets and protocols,Dataset selection | Supervisor-recommended,Repository or access audit for ForestPersons
+forestIR,Datasets and protocols,Dataset selection | Supervisor-recommended,Repository or access audit for ForestPersonsIR
+belongings,Datasets and protocols,Dataset selection | Supervisor-recommended,Repository or access audit for ForestBelongings
+weitefeldData,AOS and visibility,Dataset selection | Supervisor-recommended,Repository or access audit for Weitefeld
+nomadData,Datasets and protocols,Dataset selection | Supervisor-recommended,Repository or access audit for NOMAD
+wisardData,Datasets and protocols,Dataset selection | Supervisor-recommended,Repository or access audit for WiSARD
+heridalMirror,Datasets and protocols,Dataset selection,Repository or access audit for HERIDAL third-party conversion
+sardData,Datasets and protocols,Dataset selection | Supervisor-recommended,Repository or access audit for SARD
+popData,Datasets and protocols,Dataset selection | Supervisor-recommended,Repository or access audit for POP
+rgbtData,Datasets and protocols,Dataset selection | Supervisor-recommended,Repository or access audit for RGBTDronePerson release and code
+airesqData,Datasets and protocols,Dataset selection,Repository or access audit for AIResQ full
+airesqBenchmark,Datasets and protocols,Dataset selection,Repository or access audit for AIResQ benchmark
+aosRaw,AOS and visibility,Dataset selection | Supervisor-recommended,Repository or access audit for AOS raw
+aosIntegral,AOS and visibility,Dataset selection,Repository or access audit for AOS integral
+aosAutonomous,AOS and visibility,Dataset selection,Repository or access audit for Autonomous person classification
+aosCombined,AOS and visibility,Dataset selection,Repository or access audit for Combined person classification
+aosArray,AOS and visibility,Dataset selection,Repository or access audit for Camera arrays
+aosInverse,AOS and visibility,Dataset selection,Repository or access audit for IAOS
+aosSwarm,Swarm simulation,Dataset selection,Repository or access audit for Official AOS swarm simulation
+aosAnomaly,AOS and visibility,Dataset selection,Repository or access audit for SAAI
+aosStereo,AOS and visibility,Dataset selection,Repository or access audit for Stereoscopic AOS
+aosFusionFirst,AOS and visibility,Dataset selection,Repository or access audit for Image fusion first deposit
+aosFusionLater,AOS and visibility,Dataset selection,Repository or access audit for Image fusion revised deposit
+aosSwarmField,Swarm simulation,Dataset selection,Repository or access audit for Autonomous swarm release
+deepForestData,AOS and visibility,Dataset selection,Repository or access audit for DeepForest simulation
+nestingData,AOS and visibility,Dataset selection,Repository or access audit for AOS nesting
+aosSynthetic,AOS and visibility,Dataset selection,Repository or access audit for AOS Simulation 33000 scenes
+fireData,AOS and visibility,Supplementary foundational reference,Additional official release for Wildfire release
+peeringData,AOS and visibility,Supplementary foundational reference,Additional official release for Peering release
+isicMasks,Segmentation and decoders,Dataset selection,Repository or access audit for ISIC 2016
+isicLarger,Segmentation and decoders,Dataset selection,Repository or access audit for ISIC 2018
+uavData,Datasets and protocols,Dataset selection,Repository or access audit for UAVid
+semanticDrone,Datasets and protocols,Dataset selection,Repository or access audit for Semantic Drone Dataset
+pstData,Datasets and protocols,Dataset selection,Repository or access audit for PST900
+mfData,Datasets and protocols,Dataset selection,Repository or access audit for MFNet
+hitData,Datasets and protocols,Dataset selection,Repository or access audit for HIT-UAV
+niiData,Datasets and protocols,Dataset selection,Repository or access audit for NII-CU MAPD
+vtData,Temporal association,Dataset selection,"Original tracking release, distinct from VTUAV-det"
+llvipData,Multimodal fusion,Dataset selection,Repository or access audit for LLVIP
+kaistData,Multimodal fusion,Dataset selection,Repository or access audit for KAIST multispectral
+droneVehicleData,Multimodal fusion,Supplementary foundational reference,Additional official release for DroneVehicle
+cocoData,Evaluation design,Dataset selection,Repository or access audit for COCO
+imagenetteData,Datasets and protocols,Dataset selection,Repository or access audit for Imagenette
+yolo11,Object detection,Used as a baseline | Supervisor-recommended,Ultralytics YOLO11 model documentation
+ultralytics,Object detection,Used as a baseline,Ultralytics detector implementation
+ultraRT,Object detection,Used as a baseline,Ultralytics RT-DETR documentation
+dinoCode,Vision foundations,Supplementary foundational reference,DINO self-supervision reference
+dinoTwoCode,Vision foundations,Supplementary foundational reference,DINOv2 encoders
+dinoThreeCode,Vision foundations,Software dependency | Technical compatibility,DINOv3 model and dense evaluation interfaces
+dinoWorldCode,World models,Methodological background,DINO-WM architecture reference
+dinoWorldSite,World models,Methodological background,DINO-WM project description
+torch,Reproducibility,Software dependency | Technical compatibility,PyTorch stable documentation
+torchMPS,Reproducibility,Supplementary foundational reference,Metal backend notes
+torchvision,Reproducibility,Software dependency | Technical compatibility,Torchvision detection operators
+hfTransformers,Vision foundations,Software dependency | Technical compatibility,Transformers model loading
+hfViTS,Vision foundations,Software dependency | Technical compatibility,DINOv3 ViT-S/16 LVD-1689M model card
+hfViTL,Vision foundations,Technical compatibility,DINOv3 ViT-L/16 LVD-1689M model card
+hfSat,Vision foundations,Technical compatibility,DINOv3 ViT-L/16 SAT-493M model card
+loraCode,Transfer learning,Supplementary foundational reference,Low-rank adaptation reference
+cocoAPI,Evaluation design,Software dependency | Technical compatibility,COCO evaluation API
+mmDetection,Object detection,Investigated but not implemented,MMDetection prepared workflows
+deimTwoCode,Object detection,Used as a baseline,Official DEIMv2 implementation
+hfDeimSmall,Object detection,Technical compatibility,DEIMv2-S COCO checkpoint card
+hfDeimLarge,Object detection,Technical compatibility,DEIMv2-L COCO checkpoint card
+hfDeimDocs,Object detection,Technical compatibility,Transformers DEIMv2 reference
+detrCode,Object detection,Supplementary foundational reference,Original DETR reference
+detectorDinoCode,Object detection,Investigated but not implemented,DINO detection code
+dFineCode,Object detection,Investigated but not implemented,D-FINE official code
+rfCode,Object detection,Investigated but not implemented,RF-DETR implementation
+rtCode,Object detection,Methodological background,RT-DETR implementation
+dinoUnetCode,Segmentation and decoders,Methodological background,Medical Dino U-Net implementation
+nnUnetCode,Segmentation and decoders,Methodological background,Self-configuring medical framework
+sahiCode,Small objects,Supplementary foundational reference,Slicing library reference
+colmapCode,Geometric fusion,Technical compatibility,COLMAP sparse point format
+colmapDocs,Geometric fusion,Supplementary foundational reference,COLMAP geometry documentation
+opencv,Geometric fusion,Supplementary foundational reference,Camera calibration and 3D reconstruction
+trackingDocs,Reproducibility,Software dependency | Technical compatibility,Weights and Biases experiment tracking
+jkuAOS,AOS and visibility,Technical compatibility,JKU code and publication index. Separate from AOS Technologies hardware.
+jkuDataIndex,AOS and visibility,Dataset selection,Official JKU AOS data index
+jkuSimulation,AOS and visibility,Technical compatibility,Official JKU AOS simulation index
+tensorware,AOS and visibility,Investigated but not implemented,Tensorware AOS simulation
+tensorwareDemo,AOS and visibility,Technical compatibility,AOS simulator interface
+gazebo,AOS and visibility,Investigated but not implemented,Gazebo simulation resource
+malaCode,Historical feasibility studies,Investigated and rejected | Supervisor-recommended,MALA source
+malaDocs,Historical feasibility studies,Investigated and rejected,MALA framework documentation
+optunaCode,Historical feasibility studies,Technical compatibility,Optuna framework
+spikify,Historical feasibility studies,Investigated but not implemented,Spikify signal encoding review
+sardCode,Datasets and protocols,Dataset selection,SARD v1.0 labels
+quantumDesign,Camera compatibility,Technical compatibility,High-speed cameras for UAV
+lblastMAP,Camera compatibility,Technical compatibility,L-BLAST 1000 high-speed camera and MAP2 drone kit
+imagingStudio,Camera compatibility,Technical compatibility,AOS Imaging Studio V4
+byteCode,Temporal association,Supplementary foundational reference,ByteTrack reference association
+maskTransformer,Segmentation and decoders,Supplementary foundational reference,Mask2Former implementation
+giouSite,Localization and confidence,Methodological background,Generalized IoU project
