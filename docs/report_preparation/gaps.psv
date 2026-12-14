@@ -1,0 +1,16 @@
+chapter|affected|gap|alternative|action|severity
+3|Academic technical claims|Metadata-only access to many works|Use implementation evidence for project choices|Inspect methodology and limitations pages before citing|high
+5|Historical FP compliance|Missing early calibration cutoffs|Report recorded threshold protocol only|Seek frozen calibration summaries, never tune retrospectively|high
+29|Run provenance|101 unverified historical W&B entries|Use archived artifacts with hashes|Resolve against owner logs or omit run-specific claims|medium
+7|Reconstructed curves|Raw ranked detections unavailable for some historical plots|Use original plots and scalar values separately|Verify candidate ordering, ties and truncation before redraw|high
+4|Image reuse|No blanket clearance for visual examples|Use aggregate charts|Check licence, anonymization, embedded text and metadata at full size|high
+4|Cross-dataset strata|Incomplete pose or acquisition metadata|Use only labeled strata|Document missing classes and denominators|medium
+21|C25 C26|Native camera timing, optics and thermal interface unverified|Manufacturer sheets and software perturbations|Obtain sensor-specific measurements before claiming performance|high
+20|C16 C17 C27|No real synchronized swarm validation|Six matched simulated worlds|Keep all motion claims simulation-specific|high
+26|C28|Independent operational validation absent|Bounded research comparisons|Exclude readiness and live SAR claims|high
+16|C07 C08 C09|Six LOSO scenes with repeated annotations|Macro LOSO estimates and available paired intervals|Qualify selection and avoid significance claims for rescue|high
+8|C03 C04|Historical IR validation exposure|Retain split disclosures|Require independent evidence for generalization|high
+10|Error galleries|Some historical plots lack raw point series|Archived chart or error table|Reconcile before vector redraw|medium
+25|Selective profile|Original selective summary lives outside Git|Registry E071 and final selection audit|Use verified snapshot, disclose local dependency|medium
+19|C13 C14 C15|No measured terrain or field occlusion ground truth|Ray diagnostics on synthetic worlds|Retain simulation boundary|high
+29|Chronology|Artifact dates can reflect inherited inputs|Use registry IDs and Git milestones|Avoid assigning experimental dates from filenames|medium

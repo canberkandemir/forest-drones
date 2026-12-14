@@ -1,0 +1,44 @@
+term|meaning|boundary|source
+DINOv3|Third-generation DINO self-supervised vision model|Use the proper model name. Distinguish the DINO detector.|dinov3
+ViT|Vision Transformer|Index patch size and model scale.|visionTransformer
+FCOS|Fully Convolutional One-Stage Object Detection|Anchor-free detection head.|fcos
+MVR|Multi-View Readout|Original medical feature readout. Views refer to representation perspectives.|dinoMVR
+Full-MVR|Full project implementation of Multi-View Readout|One image, multiple backbone blocks plus fine and coarse context. Separate from physical viewpoints.|src/forestpersons/dinov3_detector.py
+LoRA|Low-Rank Adaptation|Name adapted projections and rank.|lora
+PEFT|Parameter-efficient fine-tuning|Umbrella term for partial parameter updates.|lora
+FPN|Feature Pyramid Network|Distinguish from readout context branches.|fpn
+U-Net|U-shaped encoder–decoder network|Dino U-Net and nnU-Net are distinct.|unet
+RGB|Red, green and blue|Visible imagery.|forestRGB
+IR|Infrared|Specify thermal stream and sensor.|forestIR
+UAV|Unmanned aerial vehicle|Simulated and physical platforms distinguished.|hitUAV
+SAR|Search and rescue|Project application domain.|sarAOS
+AOS|Airborne Optical Sectioning|AOS Technologies is separately a hardware vendor.|airborneSectioning
+SAAI|Synthetic Aperture Anomaly Imaging|Continuous thermal adaptation identified separately.|saai
+IAOS|Inverse Airborne Optical Sectioning|Temporal motion alignment.|inverseAOS
+SAHI|Slicing Aided Hyper Inference|Tile logic depends on the branch.|sahi
+WBF|Weighted Boxes Fusion|Project adds registration tolerance.|weightedBoxes
+NMS|Non-maximum suppression|State suppression overlap separately from evaluation IoU.|src/forestpersons/mr07_multimodal_fusion.py
+IoU|Intersection over union|Box overlap in common coordinates.|src/forestpersons/evaluation.py
+AP|Average precision|AP25, AP50 and AP75 denote IoU 0.25, 0.50 and 0.75. COCO AP spans ten thresholds.|src/forestpersons/evaluation.py
+AR|Average recall|AR100 uses a 100-detection cap.|src/forestpersons/evaluation.py
+FROC|Free-response receiver operating characteristic|Ranked recall at a specified false-positive budget.|src/forestpersons/evaluation.py
+FP|False positive|Unmatched prediction at specified overlap. Separate empty controls.|src/forestpersons/evaluation.py
+TP|True positive|One-to-one detection match.|src/forestpersons/evaluation.py
+FN|False negative|Unmatched annotation.|src/forestpersons/evaluation.py
+AUROC|Area under the receiver operating characteristic curve|Specify pixel or patch unit.|src/forestpersons/mr21_saai.py
+COLMAP|Structure-from-motion and multi-view stereo software|Use the project name without inventing an expansion.|colmapDocs
+DEM|Digital elevation model|Terrain representation, no assumption of measured terrain.|multipleView
+FoV|Field of view|Give axis and degrees.|fieldOfView
+LOSO|Leave-one-scene-out|Scene-level split and macro averaging.|src/forestpersons/mr07_multimodal_fusion.py
+IDF1|Identity F1 score|Observed versus extrapolated tracks.|src/forestpersons/mr20b_tracking.py
+HOTA|Higher Order Tracking Accuracy|Report the specific single overlap setting.|src/forestpersons/mr20b_tracking.py
+ANN|Artificial neural network|Historical conversion control.|hybridConversion
+SNN|Spiking neural network|Conversion and masking separated.|dtss
+FP32|32-bit floating point|Preserve probability maps before thresholding.|src/forestpersons/mr26b_reconciliation_sahi.py
+FP16|16-bit floating point|Historical precision study only.|src/forestpersons/mr26b_reconciliation_sahi.py
+RX|Reed–Xiaoli anomaly detector|Thermal hot-only variant is one-dimensional.|rx
+MOTA|Multiple object tracking accuracy|Different from IDF1.|src/forestpersons/mr20b_tracking.py
+R25|Recall at IoU 0.25|Likewise R50 and R75. Declare threshold protocol.|src/forestpersons/evaluation.py
+GT|Ground truth|Repeated annotations need not be distinct people.|src/forestpersons/evaluation.py
+BCE|Binary cross entropy|Separate from soft Dice loss.|src/forestpersons/segmentation/losses.py
+CI|Confidence interval|Declare sampling unit and pairing.|src/forestpersons/mr07_multimodal_fusion.py

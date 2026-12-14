@@ -76,7 +76,23 @@ prior = index(old("complete_experiment_inventory"))
 
 def kind(e, r):
     s = r["status"].lower()
-    if e in ("E211", "E012", "E214", "E215"):
+    if e in (
+        "E001",
+        "E003",
+        "E005",
+        "E006",
+        "E099",
+        "E101",
+        "E105",
+        "E152",
+        "E163",
+        "E165",
+        "E186",
+        "E211",
+        "E012",
+        "E214",
+        "E215",
+    ):
         return "combined study and evaluation"
     if "smoke" in r["experiment"].lower():
         return "smoke"
@@ -127,8 +143,8 @@ def chapters_for(r):
         "phase5": 175,
         "phase7": 177,
         "phase8": 178,
-        "phase8b": 178,
-        "phase9": 179,
+        "phase8b": 179,
+        "phase9": 180,
         "phase10": 181,
         "phase10b": 182,
         "phase10d": 184,
@@ -160,6 +176,8 @@ def history():
         links[e].append(k)
         n = owners.get(e, 3)
         a = index(read(L + "literature_verification.csv"), "key")[k]["access"]
+        if k == "visionTransformer":
+            a = "Selected paper sections (tokenization and attention)"
         if k in ["lora", "fcos", "byteTrack"]:
             a = "Abstract inspected (arXiv)"
         if b["kind"] == "Dataset":
@@ -201,6 +219,36 @@ def history():
                 ),
             )
         )
+    # Each link ties a report concept to a specific project comparison.
+    # The citation supplies provenance only. Measurements come from the project.
+    template = {r["key"]: r for r in lit}
+    for g in src("contrasts"):
+        result = bench[g["file"] + "#" + g["rows"].split()[0]]
+        e = chapters_for(result)
+        for k in g["keys"].split():
+            r = registry[e]
+            links[e].append(k)
+            lit.append(
+                {
+                    **template[k],
+                    "id": e,
+                    "phase": r["phase"],
+                    "experiment": r["experiment"],
+                    "status": r["status"],
+                    "chapter": int(g["chapter"]),
+                    "report": locate(r"docs/reports/[\w.-]+\.md", r["primary_outputs"])
+                    or "docs/reports/mr13_final_benchmark_consolidation_2026-12-13.md",
+                    "implementation": locate(r"(?:src|scripts)/[\w./-]+\.py", r["entry_point"]),
+                    "artifact": result["source"],
+                    "use": "Method or resource context only",
+                    "claim": g["id"],
+                    "evidence_rows": g["rows"],
+                    "project_observation": g["claim"],
+                }
+            )
+    for r in lit:
+        for f in ("claim", "evidence_rows", "project_observation"):
+            r.setdefault(f, "")
     routes = defaultdict(list)
     records = defaultdict(list)
     for r in bench.values():
@@ -214,12 +262,35 @@ def history():
         if e in prior:
             assert all(prior[e][k] == re.sub(r"/Users/[^/]+", "~", v) for k, v in r.items()), e
         paths = locate(r"docs/reports/[\w.-]+\.md", t)
-        dates = sorted(set(re.findall(r"2026-?(1[012])-?([0-3]\d)", t)))
+        dates = sorted(set(re.findall(r"2026-?(1[012])-?([0-3]\d)", paths or r["primary_outputs"])))
         dates = ["2026-" + m + "-" + d for m, d in dates if 0 < int(d) <= 31]
+        if e == "E218":
+            dates = ["2026-12-14"]
+        if e == "E025":
+            dates = ["2026-12-09"]
+        context = ""
+        if 26 <= int(e[1:]) <= 45:
+            context = "docs/reports/forestpersons_phase1_phase2_2026-10-12.md"
+        if e == "E025":
+            context = "docs/reports/phase16c1_paired_statistical_validation_2026-12-09.md"
+        if e == "E092":
+            context = "docs/reports/dtss_train5000_val600_training_readiness_2026-10-20.md"
+        if e in ("E066", "E067"):
+            context = "docs/audit/repository_audit_2026-10-12.md"
+        if e == "E218":
+            context = "docs/literature/bibliography_audit_report.md"
+        assert not context or (BASE / context).is_file()
+
         hist.append(
             dict(
                 id=e,
                 first_artifact_date=min(dates, default=""),
+                period_source=context,
+                period_hint=(
+                    "October, initial baselines and infrastructure"
+                    if 26 <= int(e[1:]) <= 71
+                    else "October DTSS series" if e == "E092" else ""
+                ),
                 phase=r["phase"],
                 activity=r["experiment"],
                 type=kind(e, r),
@@ -298,7 +369,14 @@ def history():
             )
         )
     emit("negative_results_evidence_mapping", negative)
-    emit("complete_research_history", sorted(hist, key=lambda x: x["first_artifact_date"] or "Z"))
+    emit(
+        "complete_research_history",
+        sorted(
+            hist,
+            key=lambda x: x["first_artifact_date"]
+            or ("2026-10-20" if x["id"] == "E092" else "2026-10" if x["period_hint"] else "Z"),
+        ),
+    )
     emit("experiment_to_report_mapping", ex)
     emit("literature_to_evidence_mapping", lit)
     emit(
@@ -365,7 +443,7 @@ def metrics():
         assert digest(p) == prov[p]["sha256"], p
     for g in src("contrasts"):
         c = int(g["chapter"])
-        keys = chs[c]["citations"]
+        keys = g["keys"]
         gid = g["id"]
         members = []
         values = []
@@ -549,7 +627,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Refresh the derived evidence files")
     args = parser.parse_args()
+    import sys
+
+    if __package__:
+        from . import planning
+    else:
+        import planning
     data = core()
+    planning.generate(sys.modules[__name__], data)
     for k, v in outputs.items():
         p = E / k
         assert not re.search(r"/(?:Users|home)/[^/]+/|hf_[A-Za-z0-9]{24,}|ghp_\w+", v), k

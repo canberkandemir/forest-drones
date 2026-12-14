@@ -10,7 +10,7 @@ def test_rebuild_evidence():
 def test_report_coverage():
     ex, lit, negatives = b.history()
     assert len(ex) == 218 and len(negatives) == 98
-    assert len(lit) == 291 and len({r["key"] for r in lit}) == 225
+    assert len(lit) == 349 and len({r["key"] for r in lit}) == 225
     assert sum(x["benchmark_family_rows"] for x in ex) == 7133
     assert b.owners["E214"] == 20
     assert b.owners["E031"] == 7
@@ -32,3 +32,40 @@ def test_preparation_scope():
     assert len(b.final("pipeline_routing")) == 20
     assert len(b.final("pipeline_profiles")) == 30
     assert len([r for r in b.objectives() if r["class"] == "A"]) == 25
+
+
+def test_planning_and_dependencies():
+    from docs.report_preparation import planning
+
+    data = b.core()
+    planning.generate(b, data)
+    for name, text in b.outputs.items():
+        assert (b.E / name).read_text(encoding="utf8") == text
+    assert len(b.src("chapters")) == 29
+    assert len(b.src("formulas")) == 48
+    assert len(b.src("algorithms")) == 15
+    claims = b.index(data[3])
+    for link in data[1]:
+        if link["claim"]:
+            claim = claims[link["claim"]]
+            assert link["artifact"] == claim["canonical"]
+            assert link["key"] in claim["keys"].split()
+    assert {x["claim"] for x in data[1] if x["claim"]} == {g["id"] for g in data[4]}
+
+
+def test_no_private_figures_published():
+    assert not list(b.E.rglob("*.png"))
+    assert not list(b.E.rglob("*.pdf"))
+    for row in b.src("assets"):
+        assert not row["path"].startswith("/")
+        assert row["experiment"] in b.registry
+        assert int(row["width"]) > 0 and int(row["height"]) > 0
+
+
+def test_reconciliation():
+    assert len(b.read(b.L + "missing_unverified_references.csv")) == 11
+    assert sum(x["role"] == "unverified" for x in b.old("wandb_reconciliation")) == 101
+    for g in b.src("contrasts"):
+        for i in g["statistics"].split():
+            s = b.old("statistical_evidence")[int(i) - 2]
+            assert float(s["low95"]) <= float(s["high95"])

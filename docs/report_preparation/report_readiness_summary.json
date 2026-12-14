@@ -1,0 +1,46 @@
+{
+  "algorithms": 15,
+  "benchmark_rows": 7133,
+  "charts": 15,
+  "checkpoint_records": 11,
+  "claims": {
+    "Documentation": 1,
+    "Pilot": 12,
+    "Qualified": 12,
+    "Unsupported": 3
+  },
+  "comparisons": 24,
+  "directions": {
+    "A": 25,
+    "B": 4,
+    "C": 3,
+    "D": 3,
+    "E": 2
+  },
+  "figures": 53,
+  "formulas": 48,
+  "gaps": 26,
+  "literature_links": 349,
+  "metrics": 49,
+  "negative_catalog": 98,
+  "pages": 113,
+  "profiles": 30,
+  "proposal": {
+    "Blocked": 1,
+    "Evaluated": 13,
+    "Feasibility": 2,
+    "Outside scope": 1,
+    "Partial": 7,
+    "Unsuccessful": 1
+  },
+  "registry": 218,
+  "routes": 20,
+  "source_files": 172,
+  "stage": "10.2",
+  "status": "Evidence planning only, limitations retained",
+  "tables": 43,
+  "terms": 43,
+  "unique_keys": 225,
+  "workbook_sha256": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+  "workbook_sheets": 116
+}

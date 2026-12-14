@@ -1,0 +1,35 @@
+kind|chapter|title|source|fields|scope
+table|21|Sensor and calibration requirements|Fcamera_requirements|interface and fallback|Documentary compatibility only
+table|26|Claim limits by profile|Fscientific_limitations|protocol and limitation|No deployment claim
+table|4|Dataset composition and split exposure|Rdataset_inventory|images, annotations and permissions|Check historical counts per subset
+table|6|Encoder, head and training configuration|Fcheckpoint_manifest|training set, backbone and head|Selected checkpoints only
+table|5|Preprocessing and input resolution|Fcheckpoint_manifest|preprocessing, identifier|Distinguish sensor and model transforms
+table|5|Evaluation definitions|Rmetric_definitions|units and boundaries|Include operating point versus ranking
+table|9|Scaling and adaptation controls|Rcomparison_groups|Data scaling rows|Do not imply all budgets completed
+table|10|Ranking versus candidate coverage|Rnegative_results|E179 and E165|Post-NMS counts are diagnostics
+table|11|Joint detection and segmentation ablations|Rcomparison_groups|Boxes and segmentation group|Separate training modes
+table|23|Which comparisons are valid|Rcomparability_audit|categories and restrictions|Apply tighter restrictions in claim ledger
+table|24|Negative and interrupted outcomes|Rnegative_results|status, baseline, result|Include context rows without implying failure
+table|25|Candidate selection and alternatives|Fcandidate_selection_audit|rationale, alternative and status|Application-specific criteria
+table|25|Routing decisions|Fpipeline_routing|prerequisite, profile, alternative|No automated deployment
+table|25|Threshold provenance|Fcalibration_manifest|threshold and settings|No threshold transfer
+table|2|Proposal fulfillment|Presearch_objective_fulfillment|status and scope|Separate later recommendations
+table|3|Literature provenance|Pliterature_to_evidence_mapping|origin and access|Cite after content review
+table|29|Reproducibility and run provenance|Freproducibility_manifest|commit, entry, run and source|Check legacy local record separately
+table|13|Raw and integral data|Rdataset_inventory|AOS sources and scene counts|Projection changes labels
+table|27|Outstanding validation needs|Pmissing_evidence_register|blocked claims and alternatives|No future results
+bar|7|RGB detector AP50 and paired intervals|C01|AP50, group bootstrap differences|Keep interval on differences
+curve|7|Precision versus recall across label budgets|V49|ranked precision and recall|Existing plot only. Recover raw curve points before redrawing
+curve|16|Pooled FROC by fusion order|V33|IoU25 recall versus FP/image|Existing curve only. Mark 0.425, no LOSO cutoff inference
+scatter|16|Localization and false alarms|C09|AP50 and LOSO FP25|Separate axes, no composite rank
+line|19|Canopy coverage and target visibility|V37|nominal coverage and R25|Simulated, do not equate ray occlusion with area
+line|18|Altitude sensitivity|V40|altitude and recall|Hold FoV and viewpoint count fixed within series
+line|21|Pose perturbations|V28|rotation, translation, AP50|O6 only, keep units separate
+line|21|Focus depth sensitivity|C19|depth error and R25|Only selected endpoints in ledger. Use full sweep from native file
+bar|20|Moving hits and ghosts|C16|moving_tp and moving_ghost_count|Use common time reference
+dot|17|Observed tracking metrics|V53|IDF1 and HOTA|Two episodes, no extrapolated outputs
+heatmap|4|Pose and visibility recall|V52|conditional recall and annotation counts|Image-disjoint, source groups previously examined
+map|19|Coverage and blind cells|V16|ray intersections and support|Illustrative synthetic oracle
+scatter|10|Recall versus FP/image and latency|V23|operating recall and measured costs|Do not pool protocols
+line|20|Timestamp errors|V45|jitter and recall|Synthetic perturbation only
+bar|15|Paired fusion methods|V03|within-pair FROC|Separate raw and integral panels
