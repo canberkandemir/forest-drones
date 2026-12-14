@@ -96,7 +96,7 @@ Following supervisor Dr. Davide Baroli's direction and completion of `MR-29`, th
 7. **`MR-27B`** — AOS Camera Compatibility & Geometric Robustness — **COMPLETED** (2026-12-13, [technical report](../reports/mr27b_camera_compatibility_2026-12-13.md), W&B `05035byl`)
 8. **`MR-13`** — Final Benchmark Consolidation — **COMPLETED** (2026-12-13, [technical report](../reports/mr13_final_benchmark_consolidation_2026-12-13.md), 110 sheets, W&B `za4goo6z`)
 9. **Final Model & Pipeline Selection** — **COMPLETED** ([selection record](../reports/final_model_pipeline_selection_2026-12-13.md), 116 sheets, W&B `iyz4y6n0`)
-10. **`MR-15`** — Final Project Handover — **10.3 COMPLETE · AWAITING REVIEW**. Follow the [handover sequence](#handover-sequence).
+10. **`MR-15`** — Final Project Handover — **10.4 COMPLETE · AWAITING REVIEW**. Follow the [handover sequence](#handover-sequence).
 
 > **Archived / Outside Active Scope (per Supervisor Direction, Preserving All Completed Artifacts & Configs):**
 > HPC cluster training, full-dataset training (`MR-09`, `MR-10`, `MR-11`), retraining, memory optimization, INT8/FP16 quantization, latency optimization, physical drone experiments, and edge deployment (`MR-14`) are **outside active project scope**. All previously completed cluster handover documentation, Claude Code skill (`logxy-cluster`), `configs/hpc/*` templates, and full-dataset manifests/scripts remain preserved verbatim for reference.
@@ -105,7 +105,7 @@ Following supervisor Dr. Davide Baroli's direction and completion of `MR-29`, th
 
 ## Handover sequence
 
-Nine of ten stages are complete. The researcher must review the showcase and explicitly initiate 10.4 before writing begins. Each sub-stage depends on completion of its predecessor. Apply the [permanent writing standards](REPORT_WRITING_STANDARDS.md) throughout. Stages 10.4–10.12 remain planned.
+Nine of ten stages are complete. The researcher must review the completed internal technical report and explicitly initiate 10.5 before university report writing begins. Each sub-stage depends on completion of its predecessor. Apply the [permanent writing standards](REPORT_WRITING_STANDARDS.md) throughout. Stages 10.5–10.12 remain planned.
 
 ### 10.1 Complete Literature & Bibliography Audit
 
@@ -140,6 +140,8 @@ Completed on 2026-12-14. Review the [evidence audit](../report_preparation/resea
 Completed on 2026-12-14. The [README](../../README.md), [gallery](../showcase/README.md), [validation record](../showcase/validation.md) and [asset manifest](../showcase/asset_manifest.csv) cover the full research sequence. Keep restricted examples local. No new experiments or report writing.
 
 ### 10.4 Final Technical Research Report
+
+Completed on 2026-12-14 for internal review. The [build notes](../../reports/technical/README.md) and [validation counts](../../reports/technical/summary.json) document a 102-page LaTeX report with 27 chapters and six appendices. No public release of the manuscript or PDF. The reviewed technical report will be the source for Stage 10.5.
 
 - Comprehensive English LaTeX research report for LogXY and Davide.
 - Flexible target of approximately 80–120 pages.
@@ -278,7 +280,7 @@ Full per-item specifications (15 fields each) live in [`docs/benchmarks/master_r
 | **8A** | `MR-13` | Final Comprehensive Benchmark Consolidation and Scientific Evidence Audit | **COMPLETED** (2026-12-13) | Local CPU | 215 registry entries, 7,133 source records, 365 historical runs. Selection is recorded separately in stage 9. |
 | **8B** | `MR-14` | Phase 18 — Optimization & Deployment (CUDA/edge profiling, FP16/BF16, INT8 quantization, distillation/pruning, ONNX/TensorRT, Jetson) | **ARCHIVED — OUTSIDE ACTIVE SCOPE (PER SUPERVISOR DIRECTION)** | External CUDA / Edge (archived) | Archived per supervisor direction (2026-12-13); memory optimization, quantization, latency optimization, and edge deployment are no longer active scope |
 | **9** | Selection | Final Model & Pipeline Selection | **COMPLETED** | Local CPU | 18 original candidates, 30 profiles, 11 verified checkpoint hashes |
-| **10** | `MR-15` | Final Deliverables & Project Handover (reproducible repo, final checkpoint inventory, technical report, cumulative W&B workbook, slides, supervisor handover) | **10.3 COMPLETE · AWAITING REVIEW** | Local | Full auditability, verified W&B dashboards, clean GitHub history |
+| **10** | `MR-15` | Final Deliverables & Project Handover (reproducible repo, final checkpoint inventory, technical report, cumulative W&B workbook, slides, supervisor handover) | **10.4 COMPLETE · AWAITING REVIEW** | Local | Full auditability, verified W&B dashboards, clean GitHub history |
 | **Cond.** | `MR-16` | Conditional MALA / Weekend Large-Scale Test Cases (*"hige case"*) | **ON HOLD (AWAITING SUPERVISOR INPUT)** | TBD | Keep isolated from CV pipeline until Davide specifies exact files, domain, and objective |
 
 ---
