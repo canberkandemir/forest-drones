@@ -1,0 +1,25 @@
+id,title,chapter,records,baseline,domain,restriction,interval_rows
+C01,Conventional RGB,7,mr24_sar_all_families#2 mr24_sar_all_families#3 mr24_sar_all_families#4,mr24_sar_all_families#2,real imagery,"Image-disjoint, source folders exposed. Recipes differ.",19 27
+C02,Frozen versus LoRA,9,mr24_sar_all_families#3 mr24_sar_all_families#4,mr24_sar_all_families#3,real imagery,Use the paired interval before discussing reliability.,35
+C03,Thermal adaptation at 1000,8,mr24_sar_all_families#27 mr24_sar_all_families#28 mr24_sar_all_families#29,mr24_sar_all_families#27,real imagery,Validation only. Keep the actual FP50 separate from FP25.,
+C04,Thermal adaptation at 3000,8,mr24_sar_all_families#30 mr24_sar_all_families#31,mr24_sar_all_families#30,real imagery,No independent confirmation of the selected configuration.,
+C05,FCOS versus decoder at 400,11,mr24_sar_all_families#24 mr24_sar_all_families#25 mr24_sar_all_families#36 mr24_sar_all_families#37,mr24_sar_all_families#24,real imagery,Different losses and calibration. Boxes do not establish pixel accuracy.,
+C06,Single and multi-view thermal,14,mr28_pipeline_comparison#3 mr28_pipeline_comparison#6,mr28_pipeline_comparison#3,real imagery,Six positive scenes. Repeated viewpoints and unequal input counts.,
+C07,Maximum recall,16,mr28_pipeline_comparison#6 mr28_pipeline_comparison#13,mr28_pipeline_comparison#6,real imagery,"Fold overlap. Point estimate only, no claim of significance.",
+C08,Alignment-tolerant WBF,16,mr28_pipeline_comparison#6 mr28_pipeline_comparison#12 mr28_pipeline_comparison#13,mr28_pipeline_comparison#6,real imagery,Intervals compare WBF to thermal only.,11 12 13
+C09,Maximum localization,16,mr28_pipeline_comparison#6 mr28_pipeline_comparison#8,mr28_pipeline_comparison#6,real imagery,No budget-compliance claim. Paired intervals concern LOSO measures only.,2 3 4
+C10,Paired raw AOS,15,mr07_fusion_benchmark#207 mr07_fusion_benchmark#209 mr07_fusion_benchmark#214 mr07_fusion_benchmark#219,mr07_fusion_benchmark#207,real imagery,Same heterogeneous pair. Pooled FROC is not frozen recall.,
+C11,Conditional slicing,18,mr29_sahi_high_altitude#22 mr29_sahi_high_altitude#23,mr29_sahi_high_altitude#22,simulation,"Nine references. Fixed subset, no validated automatic trigger.",
+C12,Thermal slicing cost,18,mr29_sahi_high_altitude#20 mr29_sahi_high_altitude#21,mr29_sahi_high_altitude#20,simulation,Synthetic only. Full frame and tiles have different compute costs.,
+C13,Canopy extremes,19,mr29_occlusion_sensitivity#8 mr29_occlusion_sensitivity#62,mr29_occlusion_sensitivity#8,simulation,Three scenes per condition. No universal occlusion threshold.,
+C14,Low contrast,19,mr29_environmental_sensitivity#63,descriptive,simulation,Simulator temperature contrast only. No sensor guarantee.,
+C15,Physical coverage,19,mr22_adaptive_viewpoint_selection#21 mr22_adaptive_viewpoint_selection#26,mr22_adaptive_viewpoint_selection#21,simulation,Sixteen viewpoints. Clear rays require simulator truth.,
+C16,Moving thermal,20,mr30_final_candidate_comparison#4 mr30_final_candidate_comparison#5,mr30_final_candidate_comparison#4,simulation,"Six matched simulated worlds, 18 targets, 1.2 m/s. Acquisition duration differs.",124
+C17,Moving fusion,20,mr30_final_candidate_comparison#5 mr30_final_candidate_comparison#7 mr30_final_candidate_comparison#8 mr30_final_candidate_comparison#9,mr30_final_candidate_comparison#5,simulation,Synthetic schedules. Avoid extrapolating a one-target difference.,
+C18,Observed tracking,17,mr30_temporal_tracking_analysis#2 mr30_temporal_tracking_analysis#3 mr30_temporal_tracking_analysis#4 mr30_temporal_tracking_analysis#5 mr30_temporal_tracking_analysis#6,mr30_temporal_tracking_analysis#2,simulation,Two synthetic episodes. Input pipelines differ. No tracker-only causal effect.,
+C19,Focus depth,21,mr27b_altitude_depth_robustness#4 mr27b_altitude_depth_robustness#12,mr27b_altitude_depth_robustness#4,real imagery,"Real O6 imagery, software perturbation, five references, nominal FP exceeds target.",
+C20,Localization at nominal geometry,21,mr27b_altitude_depth_robustness#4 mr27b_altitude_depth_robustness#5,mr27b_altitude_depth_robustness#4,real imagery,One validation flight. No native L-BLAST trial.,
+C21,Mountain transfer,22,phase15_cross_dataset_generalization#8 phase15_cross_dataset_generalization#9,phase15_cross_dataset_generalization#8,real imagery,Pilot200. No cross-domain ranking versus source data.,
+C22,Integral transfer,22,phase15_cross_dataset_generalization#11 phase15_cross_dataset_generalization#12,phase15_cross_dataset_generalization#11,real imagery,Only 18 integral images. Do not pool target domains.,
+C23,Continuous thermal anomaly integration,12,aos_real_approaches_1_to_7#8,descriptive,real imagery,Shared AOS folds. Separate heatmap and box metrics.,
+C24,Joint clustering,16,mr28_pipeline_comparison#6 mr28_pipeline_comparison#14,mr28_pipeline_comparison#6,real imagery,Pipeline changes prevent attributing the difference to one operation.,14 15 16

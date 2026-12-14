@@ -1,0 +1,30 @@
+title|question|design|audit|citations|pages|registry
+Abstract|Which findings survive the evaluation restrictions?|Scope and denominators|Principal trade-offs and limits|dinov3|1|
+Objectives|Which original objectives received evidence?|Proposal and later recommendations|Fulfillment and deferrals|dinov3 forestPersons|2|
+Related work|Which ideas came from prior research?|Representation and detector lineage|Aperture and thermal precedents|dinov3 dinoMVR sarAOS|5|218
+Datasets and analysis|Which annotations support each comparison?|Access, pose, belongings and visibility|Split integrity and registration|forestPersons belongings wisard|5|4 16 26-29 97 126 155 159 162 170 181-186 190 195
+Experimental protocols|How were operating points fixed?|Calibration, ranking and matching|Uncertainty and exposure|coco calibration|5|25 153 202 207-208
+Foundation models and heads|Which representations support detection?|Frozen features and FCOS assignment|Readout capacity and sharing|dinov3 dinoMVR fcos fpn|5|23 37-44 52-53 55-56 58-60 64 67 80 98 122-123 132-134 139 148
+RGB detection|Which single-frame RGB baseline performed best?|Pretraining and supervised baselines|Selective rescue and false alarms|yolo11 fcos|4|30-34 61 66 68 70-71 107 117 125 149 189 192
+Thermal detection|How does adaptation change recall and false alarms?|Zero-shot and adapted heads|Thermal scaling and YOLO controls|forestIR lora yolo11|4|154 156-157 174-175 193 198 204
+Adaptation|How sensitive are results to label budget and initialization?|LoRA, nesting and satellite weights|Augmentation and interrupted controls|lora hfSat randomErasing|4|46-51 81-82 85 87-89 118 124 187-188 199-201 206 209
+Localization and confidence|Can ranking recover accurate boxes?|Regression, assignment and quality scores|NMS, top-k, oracle coverage and calibration|giou generalizedFocal learnedNms|4|54 57 69 83 99-106 115-116 119-121 165 177-179 210
+Decoders and masks|How does supervision change localization?|U-Net, pseudo masks and joint heads|Decoder failures and mask provenance|dinoUnet unet nnunet|4|13 19-20 158 160-161 163-164 168-169 171-173
+Anomaly detection|Can background scores complement supervised boxes?|RX, patch neighbours and EfficientAD|Thermal SAAI and false alarms|rx patchcore efficientAD saai|3|6 35-36 45 111-114 150-151
+Airborne optical sectioning|Which observations support refocusing?|Raw, integral and COLMAP evidence|Plane and focus assumptions|sarAOS airborneSectioning|4|15 17-18 93 109-110
+Geometric multi-view fusion|When do additional views recover people?|Feature alignment and projected boxes|Exact FP32 maps and support|multipleView sarAOS|5|7 11 75-78 152
+RGB–thermal fusion|Which paired inputs permit fusion?|Early, feature and decision fusion|Alignment errors and asymmetric rescue|weightedBoxes multispectralFusion|4|3 94-96 128-131 135-138 140-144 180
+Combined fusion|How does fusion order affect localization?|Thermal priority and weighted boxes|Refinement before geometric consensus|weightedBoxes multipleView|5|2
+Temporal methods|What survives motion and identity association?|DINO-WM, IAOS and Radon|Kalman and low-score association|dinoWM inverseAOS radon kalman byteTrack|4|9-10 22 191 211
+Small targets|When is tiling useful?|Pixel footprint and resolution|Tiled thermal and multimodal costs|sahi|3|8 21 84
+Simulation and coverage|How does canopy obscure the search area?|Ray visibility, scene controls and texture|Viewpoint selection and physical blind spots|reciprocal fieldOfView|4|1 5
+Synchronized acquisition|How does exposure timing affect moving targets?|Sequential and synchronized schedules|Ghosts, motion and sampling|swarmStrategy aosSwarm|4|214
+Camera compatibility|Which sensor and geometry assumptions matter?|RGB, monochrome and thermal requirements|Depth, poses, blur, exposure and frame selection|lblastMAP imagingStudio quantumDesign|4|14 215
+Cross-dataset transfer|How much evidence transfers to a new domain?|Weitefeld, SARD, NOMAD and POP|Target adaptation and label mismatch|weitefeld sardData nomad pop|3|24 72-74 108 176 194 196-197 203
+Consolidated results|Which contrasts share evaluation conditions?|Matched controls and units|Ranked versus fixed decisions|coco|3|12 145 166 205 216
+Negative findings|Which directions failed or stopped?|Controlled regressions and cost|Blocked studies, precision and SNN pilots|dtss hybridConversion|4|65 79 86 90-92 146-147
+Selection and architecture|Which profiles apply to available inputs?|Candidate criteria and fallback routes|Interface, calibration and checkpoint lineage|dinov3 dinoUnet|4|217
+Limitations|Which claims require independent validation?|External validity and access|Selection effects and missing evidence|forestPersons|3|62 63 213
+Conclusions and future research|Which remaining questions follow from supported claims?|Bounded synthesis|Independent validation priorities|dinov3|2|
+References|Which sources support the text?|IEEE key selection|Access and link checks||5|
+Technical appendices|How can evidence be reproduced?|Registry, configurations and environment|Manifest checks and historical exceptions||6|127 167 212

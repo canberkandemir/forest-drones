@@ -1,0 +1,219 @@
+id,first_artifact_date,phase,activity,type,status,chapter,registry_row,reports
+E031,2026-10-10,phase2_published_baselines,YOLO11n/YOLO11s pretrained val600 grid,research record,completed,7,32,
+E047,2026-10-10,phase3_dinov3,DINOv3 LoRA + FCOS train400 pilot,research record,completed,9,48,
+E048,2026-10-10,phase3_dinov3,DINOv3 LoRA + FCOS train5000 pilot,research record,completed,9,49,
+E051,2026-10-10,phase3_dinov3,DINOv3 ViT-L web vs satellite LoRA FCOS train400 short336 pilot,research record,completed,9,52,docs/reports/dinov3_vitl_web_sat_train400_short336_2026-10-13.md
+E053,2026-10-10,phase3_dinov3,DINOv3 ViT-S LoRA FPN FCOS train400 pilot,research record,completed,6,54,docs/reports/dinov3_lora_fpn_fcos_train400_pilot_2026-10-13.md
+E054,2026-10-10,phase3_dinov3,DINOv3 ViT-S LoRA FCOS GIoU localization loss train400 comparison,research record,completed,10,55,docs/reports/dinov3_lora_fcos_giou_train400_comparison_2026-10-13.md
+E055,2026-10-10,phase3_dinov3,DINOv3 ViT-S LoRA YOLO-style DFL/IoU head train400 pilot,research record,completed,6,56,docs/reports/dinov3_lora_yolo_head_train400_pilot_2026-10-13.md
+E056,2026-10-10,phase3_dinov3,DINOv3 ViT-S LoRA YOLO-style quality branch train400 control,research record,completed,6,57,docs/reports/dinov3_lora_yolo_quality_branch_train400_control_2026-10-14.md
+E057,2026-10-10,phase3_dinov3,DINOv3 ViT-S LoRA FCOS lightweight RoI refiner train400 pilot,research record,completed,10,58,docs/reports/dinov3_lora_fcos_roi_refiner_train400_pilot_2026-10-14.md
+E059,2026-10-10,phase3_dinov3,DINOv3 ViT-S LoRA FCOS stride-16 vs stride-8 train400 control,research record,completed,6,60,docs/reports/dinov3_lora_stride8_fcos_train400_comparison_2026-10-14.md
+E060,2026-10-10,phase3_dinov3,DINOv3 ViT-S LoRA FCOS focal normalization train400 control,research record,completed,6,61,docs/reports/dinov3_lora_fcos_focal_normalization_train400_2026-10-14.md
+E061,2026-10-10,phase3_dinov3,YOLO11s vs DINOv3 LoRA FCOS paired val600 error analysis,research record,completed,7,62,docs/reports/forestpersons_yolo11s_dinov3_lora_paired_error_analysis_2026-10-15.md
+E064,2026-10-10,phase3_dinov3,Frozen DINOv3 MVR FCOS train5000 comparison,research record,completed,6,65,
+E068,2026-10-10,phase3_dinov3,Official DEIMv2-S COCO zero-shot ForestPersons pilot,research record,completed,7,69,docs/reports/deimv2_s_zero_shot_forestpersons_2026-10-15.md
+E069,2026-10-10,phase3_dinov3,DINOv3 ViT-S LoRA FCOS IoU-quality head train400 control,research record,completed,10,70,docs/reports/dinov3_lora_fcos_iou_quality_train400_2026-10-15.md
+E070,2026-10-10,phase3_dinov3,YOLO11s + DINOv3 LoRA FCOS selective prediction fusion,research record,completed,7,71,docs/reports/forestpersons_yolo_dinov3_selective_fusion_2026-10-15.md
+E080,2026-10-10,phase3_dinov3,DINOv3 MVR native-only readout ablation,research record,completed,6,81,docs/reports/dinov3_mvr_native_ablation_results_2026-10-23.md
+E032,2026-10-12,phase2_published_baselines,YOLO11s fine-tuned train5000,research record,completed,7,33,
+E041,2026-10-12,phase3_dinov3,DINOv3 FCOS head train5000,research record,completed,6,42,
+E046,2026-10-12,phase3_dinov3,DINOv3 LoRA + FCOS infrastructure,preparation,prepared,9,47,
+E052,2026-10-12,phase3_dinov3,DINOv3 ViT-S LoRA lightweight FPN FCOS implementation,preparation,prepared,6,53,docs/reports/dinov3_lora_fpn_fcos_implementation_2026-10-13.md
+E058,2026-10-12,phase3_dinov3,DINOv3 ViT-S LoRA stride-8 FCOS implementation,preparation,prepared,6,59,docs/reports/dinov3_lora_stride8_fcos_implementation_2026-10-14.md
+E081,2026-10-12,phase3_dinov3,DINOv3 Full MVR nested label-efficiency study,research record,completed,9,82,docs/reports/dinov3_mvr_label_efficiency_results_2026-10-23.md
+E082,2026-10-12,phase3_dinov3,Frozen DINOv3 Full MVR versus fresh-LoRA Full MVR,research record,completed,9,83,docs/reports/dinov3_mvr_frozen_vs_lora_final_comparison_2026-10-25.md
+E087,2026-10-12,phase3_dinov3,Frozen Full-MVR visibility-aware sampling and hard-example mining,research record,completed,9,88,docs/reports/dinov3_mvr_hard_visibility_sampling_preparation_2026-10-26.md
+E088,2026-10-12,phase3_dinov3,Frozen Full-MVR image-space occlusion augmentation train1000 pilot,research record,completed,9,89,docs/reports/dinov3_mvr_occlusion_augmentation_pilot_2026-10-27.md
+E089,2026-10-12,phase3_dinov3,Frozen Full-MVR vegetation-occlusion three-seed confirmation,research record,completed,9,90,docs/reports/dinov3_mvr_vegetation_augmentation_confirmation_2026-10-28.md
+E123,2026-10-12,phase3_dinov3,Frozen Full-MVR DETR-head bounded pilot,research record,completed,6,124,docs/reports/dinov3_mvr_detr_head_pilot_2026-11-03.md
+E132,2026-10-12,phase3_localization,Frozen Full-MVR FCOS lightweight RoI box-refinement pilot,research record,completed_no_go,6,133,docs/reports/dinov3_mvr_roi_refiner_pilot_2026-11-04.md
+E133,2026-10-12,phase3_localization,Frozen Full-MVR lightweight TOOD-inspired head pilot,research record,completed_no_go,6,134,docs/reports/dinov3_mvr_tood_inspired_pilot_2026-11-04.md
+E145,2026-10-12,phase5_efficiency,Established ForestPersons and thermal detector end-to-end MPS profiling,research record,completed_profile,23,146,docs/reports/phase5_end_to_end_inference_profiling_2026-11-05.md
+E146,2026-10-12,phase5_efficiency,FP16 mixed-precision inference correctness pilot,research record,completed_no_go_hardware,24,147,docs/reports/phase5_fp16_mixed_precision_pilot_2026-11-05.md
+E151,2026-10-12,phase3_dinov3,Visibility-conditioned patch-contrastive q/v LoRA bounded pilot,research record,completed_no_go,12,152,docs/reports/dinov3_vcpc_lora_pilot_2026-11-05.md
+E161,2026-10-12,phase3_dinov3,DINOv3 Full-MVR lightweight U-Net decoder two-epoch pilot,research record,completed_no_go,11,162,docs/reports/dinov3_unet_decoder_pilot_2026-11-10.md
+E036,2026-10-13,phase2_published_baselines,EfficientAD anomaly baseline,blocked,blocked_feasibility,12,37,
+E042,2026-10-13,phase3_dinov3,DINOv3 linear patch head train5000,research record,completed,6,43,
+E043,2026-10-13,phase3_dinov3,DINOv3 linear patch head interrupted run,interrupted or partial,interrupted,6,44,
+E049,2026-10-13,phase3_dinov3,DINOv3 ViT-L web vs satellite feasibility smoke,smoke,completed,9,50,docs/reports/dinov3_vitl_web_sat_feasibility_2026-10-13.md
+E050,2026-10-13,phase3_dinov3,DINOv3 ViT-L web vs satellite LoRA FCOS training smoke,smoke,completed_with_blocker,9,51,docs/reports/dinov3_vitl_lora_fcos_training_smoke_2026-10-13.md
+E045,2026-10-14,phase3_dinov3,DINOv3 patch-kNN anomaly scoring,research record,completed,12,46,
+E035,2026-10-15,phase2_published_baselines,RX RGB anomaly baseline,research record,completed,12,36,
+E071,2026-10-15,phase3_dinov3,YOLO11s + DINOv3 LoRA FCOS selective fusion independent1200,research record,completed,7,72,docs/reports/forestpersons_yolo_dinov3_selective_fusion_independent1200_2026-10-15.md
+E072,2026-10-15,cross_dataset,Weitefeld frozen ForestPersons detector pilot200,research record,completed,22,73,docs/reports/weitefeld_cross_dataset_pilot200_2026-10-15.md
+E073,2026-10-16,cross_dataset,Weitefeld annotation verification and tiny-object localization,support,completed,22,74,docs/reports/weitefeld_annotation_verification_tiny_localization_2026-10-16.md
+E074,2026-10-16,cross_dataset,SARD mountain frozen ForestPersons detector pilot200,research record,completed,22,75,docs/reports/sard_above_canopy_rgb_cross_dataset_pilot_2026-10-16.md
+E075,2026-10-16,phase4_fusion,DINOv3 aligned multi-view feature averaging ForestPersons pilot8,research record,completed,14,76,docs/reports/dinov3_multiview_feature_fusion_pilot_2026-10-16.md
+E076,2026-10-16,phase4_fusion,DINOv3 registration-only multi-view feature averaging benchmark49,research record,completed,14,77,docs/reports/dinov3_multiview_feature_fusion_benchmark49_2026-10-17.md
+E077,2026-10-17,phase4_fusion,DINOv3 alignment-aware selective multi-view fusion benchmark49,research record,completed,14,78,docs/reports/dinov3_alignment_aware_selective_multiview_benchmark49_2026-10-17.md
+E078,2026-10-17,phase4_fusion,DINOv3 learnable reference-preserving multi-view fusion train112,research record,completed,14,79,docs/reports/dinov3_learnable_multiview_fusion_train112_2026-10-17.md
+E093,2026-10-19,phase4_fusion,AOS RGB integral-image zero-shot DINOv3 FCOS,research record,completed,13,94,
+E109,2026-10-19,cross_dataset,AOS geometry feasibility recheck,blocked,blocked,13,110,docs/reports/aos_stage1_download_geometry_annotation_verification_2026-10-19.md docs/reports/aos_geometry_feasibility_f8_2026-10-19.md docs/reports/aos_geometry_feasibility_recheck_2026-10-31.md
+E090,2026-10-20,phase3_dinov3,DTSS synthetic token-classification validation,research record,completed,24,91,docs/reports/dtss_learning_validation_2026-10-20.md
+E091,2026-10-20,phase3_dinov3,DTSS ForestPersons object-detection pilot,research record,completed,24,92,docs/reports/dtss_forestpersons_detection_pilot_2026-10-20.md
+E094,2026-10-20,phase4_fusion,AOS frozen DINOv3 RGB-thermal feature correspondence,research record,completed,15,95,
+E095,2026-10-20,phase4_fusion,AOS frozen-feature RGB thermal and mean-fusion detection,research record,completed,15,96,
+E096,2026-10-20,phase4_fusion,AOS thermal-weighted frozen-feature fusion,research record,completed,15,97,
+E065,2026-10-21,phase3_dinov3,DINOv3 MVR hybrid ANN2SNN inference pilot,preparation,prepared,24,66,docs/reports/dinov3_mvr_ann2snn_pilot_preparation_2026-10-22.md
+E079,2026-10-21,phase3_dinov3,DINOv3 MVR hybrid ANN2SNN val600,research record,completed,24,80,docs/reports/dinov3_mvr_ann2snn_val600_2026-10-22.md
+E086,2026-10-21,phase3_dinov3,DINOv3 Full-MVR hybrid ANN2SNN V2 T1/T2/T4,research record,completed,24,87,docs/reports/dinov3_mvr_ann2snn_v2_preparation_2026-10-26.md
+E092,2026-10-21,phase3_dinov3,DTSS ForestPersons train5000 fixed-T4 versus learned-T4,research record,completed,24,93,
+E083,2026-10-25,phase3_dinov3,Full-MVR confidence calibration and candidate reranking,research record,completed,10,84,docs/reports/dinov3_mvr_postprocessing_2026-10-26.md
+E084,2026-10-26,phase3_dinov3,Full-MVR overlapping tiled inference,research record,completed,18,85,docs/reports/dinov3_mvr_tiled_inference_2026-10-26.md
+E085,2026-10-26,phase3_dinov3,Official satellite versus web DINOv3 MVR-FCOS comparison,preparation,prepared,9,86,docs/reports/dinov3_satellite_vs_web_mvr_feasibility_2026-10-26.md
+E097,2026-10-28,phase3_dinov3,ForestPersons paper alignment and MVR localization audit,study or review,completed,4,98,docs/reports/dinov3_mvr_paper_alignment_localization_audit_2026-10-28.md
+E098,2026-10-28,phase3_dinov3,Frozen Full-MVR shared versus decoupled FCOS two-epoch pilot,research record,completed,6,99,docs/reports/dinov3_mvr_decoupled_fcos_pilot_2026-10-28.md
+E099,2026-10-28,phase3_dinov3,Full-MVR FCOS regression-loss and gradient audit,study or review,completed,10,100,docs/reports/dinov3_mvr_fcos_regression_loss_audit_2026-10-28.md
+E100,2026-10-28,phase3_dinov3,Frozen Full-MVR SmoothL1 versus pure-GIoU two-epoch pilot,research record,completed,10,101,docs/reports/dinov3_mvr_fcos_giou_loss_pilot_2026-10-28.md
+E101,2026-10-28,phase3_dinov3,Full-MVR FCOS positive-assignment audit,study or review,completed,10,102,docs/reports/dinov3_mvr_fcos_positive_assignment_audit_2026-10-28.md
+E105,2026-10-28,phase3_dinov3,Full-MVR size-stride-visibility localization audit,study or review,completed,10,106,docs/reports/dinov3_mvr_localization_size_stride_visibility_audit_2026-10-29.md
+E102,2026-10-29,phase3_dinov3,Frozen Full-MVR SmoothL1 versus pure-CIoU two-epoch ablation,research record,completed,10,103,docs/reports/dinov3_mvr_fcos_ciou_loss_preparation_2026-10-29.md
+E103,2026-10-29,phase3_dinov3,Frozen Full-MVR regression-only central-top4 assignment pilot,research record,completed,10,104,docs/reports/dinov3_mvr_fcos_central_top4_preparation_2026-10-29.md
+E104,2026-10-29,phase3_dinov3,Frozen Full-MVR predicted-IoU centerness quality-scoring pilot,research record,completed,10,105,docs/reports/dinov3_mvr_fcos_quality_scoring_preparation_2026-10-29.md
+E106,2026-10-30,phase3_dinov3,Frozen Full-MVR short-side 672 versus 1008 resolution pilot,research record,completed,10,107,docs/reports/dinov3_mvr_resolution1008_train400_pilot_2026-10-30.md
+E107,2026-10-30,phase3_dinov3,ForestPersons detector consolidation and train-scaling feasibility audit,study or review,completed,7,108,docs/reports/dinov3_data_scaling_vs_assignment_audit_2026-10-30.md
+E108,2026-10-30,cross_dataset,Cross-dataset and above-canopy audit,study or review,completed,22,109,docs/reports/cross_dataset_above_canopy_audit_2026-10-30.md
+E110,2026-10-31,cross_dataset,AOS canonical integral-image frozen zero-shot pilot,research record,completed,13,111,docs/reports/aos_integral_canonical18_pilot_2026-10-31.md
+E111,2026-10-31,phase2_published_baselines,Anomaly-detection complementarity reassessment,research record,completed,12,112,docs/reports/anomaly_detection_complementarity_reassessment_2026-10-31.md
+E112,2026-10-31,phase2_published_baselines,Offline patch-kNN proposalization pilot,research record,completed,12,113,docs/reports/dinov3_patch_knn_proposalization_pilot_2026-10-31.md
+E113,2026-10-31,phase2_published_baselines,RX/EfficientAD workplan review,study or review,completed,12,114,docs/reports/anomaly_detection_workplan_review_2026-10-31.md
+E115,2026-11-02,phase3_dinov3,Full-MVR global box-scale calibration pilot,research record,completed,10,116,docs/reports/dinov3_mvr_box_scale_calibration_pilot_2026-11-02.md
+E116,2026-11-02,phase3_dinov3,Full-MVR box-scale independent scene validation,research record,completed,10,117,docs/reports/dinov3_mvr_box_scale_independent_validation_2026-11-02.md
+E117,2026-11-02,phase3_dinov3,Final ForestPersons standalone detector benchmark consolidation,study or review,completed,7,118,docs/reports/forestpersons_final_detector_benchmark_2026-11-02.md
+E118,2026-11-02,phase3_dinov3,Longer Frozen versus LoRA Full-MVR adaptation replication,preparation,prepared,9,119,docs/reports/dinov3_mvr_longer_lora_adaptation_audit_2026-11-02.md
+E119,2026-11-02,phase3_dinov3,Full-MVR FCOS DFL feasibility audit,study or review,completed,10,120,docs/reports/dinov3_mvr_fcos_dfl_feasibility_2026-11-02.md
+E120,2026-11-02,phase3_dinov3,Full-MVR FCOS pure-DFL reg_max32 pilot,research record,completed,10,121,docs/reports/dinov3_mvr_fcos_dfl_pilot_2026-11-02.md
+E121,2026-11-02,phase3_dinov3,Full-MVR FCOS deformable regression feasibility,blocked,blocked_feasibility,10,122,docs/reports/dinov3_mvr_fcos_deformable_regression_feasibility_2026-11-02.md
+E122,2026-11-02,phase3_dinov3,Frozen Full-MVR DETR-head feasibility,feasibility,feasibility,6,123,docs/reports/dinov3_mvr_detr_head_feasibility_2026-11-02.md
+E114,2026-11-03,phase2_published_baselines,Masked-background EfficientAD-S adaptation,research record,completed,12,115,docs/reports/efficientad_masked_background_results_2026-11-03.md
+E124,2026-11-03,phase3_dinov3,Web-versus-satellite DINOv3 checkpoint and protocol audit,audit,completed_audit,9,125,docs/reports/dinov3_web_satellite_checkpoint_audit_2026-11-03.md
+E125,2026-11-03,phase2_published_baselines,Detector-baseline phase closure audit,audit,completed_audit,7,126,docs/reports/detector_baseline_closure_audit_2026-11-03.md
+E126,2026-11-03,phase4_fusion,Fusion dataset readiness audit,audit,completed_audit,4,127,docs/reports/fusion_dataset_readiness_audit_2026-11-03.md
+E127,2026-11-03,phase4_fusion,Phases 1-3 handoff to Fusion,audit,completed_audit,29,128,docs/reports/phase1_phase3_handoff_to_fusion_2026-11-03.md
+E128,2026-11-03,phase4_fusion,WiSARD RGB-thermal benchmark preparation,blocked,prepared_blocked,15,129,docs/reports/wisard_phase4_benchmark_preparation_2026-11-03.md
+E129,2026-11-03,phase4_fusion,RGBTDronePerson acquisition gate and matched benchmark plan,blocked,prepared_blocked_authorization,15,130,docs/reports/rgbtdroneperson_phase4_acquisition_gate_2026-11-03.md
+E130,2026-11-04,phase4_fusion,RGBTDronePerson extraction integrity and alignment validation,research record,completed_validation,15,131,docs/reports/rgbtdroneperson_dataset_validation_2026-11-04.md
+E131,2026-11-04,phase4_fusion,RGBTDronePerson bounded Full-MVR local-window Fusion pilot,research record,completed_no_go,15,132,docs/reports/rgbtdroneperson_full_mvr_fusion_pilot_2026-11-04.md
+E134,2026-11-04,phase3_localization,RTMDet-inspired lightweight Full-MVR head assessment,research record,completed_skip_redundant,6,135,docs/reports/dinov3_mvr_rtmdet_inspired_head_skip_2026-11-04.md
+E135,2026-11-04,phase4_fusion,RGBTDronePerson thermal tiny-object 2x2 tiled-inference pilot,research record,completed_no_go,15,136,docs/reports/rgbtdroneperson_tiny_object_resolution_pilot_2026-11-04.md
+E136,2026-11-04,phase4_fusion,RGBTDronePerson genuine stride-8 thermal CNN plus Frozen Full-MVR pilot,research record,completed_go_bounded,15,137,docs/reports/rgbtdroneperson_thermal_highres_stride8_pilot_2026-11-04.md
+E138,2026-11-04,phase4_fusion,RGBTDronePerson RGB-coordinate stride-8 CNN plus Full-MVR pilot,blocked,completed_modality_specific_fusion_blocked,15,139,docs/reports/rgbtdroneperson_stride8_validation_to_fusion_2026-11-05.md
+E139,2026-11-04,phase3_localization,ForestPersons genuine stride-8 RGB CNN plus Frozen Full-MVR pilot,research record,completed_no_go,6,140,docs/reports/forestpersons_mvr_highres_stride8_pilot_2026-11-05.md
+E137,2026-11-05,phase4_fusion,RGBTDronePerson stride-8 thermal second-seed validation and end-to-end timing,research record,completed_go_validation,15,138,docs/reports/rgbtdroneperson_stride8_validation_to_fusion_2026-11-05.md
+E140,2026-11-05,phase4_fusion,RGBTDronePerson image-only RGB-to-thermal registration pilot,research record,completed_no_go,15,141,docs/reports/rgbtdroneperson_registration_pilot_2026-11-05.md
+E141,2026-11-05,phase4_fusion,RGBTDronePerson full-scale thermal stride-8 CNN plus Frozen Full-MVR training,research record,completed_go,15,142,docs/reports/rgbtdroneperson_thermal_highres_full_train_2026-11-05.md
+E142,2026-11-05,phase4_fusion,RGBTDronePerson full-scale thermal detector error decomposition,audit,completed_audit,15,143,docs/reports/rgbtdroneperson_thermal_full_error_analysis_2026-11-05.md
+E143,2026-11-05,phase4_fusion,RGBTDronePerson thermal quality-aware ranking pilot,research record,completed_go_optional,15,144,docs/reports/rgbtdroneperson_thermal_quality_ranking_pilot_2026-11-05.md
+E144,2026-11-05,phase4_fusion,RGBTDronePerson thermal global box geometry correction pilot,research record,completed_no_go,15,145,docs/reports/rgbtdroneperson_thermal_geometry_correction_pilot_2026-11-05.md
+E147,2026-11-05,phase5_efficiency,Lightweight backbone and reduced-depth DINOv3 feasibility,feasibility,completed_feasibility,24,148,docs/reports/phase5_lightweight_backbone_feasibility_2026-11-05.md
+E148,2026-11-05,phase5_efficiency,DINOv3 depth12 versus depth9 MVR-3 matched pilot,research record,completed_no_go_replacement,6,149,docs/reports/phase5_depth12_vs_depth9_mvr3_pilot_2026-11-05.md
+E149,2026-11-05,phase3_dinov3,ForestPersons YOLO11s versus Frozen Full-MVR heavy-occlusion overlap study,research record,completed_analysis_go_targeted_verifier,7,150,docs/reports/forestpersons_heavy_occlusion_overlap_2026-11-05.md
+E150,2026-11-05,phase3_dinov3,Visibility-conditioned patch-contrastive LoRA recommendation,feasibility,completed_feasibility,12,151,docs/reports/dinov3_visibility_conditioned_patch_contrastive_recommendation_2026-11-05.md
+E152,2026-11-06,phase4_fusion,Multi-view person-detection correspondence feasibility study,study or review,completed_conditional_go,14,153,docs/reports/multiview_detection_feasibility_2026-11-06.md
+E153,2026-11-10,infrastructure,Required W&B experiment tracking,support,completed,5,154,docs/reports/wandb_integration_2026-11-10.md
+E154,2026-11-10,phase1_dataset,ETRI ForestPersonsIR authenticated schema audit,study or review,completed_access_verified_incomplete_release,8,155,docs/reports/forestpersons_ir_feasibility_2026-11-10.md
+E155,2026-11-10,phase1_dataset,ETRI ForestBelongings authenticated schema audit,study or review,completed_access_verified,4,156,docs/reports/forestbelongings_feasibility_2026-11-10.md
+E156,2026-11-10,phase4_ir,ForestPersonsIR bounded thermal-only baseline,research record,completed_conditional_go,8,157,docs/reports/forestpersons_ir_thermal_baseline_2026-11-10.md
+E157,2026-11-10,phase4_ir,ForestPersonsIR adapted DINO locked official thermal test,research record,completed_no_go,8,158,docs/reports/forestpersons_ir_thermal_baseline_2026-11-10.md
+E159,2026-11-10,phase3_analysis,ForestBelongings person false-positive attribution,blocked,prepared_blocked_license,4,160,docs/reports/forestbelongings_false_positive_audit_2026-11-10.md
+E160,2026-11-10,phase3_dinov3,Dino U-Net-inspired decoder feasibility,feasibility,completed_feasibility_superseded,11,161,docs/reports/dinov3_unet_decoder_feasibility_2026-11-10.md
+E162,2026-11-10,phase3_analysis,ForestPersons pose environment and visibility saved-prediction analysis,research record,completed_analysis,4,163,docs/reports/forestpersons_pose_environment_visibility_analysis_2026-11-10.md
+E163,2026-11-10,phase3_analysis,DINOv3 lightweight U-Net decoder failure and paper-alignment audit,study or review,completed_analysis_no_go,11,164,docs/reports/dinov3_unet_decoder_pilot_2026-11-10.md
+E164,2026-11-10,phase3_analysis,DINOv3 detection-decoder family feasibility audit,feasibility,completed_feasibility,11,165,docs/reports/dinov3_detection_decoder_family_feasibility_2026-11-10.md
+E165,2026-11-10,phase3_analysis,DINOv3 lightweight U-Net saved-prediction postprocessing audit,study or review,completed_analysis_no_go,10,166,docs/reports/dinov3_unet_decoder_pilot_2026-11-10.md
+E170,2026-11-10,phase3_analysis,ForestBelongings supervisor false-positive experiment,blocked,blocked_license_and_payload,4,171,docs/reports/forestbelongings_false_positive_supervisor_experiment_2026-11-16.md docs/reports/forestbelongings_false_positive_audit_2026-11-10.md
+E158,2026-11-12,phase4_ir,ForestPersonsIR thermal lightweight U-Net detection pilot,research record,completed_no_go,11,159,docs/reports/forestpersons_ir_thermal_unet_detection_pilot_2026-11-12.md
+E166,2026-11-12,infrastructure,Phase 1 benchmark consolidation and future-analysis foundation,support,completed,23,167,docs/reports/logxy_phase1_benchmark_consolidation_2026-11-12.md
+E167,2026-11-12,infrastructure,Phase 1 repository cleanup and GitHub release validation,support,completed,29,168,docs/reports/phase1_repository_cleanup_2026-11-12.md
+E168,2026-11-16,phase2_segmentation,ForestPersonsIR original U-Net box-supervised thermal baseline,research record,completed_no_go,11,169,docs/reports/forestpersons_ir_original_unet_segmentation_2026-11-16.md
+E169,2026-11-16,phase4_ir,ForestPersonsIR thermal nnU-Net-inspired decoder supervisor pilot,research record,completed_no_go,11,170,docs/reports/thermal_nnunet_decoder_supervisor_experiment_2026-11-16.md
+E171,2026-11-16,phase3_segmentation,Genuine pixel-mask dataset research and benchmark foundation,research record,completed_preparation_superseded_by_phase3b,11,172,docs/reports/phase3a_genuine_segmentation_dataset_research_2026-11-16.md docs/reports/phase3a_genuine_segmentation_benchmark_preparation_2026-11-16.md
+E172,2026-11-16,phase3_segmentation,ISIC 2016 genuine-mask Original U-Net baseline,research record,completed,11,173,docs/reports/phase3b_isic2016_original_unet_2026-11-16.md
+E173,2026-11-16,phase3_segmentation,ISIC 2016 genuine-mask Dino U-Net-inspired benchmark,research record,completed,11,174,docs/reports/phase3c_isic2016_dino_unet_2026-11-16.md
+E174,2026-11-16,phase4_ir,ForestPersonsIR thermal DINOv3 q-v LoRA adaptation,research record,completed_mixed,8,175,docs/reports/phase4_thermal_dinov3_lora_2026-11-16.md
+E175,2026-11-16,phase5_ir,ForestPersonsIR thermal data scaling frozen versus q-v LoRA,research record,completed,8,176,docs/reports/phase5_thermal_data_scaling_2026-11-16.md
+E176,2026-11-17,phase6_ir,ForestPersonsIR thermal generalization and calibration transfer,research record,completed_with_prior_exposure_limitation,22,177,docs/reports/phase6_thermal_generalization_2026-11-17.md
+E177,2026-11-17,phase7_ir,ForestPersonsIR thermal confidence calibration and localization analysis,research record,completed_exploratory,10,178,docs/reports/phase7_thermal_confidence_localization_2026-11-17.md
+E178,2026-11-17,phase8_ir,ForestPersonsIR thermal NMS and localization-quality refinement,research record,completed_exploratory,10,179,docs/reports/phase8_thermal_nms_localization_2026-11-17.md
+E179,2026-11-17,phase8b_ir,ForestPersonsIR learned localization-quality prediction and quality-aware NMS,research record,completed_exploratory,10,180,docs/reports/phase8b_thermal_quality_prediction_2026-11-17.md
+E180,2026-11-17,phase9_multimodal,RGB-thermal feasibility and existing paired-result consolidation,feasibility,completed_feasibility_consolidation,15,181,docs/reports/phase9_rgb_thermal_feasibility_2026-11-17.md
+E181,2026-11-17,phase10_analysis,ForestBelongings person-object confusion metadata gate and evaluator,blocked,prepared_blocked_authorization_and_images,4,182,docs/reports/phase10_forestbelongings_confusion_2026-11-17.md
+E182,2026-11-18,phase10b_analysis,ForestBelongings image acquisition detector evaluation and mitigation sensitivity,study or review,completed,4,183,docs/reports/phase10b_forestbelongings_evaluation_2026-11-18.md
+E183,2026-11-19,phase10c_analysis,ForestBelongings manual review verified hard-negative and filter gate,study or review,completed_review_protected_evaluation_only,4,184,docs/reports/phase10c_manual_review_hard_negative_filtering_2026-11-19.md
+E184,2026-11-19,phase10d_analysis,ForestBelongings independent verified hard-negative filtering development gate,preparation,prepared_awaiting_independent_human_labels,4,185,docs/reports/phase10d_hard_negative_filtering_2026-11-19.md
+E185,2026-11-19,phase10e_analysis,ForestBelongings automatic silver-label hard-negative filtering,research record,completed_exploratory_no_material_benefit,4,186,docs/reports/phase10e_silver_hard_negative_filtering_2026-11-19.md
+E186,2026-11-19,phase11_analysis,Pose season visibility and acquisition robustness,study or review,completed,4,187,docs/reports/phase11_pose_season_visibility_robustness_2026-11-19.md
+E187,2026-11-19,phase12_pretraining,Web-pretrained versus satellite-pretrained DINOv3 ViT-L Full-MVR comparison,research record,completed,9,188,docs/reports/phase12_satellite_vs_web_dinov3_2026-11-19.md
+E188,2026-11-19,phase13_label_efficiency,ForestPersons RGB few-shot and label-efficiency matrix,research record,completed_bounded_single_seed_partial_matrix,9,189,docs/reports/phase13_few_shot_label_efficiency_2026-11-19.md
+E189,2026-11-20,phase14_alternative_detectors,RT-DETR-L alternative detector and EfficientAD proposalization,research record,completed_bounded_single_seed,7,190,docs/reports/phase14_alternative_detectors_efficientad_2026-11-20.md
+E190,2026-11-20,phase15_cross_dataset,Remaining datasets and cross-dataset generalization,research record,completed_bounded,4,191,docs/reports/phase15_remaining_datasets_generalization_2026-11-20.md
+E191,2026-11-21,phase16a_temporal,Multi-view and temporal aggregation,research record,completed_bounded,17,192,docs/reports/phase16a_multiview_temporal_aggregation_2026-11-21.md
+E192,2026-11-21,phase16a1_tta,ForestPersons multi-scale and horizontal-flip TTA,research record,completed_bounded,7,193,docs/reports/phase16a1_forestpersons_multiscale_tta_2026-11-21.md
+E193,2026-11-25,phase16a2_tta,ForestPersonsIR thermal multi-scale and horizontal-flip TTA,research record,completed_bounded,8,194,docs/reports/phase16a2_thermal_multiscale_tta_2026-11-25.md
+E194,2026-11-26,phase16a3_nomad,NOMAD zero-shot cross-dataset generalization benchmark,blocked,blocked_official_download_quota,22,195,docs/reports/phase16a3_nomad_generalization_2026-11-26.md
+E195,2026-11-26,phase16a4_hard_negative_mining,Training-time verified hard-negative mining supervision gate,blocked,blocked_unsupported_negative_labels,4,196,docs/reports/phase16a4_hard_negative_mining_2026-11-26.md
+E196,2026-11-26,phase16a5_domain_adaptation,Cross-dataset few-shot domain adaptation,research record,completed_bounded,22,197,docs/reports/phase16a5_domain_adaptation_2026-11-26.md
+E197,2026-11-26,phase16a5_1_mixed_domain_adaptation,Mixed source-target replay for catastrophic forgetting,research record,completed_bounded,22,198,docs/reports/phase16a5_1_mixed_domain_adaptation_2026-11-26.md
+E198,2026-11-26,phase16a6_thermal_yolo,Thermal YOLO11s training and matched DINOv3 benchmark,interrupted or partial,completed_bounded_train400_train1000_train3000_interrupted,8,199,docs/reports/phase16a6_thermal_yolo_training_2026-11-26.md
+E199,2026-11-27,phase16a7_occlusion_augmentation,Occlusion-aware Random Erasing and mixed augmentation,research record,completed_bounded_single_seed_rgb,9,200,docs/reports/phase16a7_occlusion_aware_augmentation_2026-11-27.md
+E200,2026-11-27,phase16a8_visibility_aware_training,Visibility-weighted FCOS positive classification and combined sampling,research record,completed_bounded_single_seed_rgb,9,201,docs/reports/phase16a8_visibility_aware_training_2026-11-27.md
+E201,2026-11-27,phase16a9_scale_aware_training,Training-time multi-scale resizing and small-person object-centric cropping,research record,completed_bounded_single_seed,9,202,docs/reports/phase16a9_scale_aware_training_2026-11-27.md
+E202,2026-11-28,phase_tracking,Native W&B tracking historical recovery and final research evidence,research record,completed,5,203,docs/reports/wandb_tracking_architecture_2026-11-28.md
+E203,2026-11-30,phase16a10_multi_dataset_training,Expanded balanced multi-dataset training and domain retention,research record,completed_bounded_single_seed,22,204,docs/reports/phase16a10_multi_dataset_training_2026-11-30.md
+E204,2026-12-02,phase16a11_thermal_preprocessing,Thermal image preprocessing inference and matched training,research record,completed_bounded_single_seed,8,205,docs/reports/phase16a11_thermal_preprocessing_2026-12-02.md
+E205,2026-12-03,phase16a12_environmental_robustness,Controlled RGB and thermal corruption robustness,research record,completed_bounded_primary_matrix,23,206,docs/reports/phase16a12_environmental_robustness_2026-12-03.md
+E206,2026-12-04,phase16a13_feature_representation,DINOv3 feature representation ablation,research record,completed_bounded_primary_matrix,9,207,docs/reports/phase16a13_feature_representation_ablation_2026-12-04.md
+E207,2026-12-07,phase16a14_uncertainty_estimation,Post-hoc confidence TTA and model-disagreement uncertainty,research record,completed_saved_prediction_analysis,5,208,docs/reports/phase16a14_uncertainty_estimation_2026-12-07.md
+E208,2026-12-07,phase16a15_scene_disjoint_evaluation,Matched image-disjoint diagnostic versus released-folder-disjoint primary protocol,research record,completed_bounded_single_seed,5,209,docs/reports/phase16a15_scene_disjoint_evaluation_2026-12-07.md
+E209,2026-12-08,phase16a16_few_shot_completion,Protected-partition-clean B400 label-efficiency completion,interrupted or partial,completed_bounded_with_lora_resource_interruption,9,210,docs/reports/phase16a16_few_shot_completion_20261208.md
+E210,2026-12-08,phase16a17_error_decomposition,Comprehensive saved-prediction error decomposition,research record,completed_saved_prediction_diagnostic,10,211,docs/reports/phase16a17_error_decomposition_2026-12-08.md
+E211,2026-12-08,phase16b_dino_wm,DINO-WM audit and bounded AOS temporal feature prediction,combined study and evaluation,completed_bounded_action_free_feature_forecast,17,212,docs/reports/phase16b_dino_wm_2026-12-08.md
+E212,2026-12-09,repository_release,External CUDA reproducibility and professional GitHub preparation,research record,completed,29,213,docs/reports/github_cuda_reproducibility_preparation_2026-12-09.md
+E213,2026-12-09,phase16c0_research_gap_audit,Research gap audit and remaining experiment planning,audit,completed_audit,26,214,docs/reports/phase16c0_research_gap_audit_2026-12-09.md
+E020,2026-12-10,phase16c6,Causal box-mask vs thermal pseudo-mask DinoUNetInspired pilot,research record,completed_bounded_single_seed,11,21,docs/reports/phase16c6_dino_unet_thermal_2026-12-10.md
+E021,2026-12-10,phase16c5,Thermal high-altitude stride-16 scale-limit test (2x2 SAHI tiled inference),research record,completed_bounded_inference_only,18,22,docs/reports/phase16c5_thermal_sahi_pop_2026-12-10.md
+E022,2026-12-10,phase16c4,Unsupervised per-sequence and deployment-batch threshold adaptation,research record,completed_saved_prediction_analysis,17,23,docs/reports/phase16c4_unsupervised_calibration_2026-12-10.md
+E023,2026-12-10,phase16c3,Capacity-matched block-9+12 fusion (historical planning item 16C.5),research record,completed_bounded_single_seed,6,24,docs/reports/phase16c3_block9_12_fusion_2026-12-10.md
+E024,2026-12-10,phase16c2,Independent thermal transfer (historical planning item 16C.4),research record,completed,22,25,docs/reports/phase16c2_airesq_locked_transfer_2026-12-10.md
+E013,2026-12-11,mr23_joint_dino_unet_fcos,MR-23 controlled 4-arm joint FCOS detection and Dino U-Net thermal pseudo-mask segmentation pilot,research record,completed_thermal_pilot_mixed_gate_not_met,11,14,docs/reports/mr23_joint_dino_unet_fcos_2026-12-11.md
+E014,2026-12-11,mr18c_aos_pose_correction,MR-18 Stage 18C camera pose error reduction for thermal AOS (Kurmi et al. 2021) and SAR IoU25/50/75 4-detector evaluation,research record,completed_non_test_synthetic_and_real_sar_study,21,15,docs/reports/mr18c_aos_pose_correction_2026-12-11.md
+E015,2026-12-11,mr18b_aos_visibility_optimization,MR-18 Stage 18B AOS automatic visibility optimization (GLV / N*Var) and 4-detector evaluation,research record,completed_non_test_synthetic_and_real_study,13,16,docs/reports/mr18b_aos_visibility_optimization_2026-12-11.md
+E016,2026-12-11,mr03_wisard_stage_w0,MR-03 Stage W0 WiSARD single-flight sample dataset and RGB-thermal alignment audit,audit,completed_sample_audit_unregistered_gate,4,17,docs/reports/mr03_wisard_stage_w0_sample_audit_2026-12-11.md
+E017,2026-12-11,mr08_mr17_aos_single_integral_fusion,MR-08 / MR-17 AOS single vs integral detection and single+integral fusion,research record,completed_zero_shot_and_scene_cal,13,18,docs/reports/mr08_mr17_aos_single_integral_fusion_2026-12-11.md
+E018,2026-12-11,mr18a_aos_image_formation,MR-18 Stage 18A AOS optical/geometric image-formation sensitivity analysis,audit,completed_zero_shot_sensitivity_audit,13,19,docs/reports/mr18a_aos_image_formation_sensitivity_2026-12-11.md
+E019,2026-12-11,phase16c7,DinoUNetInspired thermal pseudo-mask calibration-only inference HPO (MR-02),research record,completed_bounded_inference_only,11,20,docs/reports/phase16c7_dino_unet_calibration_2026-12-11.md
+E005,2026-12-12,mr22_simulation_coverage,"MR-22 AOS simulation feasibility audit, 3D volumetric occlusion limits (0-95%), search-coverage blind-spot uncertainty, and adaptive viewpoint selection",study or review,completed_bounded_pilot_cluster_ready,19,6,docs/reports/mr22_simulation_occlusion_coverage_2026-12-12.md
+E006,2026-12-12,mr21_saai_through_foliage,"MR-21 Synthetic Aperture Anomaly Imaging (SAAI) reproduction (Nathan & Bimber 2023), Approaches 1-7 vs Exact MR-25, Approach 8 selective SAHI, and ForestBelongings confusion audit",study or review,completed_saai_pilot_weitefeld_deferred,12,7,docs/reports/mr21_saai_through_foliage_2026-12-12.md
+E007,2026-12-12,mr26b_reconciliation_and_sahi,"MR-26B MR-25 baseline causal reconciliation, matched small-component rescue (Arms A-E), and Dino U-Net higher-resolution & segmentation SAHI pilot on POP",research record,completed_reconciliation_and_sahi_pilot,14,8,docs/reports/mr26b_mr25_reconciliation_and_pop_sahi_2026-12-12.md
+E008,2026-12-12,mr26_small_target_adaptive_postproc,"MR-26 Small-Target Adaptive Post-Processing and Inference HPO (within-checkpoint min_area 1..96 ablation, 6-stage failure decomposition, Methods A-G)",research record,completed_bounded_hpo_and_rescue_study,18,9,docs/reports/mr26_small_target_adaptive_postproc_2026-12-12.md
+E009,2026-12-12,mr20b_through_foliage_tracking,MR-20B Through-Foliage Tracking with Airborne Optical Sectioning (Nathan et al. 2022 reproduction + T0-T6 spatiotemporal multi-view SAR/MOT benchmark),research record,completed_bounded_tracking_pilot,17,10,docs/reports/mr20b_through_foliage_tracking_2026-12-12.md
+E010,2026-12-12,mr20a_iaos_moving_person,MR-20A Inverse Airborne Optical Sectioning (IAOS) reproduction and moving-person SAR detection pilot,research record,completed_bounded_iaos_pilot,17,11,docs/reports/mr20a_iaos_moving_person_2026-12-12.md
+E011,2026-12-12,mr25_geometric_multiview_detection,MR-25 geometric multi-view person detection and detection-level fusion (Methods A-G; SAR IoU25/50/75; 6-fold LOSO),research record,completed_bounded_multiview_pilot,14,12,docs/reports/mr25_geometric_multiview_detection_2026-12-12.md
+E012,2026-12-12,mr24_historical_sar_reevaluation,MR-24 historical Search-and-Rescue (SAR) IoU25/50/75 saved-prediction re-evaluation and localization error audit,combined study and evaluation,completed_saved_predictions_only,23,13,docs/reports/mr24_historical_sar_reevaluation_2026-12-12.md
+E001,2026-12-13,mr29_multiview_multimodal_simulation,"MR-29 Multi-View + Multi-Modal RGB-Thermal Volumetric AOS Simulation (102 scenes / 1632 views, 33k GDrive audit, 7 ckpts, Systems A-H, env/geom/SAHI/visibility/moving)",study or review,completed_synthetic_multimodal_benchmark,19,2,docs/reports/mr29_multiview_multimodal_simulation_2026-12-13.md
+E002,2026-12-13,mr28_multiview_multimodal_fusion,"MR-28 Simultaneous Multi-View and Multi-Modal RGB-Thermal Fusion (Exact Canonical MR-25 + Pipelines 1, 2a, 2b, 3 + k=1..16 & D_geom_coverage + Alignment + Bounded 2x2 SAHI)",research record,completed_beats_canonical_mr25,16,3,docs/reports/mr28_multiview_multimodal_fusion_2026-12-13.md
+E003,2026-12-13,mr07_multimodal_rgb_thermal_fusion,MR-07 Multi-Modal RGB-Thermal Fusion (7 symmetric & heterogeneous pairs x 14 fusion methods A-G + Oracle + Method H early/intermediate feasibility on AOS Integral 6382373 & Raw 4024677),study or review,completed_localization_gain_split_recall,15,4,docs/reports/mr07_multimodal_rgb_thermal_fusion_2026-12-13.md
+E004,2026-12-13,mr27a_official_aos_dataset_audit,"MR-27A Comprehensive Official AOS Dataset Audit (all 13 JKU-ICG/AOS resources, local 4024677 rigid-rig & 6382373 integral pairing verification, lightweight 6-VP fixed-checkpoint compatibility check)",audit,completed_audit_active_roadmap_updated,4,5,docs/reports/mr27a_official_aos_dataset_audit_2026-12-13.md
+E214,2026-12-13,mr30_aos_drone_swarm_simulation,MR-30 AOS Drone Swarm Simulation,combined study and evaluation,completed_synthetic_swarm_benchmark,20,215,docs/reports/mr30_aos_drone_swarm_simulation_2026-12-13.md
+E215,2026-12-13,mr27b_camera_compatibility,MR-27B AOS Camera Compatibility and Geometric Robustness,combined study and evaluation,completed_software_compatibility,21,216,docs/reports/mr27b_camera_compatibility_2026-12-13.md
+E216,2026-12-13,mr13_consolidation,MR-13 Final Comprehensive Benchmark Consolidation and Scientific Evidence Audit,retrospective,completed_retrospective,23,217,docs/reports/mr13_final_benchmark_consolidation_2026-12-13.md
+E217,2026-12-13,final_selection,Final Model & Pipeline Selection,retrospective,completed_retrospective,25,218,
+E025,,phase16c1,Paired statistical validation and FROC,research record,completed,5,26,
+E026,,phase1_dataset,Official ForestPersons annotations,research record,completed,4,27,
+E027,,phase1_dataset,ForestPersons subset manifests,support,completed,4,28,
+E028,,phase1_dataset,ForestPersons subset download verification,support,completed,4,29,
+E029,,phase1_dataset,Ground-truth visualization,support,completed,4,30,
+E030,,phase2_published_baselines,YOLO11n pretrained smoke32,smoke,completed,7,31,
+E033,,phase2_published_baselines,DETR R50 MMDetection CUDA workflow,preparation,prepared,7,34,
+E034,,phase2_published_baselines,Deformable Faster R-CNN R50-FPN/DCN MMDetection workflow,preparation,prepared,7,35,
+E037,,phase3_dinov3,DINOv3 feature cache train400/train5000/val600,research record,completed,6,38,
+E038,,phase3_dinov3,DINOv3 detection head v1,research record,completed,6,39,
+E039,,phase3_dinov3,DINOv3 grid/focal head v2,research record,completed,6,40,
+E040,,phase3_dinov3,DINOv3 FCOS head v3 train400,research record,completed,6,41,
+E044,,phase3_dinov3,DINOv3 linear patch smoke,smoke,completed,6,45,
+E062,,phase4_fusion,Temporal/multi-view/RGB-thermal fusion,research record,in_progress,26,63,
+E063,,phase5_edge,Edge deployment,deferred,not_started,26,64,
+E066,,legacy,YOLO exploratory outputs,study or review,legacy,7,67,
+E067,,legacy,DINOv3 exploratory outputs,study or review,legacy,6,68,
+E218,,handover_bibliography,Stage 10.1 Literature and Bibliography Audit,retrospective,completed_accessible_sources,3,219,

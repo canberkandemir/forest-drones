@@ -1,0 +1,38 @@
+class|basis|objective|keys|records|status|finding|limit
+A|Goal|Detect partly hidden people in aerial forest imagery|dinov3 forestPersons|26 31-32 64 12|Evaluated|C01 RGB baseline comparison|No operational SAR trial
+A|Goal|Combine few-shot learning with dense contextual features|dinov3 lora|41 47 81 188 209|Partial|B100 to B5000 scaling measured|Single seed, interrupted clean control
+A|Goal|Assess onboard feasibility|convnext hfViTS|63 146-148|Feasibility|Resource and precision studies|No on-device validation
+A|Survey and data|Separate above-canopy and under-canopy regimes by visibility|forestPersons weitefeld nomad|26 72-74 97 186 190|Evaluated|Pose and visibility strata indexed|Incompatible class and visibility definitions
+A|Dataset table|Weitefeld airborne anomaly transfer|weitefeldData|72-73|Unsuccessful|No class-3 hits in the bounded pilot|Verify label semantics before interpretation
+A|Dataset table|ForestPersons and separate IR detection|forestRGB forestIR|26 154 156-157 174-176 198|Evaluated|C01 and C03–04|Unpaired modalities
+A|Dataset table|Inspect AOS integral and thermal data|sarAOS autonomousSAR aosRaw|4 17 93 110|Evaluated|C22 and official inventory|Integral and raw inputs differ
+A|Dataset table|NOMAD multi-altitude comparison|nomadData|194|Blocked|Manifest prepared|Download quota
+A|Dataset table|HERIDAL historical transfer context|heridal|73 108 190|Feasibility|Resource review only|Original download unresolved
+A|Dataset table|SARD domain transfer|sardData|74 190|Evaluated|C21 mountain pilot|Unresolved intended 2021 citation
+A|Dataset table|POP infrared generalization|popData|176 196-197|Evaluated|Target transfer and adaptation archived|Historical protected summaries only
+A|Baselines|YOLO11 and recall measures|yolo11|30-32 12|Evaluated|Recall and AR indexed separately|No official benchmark reproduction
+A|Baselines|Deformable R-CNN and DETR family|fasterRCNN dcn detr|33-34 122-123 189|Partial|Preparation and bounded alternatives|CUDA baseline reproduction unverified
+A|Baselines|RX anomaly scoring|rx|35 111|Evaluated|Patch AUROC 0.5787|Patch labels differ from boxes
+A|Baselines|EfficientAD anomaly model|efficientAD|36 113-114|Evaluated|Masked adaptation AUROC 0.6018|Initial feasibility blocked
+A|DINOv3 heads|Frozen dense, linear and lightweight detectors|dinov3 fcos|37-44 52 64|Evaluated|Multiple detection readouts tested|Training budgets differ
+A|DINOv3 heads|Patch neighbour anomaly proposals|patchcore|45 112 150-151|Evaluated|Patch scores and proposal conversion|PatchCore is contextual only
+A|DINOv3 heads|LoRA versus frozen representations|lora|46-48 82 118 12|Evaluated|C02 and C03|Calibration and label exposure
+A|DINOv3 heads|Satellite versus web weights|hfSat hfViTL|49-51 85 124 187|Partial|Reduced-resolution ViT-L pilot|Full matched scale unconfirmed
+A|Fusion|Aggregate features across viewpoints and time|multipleView dinoWM|75-78 191 211|Partial|Learned gate tied single-view recall|Action-conditioned planning absent
+A|Fusion|Paired WiSARD fusion|wisardData|16 128|Partial|Registration audit on sample|Full data and alignment constraints
+A|Fusion|RGBTDronePerson paired observations|rgbtData|129-138 140-144|Partial|Coordinate-specific pilots|Modality registration limits
+A|Fusion|Compare RGB–thermal fusion with integral imagery|aosIntegral aosRaw|3 17 94-96|Evaluated|C10 and C22|No pooled domain comparison
+A|Edge study|Distilled compact networks and ConvNeXt|convnext deimv2|63 68 147|Partial|Compact alternatives reviewed|No equivalent edge benchmark
+A|Edge study|Quantization and Jetson latency|convnext|63|Outside scope|Historical direction only|Excluded from active research
+B|Thermal registry E169 and PROGRESS.md|nnU-Net decoder direction|nnunet|168-169|Unsuccessful|Inspired decoder AP below control|No full automatic pipeline
+B|Supervisor gate E170|ForestBelongings confusion|belongings|155 159 170 181-185 195|Partial|Review candidates and labels audited|Overlaps alone cannot certify negatives
+B|WiSARD and AOS literature audit|Study JKU AOS portfolio|jkuAOS aosRaw|4 11 17|Evaluated|C06 and official resource audit|Exact historical correspondence incomplete
+B|MALA feasibility report|Assess MALA and weekend case|malaCode|213|Deferred|Materials framework reviewed|Original case unspecified
+C|Project study E214|Synchronized swarm observations|aosSwarm|214|Evaluated|C16–17|Synthetic only
+C|Project study E215|Camera compatibility and geometry robustness|lblastMAP imagingStudio|215|Feasibility|C19–20 and C25|Software perturbations only
+C|Project study E079|Historical spiking conversion|dtss hybridConversion|65 79 86 90-92|Unsuccessful|T4 AP50 below ANN|Specific pilots only
+D|Implementation E002|Thermal-first rescue and per-view refinement|weightedBoxes|2 7 11|Evaluated|C07–09|Refinement exceeds budget
+D|Implementation E019|Thermal pseudo-mask component pipeline|dinoUnet|19-20 11|Evaluated|C05–06|Box-derived supervision
+D|Implementation E001|Conditional thermal tiles|sahi|1 8|Evaluated|C11–12|Synthetic trigger conditions
+E|DINO-WM study E211|Action-conditioned planning|dinoWM|211|Feasibility|Only action-free forecast evaluated|No local action metadata
+E|Conversion review E086|One-step scale and fire|scaleAndFire|86|Deferred|Conversion literature only|Rate-coded study separate

@@ -1,0 +1,25 @@
+id|chapter|title|file|rows|classification|claim|restriction|statistics
+C01|7|Conventional RGB|mr24_sar_all_families|2 3 4|Qualified|YOLO11s had higher AP50 than both Full-MVR detectors on holdout1200.|Image-disjoint, source folders exposed. Recipes differ.|19 27
+C02|9|Frozen versus LoRA|mr24_sar_all_families|3 4|Qualified|LoRA gave slightly higher RGB AP50 than frozen readout.|Use the paired interval before discussing reliability.|35
+C03|8|Thermal adaptation at 1000|mr24_sar_all_families|27 28 29|Qualified|LoRA FCOS raised R25 and FP25 over frozen FCOS. YOLO had the highest AP50 here.|Validation only. Keep the actual FP50 separate from FP25.|
+C04|8|Thermal adaptation at 3000|mr24_sar_all_families|30 31|Qualified|Both heads reached the same R25. LoRA yielded more FP25.|No independent confirmation of the selected configuration.|
+C05|11|FCOS versus decoder at 400|mr24_sar_all_families|24 25 36 37|Qualified|Pseudo masks improved AP75 over box masks while reducing AP50.|Different losses and calibration. Boxes do not establish pixel accuracy.|
+C06|14|Single and multi-view thermal|mr28_pipeline_comparison|3 6|Qualified|Thermal geometric consensus raised macro LOSO R25 over single-view pseudo-mask detections.|Six positive scenes. Repeated viewpoints and unequal input counts.|
+C07|16|Maximum recall|mr28_pipeline_comparison|6 13|Qualified|RGB rescue increased macro R25 at the same reported FP25 as thermal consensus.|Fold overlap. Point estimate only, no claim of significance.|
+C08|16|Alignment-tolerant WBF|mr28_pipeline_comparison|6 12 13|Qualified|WBF matched rescue R25 with higher pooled AP50 and more FP25.|Intervals compare WBF to thermal only.|11 12 13
+C09|16|Maximum localization|mr28_pipeline_comparison|6 8|Qualified|Refinement before consensus increased pooled AP50 but exceeded 0.425 FP/image at the frozen point.|No budget-compliance claim. Paired intervals concern LOSO measures only.|2 3 4
+C10|15|Paired raw AOS|mr07_fusion_benchmark|207 209 214 219|Qualified|Strict agreement and RGB priority lost FROC25 relative to thermal alone.|Same heterogeneous pair. Pooled FROC is not frozen recall.|
+C11|18|Conditional slicing|mr29_sahi_high_altitude|22 23|Pilot|Tiling recovered detections for the simulated high-altitude and wide-field rescue arm.|Nine references. Fixed subset, no validated automatic trigger.|
+C12|18|Thermal slicing cost|mr29_sahi_high_altitude|20 21|Pilot|Thermal tiles increased both recall and false alarms.|Synthetic only. Full frame and tiles have different compute costs.|
+C13|19|Canopy extremes|mr29_occlusion_sensitivity|8 62|Pilot|The rescue arm had no detections matched at IoU25 under the densest simulated canopy.|Three scenes per condition. No universal occlusion threshold.|
+C14|19|Low contrast|mr29_environmental_sensitivity|63|Pilot|At 310 K WBF had positive ranked AP50 and zero locked R25.|Simulator temperature contrast only. No sensor guarantee.|
+C15|19|Physical coverage|mr22_adaptive_viewpoint_selection|21 26|Pilot|Uncertainty selection did not reduce the oracle blind fraction relative to geometric coverage.|Sixteen viewpoints. Clear rays require simulator truth.|
+C16|20|Moving thermal|mr30_final_candidate_comparison|4 5|Pilot|Simulated synchronization increased moving hits and removed recorded ghosts.|Six matched simulated worlds, 18 targets, 1.2 m/s. Acquisition duration differs.|124
+C17|20|Moving fusion|mr30_final_candidate_comparison|5 7 8 9|Pilot|Synchronized WBF recovered one more moving target than synchronized thermal consensus.|Synthetic schedules. Avoid extrapolating a one-target difference.|
+C18|17|Observed tracking|mr30_temporal_tracking_analysis|2 3 4 5 6|Pilot|Kalman and ByteTrack-inspired systems showed higher observed IDF1 than the untracked controls.|Two synthetic episodes. Input pipelines differ. No tracker-only causal effect.|
+C19|21|Focus depth|mr27b_altitude_depth_robustness|4 12|Pilot|A minus ten percent focus-depth perturbation eliminated all thermal consensus hits.|Real O6 imagery, software perturbation, five references, nominal FP exceeds target.|
+C20|21|Localization at nominal geometry|mr27b_altitude_depth_robustness|4 5|Pilot|RGB refinement raised AP50 on O6 at nominal geometry.|One validation flight. No native L-BLAST trial.|
+C21|22|Mountain transfer|phase15_cross_dataset_generalization|8 9|Pilot|Both transferred RGB systems had low AP50 on the SARD mountain subset.|Pilot200. No cross-domain ranking versus source data.|
+C22|22|Integral transfer|phase15_cross_dataset_generalization|11 12|Pilot|Integral-image transfer was evaluated separately from the mountain pilot.|Only 18 integral images. Do not pool target domains.|
+C23|12|Continuous thermal anomaly integration|aos_real_approaches_1_to_7|8|Qualified|Hot thermal RX integration produced a nonzero LOSO recall without a learned detector.|Shared AOS folds. Separate heatmap and box metrics.|
+C24|16|Joint clustering|mr28_pipeline_comparison|6 14|Qualified|Joint clustering reduced FROC25 relative to thermal geometry.|Pipeline changes prevent attributing the difference to one operation.|14 15 16
