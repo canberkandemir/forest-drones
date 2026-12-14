@@ -1,0 +1,25 @@
+{
+  "stage": "10.3",
+  "media_files": 48,
+  "formats": {
+    "gif": 6,
+    "png": 19,
+    "svg": 18,
+    "jpg": 4,
+    "mp4": 1
+  },
+  "media_bytes": 6861705,
+  "charts": 11,
+  "diagrams": 7,
+  "overview_seconds": 72,
+  "public_gifs": 6,
+  "local_only_gifs": 2,
+  "profiles": 30,
+  "routes": 20,
+  "checkpoints": 11,
+  "workbook_sheets": 116,
+  "training": false,
+  "inference": false,
+  "protected_test": false,
+  "next_stage": "10.4"
+}
