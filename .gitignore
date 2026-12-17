@@ -122,6 +122,7 @@ experiments/**/checkpoints/
 docs/papers/*.pdf
 docs/specs/*.pdf
 /presentations/
+/presentation_output/
 *.pptx
 *.keynote
 *.pdf

@@ -42,10 +42,15 @@ python scripts/logxy_validate.py checkpoints \
     control checkpoint (`256×320`, ForestPersonsIR `train400`, `val600` AP
     `0.4610` / AP75 `0.3449`).
   - `thermal_dino_unet_pseudo_mask`: Phase 16C.6 `DinoUNetInspired`
-    box-constrained Otsu thermal pseudo-mask checkpoint (`256×320`, `val600` AP
-    `0.6809` / AP75 `0.8119` / FROC IoU75@0.425 `0.8667`; calibration-locked
-    FP/image `2.7700` on `val600`, `test1376` untouched — **experimental pilot,
-    not deployment-ready**).
+    box-constrained Otsu thermal pseudo-mask checkpoint (`256×320`, `train400`,
+    `test1376` untouched). Initial Phase 16C.6 uncalibrated settings reached
+    `val600` AP `0.6809` / AP75 `0.8119` / FROC IoU75@0.425 `0.8667` with high
+    false positives (`2.7700` FP/image). Phase 16C.7 calibration-only
+    hyperparameter optimization reduced `val600` FP50 to `0.3067` (`95.50%`
+    R50, `92.37%` AP50, `79.38%` AP75), and MR-25/MR-28 later established this
+    checkpoint as the primary thermal component in real AOS geometric consensus
+    (`99.48%` pooled FROC25@0.425, `97.50%` 6-fold LOSO R25, `0.333` FP25,
+    `0.000` empty-forest FP).
   - `rgb_clean_b400_block9`: Phase 16C.3 capacity-matched standalone block-9
     FCOS reference on `clean_train400`.
 - **`interrupted_resume_candidates` (1 non-final checkpoint):**
@@ -53,6 +58,14 @@ python scripts/logxy_validate.py checkpoints \
     interrupted epoch 6/20 resume candidate suitable for completion on an external
     CUDA GPU (preferably ≥24 GB VRAM) after verifying optimizer, manifest, and
     config digests.
+
+## Final Selection & Model Zoo
+
+For final-selection mappings from the 11 verified external checkpoints (including
+`selective_b_fcos`, `train3000_frozen`, and `train1000_lora`) to the 30 selected,
+conditional, and diagnostic pipeline profiles, see the
+[Model zoo](showcase/model_zoo.md) and
+[final_checkpoint_manifest.csv](benchmarks/final_selection_20261213/final_checkpoint_manifest.csv).
 
 ## Upstream backbone requirement
 

@@ -66,3 +66,18 @@ No repository files were moved or deleted during this cleanup. Legacy root
 entry points (`test_dinov3.py`, `test_yolo.py`) and prepared CUDA/DEIMv2
 workflows remain because they are documented historical or reproducibility
 artifacts, not demonstrated duplicates.
+
+## Stage 10.9 Final Repository Audit (2026-12-17)
+
+- Repository tracks `1,620` clean files at Stage 10.8 handover with `0`
+  ignored-but-tracked files (`git ls-files -ci --exclude-standard`), `0`
+  tracked binary deliverables/archives (`.pdf`, `.pptx`, `.zip`, `.pt`, `.pth`,
+  `.ckpt`, `.safetensors`, `.DS_Store`), and `0` broken relative Markdown links.
+- `docs/experiment_registry/experiments.csv` carries `223` experiment records
+  after Stage 10.9 registration (up from `142` in Phase 1).
+- Maintained regression suite includes `tests/test_scientific_review.py`
+  (`861` passing pytest tests, `3` skips), and `.github/workflows/ci.yml`
+  runs `tests/test_scientific_review.py` alongside the portable smoke suite.
+- Added `/presentation_output/` to `.gitignore` and removed `21` gitignored
+  local `.chart-data-*` scratch directories while preserving all historical
+  scripts, configs, reports, `outputs/`, `data/`, and `models/` artifacts.

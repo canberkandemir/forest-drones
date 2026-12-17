@@ -199,7 +199,7 @@ Research runs require online Weights & Biases tracking. Authenticate privately a
 
 ## Research documentation
 
-[Gallery](docs/showcase/README.md) · [Dataset guide](docs/DATASETS.md) · [Experiment registry](docs/experiment_registry/experiments.csv) · [Benchmark consolidation](docs/reports/mr13_final_benchmark_consolidation_2026-12-13.md) · [Model selection](docs/reports/final_model_pipeline_selection_2026-12-13.md) · [Evidence map](docs/report_preparation/README.md)
+[Gallery](docs/showcase/README.md) · [Dataset guide](docs/DATASETS.md) · [Checkpoints](docs/CHECKPOINTS.md) · [Installation](docs/INSTALLATION.md) · [Repository map](docs/REPOSITORY_MAP.md) · [Experiment registry](docs/experiment_registry/experiments.csv) · [Benchmark consolidation](docs/reports/mr13_final_benchmark_consolidation_2026-12-13.md) · [Model selection](docs/reports/final_model_pipeline_selection_2026-12-13.md) · [Evidence map](docs/report_preparation/README.md) · [Technical report record](reports/technical/README.md) · [Scientific review](reports/review/README.md) · [Presentation record](reports/presentation/README.md)
 
 ## Selected references
 

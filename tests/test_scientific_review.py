@@ -111,3 +111,34 @@ def test_presentation_summary_and_no_private_binaries() -> None:
     assert summary["workbook_sheets"] == 116
     for ext in ("*.pdf", "*.pptx", "*.zip"):
         assert not list(pres_dir.rglob(ext))
+
+
+def test_repository_cleanup_hygiene() -> None:
+    docs_to_check = [
+        ROOT / "README.md",
+        ROOT / "docs/REPOSITORY_MAP.md",
+        ROOT / "docs/CHECKPOINTS.md",
+        ROOT / "docs/DATASETS.md",
+        ROOT / "docs/INSTALLATION.md",
+        ROOT / "docs/CLEANUP_CANDIDATES.md",
+        ROOT / "docs/GITHUB_RELEASE_CHECKLIST.md",
+    ]
+    for doc in docs_to_check:
+        assert doc.is_file(), doc.relative_to(ROOT).as_posix()
+        text = doc.read_text()
+        assert "/Users/" not in text, doc.relative_to(ROOT).as_posix()
+        for match in re.finditer(r"\[[^\]]+\]\(([^)]+)\)", text):
+            target = match.group(1).split("#")[0].strip()
+            if not target or target.startswith(("http://", "https://", "mailto:")):
+                continue
+            assert (doc.parent / target).resolve().exists(), (
+                doc.relative_to(ROOT).as_posix(),
+                target,
+            )
+
+    gitignore = (ROOT / ".gitignore").read_text()
+    for pattern in ("/presentation_output/", "*.pdf", "*.pptx", "*.zip"):
+        assert pattern in gitignore, pattern
+
+    ci_workflow = (ROOT / ".github/workflows/ci.yml").read_text()
+    assert "tests/test_scientific_review.py" in ci_workflow
