@@ -1,6 +1,6 @@
 ---
 name: logxy-cluster
-description: Autonomous execution skill for the LogXY aerial person-detection repository on CPU, single-GPU CUDA, Apple MPS, and multi-node HPC clusters. Guides hardware/scheduler discovery, historical subset and full-dataset preparation, Frozen/LoRA DINOv3 Full-MVR FCOS, YOLO11s, DinoUNetInspired (RGB box-mask and thermal pseudo-mask), thermal SAHI tiled inference, locked-threshold evaluation, checkpoint SHA-256 verification, HPC job script preparation, and mandatory online Weights & Biases tracking.
+description: Autonomous execution and research continuation skill for the LogXY aerial person-detection repository on CPU, single-GPU CUDA, Apple MPS, and multi-node HPC clusters. Covers Stage 9 selected pipelines (30 profiles across RGB, thermal, real AOS geometric consensus, multimodal rescue/WBF, SAHI, and synthetic synchronized swarms), historical subset and full-dataset preparation, Frozen/LoRA DINOv3 Full-MVR FCOS, YOLO11s, DinoUNetInspired, locked-threshold evaluation, checkpoint SHA-256 verification, known operational limits, and mandatory online Weights & Biases tracking.
 compatibility: Requires Python 3.11-3.13, PyTorch (CPU, CUDA, or MPS), and external datasets/checkpoints configured via LOGXY_* environment variables. Works on Linux HPC clusters (SLURM, PBS, LSF, bare-metal) and local workstations.
 metadata:
   repository: https://github.com/canberkandemir/forest-drones
@@ -58,12 +58,33 @@ or running experiments.
    until run on real NVIDIA hardware. Do not claim PyTorch DDP or multi-node
    distributed training is supported — prioritize independent parallel jobs and
    job arrays across nodes/GPUs.
+8. **Do not repeat retired or rejected approaches:** Keep closed MR-23
+   single-stage joint FCOS+seg replacement of standalone Dino U-Net, MR-21 SAAI
+   reranking/gating on MR-25 or RGB, sequential full-aperture multi-view fusion
+   on moving targets (`1.2 m/s`), passive image-based blind-spot AUROC
+   certification (`0.0915–0.1360`), automated RGB-only AOS, action-free
+   DINO-WM, and retired FCOS localization losses/heads.
+
+## Final Selected Reference Pipelines (Stage 9)
+
+All 30 archived configurations (`configs/final_selection/*.json`), 20 routing rules, and 11 checkpoint mappings are summarized in [`docs/showcase/model_zoo.md`](../../../docs/showcase/model_zoo.md) and [`docs/showcase/architecture.md`](../../../docs/showcase/architecture.md):
+
+| Regime / Priority | Selected Profile | Architecture / Combination | Verified Headline Metrics & Boundary |
+|---|---|---|---|
+| **RGB Single-Frame** | `rgb` | `YOLO11s` (`train5000`, thr `0.04`) | `ForestPersons holdout1200`: `AP50 0.9027`, `AP75 0.6247`, `R50 90.62%`, `FP 0.337` (exposed folders) |
+| **Thermal Single-Frame** | `thermal` | `DINOv3 LoRA Full-MVR FCOS` (`train3000`, thr `0.58`) | `ForestPersonsIR val600`: `R50 99.83%`, `AP75 0.6095`, `FP 0.365`; `thermal_quiet` (`Frozen 3000`) cuts FP to `0.232` |
+| **Static Multi-View Thermal (Reference)** | `geometry` | `Dino U-Net Pseudo 16C.7` (`MR-25` 16-view consensus) | Real `AOS 4024677`: `FROC25 99.48%`, `LOSO R25 97.50%`, `FP25 0.333`, empty `0.000` |
+| **Static MV + MM Recall Reference** | `rescue` | `Thermal consensus` + matched `RGB LoRA Full-MVR` rescue | Real `AOS`: `LOSO R25 98.83%`, `FROC25 99.48%`, `AP50 0.5558`, `FP25 0.333`, empty `0.000` (fold cutoffs unexported) |
+| **Static MV + MM Weighted Boxes** | `weighted` | Alignment-tolerant WBF (`18 px` center tol, `weight_th=0.80`) | Real `AOS`: `LOSO R25 98.83%`, `AP50 0.5847`, `FROC25 99.48%`, `FP25 0.400` (`0.025` margin) |
+| **Static Localization (Conditional / Over Budget)** | `localize` | Per-view RGB refinement (`floor 0.15`) → consensus | Real `AOS`: `AP50 0.9080`, `R50 92.88%`, **`FP25 0.467 > 0.425` (over budget; research only)** |
+| **Moving Targets (Synthetic Only)** | `sync` / `sync_weighted` | Synchronized 16-view swarm observations (`1.2 m/s`) | Paired simulation: `FROC25 77.78%`, `FP 0.000` (`sequential` failed at `21` ghost FPs; no physical validation) |
 
 ## Reference Guides (Load On Demand)
 
 Read only the supporting guide(s) needed for the active request:
 
 - **Architecture & model selection:** [`references/architecture-selection.md`](references/architecture-selection.md)
+- **Research history, limitations & continuation:** [`references/research-continuation.md`](references/research-continuation.md)
 - **Datasets & pseudo-masks (subset + full + WiSARD/AOS):** [`references/dataset-preparation.md`](references/dataset-preparation.md)
 - **Training workflows (subset + full + resume):** [`references/training.md`](references/training.md)
 - **Inference workflows (MVR, YOLO, Dino U-Net, SAHI):** [`references/inference.md`](references/inference.md)
@@ -83,10 +104,18 @@ Existing repository documentation reused by this skill:
 [`docs/INSTALLATION.md`](../../../docs/INSTALLATION.md),
 [`docs/DATASETS.md`](../../../docs/DATASETS.md),
 [`docs/CHECKPOINTS.md`](../../../docs/CHECKPOINTS.md),
+[`docs/REPOSITORY_MAP.md`](../../../docs/REPOSITORY_MAP.md),
 [`docs/TRAINING.md`](../../../docs/TRAINING.md),
 [`docs/EVALUATION.md`](../../../docs/EVALUATION.md),
 [`docs/GPU_REPRODUCTION.md`](../../../docs/GPU_REPRODUCTION.md),
 [`docs/ARCHITECTURE.md`](../../../docs/ARCHITECTURE.md),
+[`docs/showcase/model_zoo.md`](../../../docs/showcase/model_zoo.md),
+[`docs/showcase/architecture.md`](../../../docs/showcase/architecture.md),
+[`docs/showcase/reproducibility.md`](../../../docs/showcase/reproducibility.md),
+[`docs/reports/mr13_final_benchmark_consolidation_2026-12-13.md`](../../../docs/reports/mr13_final_benchmark_consolidation_2026-12-13.md),
+[`docs/reports/final_model_pipeline_selection_2026-12-13.md`](../../../docs/reports/final_model_pipeline_selection_2026-12-13.md),
+[`reports/wandb_delivery/README.md`](../../../reports/wandb_delivery/README.md),
+[`reports/delivery/README.md`](../../../reports/delivery/README.md),
 [`configs/checkpoints.json`](../../../configs/checkpoints.json), and
 [`configs/hpc/README.md`](../../../configs/hpc/README.md).
 
@@ -133,7 +162,7 @@ CLI flags or URLs.
   - **Historical 2-arm thermal pilot reproduction:** `scripts/run_phase16c6_dino_unet_thermal.py --dataset-root ... --output-dir ... --device auto --wandb-mode online`.
   - **Configurable / full-dataset RGB or Thermal training:** `scripts/train_dino_unet.py --modality <thermal|rgb> --mask-mode <thermal_pseudo_mask|box_mask> --image-root ... --train-annotations ... --calibration-annotations ... --val-annotations ... --epochs ... --batch-size ... --num-workers ... --device auto --wandb-mode online`.
 - **Expected outputs:** `latest.pt`, `dino_unet_trainable.pt`, `summary.json`, calibration-locked `val_predictions_coco.json` (and optional `test_predictions_coco.json`), online W&B run.
-- **Validation & stop conditions:** Confirm zero split overlap, finite BCE+Dice loss, and inspect transferred `fp_per_image` against the `0.425` budget (remembering Phase 16C.6 pseudo-mask calibration remains an open research item).
+- **Validation & stop conditions:** Confirm zero split overlap, finite BCE+Dice loss, and inspect transferred `fp_per_image` against the `0.425` budget (remembering Phase 16C.7 calibration reduced `val600` FP50 to `0.3067`, while `test1376` remains untouched).
 
 ### 6. `/logxy-cluster infer thermal-frozen` (or `rgb-frozen`, `thermal-lora`, `yolo11s`, `+sahi`)
 - **Prerequisites:** SHA-256 verified checkpoint under `$LOGXY_CHECKPOINT_ROOT`, input image or folder, calibration-selected `--threshold`, non-existing `--output` JSON path.
@@ -145,7 +174,7 @@ CLI flags or URLs.
 - **Prerequisites:** SHA-256 verified `DinoUNetInspired` trainable checkpoint (e.g., `thermal/dino_unet_pseudo_mask_ir400.pt` or a newly trained full-dataset checkpoint) and pretrained DINOv3 backbone.
 - **Steps:** Follow `references/inference.md` using `scripts/infer_logxy.py --model dino_unet --modality <thermal|rgb> --checkpoint ... --input ... --threshold <score_thr> --mask-threshold <mask_thr> --output ... --device auto --track-wandb --wandb-mode online`.
 - **Expected outputs:** Connected-component bounding boxes in JSON, runtime metrics, optional overlays.
-- **Validation & stop conditions:** State explicitly whether the checkpoint is an experimental pilot (e.g., Phase 16C.6 `val600` FP/image `2.77`) versus a budget-compliant calibrated checkpoint.
+- **Validation & stop conditions:** State explicitly whether the run uses Phase 16C.7 calibrated settings (`mask_threshold=0.50`, `min_area=64`, percentile `0.90`, score threshold calibrated per target domain — `0.3067` FP50 on `val600` and `99.48%` FROC25 in MR-25 AOS consensus) vs. initial uncalibrated Phase 16C.6 (`2.77` `val600` FP). State `test1376` remains untouched.
 
 ### 8. `/logxy-cluster evaluate thermal-lora` (or any RGB/thermal/POP/AIResQ/ForestBelongings model)
 - **Prerequisites:** Verified checkpoint, locked calibration/evaluation splits, online W&B credentials.
@@ -166,7 +195,16 @@ CLI flags or URLs.
   2. Verify dataset integrity and checkpoint SHA-256s.
   3. Execute the exact locked evaluation or training + calibration + evaluation workflow for the selected reference system(s):
      - **ForestPersonsIR `val600` & historically exposed `test1376` references:** `thermal_frozen_full_mvr_train1000` (`0.61`; `val600` recall `0.9933`, FP `0.2250`; `test1376` AP `0.3678`, recall `0.8694`, FP `0.4397`), `thermal_lora_full_mvr_train3000` (`0.58`; `val600` recall `0.9983`, FP `0.3650`; `test1376` AP `0.3769`, recall `0.8662`, FP `0.5756`), and `thermal_yolo11s_train1000` (`0.02`; `val600` AP `0.7796`, AP75 `0.9435`, FP `0.4817`; `test1376` AP `0.6172`, AP75 `0.7147`, recall `0.9594`, FP `0.7253`).
-     - **High-altitude POP tiny-person coverage:** `thermal_mixed_replay_1to1` with `full+2x2` SAHI tiled inference (Phase 16C.5).
-     - **Thermal localization research pilot (`val600`):** `thermal_dino_unet_pseudo_mask` (`AP 0.6809`, `AP75 0.8119`, calibration open — experimental, not deployment-ready).
+     - **High-altitude POP tiny-person coverage (`POP dev200`):** `thermal_mixed_replay_1to1` with `full+2x2` SAHI tiled inference (Phase 16C.5) or `tiles` conditional MV+MM SAHI profile (synthetic high-altitude pilot).
+     - **Thermal localization & real AOS consensus (`val600` & `Zenodo 4024677`):** `thermal_dino_unet_pseudo_mask` (`Phase 16C.7` `val600` AP50 `0.9237`, AP75 `0.7938`, R50 `95.50%`, FP50 `0.3067`, `test1376` untouched; real AOS `geometry` consensus `99.48%` FROC25@0.425, `97.50%` LOSO R25, `0.333` FP25, `0.000` empty FP).
 - **Expected outputs:** Verified metric summary matching (or compared transparently against) `docs/benchmarks/` and `docs/experiment_registry/experiments.csv`, logged to online W&B.
 - **Validation & stop conditions:** Report any metric deviation, hardware difference (CUDA vs. historical MPS), or dataset subset difference explicitly.
+
+### 11. `/logxy-cluster inspect-selection` (and `/logxy-cluster verify-handover`)
+- **Prerequisites:** Cloned repository, `PYTHONPATH="$PWD/src:$PWD"`.
+- **Steps:**
+  1. Read `references/research-continuation.md`, `configs/final_selection/<profile>.json`, and `docs/benchmarks/final_selection_20261213/final_pipeline_routing.csv`.
+  2. Run offline handover & selection verification (no GPU, weights, datasets, or W&B needed):
+     `python -m pytest -q tests/test_showcase.py tests/test_scientific_review.py tests/test_cluster_handover_tooling.py`
+  3. Inspect `reports/wandb_delivery/README.md` (`367` live W&B runs, `116`-sheet workbook audit) and `docs/benchmarks/final_selection_20261213/final_scientific_limitations.csv`.
+- **Expected outputs:** Verified routing conditions, external checkpoint requirements, scientific limitations, and green offline checks.
