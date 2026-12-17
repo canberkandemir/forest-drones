@@ -96,7 +96,7 @@ Following supervisor Dr. Davide Baroli's direction and completion of `MR-29`, th
 7. **`MR-27B`** — AOS Camera Compatibility & Geometric Robustness — **COMPLETED** (2026-12-13, [technical report](../reports/mr27b_camera_compatibility_2026-12-13.md), W&B `05035byl`)
 8. **`MR-13`** — Final Benchmark Consolidation — **COMPLETED** (2026-12-13, [technical report](../reports/mr13_final_benchmark_consolidation_2026-12-13.md), 110 sheets, W&B `za4goo6z`)
 9. **Final Model & Pipeline Selection** — **COMPLETED** ([selection record](../reports/final_model_pipeline_selection_2026-12-13.md), 116 sheets, W&B `iyz4y6n0`)
-10. **`MR-15`** — Final Project Handover — **10.9 COMPLETE · AWAITING REVIEW**. Follow the [handover sequence](#handover-sequence).
+10. **`MR-15`** — Final Project Handover — **10.10–10.11 COMPLETE · 10.12 PACKAGED & HELD (AWAITING DELIVERY)**. Follow the [handover sequence](#handover-sequence).
 
 > **Archived / Outside Active Scope (per Supervisor Direction, Preserving All Completed Artifacts & Configs):**
 > HPC cluster training, full-dataset training (`MR-09`, `MR-10`, `MR-11`), retraining, memory optimization, INT8/FP16 quantization, latency optimization, physical drone experiments, and edge deployment (`MR-14`) are **outside active project scope**. All previously completed cluster handover documentation, Claude Code skill (`logxy-cluster`), `configs/hpc/*` templates, and full-dataset manifests/scripts remain preserved verbatim for reference.
@@ -105,7 +105,7 @@ Following supervisor Dr. Davide Baroli's direction and completion of `MR-29`, th
 
 ## Handover sequence
 
-Nine of ten stages are complete. Stages 10.1–10.9 are complete and verified. Wait for explicit approval of 10.10. Each sub-stage depends on completion of its predecessor. Apply the [permanent writing standards](REPORT_WRITING_STANDARDS.md) throughout. Stages 10.10–10.12 remain planned.
+Stages 10.1–10.11 are complete and verified; Stage 10.12 deliverables are packaged and SHA-256 verified locally outside Git and held pending explicit researcher release/submission authorization. Each sub-stage depends on completion of its predecessor. Apply the [permanent writing standards](REPORT_WRITING_STANDARDS.md) throughout.
 
 ### 10.1 Complete Literature & Bibliography Audit
 
@@ -215,6 +215,8 @@ Completed on 2026-12-17. Updated [README.md](../../README.md), [docs/REPOSITORY_
 
 ### 10.10 Final W&B and Benchmark Delivery
 
+Completed on 2026-12-17. Reconciled all `367` live W&B runs (`346` finished, `14` failed, `4` killed, `3` crashed; `34` failed/crashed/killed/interrupted rows preserved verbatim), verified the unchanged `116`-sheet workbook (`0` cached formula errors, `11` PNG/`11` SVG charts), and consolidated `49` unresolved historical discrepancies/gaps/literature leads under [`reports/wandb_delivery/`](../../reports/wandb_delivery/README.md).
+
 - Final W&B dashboard and verified evidence tables.
 - Final benchmark workbook.
 - Structured CSV and JSON exports.
@@ -223,6 +225,8 @@ Completed on 2026-12-17. Updated [README.md](../../README.md), [docs/REPOSITORY_
 - Document unresolved historical evidence.
 
 ### 10.11 Claude Code Skill and Research Continuation
+
+Completed on 2026-12-17. Updated [`.claude/skills/logxy-cluster/SKILL.md`](../../.claude/skills/logxy-cluster/SKILL.md) and [`architecture-selection.md`](../../.claude/skills/logxy-cluster/references/architecture-selection.md) with Stage 9 selected pipelines, Phase 16C.7/MR-25/MR-28 alignment, and retired-method guardrails, and created [`research-continuation.md`](../../.claude/skills/logxy-cluster/references/research-continuation.md).
 
 - Project-specific Claude Code Skill.
 - Repository architecture.
@@ -235,6 +239,8 @@ Completed on 2026-12-17. Updated [README.md](../../README.md), [docs/REPOSITORY_
 - Research continuation documentation.
 
 ### 10.12 Final Project Delivery and Internship Completion
+
+Packaged and verified locally outside Git on 2026-12-17 (`LogXY_Final_Handover_2026-12-17/` and `LogXY_Final_Handover_2026-12-17.zip`, status `packaged_held_not_delivered` in [`reports/delivery/README.md`](../../reports/delivery/README.md)); **held pending explicit researcher authorization to deliver/submit** (speaker notes omitted per researcher instruction; no GitHub release created).
 
 The handover package includes the following deliverables.
 
@@ -290,7 +296,7 @@ Full per-item specifications (15 fields each) live in [`docs/benchmarks/master_r
 | **8A** | `MR-13` | Final Comprehensive Benchmark Consolidation and Scientific Evidence Audit | **COMPLETED** (2026-12-13) | Local CPU | 215 registry entries, 7,133 source records, 365 historical runs. Selection is recorded separately in stage 9. |
 | **8B** | `MR-14` | Phase 18 — Optimization & Deployment (CUDA/edge profiling, FP16/BF16, INT8 quantization, distillation/pruning, ONNX/TensorRT, Jetson) | **ARCHIVED — OUTSIDE ACTIVE SCOPE (PER SUPERVISOR DIRECTION)** | External CUDA / Edge (archived) | Archived per supervisor direction (2026-12-13); memory optimization, quantization, latency optimization, and edge deployment are no longer active scope |
 | **9** | Selection | Final Model & Pipeline Selection | **COMPLETED** | Local CPU | 18 original candidates, 30 profiles, 11 verified checkpoint hashes |
-| **10** | `MR-15` | Final Deliverables & Project Handover (reproducible repo, final checkpoint inventory, technical report, cumulative W&B workbook, slides, supervisor handover) | **10.9 COMPLETE · AWAITING REVIEW** | Local | Full auditability, verified W&B dashboards, clean GitHub history |
+| **10** | `MR-15` | Final Deliverables & Project Handover (reproducible repo, final checkpoint inventory, technical report, cumulative W&B workbook, slides, supervisor handover) | **10.10–10.11 COMPLETE · 10.12 PACKAGED & HELD (AWAITING DELIVERY)** | Local | Full auditability, verified W&B dashboards, clean GitHub history |
 | **Cond.** | `MR-16` | Conditional MALA / Weekend Large-Scale Test Cases (*"hige case"*) | **ON HOLD (AWAITING SUPERVISOR INPUT)** | TBD | Keep isolated from CV pipeline until Davide specifies exact files, domain, and objective |
 
 ---

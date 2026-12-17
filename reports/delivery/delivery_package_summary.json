@@ -1,0 +1,31 @@
+{
+  "stage": "10.12",
+  "package_date": "2026-12-17",
+  "delivery_status": "packaged_held_not_delivered",
+  "delivered_externally": false,
+  "github_release_created": false,
+  "polito_submitted": false,
+  "speaker_notes_included": false,
+  "bundle_name": "LogXY_Final_Handover_2026-12-17",
+  "package_file_count": 190,
+  "package_total_bytes": 51721212,
+  "handover_zip_name": "LogXY_Final_Handover_2026-12-17.zip",
+  "handover_zip_entries": 190,
+  "handover_zip_bytes": 42807826,
+  "handover_zip_sha256": "9607bb8799db5dce92b440d584c06ad7995f7b34f2b1f983c001d6bb5b88570f",
+  "workbook_sheets": 116,
+  "wandb_live_runs": 367,
+  "core_deliverables_sha256": {
+    "technical_report_118pp_pdf": "82bde68d622b6260e175c9561ee69ea0256d669ebd92e98ca4c531b908ac4732",
+    "technical_report_102pp_pdf": "5c5ddf18ff7d0f47fb0903764444c3e5a780c1dd274c97849a12349920082a32",
+    "polito_internship_report_25pp_pdf": "1bd1a0af017d413594f55ef7e6195b79cbf9dc5ee713bc1089ddd4a852a8703d",
+    "executive_summary_7pp_pdf": "6ad149f23a22a52ff83a6106e99170d8d543bf9b56c442cc7f959eec27f49355",
+    "final_presentation_18slides_pdf": "94e6fea15411f039d440295af3291b9dd3e3210fce5cd9fb393629212a122d21",
+    "final_presentation_18slides_pptx": "7ebc926be78c0e233e8f7fbe6903410ba1aec0834fd997b2f3e51c730c1a119c",
+    "cumulative_workbook_116_sheets": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+    "technical_report_118pp_latex_zip": "39ca0054b46606c1fb14920714c23791e3a584dd54f62308b57f013f6dd4e331",
+    "polito_internship_25pp_latex_zip": "1b35a68f7fa400d26271158b16d3ba6ae956ac6260a54d7ac0b46956bfdf018a",
+    "executive_summary_7pp_latex_zip": "7fc3e5b86d5ae86f31f645c7f1dda566d4683ae12876c55714722379a15015e8",
+    "final_presentation_18slides_latex_zip": "f3d1d38697ec388fa71d6517014a14ce05891765f0258f6633598ab23e624ef2"
+  }
+}

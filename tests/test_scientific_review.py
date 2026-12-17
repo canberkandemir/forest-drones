@@ -142,3 +142,65 @@ def test_repository_cleanup_hygiene() -> None:
 
     ci_workflow = (ROOT / ".github/workflows/ci.yml").read_text()
     assert "tests/test_scientific_review.py" in ci_workflow
+
+
+def test_wandb_benchmark_delivery_stage_10_10() -> None:
+    wb_dir = ROOT / "reports/wandb_delivery"
+    summary = json.loads(
+        (wb_dir / "wandb_benchmark_delivery_summary.json").read_text()
+    )
+    assert summary["stage"] == "10.10"
+    assert summary["status"] == "verified"
+    assert summary["live_run_count"] == 367
+    assert summary["workbook_sheets"] == 116
+    assert summary["workbook_cached_formula_error_cells"] == 0
+    assert (
+        summary["workbook_sha256"]
+        == "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b"
+    )
+    assert len(_read_csv(wb_dir / "wandb_final_audit.csv")) == 367
+    assert len(_read_csv(wb_dir / "wandb_failed_interrupted_provenance.csv")) >= 21
+    assert len(_read_csv(wb_dir / "workbook_116_sheet_inventory.csv")) == 116
+    assert len(_read_csv(wb_dir / "unresolved_historical_evidence.csv")) == 49
+    for p in wb_dir.rglob("*"):
+        if p.is_file():
+            assert p.suffix not in {".pdf", ".pptx", ".zip", ".xlsx"}
+            assert "/Users/" not in p.read_text()
+
+
+def test_claude_skill_continuation_stage_10_11() -> None:
+    skill_dir = ROOT / ".claude/skills/logxy-cluster"
+    skill_text = (skill_dir / "SKILL.md").read_text()
+    assert "name: logxy-cluster" in skill_text
+    assert "research-continuation.md" in skill_text
+    assert (skill_dir / "references/research-continuation.md").is_file()
+    for md in sorted(skill_dir.rglob("*.md")):
+        text = md.read_text()
+        assert "/Users/" not in text, md.relative_to(ROOT).as_posix()
+        for match in re.finditer(r"\[[^\]]+\]\(([^)]+)\)", text):
+            target = match.group(1).split("#")[0].strip()
+            if not target or target.startswith(("http://", "https://", "mailto:")):
+                continue
+            assert (md.parent / target).resolve().exists(), (
+                md.relative_to(ROOT).as_posix(),
+                target,
+            )
+
+
+def test_delivery_package_record_stage_10_12_held() -> None:
+    del_dir = ROOT / "reports/delivery"
+    summary = json.loads((del_dir / "delivery_package_summary.json").read_text())
+    assert summary["stage"] == "10.12"
+    assert summary["delivery_status"] == "packaged_held_not_delivered"
+    assert summary["delivered_externally"] is False
+    assert summary["polito_submitted"] is False
+    assert summary["github_release_created"] is False
+    assert summary["speaker_notes_included"] is False
+    assert summary["workbook_sheets"] == 116
+    assert summary["wandb_live_runs"] == 367
+    assert summary["package_file_count"] > 100
+    assert len(summary["handover_zip_sha256"]) == 64
+    for p in del_dir.rglob("*"):
+        if p.is_file():
+            assert p.suffix not in {".pdf", ".pptx", ".zip", ".xlsx"}
+            assert "/Users/" not in p.read_text()

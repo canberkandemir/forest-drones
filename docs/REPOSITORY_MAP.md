@@ -22,8 +22,9 @@ No bulk relocation was performed.
   `docs/planning/`: preserved research reports, CSV/JSON benchmark exports,
   authoritative experiment registry, and master roadmap.
 - `reports/`: public handover metadata and audit records for `technical/`,
-  `internship/`, `executive/`, `review/`, and `presentation/` (private PDFs,
-  PPTX decks, and LaTeX source archives remain outside Git).
+  `internship/`, `executive/`, `review/`, `presentation/`, `wandb_delivery/`,
+  and `delivery/` (private PDFs, PPTX decks, handover ZIPs, and LaTeX source
+  archives remain outside Git).
 - `.claude/skills/logxy-cluster/`: repository-native Claude Code skill and
   reference documentation.
 - `experiments/`: third-party and hardware-specific adapters.
