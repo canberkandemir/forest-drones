@@ -1,0 +1,101 @@
+{
+  "stage": "10.7",
+  "status": "verified",
+  "review_date": "2026-12-17",
+  "canonical_bibliography_entries": 225,
+  "unresolved_literature_cases": 11,
+  "cited_references": {
+    "10_4": 113,
+    "10_5": 38,
+    "10_6": 13
+  },
+  "equations": {
+    "technical_report_revision": 48,
+    "polito_internship_report": 10,
+    "executive_summary": 0
+  },
+  "algorithms": {
+    "technical_report_revision": 15
+  },
+  "figures": {
+    "technical_report_revision": 59,
+    "polito_internship_report": 13,
+    "executive_summary": 5
+  },
+  "tables": {
+    "technical_report_revision": 39,
+    "polito_internship_report": 8,
+    "executive_summary": 2
+  },
+  "pdf_links": {
+    "10_4": 707,
+    "10_5": 147,
+    "10_6": 37
+  },
+  "broken_relative_markdown_links": 0,
+  "cross_document_checks": 29,
+  "workbook_sheets": 116,
+  "independent_rebuilds": [
+    {
+      "name": "stage_10_4_technical_revision",
+      "archive_entries": 290,
+      "zip_sha256": "39ca0054b46606c1fb14920714c23791e3a584dd54f62308b57f013f6dd4e331",
+      "pdf_sha256": "82bde68d622b6260e175c9561ee69ea0256d669ebd92e98ca4c531b908ac4732",
+      "expected_pages": 118,
+      "rebuilt_exact_matches": 118,
+      "latex_warnings": 0,
+      "validator_passed": true
+    },
+    {
+      "name": "stage_10_5_polito_internship",
+      "archive_entries": 43,
+      "zip_sha256": "1b35a68f7fa400d26271158b16d3ba6ae956ac6260a54d7ac0b46956bfdf018a",
+      "pdf_sha256": "1bd1a0af017d413594f55ef7e6195b79cbf9dc5ee713bc1089ddd4a852a8703d",
+      "expected_pages": 25,
+      "rebuilt_exact_matches": 25,
+      "latex_warnings": 0,
+      "validator_passed": true
+    },
+    {
+      "name": "stage_10_6_executive_summary",
+      "archive_entries": 27,
+      "zip_sha256": "7fc3e5b86d5ae86f31f645c7f1dda566d4683ae12876c55714722379a15015e8",
+      "pdf_sha256": "6ad149f23a22a52ff83a6106e99170d8d543bf9b56c442cc7f959eec27f49355",
+      "expected_pages": 7,
+      "rebuilt_exact_matches": 7,
+      "latex_warnings": 0,
+      "validator_passed": true
+    }
+  ],
+  "preserved_artifacts_sha256": {
+    "technical_report_102pp": "5c5ddf18ff7d0f47fb0903764444c3e5a780c1dd274c97849a12349920082a32",
+    "technical_report_revision_118pp": "82bde68d622b6260e175c9561ee69ea0256d669ebd92e98ca4c531b908ac4732",
+    "polito_internship_report_25pp": "1bd1a0af017d413594f55ef7e6195b79cbf9dc5ee713bc1089ddd4a852a8703d",
+    "cumulative_workbook_116_sheets": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b"
+  },
+  "executive_summary_updated_sha256": {
+    "pdf": "6ad149f23a22a52ff83a6106e99170d8d543bf9b56c442cc7f959eec27f49355",
+    "zip": "7fc3e5b86d5ae86f31f645c7f1dda566d4683ae12876c55714722379a15015e8",
+    "change": "Standardized remaining British English spellings (colour/favour/prioritise/centre/labelled) to consistent American English matching technical and university reports."
+  },
+  "audit_findings": [
+    {
+      "id": "F-01",
+      "severity": "minor_style",
+      "status": "fixed_and_rebuilt",
+      "description": "Stage 10.6 Executive Summary mixed UK spellings (colour x6, prioritise x1, favours x1, centres x1, labelled x1) with US spellings; standardized to US English and verified 7/7 clean independent rebuild."
+    },
+    {
+      "id": "F-02",
+      "severity": "informational",
+      "status": "verified_accepted",
+      "description": "Stage 10.4 revised technical report defines 48 numbered equations inline without explicit \\eqref cross-references for 47 of them, while all 59 figures, 39 tables, and 15 algorithms are explicitly cross-referenced and resolve cleanly."
+    },
+    {
+      "id": "F-03",
+      "severity": "informational",
+      "status": "verified_accepted",
+      "description": "Metric definitions, IoU criteria, alarm denominators, and real-vs-synthetic boundaries remain strictly separated across README, Showcase, Stage 10.4, Stage 10.5, and Stage 10.6; Per-view RGB refinement prior to consensus (0.4667 FP25/reference) is consistently flagged as exceeding the 0.425 budget."
+    }
+  ]
+}
