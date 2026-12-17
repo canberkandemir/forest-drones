@@ -1,0 +1,50 @@
+entry_id,source_file,category,item,summary,status_or_resolution
+DISC-01,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,Dec 8 recovery,Summary B9 reported zero,100 historical flags. Formula type mismatch explains risk. No proof of original spreadsheet engine behavior.
+DISC-02,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,Current W&B,Finished state includes aborted attempts,Keep state and evidence role separate
+DISC-03,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,MR28 rescue,Claim of improvement across metrics,AP25 minus 0.436 pp. AP50 plus 24.154 pp or 76.85 percent relative
+DISC-04,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,MR28 WBF,Recall tie conceals FP increase,"Within target, no dominance"
+DISC-05,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,MR28 localization,Best AP50 exceeds FP target,Do not present as compliant
+DISC-06,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,MR28 model pair,Heterogeneous P2b table shows 0.98438,"Use named pipeline, avoid pair-only joins"
+DISC-07,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,MR29 thermal,FROC25 rescue improvement is not locked improvement,"8.89 pp ranked, minus 11.11 pp locked"
+DISC-08,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,MR29 heat,WBF ranked rescue overstates operating performance,Only ranked recovery
+DISC-09,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,MR30,Three-scene straight slice differs from six-scene moving table,Use final moving columns only
+DISC-10,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,MR27B,Nominal FP 1 applies to selected configurations,Report selected pipelines only
+DISC-11,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,MR26B,Cached reproduction row is zero and six infeasible folds,Use live FP32 step 5 and independent MR28 check
+DISC-12,docs/benchmarks/mr13_consolidation_20261213/mr13_metric_discrepancies.csv,metric_or_provenance_discrepancy,NOMAD,800 is a plan,No scored observations
+G01,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Mail (Ch.2),Original recommendation threads,Supply relevant messages or restore access [severity=medium]
+G02,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Chat (Ch.2),Original links and dates,Supply relevant excerpts [severity=medium]
+G03,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Meetings (Ch.2),Exact recommended papers and slides,Confirm original links and which resources were recommended [severity=medium]
+G04,docs/report_preparation/missing_evidence_register.csv,evidence_gap,SARD (Ch.4),Intended paper,Confirm citation before associating the 2021 mention [severity=medium]
+G05,docs/report_preparation/missing_evidence_register.csv,evidence_gap,HERIDAL (Ch.4),Working original link,Check publisher for replacement URL [severity=medium]
+G06,docs/report_preparation/missing_evidence_register.csv,evidence_gap,VTUAV-det (Ch.4),Canonical derivative record,Obtain derivative release citation [severity=medium]
+G07,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Reciprocal data (Ch.13),Matching dataset,Seek corrected deposit from maintainers [severity=medium]
+G08,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Weekend case (Ch.24),Exact demonstration,Supply original example [severity=medium]
+G09,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Platt scaling (Ch.10),Specific historical citation,Verify original edition and usage [severity=medium]
+G10,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Conversion (Ch.24),Direct paper provenance,Supply original notes before claiming reproduction [severity=medium]
+G11,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Detector (Ch.6),Specific variant,Confirm intended configuration [severity=medium]
+G12,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Academic technical claims (Ch.3),Metadata-only access to many works,Inspect methodology and limitations pages before citing [severity=high]
+G13,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Historical FP compliance (Ch.5),Missing early calibration cutoffs,"Seek frozen calibration summaries, never tune retrospectively [severity=high]"
+G14,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Run provenance (Ch.29),101 unverified historical W&B entries,Resolve against owner logs or omit run-specific claims [severity=medium]
+G15,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Reconstructed curves (Ch.7),Raw ranked detections unavailable for some historical plots,"Verify candidate ordering, ties and truncation before redraw [severity=high]"
+G16,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Image reuse (Ch.4),No blanket clearance for visual examples,"Check licence, anonymization, embedded text and metadata at full size [severity=high]"
+G17,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Cross-dataset strata (Ch.4),Incomplete pose or acquisition metadata,Document missing classes and denominators [severity=medium]
+G18,docs/report_preparation/missing_evidence_register.csv,evidence_gap,C25 C26 (Ch.21),"Native camera timing, optics and thermal interface unverified",Obtain sensor-specific measurements before claiming performance [severity=high]
+G19,docs/report_preparation/missing_evidence_register.csv,evidence_gap,C16 C17 C27 (Ch.20),No real synchronized swarm validation,Keep all motion claims simulation-specific [severity=high]
+G20,docs/report_preparation/missing_evidence_register.csv,evidence_gap,C28 (Ch.26),Independent operational validation absent,Exclude readiness and live SAR claims [severity=high]
+G21,docs/report_preparation/missing_evidence_register.csv,evidence_gap,C07 C08 C09 (Ch.16),Six LOSO scenes with repeated annotations,Qualify selection and avoid significance claims for rescue [severity=high]
+G22,docs/report_preparation/missing_evidence_register.csv,evidence_gap,C03 C04 (Ch.8),Historical IR validation exposure,Require independent evidence for generalization [severity=high]
+G23,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Error galleries (Ch.10),Some historical plots lack raw point series,Reconcile before vector redraw [severity=medium]
+G24,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Selective profile (Ch.25),Original selective summary lives outside Git,"Use verified snapshot, disclose local dependency [severity=medium]"
+G25,docs/report_preparation/missing_evidence_register.csv,evidence_gap,C13 C14 C15 (Ch.19),No measured terrain or field occlusion ground truth,Retain simulation boundary [severity=high]
+G26,docs/report_preparation/missing_evidence_register.csv,evidence_gap,Chronology (Ch.29),Artifact dates can reflect inherited inputs,Avoid assigning experimental dates from filenames [severity=medium]
+LIT-01,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,Mail,Original recommendation threads,Supply relevant messages or restore access
+LIT-02,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,Chat,Original links and dates,Supply relevant excerpts
+LIT-03,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,Meetings,Exact recommended papers and slides,Confirm original links and which resources were recommended
+LIT-04,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,SARD,Intended paper,Confirm citation before associating the 2021 mention
+LIT-05,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,HERIDAL,Working original link,Check publisher for replacement URL
+LIT-06,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,VTUAV-det,Canonical derivative record,Obtain derivative release citation
+LIT-07,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,Reciprocal data,Matching dataset,Seek corrected deposit from maintainers
+LIT-08,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,Weekend case,Exact demonstration,Supply original example
+LIT-09,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,Platt scaling,Specific historical citation,Verify original edition and usage
+LIT-10,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,Conversion,Direct paper provenance,Supply original notes before claiming reproduction
+LIT-11,docs/literature/missing_unverified_references.csv,unresolved_literature_lead,Detector,Specific variant,Confirm intended configuration

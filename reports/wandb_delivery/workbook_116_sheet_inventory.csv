@@ -1,0 +1,117 @@
+sheet_index,sheet_name,max_row,max_column,formula_error_cells
+1,Summary,14,8,0
+2,Run Catalog,311,12,0
+3,Normalized Metrics,324,27,0
+4,Discrepancies,1,8,0
+5,RGB Detection,27,27,0
+6,Thermal Detection,31,27,0
+7,Few Shot,9,27,0
+8,Few Shot Completion,4,27,0
+9,Error Decomposition,8,27,0
+10,DINO-WM,7,27,0
+11,RGB TTA,25,27,0
+12,Thermal TTA,31,27,0
+13,Domain Adaptation,8,27,0
+14,Mixed Replay,8,27,0
+15,Thermal YOLO,14,27,0
+16,Occlusion Training,4,27,0
+17,Visibility Training,6,27,0
+18,Scale Training,7,27,0
+19,Feature Representation,11,27,0
+20,Uncertainty,23,27,0
+21,Scene Disjoint,3,27,0
+22,Hard Negatives,5,27,0
+23,Cross Dataset,13,27,0
+24,Multiview Temporal,14,27,0
+25,Alt Detectors AD,4,27,0
+26,RGB Thermal Fusion,8,27,0
+27,16C1 Locked,4,11,0
+28,16C1 Paired intervals,151,11,0
+29,16C1 Matched FP,25,13,0
+30,16C1 Coverage,7,7,0
+31,AIResQ systems,4,22,0
+32,AIResQ FROC,25,5,0
+33,AIResQ transfer,37,7,0
+34,AIResQ size,10,5,0
+35,Phase16C3 Block9+12,4,27,0
+36,Phase16C4 UnsupCal,51,17,0
+37,Phase16C5 ThermalSAHI,7,30,0
+38,Phase16C6 DinoUNetIR,3,30,0
+39,Phase16C7 DinoUNetCal,14,32,0
+40,MR18A AOS_ImgForm,144,20,0
+41,MR18A DinoUNet_Area,8,17,0
+42,MR08_17 SingleVsIntFusion,25,25,0
+43,MR08_17 SceneCal_LOSO,65,12,0
+44,MR03_W0 WiSARD Audit,16,3,0
+45,MR03_W0 Alignment,9,13,0
+46,MR18B VisibilityOpt,33,28,0
+47,MR18B DetVsVis_LOSO,25,10,0
+48,MR18C PoseCorr_SynReal,173,17,0
+49,MR18C SAR_Det_LOSO,201,32,0
+50,MR23 4Arm_Lambda_SAR,39,59,0
+51,MR23 JointModes_Vis_Seq,58,7,0
+52,MR24 SAR_AllFamilies,50,69,0
+53,MR24 ErrDecomp_Bootstrap,156,29,0
+54,MR25 Methods_N_R_SAR,241,38,0
+55,MR25 LOSO_Syn_Cost,87,15,0
+56,MR20A Syn_Methods_W_SAR,277,29,0
+57,MR20A Real_Audit_Diag,69,18,0
+58,MR20B Syn_Track_SAR_MOT,25,31,0
+59,MR20B Real_SET20_RX_RGB,37,9,0
+60,MR26 Area_Ablation,109,38,0
+61,MR26 Adaptive_A_to_E_SAR,121,44,0
+62,MR26B MR25_Reconcile,31,17,0
+63,MR26B POP_HiRes_SAHI,61,43,0
+64,MR21_SAAI_Audit_Synth,98,18,0
+65,MR21_Sup_SAHI_Belongings,161,19,0
+66,MR22_Sim_Audit_Coverage,42,26,0
+67,MR22_Occlusion_Adaptive,268,25,0
+68,MR27A_AOS_Dataset_Audit,41,25,0
+69,MR27A_Pairing_MR07_MR28,44,16,0
+70,MR07_Multimodal_Fusion,156,28,0
+71,MR07_Complementarity_Align,49,25,0
+72,MR28_MV_MM_Fusion,47,26,0
+73,MR28_Views_Comp_SAHI,37,23,0
+74,MR29_MV_MM_Simulation,66,26,0
+75,MR29_Env_Geom_SAHI_Vis,132,24,0
+76,MR30_Swarm_Sync_Motion,167,36,0
+77,MR30_Form_Track_SAHI_Audit,226,31,0
+78,MR27B_Camera_Inputs,0,0,0
+79,MR27B_Geometry,0,0,0
+80,MR27B_Alignment_Views,0,0,0
+81,MR27B_Image_Stress,0,0,0
+82,13 Executive summary,0,0,0
+83,13 Experiments,0,0,0
+84,13 Datasets,0,0,0
+85,13 Metric definitions,0,0,0
+86,13 Comparability,0,0,0
+87,13 RGB detection,0,0,0
+88,13 Thermal detection,0,0,0
+89,13 YOLO vs DINOv3,0,0,0
+90,13 FCOS vs Dino U-Net,0,0,0
+91,13 Cross dataset,0,0,0
+92,13 Localization,0,0,0
+93,13 Multi-view,0,0,0
+94,13 Multimodal,0,0,0
+95,13 Fusion order,0,0,0
+96,13 AOS methods,0,0,0
+97,13 Simulation,0,0,0
+98,13 Drone swarm,0,0,0
+99,13 Tracking,0,0,0
+100,13 Small targets,0,0,0
+101,13 Geometry,0,0,0
+102,13 Visibility and pose,0,0,0
+103,13 Cross transfer,0,0,0
+104,13 Negative results,0,0,0
+105,13 WandB audit,0,0,0
+106,13 Discrepancies,0,0,0
+107,13 Statistics,0,0,0
+108,13 Candidates,0,0,0
+109,13 Paper evidence,0,0,0
+110,13 Timeline,0,0,0
+111,09 Decisions,0,0,0
+112,09 Operating points,0,0,0
+113,09 Routing,0,0,0
+114,09 Calibration,0,0,0
+115,09 Weights,0,0,0
+116,09 Camera,0,0,0

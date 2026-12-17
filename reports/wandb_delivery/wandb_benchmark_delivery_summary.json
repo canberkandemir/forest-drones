@@ -1,0 +1,90 @@
+{
+  "stage": "10.10",
+  "status": "verified",
+  "verification_date": "2026-12-17",
+  "wandb_project": "canberkandemir23-politecnico-di-torino/logxy",
+  "wandb_project_url": "https://wandb.ai/canberkandemir23-politecnico-di-torino/logxy",
+  "live_run_count": 367,
+  "mr13_reconciled_prior_runs": 365,
+  "post_mr13_runs": [
+    "iyz4y6n0",
+    "za4goo6z"
+  ],
+  "missing_from_live": [],
+  "state_counts": {
+    "finished": 346,
+    "failed": 14,
+    "crashed": 3,
+    "killed": 4
+  },
+  "preserved_non_finished_or_interrupted_rows": 34,
+  "key_dashboard_runs": [
+    {
+      "id": "iyz4y6n0",
+      "label": "Stage 9 Final Selection",
+      "state": "finished"
+    },
+    {
+      "id": "za4goo6z",
+      "label": "MR-13 Consolidation (110 sheets)",
+      "state": "finished"
+    },
+    {
+      "id": "05035byl",
+      "label": "MR-27B Camera Compatibility",
+      "state": "finished"
+    },
+    {
+      "id": "zqkt5yzp",
+      "label": "MR-30 Drone Swarm Simulation (primary export)",
+      "state": "finished"
+    },
+    {
+      "id": "jjwsydnc",
+      "label": "MR-30 Initial Run (failed during export, preserved)",
+      "state": "failed"
+    },
+    {
+      "id": "r8w4sb31",
+      "label": "MR-29 MV+MM Simulation",
+      "state": "finished"
+    },
+    {
+      "id": "pjtfkxn9",
+      "label": "MR-28 MV+MM Real AOS Fusion",
+      "state": "finished"
+    },
+    {
+      "id": "tirxjvx6",
+      "label": "MR-07 Multimodal Fusion",
+      "state": "finished"
+    },
+    {
+      "id": "230htgy0",
+      "label": "MR-27A Official AOS Dataset Audit",
+      "state": "finished"
+    },
+    {
+      "id": "2buwj9cj",
+      "label": "MR-25 Geometric Multi-View Consensus",
+      "state": "finished"
+    },
+    {
+      "id": "qh93g40r",
+      "label": "MR-24 Historical SAR Re-evaluation",
+      "state": "finished"
+    },
+    {
+      "id": "etloizsy",
+      "label": "MR-23 Joint Dino U-Net + FCOS Pilot",
+      "state": "finished"
+    }
+  ],
+  "workbook_sheets": 116,
+  "workbook_sha256": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+  "workbook_cached_formula_error_cells": 0,
+  "workbook_error_locations": [],
+  "companion_figures_png": 11,
+  "companion_figures_svg": 11,
+  "unresolved_historical_items": 49
+}
