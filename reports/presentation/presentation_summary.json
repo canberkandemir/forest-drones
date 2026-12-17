@@ -1,0 +1,25 @@
+{
+  "stage": "10.8",
+  "status": "private review",
+  "audience": "Dr. Davide Baroli",
+  "speaker_notes_included": false,
+  "slides": 18,
+  "aspect_ratio": "16:9",
+  "exhibits": 17,
+  "pptx_animated_gifs": 3,
+  "links": 7,
+  "latex_warnings": 0,
+  "archive_entries": 42,
+  "independent_render_matches": 18,
+  "workbook_sheets": 116,
+  "pdf_sha256": "94e6fea15411f039d440295af3291b9dd3e3210fce5cd9fb393629212a122d21",
+  "pptx_sha256": "7ebc926be78c0e233e8f7fbe6903410ba1aec0834fd997b2f3e51c730c1a119c",
+  "zip_sha256": "f3d1d38697ec388fa71d6517014a14ce05891765f0258f6633598ab23e624ef2",
+  "preserved_artifacts_sha256": {
+    "technical_report_102pp": "5c5ddf18ff7d0f47fb0903764444c3e5a780c1dd274c97849a12349920082a32",
+    "technical_report_revision_118pp": "82bde68d622b6260e175c9561ee69ea0256d669ebd92e98ca4c531b908ac4732",
+    "polito_internship_report_25pp": "1bd1a0af017d413594f55ef7e6195b79cbf9dc5ee713bc1089ddd4a852a8703d",
+    "executive_summary_7pp": "6ad149f23a22a52ff83a6106e99170d8d543bf9b56c442cc7f959eec27f49355",
+    "cumulative_workbook_116_sheets": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b"
+  }
+}

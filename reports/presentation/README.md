@@ -1,0 +1,11 @@
+# Stage 10.8 final research presentation
+
+The private 18-slide 16:9 research presentation for Dr. Davide Baroli is complete and verified (speaker notes omitted per researcher instruction). The compiled vector PDF (`LogXY_Final_Research_Presentation.pdf`), editable PowerPoint (`LogXY_Final_Research_Presentation.pptx` with 3 live embedded animated GIFs from the approved showcase), editable LaTeX archive (`Editable_LaTeX.zip`), exhibit manifest (`exhibits.csv`), `presentation_summary.json` and `VALIDATION.md` remain local outside version control pending researcher review.
+
+## Contents and verification
+
+- **Vector PDF & clean rebuild:** `18` widescreen A4-width `16:9` slides (`841.89 × 473.39 pt`) covering research objectives, dataset isolation, architectures, RGB detection, distractor audit, thermal validation, real `AOS` geometric consensus and multimodal fusion, training-free fusion ablations, controlled occlusion/SAHI and drone swarm motion simulations, temporal tracking fallback, the six selected operating profiles, rejected methods, sensor/geometry constraints, conditional system routing, and pre-field priorities. Extracting the `42`-entry `Editable_LaTeX.zip` into a clean directory and running two Tectonic `0.17.0` passes reproduced all `18/18` slides bit-for-bit in extracted text and 72 dpi pixels with zero warnings (`exhibits.csv` checks all `17` figure digests).
+- **Editable PowerPoint (`.pptx`):** Matching `18`-slide `13.333 × 7.5 in` deck with editable native tables, 300 dpi rasterized vector diagrams/charts, clickable links to the public GitHub showcase and 72-second video overview, live embedded showcase animations (`geometry.gif`, `fusion.gif`, `swarm.gif`), and zero speaker note text across all 18 slide-note XMLs.
+- **Preserved evidence & boundaries:** All prior technical/university/executive reports and the **116-sheet workbook** (`0d78e120...`) remain unchanged. Real-world AOS results, synthetic simulation stress tests and independent thermal transfer failures remain explicitly separated.
+
+Machine-readable metadata lives in [presentation_summary.json](presentation_summary.json). Stage **10.9 — Final GitHub Repository Cleanup** awaits explicit approval.

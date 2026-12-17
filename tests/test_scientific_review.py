@@ -98,3 +98,16 @@ def test_showcase_selected_profile_numbers_match_metrics() -> None:
     assert "98.83%" in readme and "98.83%" in bm
     assert "90.80%" in readme and "90.80%" in bm and "over budget" in readme
     assert "77.78%" in readme and "77.78%" in bm
+
+
+def test_presentation_summary_and_no_private_binaries() -> None:
+    pres_dir = ROOT / "reports/presentation"
+    summary = json.loads((pres_dir / "presentation_summary.json").read_text())
+    assert summary["stage"] == "10.8"
+    assert summary["speaker_notes_included"] is False
+    assert summary["slides"] == 18
+    assert summary["independent_render_matches"] == 18
+    assert summary["latex_warnings"] == 0
+    assert summary["workbook_sheets"] == 116
+    for ext in ("*.pdf", "*.pptx", "*.zip"):
+        assert not list(pres_dir.rglob(ext))
