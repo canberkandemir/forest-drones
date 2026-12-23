@@ -70,7 +70,7 @@ def test_backbone_specs_separate_sat_and_web_normalization() -> None:
     assert web_l.image_std == (0.229, 0.224, 0.225)
     assert sat.image_mean != web_l.image_mean
     assert sat.expected_safetensors_sha256 != web_l.expected_safetensors_sha256
-    assert set(BACKBONE_SPECS) == {"vits16_lvd1689m", "vitl16_sat493m", "vitl16_lvd1689m"}
+    assert {"vits16_lvd1689m", "vitl16_sat493m", "vitl16_lvd1689m"}.issubset(BACKBONE_SPECS)
 
 
 def test_vitl_register_token_slicing_param_counts_and_cached_equivalence() -> None:

@@ -84,8 +84,9 @@ def test_stage_11_1_roadmap_novelty_and_preservation() -> None:
     assert [r["stage_id"] for r in roadmap] == [f"11.{i}" for i in range(1, 14)]
     assert roadmap[0]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
     assert roadmap[1]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[2]["status"] == "COMPLETED_AWAITING_APPROVAL"
-    assert all(r["status"] == "PLANNED" for r in roadmap[3:])
+    assert roadmap[2]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
+    assert roadmap[3]["status"] == "COMPLETED_AWAITING_APPROVAL"
+    assert all(r["status"] == "PLANNED" for r in roadmap[4:])
 
     assert len(_read_csv(PUB / "publication_novelty_matrix.csv")) == 6
     assert len(_read_csv(PUB / "closest_publication_comparison.csv")) >= 15

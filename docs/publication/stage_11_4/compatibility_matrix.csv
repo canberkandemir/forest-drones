@@ -1,0 +1,6 @@
+component,dinovtree_status,logxy_compatible,transfer_mode
+"DINOv3 ViT-B/16 Backbone (12 blocks, 768-dim)",Full fine-tuned (1.66-2.96% QKV L2 drift),True,"Direct lossless Meta->HF tensor mapping (0 missing, max|k_bias|=0)"
+Patch Embeddings + CLS + 4 Register Tokens,Fine-tuned (0.94-2.43% L2 drift),True,Direct lossless copy into HF DINOv3ViTModel
+"Task Head MLPs (mlp_cls, mlp_height)",Tree-species / height specific,False,Rejected for direct transfer; used only in frozen NativeAttentionProbe
+Single-Query Cross-Attention (cls/height),Collapses HxW to 1 global token,False,Replaced by spatial-preserving K=8 reverse cross-attention adapter
+Species Classifier (14 cls) & Height Regressor,Quebec Trees label space,False,Excluded (never treated as person detector)

@@ -1,0 +1,9 @@
+arm_id,scene,frac_px_ge_030,comp_ge64_per_img_030
+vitb_web_base,F8,0.01989,6.4
+vitb_web_base,F10,0.02525,8.8
+vitb_web_attn,F8,0.01985,6.4
+vitb_web_attn,F10,0.02502,8.8
+dinovtree_qt_base,F8,0.01781,5.4
+dinovtree_qt_base,F10,0.03077,8.0
+dinovtree_qt_attn,F8,0.01803,5.6
+dinovtree_qt_attn,F10,0.03211,7.8

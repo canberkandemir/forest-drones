@@ -1,0 +1,5 @@
+checkpoint_file,biome,downloaded,size_bytes,sha256,transferable_backbone_params,non_transferable_head_params,selected_for_pilot
+dinovtreeb_quebectrees.pth,"Temperate forest (Quebec, 1.9 cm/px)",True,399673619,3ca1cae2bd42dfedb30e4319a7a7e9bf0b3a820b4435c7e8b2f4e195ad9be921,85697280,14201103,True
+dinovtreeb_bci.pth,"Tropical forest (Panama, 4.0 cm/px)",False,399714707,9f38c13c5cbeca8686ae53e79cd0cbfb94f7a54a72ca9bcf6007ab682fe3306f,85697280,,False
+dinovtreeb_quebecplantations.pth,Boreal plantation (Quebec),False,399638083,44e3f2c85b78b9feda74258f937c775a7b835957a75dad5c9179455050540e8a,85697280,,False
+facebook/dinov3-vitb16-pretrain-lvd1689m,Generic Web (LVD-1689M),True,342662192,9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b,85697280,0,True

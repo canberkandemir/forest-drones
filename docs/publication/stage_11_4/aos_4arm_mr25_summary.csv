@@ -1,0 +1,9 @@
+display_label,model_key,regime,arm_id,FROC25_0425,AP25,AP50,LOSO_R25,LOSO_FP25,LOSO_empty_FP
+A: ViT-B Web + Dino U-Net (MR-25),vitb_web_base,ir_cal0425_locked,F_cons_rescue_N16_R55_orig_ctr,0.9531,0.9598,0.1062,0.9347,0.4333,0.1333
+B: ViT-B Web + SpatialQuery Attn (MR-25),vitb_web_attn,ir_cal0425_locked,F_cons_rescue_N16_R55_orig_ctr,0.9531,0.9601,0.105,0.9347,0.4333,0.1
+C: DINOvTree-B QT + Dino U-Net (MR-25),dinovtree_qt_base,ir_cal0425_locked,F_cons_rescue_N16_R55_orig_ctr,0.9635,0.9723,0.1572,0.9355,0.5,0.2167
+D: DINOvTree-B QT + SpatialQuery Attn (MR-25),dinovtree_qt_attn,ir_cal0425_locked,F_cons_rescue_N16_R55_orig_ctr,0.9583,0.9676,0.153,0.9347,0.5333,0.2167
+ViT-S Web — MR-25 (16C.7 ref),vits16_web_ref,preserved_baseline,preserved,0.9948,0.9837,0.3143,0.975,0.3333,0.0
+ViT-L SAT-493M — MR-25 (11.2 ref),vitl16_sat_ref,preserved_baseline,preserved,0.9688,0.9603,0.3223,0.925,0.4667,0.0
+ViT-L Web — MR-25 (11.3 ref),vitl16_web_ref,preserved_baseline,preserved,0.9427,0.9288,0.0568,0.9297,0.6333,0.0
+Thermal YOLO11s — MR-25 (ref),yolo11s_ref,preserved_baseline,preserved,0.4063,0.6365,0.4649,0.3777,0.5667,0.05
