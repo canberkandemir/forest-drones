@@ -1,0 +1,46 @@
+{
+  "stage": "11.5",
+  "experiment_id": "publication_stage_11_5_vit_vs_convnext",
+  "status": "completed_awaiting_approval",
+  "arm_a_spec": "vits16_lvd1689m",
+  "arm_b_spec": "convnext_tiny_lvd1689m",
+  "expected_vits_web_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+  "expected_convnext_tiny_sha256": "bd30a9459d6149564ef53af6e8a1999980953b009b94cde836ac1bac4d339cb2",
+  "image_mean": [0.485, 0.456, 0.406],
+  "image_std": [0.229, 0.224, 0.225],
+  "decoder": {
+    "adapter_dim": 128,
+    "fapm_rank": 64,
+    "decoder_channels": [32, 64, 128, 256]
+  },
+  "training": {
+    "image_size": [256, 320],
+    "mask_mode": "thermal_pseudo_mask",
+    "epochs": 10,
+    "batch_size": 4,
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 5.0,
+    "seed": 20261210,
+    "precision": "fp32",
+    "frozen_backbone": true
+  },
+  "datasets": {
+    "ir_dataset_rel": "data/forestpersons_ir/pilot_400_100_600_20261110",
+    "aos_dataset_rel": "data/aos",
+    "protected_splits_locked": ["ForestPersonsIR test1376", "AOS F0-F7/F9/F11"]
+  },
+  "preserved_arm_a": {
+    "checkpoint_rel": "phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+    "ir_cal_cache_rel": "phase16c7_dino_unet_calibration/prob_cache/dino_unet_pseudo_mask_calibration100_fp32.npz",
+    "ir_val_cache_rel": "phase16c7_dino_unet_calibration/prob_cache/dino_unet_pseudo_mask_val600_fp32.npz",
+    "aos_cache_rel": "stage11_3_vitl_web_comparison/aos_prob_cache/vits16_lvd1689m_aos_fp32.npz"
+  },
+  "runtime": {
+    "device": "auto",
+    "wandb_mode": "online",
+    "wandb_project": "logxy",
+    "wandb_group": "publication_stage_11_5_vit_vs_convnext"
+  }
+}
