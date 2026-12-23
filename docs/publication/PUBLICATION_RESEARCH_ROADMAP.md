@@ -2,7 +2,7 @@
 
 Post-internship publication extension initiated on December 23, 2026 following the conversation between Canberk Kandemir and Dr. Davide Baroli. This roadmap is **strictly separate** from the completed and preserved internship handover (`Stages 1–10.12`, anchored at `main @ 8cb3bec` and [`MASTER_RESEARCH_ROADMAP_2026-12-10.md`](../planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md)).
 
-> **Stage 11.2 Status:** `COMPLETED_AWAITING_APPROVAL` ([report](stage_11_2_vitl_sat493m_dino_unet_report.md)). Stage 11.1 is `COMPLETED`. Zero protected `TEST` splits accessed; Stage 11.3 config prepared only (not executed). Explicit researcher approval is required before starting **Stage 11.3**.
+> **Stage 11.3 Status:** `COMPLETED_AWAITING_APPROVAL` ([report](stage_11_3_vitl_web_comparison_report.md)). Stages `11.1` and `11.2` are `COMPLETED`. Zero protected `TEST` splits accessed; zero DINOvTree, ConvNeXt-Tiny, distillation, or manuscript writing started. Explicit researcher approval is required before starting **Stage 11.4 — DINOvTree**.
 
 > [!IMPORTANT]
 > **Independent Execution & Ownership Policy (Updated Dec 23, 2026):** All publication research stages (`11.2–11.10`), including **Cross-Modal Teacher–Student Self-Distillation (`11.6`)** and **Contrastive Distillation Loss (`11.7`)**, are designed, implemented, calibrated, and executed **independently** on local Apple M4 MPS hardware or portable Linux/CUDA scripts. Any architecture code, specification review, or GPU access offered by Dr. Davide Baroli is treated as **optional support/acceleration**, never as a blocking dependency.
@@ -34,8 +34,8 @@ To avoid conflating explicit supervisor requests with internal scientific contro
 | Stage | Title | Category | Owner | Status |
 |---|---|---|---|---|
 | **11.1** | Literature Review and Scientific Novelty Audit | Foundation audit | Canberk (review: Davide) | **COMPLETED** |
-| **11.2** | DINOv3 ViT-L SAT-493M + Dino U-Net | **Principal supervisor request (Test 1)** | Canberk (optional GPU/review: Davide) | **COMPLETED · AWAITING APPROVAL** |
-| **11.3** | ViT-S vs. ViT-L Web vs. ViT-L Satellite | Scientific control | Canberk (optional GPU/review: Davide) | PLANNED |
+| **11.2** | DINOv3 ViT-L SAT-493M + Dino U-Net | **Principal supervisor request (Test 1)** | Canberk (optional GPU/review: Davide) | **COMPLETED** |
+| **11.3** | ViT-S vs. ViT-L Web vs. ViT-L Satellite | Scientific control | Canberk (optional GPU/review: Davide) | **COMPLETED · AWAITING APPROVAL** |
 | **11.4** | DINOvTree Architecture & Transfer Investigation | Additional supervisor investigation | Canberk (optional review: Davide) | PLANNED |
 | **11.5** | ViT vs. ConvNeXt-Tiny | Additional supervisor investigation | Canberk (optional GPU/review: Davide) | PLANNED |
 | **11.6** | Cross-Modal Teacher–Student Self-Distillation | **Principal supervisor request (Test 2)** | Canberk (optional code/GPU: Davide) | PLANNED |

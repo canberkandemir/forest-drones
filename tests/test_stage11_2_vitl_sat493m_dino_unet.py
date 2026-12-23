@@ -150,7 +150,11 @@ def test_stage_11_2_configs_and_hygiene() -> None:
     cfg_11_3 = json.loads((CONFIG_DIR / "stage_11_3_vitl_web_dino_unet.json").read_text(encoding="utf-8"))
     assert cfg_11_2["backbone_spec"] == "vitl16_sat493m"
     assert cfg_11_3["backbone_spec"] == "vitl16_lvd1689m"
-    assert cfg_11_3["status"] == "prepared_not_executed_in_stage_11_2"
+    assert cfg_11_3["status"] in (
+        "prepared_not_executed_in_stage_11_2",
+        "active",
+        "completed_awaiting_approval",
+    )
     assert cfg_11_2["training"] == cfg_11_3["training"]
 
 
