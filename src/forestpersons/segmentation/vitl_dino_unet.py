@@ -83,7 +83,42 @@ BACKBONE_SPECS: dict[str, DinoUNetBackboneSpec] = {
         expected_safetensors_sha256=(
             "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
         ),
-        notes="Stage 11.3 scale-matched Web control (prepared only; not executed in Stage 11.2).",
+        notes="Stage 11.3 scale-matched Web control.",
+    ),
+    "vitb16_lvd1689m": DinoUNetBackboneSpec(
+        key="vitb16_lvd1689m",
+        model_id="facebook/dinov3-vitb16-pretrain-lvd1689m",
+        pretraining_corpus="LVD-1689M (Web)",
+        hidden_size=768,
+        num_hidden_layers=12,
+        patch_size=16,
+        num_register_tokens=4,
+        layer_indices=(3, 6, 9, 12),
+        image_mean=(0.485, 0.456, 0.406),
+        image_std=(0.229, 0.224, 0.225),
+        expected_safetensors_sha256=(
+            "9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b"
+        ),
+        notes="Stage 11.4 generic ViT-B/16 Web control matched to DINOvTree-B.",
+    ),
+    "vitb16_dinovtree_qt": DinoUNetBackboneSpec(
+        key="vitb16_dinovtree_qt",
+        model_id="facebook/dinov3-vitb16-pretrain-lvd1689m",
+        pretraining_corpus="LVD-1689M -> Quebec Trees (DINOvTree-B)",
+        hidden_size=768,
+        num_hidden_layers=12,
+        patch_size=16,
+        num_register_tokens=4,
+        layer_indices=(3, 6, 9, 12),
+        image_mean=(0.485, 0.456, 0.406),
+        image_std=(0.229, 0.224, 0.225),
+        expected_safetensors_sha256=(
+            "9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b"
+        ),
+        notes=(
+            "Stage 11.4 forest-fine-tuned ViT-B/16 mapped strictly from "
+            "jannikend/dinovtree dinovtreeb_quebectrees.pth (SHA-256 3ca1cae2...)."
+        ),
     ),
 }
 

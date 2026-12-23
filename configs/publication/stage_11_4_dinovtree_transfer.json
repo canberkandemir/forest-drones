@@ -1,0 +1,45 @@
+{
+  "stage": "11.4",
+  "experiment_id": "publication_stage_11_4_dinovtree_investigation",
+  "status": "completed_awaiting_approval",
+  "backbone_generic_spec": "vitb16_lvd1689m",
+  "backbone_dinovtree_spec": "vitb16_dinovtree_qt",
+  "dinovtree_checkpoint_rel_path": "checkpoints/dinovtree/dinovtreeb_quebectrees.pth",
+  "expected_dinovtree_qt_sha256": "3ca1cae2bd42dfedb30e4319a7a7e9bf0b3a820b4435c7e8b2f4e195ad9be921",
+  "expected_vitb_web_sha256": "9a21ac3df0c63839d62612dda6f454d816c25611cc7a52966ed5a5a94921dc8b",
+  "layer_indices": [3, 6, 9, 12],
+  "image_mean": [0.485, 0.456, 0.406],
+  "image_std": [0.229, 0.224, 0.225],
+  "decoder": {
+    "adapter_dim": 128,
+    "fapm_rank": 64,
+    "decoder_channels": [32, 64, 128, 256],
+    "spatial_query_num_queries": 8,
+    "spatial_query_num_heads": 4
+  },
+  "training": {
+    "image_size": [256, 320],
+    "epochs": 10,
+    "batch_size": 4,
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 5.0,
+    "seed": 20261210,
+    "precision": "fp32",
+    "frozen_backbone": true
+  },
+  "datasets": {
+    "rgb_manifest_rel_dir": "outputs/phase16a15_scene_disjoint_20261207/protocol_v8",
+    "rgb_annotations_rel": "data/annotations/train.json",
+    "ir_dataset_rel": "data/forestpersons_ir/pilot_400_100_600_20261110",
+    "aos_dataset_rel": "data/aos",
+    "protected_splits_locked": ["ForestPersons test.json", "ForestPersonsIR test1376", "AOS F0-F7/F9/F11"]
+  },
+  "runtime": {
+    "device": "auto",
+    "wandb_mode": "online",
+    "wandb_project": "logxy",
+    "wandb_group": "publication_stage_11_4_dinovtree_investigation"
+  }
+}
