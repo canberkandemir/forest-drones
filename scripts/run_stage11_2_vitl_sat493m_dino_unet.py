@@ -30,14 +30,8 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.patches as patches
-import matplotlib.pyplot as plt
 import numpy as np
 import torch
-from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill
 from PIL import Image
 from torch.utils.data import DataLoader
 
@@ -47,67 +41,13 @@ for _p in (str(_SRC_DIR), str(_REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from forestpersons import aos_pose_correction as apc
-from forestpersons import aos_visibility as av
-from forestpersons.evaluation import (
-    EvaluationGroundTruth,
-    EvaluationPrediction,
-    evaluate_coco_style,
-    evaluate_custom_metrics,
-    evaluate_sar_detection_suite,
-)
 from forestpersons.experiment_tracking import (
     ExperimentTracker,
     add_wandb_arguments,
     wandb_config_from_args,
 )
-from forestpersons.mr25_multiview_fusion import (
-    fuse_projected_detections,
-    project_multiview_detections,
-)
 from forestpersons.paths import ProjectPaths
 from forestpersons.runtime import DEVICE_HELP, select_device
-from forestpersons.segmentation import (
-    BinarySegmentationLoss,
-    load_coco_split,
-    load_dino_unet_inspired,
-    verify_split_sequences,
-)
-from forestpersons.segmentation.vitl_dino_unet import (
-    VITS_REFERENCE_TRAINABLE_PARAMS,
-    build_dino_unet_from_spec,
-    compute_file_sha256,
-    get_backbone_spec,
-    load_publication_dino_unet_checkpoint,
-    save_publication_dino_unet_checkpoint,
-)
-from scripts.run_mr18b_aos_visibility_optimization import parse_yolo_txt_to_gts
-from scripts.run_mr18c_aos_pose_correction import NON_TEST_SCENES, load_mr18b_focal_plane_params
-from scripts.run_mr25_geometric_multiview_detection import (
-    BASELINE_ARMS,
-    evaluate_prediction_set,
-    nested_subset_views,
-    select_best_arm_and_thr_on_cal,
-)
-from scripts.run_phase16c6_dino_unet_thermal import (
-    MASK_THRESHOLDS as P16C6_MASK_THRESHOLDS,
-    SCORE_THRESHOLDS as P16C6_SCORE_THRESHOLDS,
-    ThermalMaskDataset,
-)
-from scripts.run_phase16c7_dino_unet_calibration import (
-    CALIBRATION_FP_BUDGETS,
-    MASK_THRESHOLDS as P16C7_MASK_THRESHOLDS,
-    MIN_AREAS as P16C7_MIN_AREAS,
-    SCORE_AGGREGATIONS as P16C7_SCORE_AGGS,
-    SCORE_THRESHOLDS as P16C7_SCORE_THRESHOLDS,
-    ThermalInferenceDataset,
-    compute_exact_froc,
-    extract_component_records,
-    infer_and_cache_fp32_probs,
-    load_eval_gt_with_sequences,
-    records_to_predictions,
-    run_calibration_grid_search,
-)
 
 
 PRESERVED_INTERNSHIP_WORKBOOK_SHA256 = (
@@ -1365,6 +1305,9 @@ def build_publication_workbook(
     wb_path: Path,
     sheets: dict[str, list[dict[str, Any]]],
 ) -> int:
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill
+
     wb = Workbook()
     # Remove default sheet
     wb.remove(wb.active)
@@ -1402,6 +1345,121 @@ def main() -> None:
     args = parse_args()
     if args.wandb_mode != "online":
         raise RuntimeError("Stage 11.2 requires mandatory online W&B tracking (--wandb-mode online).")
+
+    # Import optional plotting, AOS, and experiment helpers after CLI parsing so --help
+    # succeeds in lightweight CPU CI environments without openpyxl/matplotlib installed.
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.patches as patches  # noqa: F401
+    import matplotlib.pyplot as plt  # noqa: F401
+    globals().update(
+        {
+            "patches": patches,
+            "plt": plt,
+        }
+    )
+    from forestpersons import aos_pose_correction as _apc
+    from forestpersons import aos_visibility as _av
+    from forestpersons.evaluation import (
+        EvaluationGroundTruth as _EGT,
+        EvaluationPrediction as _EP,
+        evaluate_coco_style as _ecoco,
+        evaluate_custom_metrics as _ecustom,
+        evaluate_sar_detection_suite as _esar,
+    )
+    from forestpersons.mr25_multiview_fusion import (
+        fuse_projected_detections as _fpd,
+        project_multiview_detections as _pmd,
+    )
+    from forestpersons.segmentation import (
+        BinarySegmentationLoss as _BSL,
+        load_coco_split as _lcs,
+        load_dino_unet_inspired as _ldui,
+        verify_split_sequences as _vss,
+    )
+    from forestpersons.segmentation.vitl_dino_unet import (
+        VITS_REFERENCE_TRAINABLE_PARAMS as _VITS_REF,
+        build_dino_unet_from_spec as _bdu,
+        compute_file_sha256 as _cfsha,
+        get_backbone_spec as _gbs,
+        load_publication_dino_unet_checkpoint as _lpck,
+        save_publication_dino_unet_checkpoint as _spck,
+    )
+    from scripts.run_mr18b_aos_visibility_optimization import parse_yolo_txt_to_gts as _pyolo
+    from scripts.run_mr18c_aos_pose_correction import (
+        NON_TEST_SCENES as _NTS,
+        load_mr18b_focal_plane_params as _lmfp,
+    )
+    from scripts.run_mr25_geometric_multiview_detection import (
+        BASELINE_ARMS as _BARMS,
+        evaluate_prediction_set as _eps,
+        nested_subset_views as _nsv,
+        select_best_arm_and_thr_on_cal as _sbat,
+    )
+    from scripts.run_phase16c6_dino_unet_thermal import (
+        MASK_THRESHOLDS as _P6MT,
+        SCORE_THRESHOLDS as _P6ST,
+        ThermalMaskDataset as _TMD,
+    )
+    from scripts.run_phase16c7_dino_unet_calibration import (
+        CALIBRATION_FP_BUDGETS as _CFB,
+        MASK_THRESHOLDS as _P7MT,
+        MIN_AREAS as _P7MA,
+        SCORE_AGGREGATIONS as _P7SA,
+        SCORE_THRESHOLDS as _P7ST,
+        ThermalInferenceDataset as _TID,
+        compute_exact_froc as _cef,
+        extract_component_records as _ecr,
+        infer_and_cache_fp32_probs as _icp,
+        load_eval_gt_with_sequences as _leg,
+        records_to_predictions as _rtp,
+        run_calibration_grid_search as _rcgs,
+    )
+    globals().update(
+        {
+            "apc": _apc,
+            "av": _av,
+            "EvaluationGroundTruth": _EGT,
+            "EvaluationPrediction": _EP,
+            "evaluate_coco_style": _ecoco,
+            "evaluate_custom_metrics": _ecustom,
+            "evaluate_sar_detection_suite": _esar,
+            "fuse_projected_detections": _fpd,
+            "project_multiview_detections": _pmd,
+            "BinarySegmentationLoss": _BSL,
+            "load_coco_split": _lcs,
+            "load_dino_unet_inspired": _ldui,
+            "verify_split_sequences": _vss,
+            "VITS_REFERENCE_TRAINABLE_PARAMS": _VITS_REF,
+            "build_dino_unet_from_spec": _bdu,
+            "compute_file_sha256": _cfsha,
+            "get_backbone_spec": _gbs,
+            "load_publication_dino_unet_checkpoint": _lpck,
+            "save_publication_dino_unet_checkpoint": _spck,
+            "parse_yolo_txt_to_gts": _pyolo,
+            "NON_TEST_SCENES": _NTS,
+            "load_mr18b_focal_plane_params": _lmfp,
+            "BASELINE_ARMS": _BARMS,
+            "evaluate_prediction_set": _eps,
+            "nested_subset_views": _nsv,
+            "select_best_arm_and_thr_on_cal": _sbat,
+            "P16C6_MASK_THRESHOLDS": _P6MT,
+            "P16C6_SCORE_THRESHOLDS": _P6ST,
+            "ThermalMaskDataset": _TMD,
+            "CALIBRATION_FP_BUDGETS": _CFB,
+            "P16C7_MASK_THRESHOLDS": _P7MT,
+            "P16C7_MIN_AREAS": _P7MA,
+            "P16C7_SCORE_AGGS": _P7SA,
+            "P16C7_SCORE_THRESHOLDS": _P7ST,
+            "ThermalInferenceDataset": _TID,
+            "compute_exact_froc": _cef,
+            "extract_component_records": _ecr,
+            "infer_and_cache_fp32_probs": _icp,
+            "load_eval_gt_with_sequences": _leg,
+            "records_to_predictions": _rtp,
+            "run_calibration_grid_search": _rcgs,
+        }
+    )
 
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     t0 = time.perf_counter()
