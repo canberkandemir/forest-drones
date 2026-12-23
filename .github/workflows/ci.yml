@@ -35,7 +35,7 @@ jobs:
           WANDB_PROJECT: logxy-ci
           WANDB_ENTITY: ci-placeholder
         run: |
-          pytest -q tests/test_stage11_5_convnext_dino_unet.py tests/test_stage11_4_dinovtree_transfer.py tests/test_stage11_3_vitl_web_comparison.py tests/test_stage11_2_vitl_sat493m_dino_unet.py tests/test_publication_stage_11_1.py tests/test_scientific_review.py tests/test_technical_report.py tests/test_showcase.py tests/test_report_evidence.py tests/test_bibliography.py tests/test_runtime_portability.py tests/test_logxy_validation.py tests/test_experiment_tracking.py
+          pytest -q tests/test_stage11_6_self_distillation.py tests/test_stage11_5_convnext_dino_unet.py tests/test_stage11_4_dinovtree_transfer.py tests/test_stage11_3_vitl_web_comparison.py tests/test_stage11_2_vitl_sat493m_dino_unet.py tests/test_publication_stage_11_1.py tests/test_scientific_review.py tests/test_technical_report.py tests/test_showcase.py tests/test_report_evidence.py tests/test_bibliography.py tests/test_runtime_portability.py tests/test_logxy_validation.py tests/test_experiment_tracking.py
           python scripts/logxy_validate.py environment --device cpu
           python scripts/logxy_validate.py config --config configs/portable.example.json
           python scripts/infer_logxy.py --help
@@ -51,3 +51,4 @@ jobs:
           python scripts/run_stage11_3_vitl_web_comparison.py --help
           python scripts/run_stage11_4_dinovtree_investigation.py --help
           python scripts/run_stage11_5_vit_vs_convnext.py --help
+          python scripts/run_stage11_6_self_distillation.py --help

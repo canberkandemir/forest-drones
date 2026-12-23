@@ -1,0 +1,10 @@
+arm_id,display,family,OOF_FROC25_pos30,OOF_AP25,OOF_AP50,OOF_R25,OOF_FP25_pos30,OOF_empty_FP
+arm0_nodistill,Arm 0: No-Distill Control,Single_A,0.4896,0.8379,0.1876,0.4115,0.3667,0.6
+arm0_nodistill,Arm 0: No-Distill Control,Integral_C2_N96,0.5677,0.8567,0.238,0.6094,0.4667,0.4
+arm0_nodistill,Arm 0: No-Distill Control,Canonical_F_N16_R55,0.6875,0.9477,0.1645,0.875,0.6,0.1333
+arm1_feat_kd,Arm 1: Feat KD (cos+L2),Single_A,0.6823,0.8253,0.1323,0.5938,0.3667,0.3667
+arm1_feat_kd,Arm 1: Feat KD (cos+L2),Integral_C2_N96,0.7865,0.8914,0.1546,0.7812,0.4667,0.5
+arm1_feat_kd,Arm 1: Feat KD (cos+L2),Canonical_F_N16_R55,0.9427,0.9646,0.1088,0.9635,0.5333,0.0667
+arm1b_feat_prob_kd,Arm 1b: Feat+Prob KD,Single_A,0.5521,0.8381,0.125,0.5573,0.4333,0.4
+arm1b_feat_prob_kd,Arm 1b: Feat+Prob KD,Integral_C2_N96,0.7969,0.8868,0.1694,0.7865,0.4667,0.3833
+arm1b_feat_prob_kd,Arm 1b: Feat+Prob KD,Canonical_F_N16_R55,0.9115,0.9731,0.1368,0.974,0.5667,0.0333

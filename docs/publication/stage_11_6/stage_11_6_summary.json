@@ -1,0 +1,238 @@
+{
+  "stage": "11.6",
+  "experiment_id": "publication_stage_11_6_self_distillation",
+  "status": "completed_awaiting_approval",
+  "distillation_type": "cross_representation_thermal_to_aos_non_contrastive",
+  "teacher_backbone_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+  "teacher_ckpt_sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+  "student_trainable_params": 2924281,
+  "online_vs_cached_max_abs_diff": 0.0,
+  "n_models_trained": 13,
+  "protected_ir_test_accessed": false,
+  "protected_aos_test_accessed": false,
+  "contrastive_kd_executed": false,
+  "stage_11_7_executed": false,
+  "preserved_116sheet_workbook_sha256": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+  "preserved_stage11_2_workbook_sha256": "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991",
+  "preserved_stage11_3_workbook_sha256": "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16",
+  "preserved_stage11_4_workbook_sha256": "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c",
+  "preserved_stage11_5_workbook_sha256": "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81",
+  "cumulative_workbook_name": "LogXY_Publication_Benchmark_Stage11_6.xlsx",
+  "cumulative_workbook_sheets": 49,
+  "cumulative_workbook_sha256": "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24",
+  "ir_key_results": [
+    {
+      "arm_id": "arm0_nodistill",
+      "display": "Arm 0: No-Distill Control",
+      "regime": "cal_hpo_0.425",
+      "mask_thr": 0.3,
+      "min_area": 24,
+      "score_agg": "mean",
+      "score_thr": 0.7,
+      "AP": 0.671,
+      "AP25": 0.9566,
+      "AP50": 0.904,
+      "AP75": 0.7979,
+      "AR100": 0.7525,
+      "R25": 0.99,
+      "R50": 0.9467,
+      "R75": 0.8683,
+      "P50": 0.4961,
+      "F1_50": 0.651,
+      "FP50_img": 0.9617,
+      "R20": 0.9765,
+      "R40": 0.9637,
+      "R70": 0.8286,
+      "R100": 0.7959,
+      "FROC25_0425": 0.9883,
+      "FROC50_0425": 0.9467,
+      "cand_cov25": 0.99,
+      "cand_cov50": 0.9467,
+      "ctr_err50_px": 1.77,
+      "area_ratio50": 0.952
+    },
+    {
+      "arm_id": "arm1_feat_kd",
+      "display": "Arm 1: Feat KD (cos+L2, O6)",
+      "regime": "cal_hpo_0.425",
+      "mask_thr": 0.3,
+      "min_area": 64,
+      "score_agg": "mean",
+      "score_thr": 0.85,
+      "AP": 0.6054,
+      "AP25": 0.9381,
+      "AP50": 0.8683,
+      "AP75": 0.7275,
+      "AR100": 0.7058,
+      "R25": 0.97,
+      "R50": 0.9233,
+      "R75": 0.83,
+      "P50": 0.8318,
+      "F1_50": 0.8752,
+      "FP50_img": 0.1867,
+      "R20": 0.9577,
+      "R40": 0.9406,
+      "R70": 0.8,
+      "R100": 0.7551,
+      "FROC25_0425": 0.9733,
+      "FROC50_0425": 0.9233,
+      "cand_cov25": 0.9733,
+      "cand_cov50": 0.9233,
+      "ctr_err50_px": 1.59,
+      "area_ratio50": 0.906
+    },
+    {
+      "arm_id": "arm1b_feat_prob_kd",
+      "display": "Arm 1b: Feat+Prob KD (O6)",
+      "regime": "cal_hpo_0.425",
+      "mask_thr": 0.3,
+      "min_area": 48,
+      "score_agg": "mean",
+      "score_thr": 0.85,
+      "AP": 0.6158,
+      "AP25": 0.9484,
+      "AP50": 0.8821,
+      "AP75": 0.7407,
+      "AR100": 0.7075,
+      "R25": 0.9733,
+      "R50": 0.9267,
+      "R75": 0.825,
+      "P50": 0.8336,
+      "F1_50": 0.8777,
+      "FP50_img": 0.185,
+      "R20": 0.9577,
+      "R40": 0.9439,
+      "R70": 0.8286,
+      "R100": 0.7551,
+      "FROC25_0425": 0.9817,
+      "FROC50_0425": 0.9267,
+      "cand_cov25": 0.9817,
+      "cand_cov50": 0.9267,
+      "ctr_err50_px": 1.73,
+      "area_ratio50": 0.91
+    }
+  ],
+  "aos_oof_mr25": [
+    {
+      "display_label": "Arm 0: No-Distill Control (OOF MR-25)",
+      "model_key": "arm0_nodistill",
+      "regime": "strict_oof_loso",
+      "FROC25_0425": 0.6875,
+      "AP25": 0.9477,
+      "AP50": 0.1645,
+      "LOSO_R25": 0.875,
+      "LOSO_FP25": 0.6,
+      "LOSO_empty_FP": 0.1333
+    },
+    {
+      "display_label": "Arm 1: Feat KD (cos+L2) (OOF MR-25)",
+      "model_key": "arm1_feat_kd",
+      "regime": "strict_oof_loso",
+      "FROC25_0425": 0.9427,
+      "AP25": 0.9646,
+      "AP50": 0.1088,
+      "LOSO_R25": 0.9635,
+      "LOSO_FP25": 0.5333,
+      "LOSO_empty_FP": 0.0667
+    },
+    {
+      "display_label": "Arm 1b: Feat+Prob KD (OOF MR-25)",
+      "model_key": "arm1b_feat_prob_kd",
+      "regime": "strict_oof_loso",
+      "FROC25_0425": 0.9115,
+      "AP25": 0.9731,
+      "AP50": 0.1368,
+      "LOSO_R25": 0.974,
+      "LOSO_FP25": 0.5667,
+      "LOSO_empty_FP": 0.0333
+    }
+  ],
+  "feature_alignment_oof": [
+    {
+      "arm_id": "arm0_nodistill",
+      "scale": "F4",
+      "cos_sim_mean": 0.71192,
+      "std_l2_rmse": 0.84095
+    },
+    {
+      "arm_id": "arm0_nodistill",
+      "scale": "F8",
+      "cos_sim_mean": 0.72912,
+      "std_l2_rmse": 1.00274
+    },
+    {
+      "arm_id": "arm0_nodistill",
+      "scale": "F16",
+      "cos_sim_mean": 0.57027,
+      "std_l2_rmse": 1.10574
+    },
+    {
+      "arm_id": "arm0_nodistill",
+      "scale": "F32",
+      "cos_sim_mean": 0.62183,
+      "std_l2_rmse": 1.15315
+    },
+    {
+      "arm_id": "arm1_feat_kd",
+      "scale": "F4",
+      "cos_sim_mean": 0.89045,
+      "std_l2_rmse": 0.56375
+    },
+    {
+      "arm_id": "arm1_feat_kd",
+      "scale": "F8",
+      "cos_sim_mean": 0.97279,
+      "std_l2_rmse": 0.59658
+    },
+    {
+      "arm_id": "arm1_feat_kd",
+      "scale": "F16",
+      "cos_sim_mean": 0.78762,
+      "std_l2_rmse": 0.87557
+    },
+    {
+      "arm_id": "arm1_feat_kd",
+      "scale": "F32",
+      "cos_sim_mean": 0.91607,
+      "std_l2_rmse": 0.77893
+    },
+    {
+      "arm_id": "arm1b_feat_prob_kd",
+      "scale": "F4",
+      "cos_sim_mean": 0.89278,
+      "std_l2_rmse": 0.56339
+    },
+    {
+      "arm_id": "arm1b_feat_prob_kd",
+      "scale": "F8",
+      "cos_sim_mean": 0.97293,
+      "std_l2_rmse": 0.60043
+    },
+    {
+      "arm_id": "arm1b_feat_prob_kd",
+      "scale": "F16",
+      "cos_sim_mean": 0.78745,
+      "std_l2_rmse": 0.87567
+    },
+    {
+      "arm_id": "arm1b_feat_prob_kd",
+      "scale": "F32",
+      "cos_sim_mean": 0.91872,
+      "std_l2_rmse": 0.786
+    }
+  ],
+  "figures": [
+    "01_distillation_architecture_and_loso_protocol.png",
+    "02_training_and_feature_alignment_curves.png",
+    "03_ir_val600_and_froc_comparison.png",
+    "04_aos_oof_single_integral_mr25.png",
+    "05_aos_per_scene_loso_and_empty_fp.png",
+    "06_feature_alignment_heatmaps.png",
+    "07_probmap_gallery_and_failure_cases.png"
+  ],
+  "runtime_seconds": 3652.23,
+  "wandb": {
+    "run_id": "b1sihjtp",
+    "run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/b1sihjtp"
+  }
+}
