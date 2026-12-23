@@ -1,0 +1,17 @@
+dataset,model_key,size_quartile,n_gt,box_mean_prob,box_p90_prob,box_max_prob
+IR_val600,vits16_web,Q1_smallest,150,0.5284,0.9998,1.0
+IR_val600,vits16_web,Q2_small_med,151,0.453,0.9995,1.0
+IR_val600,vits16_web,Q3_med_large,149,0.4398,0.9991,1.0
+IR_val600,vits16_web,Q4_largest,150,0.4114,0.9995,1.0
+IR_val600,convnext_tiny_web,Q1_smallest,150,0.5328,0.9998,1.0
+IR_val600,convnext_tiny_web,Q2_small_med,151,0.4619,0.9988,1.0
+IR_val600,convnext_tiny_web,Q3_med_large,149,0.4439,0.9969,1.0
+IR_val600,convnext_tiny_web,Q4_largest,150,0.4097,0.9988,1.0
+AOS_pos_30vp,vits16_web,Q1_smallest,48,0.3155,0.9425,0.9686
+AOS_pos_30vp,vits16_web,Q2_small_med,48,0.2796,0.998,1.0
+AOS_pos_30vp,vits16_web,Q3_med_large,48,0.2757,0.9983,1.0
+AOS_pos_30vp,vits16_web,Q4_largest,48,0.2131,0.9763,1.0
+AOS_pos_30vp,convnext_tiny_web,Q1_smallest,48,0.2801,0.8979,0.9456
+AOS_pos_30vp,convnext_tiny_web,Q2_small_med,48,0.2656,0.9994,1.0
+AOS_pos_30vp,convnext_tiny_web,Q3_med_large,48,0.2587,0.9973,1.0
+AOS_pos_30vp,convnext_tiny_web,Q4_largest,48,0.2043,0.9952,1.0

@@ -1,0 +1,9 @@
+dataset,stage_idx,linear_cka_16x20
+IR_val600_strat60,1,0.5631
+IR_val600_strat60,2,0.4971
+IR_val600_strat60,3,0.2412
+IR_val600_strat60,4,0.3751
+AOS_pos_30vp,1,0.5607
+AOS_pos_30vp,2,0.3896
+AOS_pos_30vp,3,0.1884
+AOS_pos_30vp,4,0.3117

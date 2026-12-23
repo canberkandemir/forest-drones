@@ -1,0 +1,3 @@
+model_key,model_id,pretraining,backbone_sha256,trainable_ckpt_sha256,frozen_params,trainable_params,semantic_proj_params,mps_fwd_ms_img_b1,mps_fwd_fps_b1,mps_peak_mib,train_seconds_10ep,aos_cache_ms_img
+vits16_web,facebook/dinov3-vits16-pretrain-lvd1689m,LVD-1689M (Web),4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d,2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161,21596544,2924281,197120,22.94,43.6,1204.19,172.73,33.63511271927688
+convnext_tiny_web,facebook/dinov3-convnext-tiny-pretrain-lvd1689m,"LVD-1689M (Web, distilled from DINOv3 7B)",bd30a9459d6149564ef53af6e8a1999980953b009b94cde836ac1bac4d339cb2,8e5d72e203582350ff5fff1c6b63d509543bbf488ff406ebf30c63a1bf7b4897,27820128,2911993,184832,21.77,45.93,1226.27,122.8,19.82538255416478

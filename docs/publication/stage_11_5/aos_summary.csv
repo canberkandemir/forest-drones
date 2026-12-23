@@ -1,0 +1,8 @@
+display_label,model_key,regime,arm_id,FROC25_0425,AP25,AP50,LOSO_R25,LOSO_FP25,LOSO_empty_FP,src_locked_R25,src_locked_FP25,src_locked_empty_FP
+A: ViT-S/16 Web (MR-25),vits16_web,ir_cal0425_locked,F_cons_rescue_N16_R55_orig_ctr,0.9948,0.9837,0.3143,0.975,0.3333,0.0,0.9948,0.475,0.3
+B: ConvNeXt-Tiny Web (MR-25),convnext_tiny_web,ir_cal0425_locked,F_cons_rescue_N16_R55_orig_ctr,0.9896,0.9711,0.0955,0.955,0.5,0.05,0.9896,0.675,0.9
+B: ConvNeXt-T (matched a64),convnext_tiny_web_m64,matched_area64_p90_thr99,F_cons_rescue_N16_R55_orig_ctr,0.9844,0.9748,0.1141,0.955,0.3667,0.0833,0.9844,0.55,0.8
+ViT-L SAT-493M — MR-25 (11.2 ref),vitl16_sat_ref,preserved_baseline,preserved,0.9688,0.9603,0.3223,0.925,0.4667,0.0,,,
+ViT-L Web — MR-25 (11.3 ref),vitl16_web_ref,preserved_baseline,preserved,0.9427,0.9288,0.0568,0.9297,0.6333,0.0,,,
+DINOvTree-B QT — MR-25 (11.4 ref),dinovtree_qt_ref,preserved_baseline,preserved,0.9635,0.9723,0.1572,0.9355,0.5,0.2167,,,
+Thermal YOLO11s — MR-25 (ref),yolo11s_ref,preserved_baseline,preserved,0.4063,0.6365,0.4649,0.3777,0.5667,0.05,,,

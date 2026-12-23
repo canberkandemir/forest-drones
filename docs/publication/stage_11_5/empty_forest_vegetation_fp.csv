@@ -1,0 +1,5 @@
+model_key,scene,frac_px_ge_030,comp_ge64_per_img_030,comp_ge32_per_img_030
+vits16_web,F8,0.02488,8.0,14.6
+vits16_web,F10,0.04453,9.6,14.4
+convnext_tiny_web,F8,0.03137,10.0,15.2
+convnext_tiny_web,F10,0.06671,12.8,17.6

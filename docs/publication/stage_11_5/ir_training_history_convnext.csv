@@ -1,0 +1,11 @@
+model_key,epoch,train_loss,cal_pseudo_loss,cal_pseudo_dice,cal_pseudo_iou,epoch_seconds
+convnext_tiny_web,1,1.0819,1.047,0.6513,0.4829,14.4
+convnext_tiny_web,2,0.8973,0.922,0.7082,0.5482,12.9
+convnext_tiny_web,3,0.7362,0.7724,0.7779,0.6365,12.7
+convnext_tiny_web,4,0.5675,0.6014,0.8067,0.6761,11.8
+convnext_tiny_web,5,0.4265,0.4482,0.8298,0.7092,11.6
+convnext_tiny_web,6,0.3311,0.3427,0.849,0.7376,11.6
+convnext_tiny_web,7,0.279,0.2812,0.8562,0.7486,11.5
+convnext_tiny_web,8,0.2483,0.2455,0.8607,0.7555,11.4
+convnext_tiny_web,9,0.2202,0.2161,0.8654,0.7628,12.0
+convnext_tiny_web,10,0.2048,0.1967,0.8716,0.7725,12.9

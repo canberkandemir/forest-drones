@@ -1,0 +1,9 @@
+model_key,regime,size_bucket,n_gt,area_min_px2,area_max_px2,R25,R50,cand_cov50
+vits16_web,cal_hpo_0.425,Q1_smallest,150,432.0,1287.0,0.9933,0.9933,0.9933
+vits16_web,cal_hpo_0.425,Q2_small_med,151,1292.0,1760.0,0.9934,0.9007,0.9007
+vits16_web,cal_hpo_0.425,Q3_med_large,149,1768.0,2400.0,0.9933,0.953,0.953
+vits16_web,cal_hpo_0.425,Q4_largest,150,2408.0,96276.0,0.9867,0.9733,0.9733
+convnext_tiny_web,cal_hpo_0.425,Q1_smallest,150,432.0,1287.0,0.9933,0.9867,0.9867
+convnext_tiny_web,cal_hpo_0.425,Q2_small_med,151,1292.0,1760.0,0.9934,0.8808,0.8808
+convnext_tiny_web,cal_hpo_0.425,Q3_med_large,149,1768.0,2400.0,0.9866,0.9463,0.9463
+convnext_tiny_web,cal_hpo_0.425,Q4_largest,150,2408.0,96276.0,0.9867,0.9467,0.9467
