@@ -1,0 +1,66 @@
+{
+  "stage": "11.6",
+  "experiment_id": "publication_stage_11_6_self_distillation",
+  "status": "completed_awaiting_approval",
+  "distillation_type": "cross_representation_thermal_to_aos_non_contrastive",
+  "teacher": {
+    "backbone_spec": "vits16_lvd1689m",
+    "backbone_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+    "trainable_ckpt_rel": "phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+    "expected_ckpt_sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+    "input_mode": "R0_single_view",
+    "frozen": true
+  },
+  "student": {
+    "backbone_spec": "vits16_lvd1689m",
+    "frozen_backbone": true,
+    "trainable_components": "spatial_prior + semantic_projections + fusions + fapm + decoder + full_resolution",
+    "trainable_params": 2924281
+  },
+  "arms": {
+    "arm0_nodistill": {"lambda_feat": 0.0, "lambda_prob": 0.0, "folds": ["all"]},
+    "arm1_feat_kd": {"lambda_feat": 0.5, "lambda_prob": 0.0, "folds": ["O1", "O2", "O3", "O4", "O5", "O6"]},
+    "arm1b_feat_prob_kd": {"lambda_feat": 0.5, "lambda_prob": 0.25, "folds": ["O1", "O2", "O3", "O4", "O5", "O6"]}
+  },
+  "aos_distill_modes": [
+    "U_glv_N16_R35_mm",
+    "U_glv_N32_R20_mm",
+    "U_glv_N32_R35_mm",
+    "U_glv_N32_R55_mm",
+    "U_glv_N64_R35_mm",
+    "U_glv_N96_R55_mm",
+    "P_glv_N16_R35_mm",
+    "P_glv_N32_R35_mm",
+    "P_glv_N64_R35_mm",
+    "P_glv_N96_R55_mm"
+  ],
+  "training": {
+    "image_size": [256, 320],
+    "mask_mode": "thermal_pseudo_mask",
+    "epochs": 10,
+    "batch_size": 4,
+    "distill_batch_size": 4,
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 5.0,
+    "seed": 20261210,
+    "precision": "fp32",
+    "image_mean": [0.485, 0.456, 0.406],
+    "image_std": [0.229, 0.224, 0.225]
+  },
+  "datasets": {
+    "ir_dataset_rel": "data/forestpersons_ir/pilot_400_100_600_20261110",
+    "aos_dataset_rel": "data/aos",
+    "mr18c_recon_rel": "outputs/mr18c_aos_pose_correction/reconstructed_images",
+    "positive_scenes": ["O1", "O2", "O3", "O4", "O5", "O6"],
+    "empty_scenes_excluded_from_train": ["F8", "F10"],
+    "protected_splits_locked": ["ForestPersonsIR test1376", "AOS F0-F7/F9/F11"]
+  },
+  "runtime": {
+    "device": "auto",
+    "wandb_mode": "online",
+    "wandb_project": "logxy",
+    "wandb_group": "publication_stage_11_6_self_distillation"
+  }
+}
