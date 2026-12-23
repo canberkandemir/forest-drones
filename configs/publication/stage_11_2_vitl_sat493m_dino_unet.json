@@ -1,0 +1,51 @@
+{
+  "stage": "11.2",
+  "experiment_id": "publication_stage_11_2_vitl_sat493m_dino_unet",
+  "status": "active",
+  "backbone_spec": "vitl16_sat493m",
+  "model_id": "facebook/dinov3-vitl16-pretrain-sat493m",
+  "expected_backbone_safetensors_sha256": "4e6356d992c1301b5e7c275f465e47296c5c4ad17052e262b29fc21e82ccc698",
+  "layer_indices": [6, 12, 18, 24],
+  "image_mean": [0.43, 0.411, 0.296],
+  "image_std": [0.213, 0.156, 0.143],
+  "decoder": {
+    "adapter_dim": 128,
+    "fapm_rank": 64,
+    "decoder_channels": [32, 64, 128, 256]
+  },
+  "training": {
+    "dataset_rel_path": "forestpersons_ir/pilot_400_100_600_20261110",
+    "image_size": [256, 320],
+    "mask_mode": "thermal_pseudo_mask",
+    "epochs": 10,
+    "batch_size": 4,
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 5.0,
+    "seed": 20261210,
+    "precision": "fp32",
+    "frozen_backbone": true
+  },
+  "calibration": {
+    "split": "calibration",
+    "fp_budgets": [0.425, 0.3],
+    "protocol": "exact_phase16c7_grid_plus_16c6_default"
+  },
+  "evaluation": {
+    "forestpersons_ir_split": "val",
+    "protected_ir_test_locked": true,
+    "aos_dataset_rel_path": "aos",
+    "aos_protected_test_scenes": ["F0", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F9", "F11"],
+    "aos_non_test_scenes": ["O1", "O2", "O3", "O4", "O5", "O6", "F8", "F10"],
+    "aos_reference_viewpoints": 40
+  },
+  "runtime": {
+    "device": "auto",
+    "data_root_env": "LOGXY_DATA_ROOT",
+    "output_root_env": "LOGXY_OUTPUT_ROOT",
+    "wandb_mode": "online",
+    "wandb_project": "logxy",
+    "wandb_group": "publication_stage_11_2_vitl_sat493m_dino_unet"
+  }
+}

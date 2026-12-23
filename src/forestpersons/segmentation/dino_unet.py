@@ -230,7 +230,11 @@ class DinoUNetInspired(nn.Module):
         self.backbone.eval()
         return self
 
-    def _semantic_features(self, inputs: torch.Tensor) -> list[torch.Tensor]:
+    def extract_semantic_grids(self, inputs: torch.Tensor) -> list[torch.Tensor]:
+        """Extract frozen DINOv3 intermediate spatial grids, skipping CLS + register tokens."""
+
+        if inputs.ndim != 4 or inputs.shape[1] != 3:
+            raise ValueError(f"Expected RGB NCHW input, got {tuple(inputs.shape)}")
         height, width = inputs.shape[-2:]
         if height % 16 or width % 16:
             raise ValueError("DINOv3 input height and width must be divisible by 16")
@@ -242,22 +246,51 @@ class DinoUNetInspired(nn.Module):
             raise ValueError("Backbone did not return the requested intermediate layers")
         grid_height, grid_width = height // 16, width // 16
         patch_count = grid_height * grid_width
-        features = []
-        for projection, layer_index in zip(self.semantic_projections, self.layer_indices):
-            tokens = hidden_states[layer_index][:, -patch_count:, :]
+        grids: list[torch.Tensor] = []
+        for layer_index in self.layer_indices:
+            seq = hidden_states[layer_index]
+            if seq.shape[1] < patch_count:
+                raise ValueError(
+                    f"Layer {layer_index} returned {seq.shape[1]} tokens, fewer than "
+                    f"required {patch_count} spatial patch tokens"
+                )
+            # DINOv3 prepends 1 CLS token + num_register_tokens before spatial patches.
+            tokens = seq[:, -patch_count:, :]
             if tokens.shape[-1] != self.hidden_size:
                 raise ValueError("DINOv3 hidden size differs from model configuration")
-            grid = tokens.transpose(1, 2).reshape(
-                inputs.shape[0], self.hidden_size, grid_height, grid_width
-            ).contiguous()
-            features.append(projection(grid.float()))
-        return features
+            grid = (
+                tokens.transpose(1, 2)
+                .reshape(inputs.shape[0], self.hidden_size, grid_height, grid_width)
+                .contiguous()
+            )
+            grids.append(grid.float())
+        return grids
 
-    def encode(self, inputs: torch.Tensor) -> list[torch.Tensor]:
+    def _semantic_features(self, inputs: torch.Tensor) -> list[torch.Tensor]:
+        grids = self.extract_semantic_grids(inputs)
+        return [
+            projection(grid)
+            for projection, grid in zip(self.semantic_projections, grids)
+        ]
+
+    def encode_from_semantic_grids(
+        self,
+        inputs: torch.Tensor,
+        semantic_grids: Sequence[torch.Tensor],
+    ) -> list[torch.Tensor]:
+        """Encode inputs using pre-extracted frozen DINOv3 spatial grids."""
+
         if inputs.ndim != 4 or inputs.shape[1] != 3:
             raise ValueError(f"Expected RGB NCHW input, got {tuple(inputs.shape)}")
+        if len(semantic_grids) != len(self.layer_indices):
+            raise ValueError(
+                f"Expected {len(self.layer_indices)} semantic grids, got {len(semantic_grids)}"
+            )
         spatial = self.spatial_prior(inputs)
-        semantic = self._semantic_features(inputs)
+        semantic = [
+            projection(grid.float())
+            for projection, grid in zip(self.semantic_projections, semantic_grids)
+        ]
         fused = [
             fusion(spatial_feature, semantic_feature)
             for fusion, spatial_feature, semantic_feature in zip(
@@ -266,13 +299,27 @@ class DinoUNetInspired(nn.Module):
         ]
         return self.fapm(fused)
 
-    def forward(self, inputs: torch.Tensor) -> torch.Tensor:
-        features4, features8, features16, features32 = self.encode(inputs)
+    def encode(self, inputs: torch.Tensor) -> list[torch.Tensor]:
+        return self.encode_from_semantic_grids(inputs, self.extract_semantic_grids(inputs))
+
+    def forward_from_semantic_grids(
+        self,
+        inputs: torch.Tensor,
+        semantic_grids: Sequence[torch.Tensor],
+    ) -> torch.Tensor:
+        """Forward pass using pre-extracted frozen DINOv3 grids (bit-equivalent to forward)."""
+
+        features4, features8, features16, features32 = self.encode_from_semantic_grids(
+            inputs, semantic_grids
+        )
         decoded = self.decode16(features32, features16)
         decoded = self.decode8(decoded, features8)
         decoded = self.decode4(decoded, features4)
         decoded = F.interpolate(decoded, size=inputs.shape[-2:], mode="bilinear", align_corners=False)
         return self.full_resolution(decoded)
+
+    def forward(self, inputs: torch.Tensor) -> torch.Tensor:
+        return self.forward_from_semantic_grids(inputs, self.extract_semantic_grids(inputs))
 
     def trainable_state_dict(self) -> dict[str, torch.Tensor]:
         """Return only adaptation/decoder weights, excluding the immutable backbone."""
