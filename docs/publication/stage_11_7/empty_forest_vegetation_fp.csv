@@ -1,0 +1,11 @@
+arm_id,scene,frac_px_ge_030,comp_ge64_per_img_030
+arm0_nodistill,F8,0.0277,9.2
+arm0_nodistill,F10,0.03851,10.2
+arm1_feat_kd,F8,0.02159,7.2
+arm1_feat_kd,F10,0.02265,7.0
+arm1b_feat_prob_kd,F8,0.01778,5.8
+arm1b_feat_prob_kd,F10,0.02187,5.4
+arm2_contrastive_kd,F8,0.02285,6.8
+arm2_contrastive_kd,F10,0.02427,6.6
+arm2b_feat_contrastive_kd,F8,0.02406,7.6
+arm2b_feat_contrastive_kd,F10,0.02903,6.6

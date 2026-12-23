@@ -1,0 +1,16 @@
+display_label,model_key,regime,FROC25_0425,AP25,AP50,LOSO_R25,LOSO_FP25,LOSO_empty_FP
+Arm 0: No-Distill Control (OOF MR-25),arm0_nodistill,strict_oof_loso,0.6875,0.9477,0.1645,0.875,0.6,0.1333
+Arm 0: No-Distill Control (OOF MR-25 a64),arm0_nodistill,matched_a64_oof_loso,0.9844,0.9791,0.2228,0.9792,0.2667,0.0
+Arm 1: Feat KD (cos+L2) (OOF MR-25),arm1_feat_kd,strict_oof_loso,0.9427,0.9646,0.1088,0.9635,0.5333,0.0667
+Arm 1: Feat KD (cos+L2) (OOF MR-25 a64),arm1_feat_kd,matched_a64_oof_loso,0.9688,0.9824,0.1236,0.9583,0.3,0.0167
+Arm 1b: Feat+Prob KD (OOF MR-25),arm1b_feat_prob_kd,strict_oof_loso,0.9115,0.9731,0.1368,0.974,0.5667,0.0333
+Arm 1b: Feat+Prob KD (OOF MR-25 a64),arm1b_feat_prob_kd,matched_a64_oof_loso,0.9635,0.9706,0.1525,0.9635,0.4667,0.05
+Arm 2: Contrastive KD (τ=0.10) (OOF MR-25),arm2_contrastive_kd,strict_oof_loso,0.9792,0.9688,0.2571,0.9792,0.4667,0.05
+Arm 2: Contrastive KD (τ=0.10) (OOF MR-25 a64),arm2_contrastive_kd,matched_a64_oof_loso,0.9583,0.9727,0.2583,0.9219,0.3,0.0833
+Arm 2b: Feat+Contrastive KD (OOF MR-25),arm2b_feat_contrastive_kd,strict_oof_loso,0.9115,0.9512,0.2178,0.9427,0.4667,0.05
+Arm 2b: Feat+Contrastive KD (OOF MR-25 a64),arm2b_feat_contrastive_kd,matched_a64_oof_loso,0.9583,0.9618,0.2523,0.9583,0.4667,0.05
+"ViT-S Web — MR-25 (16C.7 ref, 40-vp)",vits16_web_ref,preserved_baseline,0.9948,0.9837,0.3143,0.975,0.3333,0.0
+"ConvNeXt-Tiny Web — MR-25 (11.5 ref, 40-vp)",convnext_ref,preserved_baseline,0.9896,0.9711,0.0955,0.955,0.5,0.05
+"ViT-L SAT-493M — MR-25 (11.2 ref, 40-vp)",vitl16_sat_ref,preserved_baseline,0.9688,0.9603,0.3223,0.925,0.4667,0.0
+"DINOvTree-B QT — MR-25 (11.4 ref, 40-vp)",dinovtree_qt_ref,preserved_baseline,0.9635,0.9723,0.1572,0.9355,0.5,0.2167
+"Thermal YOLO11s — MR-25 (ref, 40-vp)",yolo11s_ref,preserved_baseline,0.4063,0.6365,0.4649,0.3777,0.5667,0.05
