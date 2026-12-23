@@ -1,0 +1,75 @@
+# Publication Research Roadmap (Stages 11.1–11.13)
+
+Post-internship publication extension initiated on December 23, 2026 following the conversation between Canberk Kandemir and Dr. Davide Baroli. This roadmap is **strictly separate** from the completed and preserved internship handover (`Stages 1–10.12`, anchored at `main @ 8cb3bec` and [`MASTER_RESEARCH_ROADMAP_2026-12-10.md`](../planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md)).
+
+> **Stage 11.1 Status:** `COMPLETED_AWAITING_APPROVAL`. Zero new training, inference, protected `TEST` evaluation, large downloads, or manuscript drafting have been executed. Explicit researcher approval is required before starting **Stage 11.2**.
+
+---
+
+## 1. Governance & Provenance Boundaries
+
+To avoid conflating explicit supervisor requests with internal scientific controls, every stage carries an explicit `track_category` in [`publication_research_roadmap.csv`](publication_research_roadmap.csv) and links to [`supervisor_recommendations.csv`](supervisor_recommendations.csv):
+
+- **Principal supervisor-requested experiments (`"2 test . then editing"`):**
+  - **Stage 11.2** — DINOv3 `ViT-L/16 SAT-493M` (`facebook/dinov3-vitl16-pretrain-sat493m`, resolving the `"SAT-439M"` typo) + `DinoUNetInspired` on thermal / AOS.
+  - **Stages 11.6–11.7** — Cross-Modal Teacher–Student Self-Distillation (`Thermal → AOS`) with Contrastive Distillation Loss.
+- **Additional supervisor-suggested investigations:**
+  - **Stage 11.4** — `RolnickLab/DINOvTree` (`arXiv:2603.23669`) architecture & transfer-learning audit.
+  - **Stage 11.5** — `ViT-S/16` vs. `ConvNeXt-Tiny` (`facebook/dinov3-convnext-tiny-pretrain-lvd1689m`).
+- **Scientific control & publication-readiness recommendations:**
+  - **Stage 11.3** — 3-arm factorial control (`ViT-S/16 Web` vs. `ViT-L/16 Web` vs. `ViT-L/16 SAT-493M`) to separate scale from satellite pretraining.
+  - **Stage 11.8** — Non-circular boundary recovery & occlusion analysis (strictly prohibiting Otsu pseudo-masks as independent boundary ground truth).
+  - **Stages 11.9–11.13** — Nested independent validation, statistical ablations, final model selection, **IEEE GRSL** (Plan A) vs. **Elsevier EAAI** (Plan B) preparation, writing, supervisor review, and submission.
+- **Separate supervisor-owned workstreams (outside Stage 11 experimental track):**
+  - Private research website built from the existing documented repository (`README.md`, `docs/showcase/`, `assets/showcase/`).
+  - `WAN 2.2` on NVIDIA `B200` (purpose and integration requirements unspecified).
+
+---
+
+## 2. Ordered Stage Table (11.1–11.13)
+
+| Stage | Title | Category | Owner | Status |
+|---|---|---|---|---|
+| **11.1** | Literature Review and Scientific Novelty Audit | Foundation audit | Canberk (review: Davide) | **COMPLETED · AWAITING APPROVAL** |
+| **11.2** | DINOv3 ViT-L SAT-493M + Dino U-Net | **Principal supervisor request (Test 1)** | Canberk / Shared GPU | PLANNED |
+| **11.3** | ViT-S vs. ViT-L Web vs. ViT-L Satellite | Scientific control | Canberk / Shared GPU | PLANNED |
+| **11.4** | DINOvTree Architecture & Transfer Investigation | Additional supervisor investigation | Canberk / Davide | PLANNED |
+| **11.5** | ViT vs. ConvNeXt-Tiny | Additional supervisor investigation | Canberk / Shared GPU | PLANNED |
+| **11.6** | Cross-Modal Teacher–Student Self-Distillation | **Principal supervisor request (Test 2)** | Davide (arch/code + GPU) & Canberk | PLANNED |
+| **11.7** | Contrastive Distillation Loss | **Principal supervisor request (Test 2)** | Davide & Canberk | PLANNED |
+| **11.8** | Boundary Detection and Occlusion Analysis | Scientific control | Canberk | PLANNED |
+| **11.9** | Independent Validation and Statistical Ablation | Scientific control | Canberk | PLANNED |
+| **11.10** | Final Publication Benchmark and Model Selection | Publication assembly | Canberk & Davide | PLANNED |
+| **11.11** | IEEE GRSL and Elsevier EAAI Publication Preparation | Publication workflow | Canberk & Davide | PLANNED |
+| **11.12** | Manuscript Writing and Supervisor Review | Publication workflow | Canberk & Davide | PLANNED |
+| **11.13** | Submission and Peer Review | Publication workflow | Canberk & Davide | PLANNED |
+
+Full machine-readable metadata and Go/No-Go gates reside in [`publication_research_roadmap.csv`](publication_research_roadmap.csv) and [`publication_experiment_plan.csv`](publication_experiment_plan.csv).
+
+---
+
+## 3. Preserved Baseline Evidence & Non-Negotiable Rules
+
+1. **Completed Internship Handover Untouched:** All Stage 1–10.12 artifacts, the **116-sheet workbook** (`LogXY_Benchmark_20261213_selection.xlsx`, `SHA-256: 0d78e120...`), the frozen `225`-entry bibliography ([`docs/literature/references.bib`](../literature/references.bib)), and all `367` live W&B runs remain unmodified.
+2. **Verified Real AOS Reference Baselines** ([`mr28_unimodal_baselines.csv`](../benchmarks/mr28_multiview_multimodal_20261213/mr28_unimodal_baselines.csv)):
+   - `DINOv3 ViT-S + Dino U-Net` (`dino_unet_pseudo_16c7`): `FROC25 = 0.9948`, `LOSO R25 = 0.9750`, `FP25 = 0.3333`, `empty FP = 0.0000`.
+   - `DINOv3 ViT-S + Dino U-Net` (`dino_unet_box_16c7`, same architecture/images, box masks): `FROC25 = 0.1719`, `LOSO R25 = 0.1734`, `FP25 = 0.5000`.
+   - `YOLO11s`: `FROC25 = 0.4063`, `LOSO R25 = 0.3777`; `Frozen Full-MVR FCOS`: `0.1979 / 0.1339`; `LoRA Full-MVR FCOS`: `0.0885 / 0.1049`.
+   - Fusion profiles: Single thermal `R25 0.8352` → Consensus `0.9750` (`FP 0.3333`) → Consensus + RGB rescue `0.9883` (`FP 0.3333`) → RGB refinement + consensus `AP50 0.9080` (`FP 0.4667`, **exceeds `0.425` budget**).
+3. **Scope & Anti-Circularity Guardrails:**
+   - Protected test sets (`AOS F0–F7/F9/F11`, `POP protected_test900`, `IR test1376` unopened arms) stay strictly locked until explicitly authorized in Stage 11.9.
+   - Do **not** assume exact RTX models, VRAM, or direct access to Davide's GPUs.
+   - **Never** treat Otsu thermal pseudo-masks as independent ground truth for boundary recovery evaluation in Stage 11.8.
+   - Mandatory online W&B tracking and SHA-256 verification remain enforced for every future experiment.
+
+---
+
+## 4. Stage 11.1 Deliverable Index
+
+- [`PUBLICATION_RESEARCH_ROADMAP.md`](PUBLICATION_RESEARCH_ROADMAP.md) & [`publication_research_roadmap.csv`](publication_research_roadmap.csv)
+- [`publication_literature_audit.md`](publication_literature_audit.md) & [`literature_search_log.csv`](literature_search_log.csv)
+- [`publication_novelty_matrix.csv`](publication_novelty_matrix.csv) & [`closest_publication_comparison.csv`](closest_publication_comparison.csv)
+- [`supervisor_recommendations.csv`](supervisor_recommendations.csv) & [`publication_experiment_plan.csv`](publication_experiment_plan.csv)
+- [`journal_comparison.md`](journal_comparison.md) (Plan A: IEEE GRSL vs. Plan B: Elsevier EAAI)
+- [`references.bib`](references.bib) (`237` entries = `225` preserved + `12` new) & [`publication_references_delta.csv`](publication_references_delta.csv)
+- [`DAVIDE_SCIENTIFIC_BRIEF.md`](DAVIDE_SCIENTIFIC_BRIEF.md) & [`stage_11_1_summary.json`](stage_11_1_summary.json)
