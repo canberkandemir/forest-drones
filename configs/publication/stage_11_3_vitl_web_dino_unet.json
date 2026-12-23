@@ -1,7 +1,7 @@
 {
   "stage": "11.3",
   "experiment_id": "publication_stage_11_3_vitl_web_dino_unet",
-  "status": "prepared_not_executed_in_stage_11_2",
+  "status": "active",
   "backbone_spec": "vitl16_lvd1689m",
   "model_id": "facebook/dinov3-vitl16-pretrain-lvd1689m",
   "expected_backbone_safetensors_sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179",
