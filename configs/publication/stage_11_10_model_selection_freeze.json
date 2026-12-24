@@ -1,0 +1,63 @@
+{
+  "stage": "11.10",
+  "experiment_id": "publication_stage_11_10_model_selection_freeze",
+  "status": "spec_frozen",
+  "new_training_executed": false,
+  "new_inference_executed": false,
+  "protected_test_accessed": false,
+  "airesq_zip_reopened": false,
+  "manuscript_writing_started": false,
+  "forbidden_splits": [
+    "ForestPersonsIR test1376",
+    "AOS F0-F7/F9/F11",
+    "POP protected_test900.json",
+    "AIResQ_Benchmark.zip"
+  ],
+  "venue_constraints": {
+    "plan_a_grsl": {
+      "journal": "IEEE Geoscience and Remote Sensing Letters (GRSL)",
+      "max_pages": 5.0,
+      "max_tables": 3,
+      "max_figures": 4,
+      "grss_member_fee_usd": 0,
+      "non_member_mandatory_fee_usd_pp4_5": 460
+    },
+    "plan_b_eaai": {
+      "journal": "Elsevier Engineering Applications of Artificial Intelligence (EAAI)",
+      "target_pages": "10-14",
+      "max_tables": 6,
+      "max_figures": 8,
+      "requires_highlights": true,
+      "requires_graphical_abstract": true,
+      "requires_credit_statement": true
+    }
+  },
+  "preserved_workbooks": {
+    "116-sheet": ["outputs/final_selection/LogXY_Benchmark_20261213_selection.xlsx", "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b"],
+    "Stage 11.2": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_2.xlsx", "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991"],
+    "Stage 11.3": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_3.xlsx", "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16"],
+    "Stage 11.4": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_4.xlsx", "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c"],
+    "Stage 11.5": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_5.xlsx", "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81"],
+    "Stage 11.6": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_6.xlsx", "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24"],
+    "Stage 11.7": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_7.xlsx", "8616a8e1a278f4d66a9a9037953b84bb2b64d12dd153b32c1f0f0aab21e1d512"],
+    "Stage 11.8": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_8.xlsx", "f76dd23a59b450b028841852795aefe1aa682945f4d0df2d4e8ceeca6b7a5f8a"],
+    "Stage 11.9": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_9.xlsx", "26872f5ce3f538ecf0a45ff6eacd68d3550be41bd430b90fc26864fdd3ef74e6"]
+  },
+  "model_roles": {
+    "vits16_pseudo_16c7": "primary_winner",
+    "vits16_box_16c7": "ablation_control",
+    "vitl16_web_11_3": "ablation_control",
+    "vitl16_sat_11_2": "complementary_reference",
+    "convnext_tiny_11_5": "complementary_reference",
+    "vitb16_web_11_4": "ablation_control",
+    "dinovtree_qt_11_4": "complementary_reference",
+    "arm0_nodistill_11_6": "ablation_control",
+    "arm1_feat_kd_11_6": "complementary_reference",
+    "arm2_ctr_kd_11_7": "complementary_reference"
+  },
+  "runtime": {
+    "wandb_mode": "online",
+    "wandb_project": "logxy",
+    "wandb_group": "publication_stage_11_10_model_selection_freeze"
+  }
+}
