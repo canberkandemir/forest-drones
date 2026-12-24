@@ -89,14 +89,14 @@ def test_davide_brief_compactness_no_prose_and_exact_table_parity() -> None:
 
 def test_traceability_matrix_and_artifact_index() -> None:
     tr = _read_csv(TRACE_PATH)
-    assert len(tr) == 24
-    assert [r["claim_id"] for r in tr] == [f"C{i:02d}" for i in range(1, 25)]
-    # Preserved C01-C16 counts: 7 confirmed / 5 trade-off / 4 downgraded; +C17/C19/C20/C22/C24 (trade-off), +C18/C21/C23 (confirmed)
+    assert len(tr) == 26
+    assert [r["claim_id"] for r in tr] == [f"C{i:02d}" for i in range(1, 27)]
+    # Preserved C01-C16 counts: 7 confirmed / 5 trade-off / 4 downgraded; +C17/C19/C20/C22/C24/C26 (trade-off), +C18/C21/C23/C25 (confirmed)
     assert sum(1 for r in tr[:16] if r["status"] == "confirmed") == 7
     assert sum(1 for r in tr[:16] if r["status"] == "trade-off") == 5
     assert sum(1 for r in tr[:16] if r["status"] == "downgraded") == 4
-    assert sum(1 for r in tr if r["status"] == "confirmed") == 10
-    assert sum(1 for r in tr if r["status"] == "trade-off") == 10
+    assert sum(1 for r in tr if r["status"] == "confirmed") == 11
+    assert sum(1 for r in tr if r["status"] == "trade-off") == 11
     assert sum(1 for r in tr if r["status"] == "downgraded") == 4
     for r in tr:
         assert (ROOT / r["source_csv"]).is_file(), (r["claim_id"], r["source_csv"])

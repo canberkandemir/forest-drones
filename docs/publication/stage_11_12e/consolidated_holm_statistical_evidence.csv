@@ -1,0 +1,62 @@
+stage,source_csv,family,level_or_unit,contrast,metric,n_units,diff,ci_low,ci_high,p_raw,p_exact_signflip,p_holm,sig_holm_05
+11.9,stage_11_9/paired_bootstrap_holm_ci.csv,ir_val600_matched_a64,image,Pseudo−Box,R50,600,-0.00667,-0.02667,0.01333,0.56069,,1.0,False
+11.9,stage_11_9/paired_bootstrap_holm_ci.csv,ir_val600_matched_a64,image,Pseudo−Box,FP50_img,600,-0.23333,-0.30333,-0.16333,0.0004,,0.009598,True
+11.9,stage_11_9/paired_bootstrap_holm_ci.csv,ir_val600_matched_a64,image,Pseudo−Box,F1_50,600,0.04952,0.02697,0.07128,0.0004,,0.009598,True
+11.9,stage_11_9/paired_bootstrap_holm_ci.csv,ir_val600_matched_a64,image,DINOvTree−ViT-B,R50,600,0.0,-0.01,0.01,1.0,,1.0,False
+11.9,stage_11_9/paired_bootstrap_holm_ci.csv,ir_val600_matched_a64,image,DINOvTree−ViT-B,FP50_img,600,-0.00667,-0.03167,0.01667,0.63867,,1.0,False
+11.9,stage_11_9/paired_bootstrap_holm_ci.csv,ir_val600_matched_a64,image,DINOvTree−ViT-B,F1_50,600,0.00483,-0.00628,0.01611,0.40512,,1.0,False
+11.12A,stage_11_12a/paired_bootstrap_holm_ci.csv,vs_A_scene_R25,scene_n6,E_dinovtree_p2b_rescue - A_thermal,R25,6,0.00833,0.0,0.025,0.637073,1.0,1.0,False
+11.12A,stage_11_12a/paired_bootstrap_holm_ci.csv,vs_A_scene_FP25,scene_n6,E_dinovtree_p2b_rescue - A_thermal,FP25,6,0.03333,0.0,0.1,0.637073,1.0,1.0,False
+11.12A,stage_11_12a/paired_bootstrap_holm_ci.csv,vs_A_scene_AP50,scene_n6,E_dinovtree_p2b_rescue - A_thermal,AP50,6,0.01732,-0.00985,0.04439,0.238752,0.3125,0.716256,False
+11.12A,stage_11_12a/paired_bootstrap_holm_ci.csv,vs_A_scene_R25,scene_n6,CTRL_strict_and - A_thermal,R25,6,-0.76689,-0.89462,-0.628,0.0004,0.03125,0.0028,True
+11.12A,stage_11_12a/paired_bootstrap_holm_ci.csv,vs_A_scene_FP25,scene_n6,CTRL_strict_and - A_thermal,FP25,6,0.1,-0.2,0.43333,0.559888,0.75,1.0,False
+11.12A,stage_11_12a/paired_bootstrap_holm_ci.csv,vs_A_scene_AP50,scene_n6,CTRL_strict_and - A_thermal,AP50,6,-0.26259,-0.43011,-0.12781,0.0004,0.03125,0.0028,True
+11.12B,stage_11_12b/paired_bootstrap_holm_ci.csv,IR_val600_recall,image_n600,E10 CTRL - ViT-S,recall,600,0.00167,-0.00833,0.01167,0.866627,,1.0,False
+11.12B,stage_11_12b/paired_bootstrap_holm_ci.csv,IR_val600_fp_per_img,image_n600,E10 CTRL - ViT-S,fp_per_img,600,-0.15167,-0.19,-0.11667,0.0004,,0.0032,True
+11.12B,stage_11_12b/paired_bootstrap_holm_ci.csv,POP_dev200_ZS_recall,image_n200,E10 CTRL - ViT-S,recall,200,-0.00375,-0.01125,0.00292,0.335533,,0.335533,False
+11.12B,stage_11_12b/paired_bootstrap_holm_ci.csv,POP_dev200_ZS_fp_per_img,image_n200,E10 CTRL - ViT-S,fp_per_img,200,-1.365,-1.63512,-1.12,0.0004,,0.002,True
+11.12B,stage_11_12b/paired_bootstrap_holm_ci.csv,AOS_vs_ViTS_scene_R25,scene_n6,E10 CTRL - ViT-S,R25,6,-0.00333,-0.01,0.0,0.685063,1.0,1.0,False
+11.12B,stage_11_12b/paired_bootstrap_holm_ci.csv,AOS_vs_ViTS_scene_FP25,scene_n6,E10 CTRL - ViT-S,FP25,6,0.1,0.0,0.3,0.687862,1.0,1.0,False
+11.12B,stage_11_12b/paired_bootstrap_holm_ci.csv,AOS_vs_ViTS_scene_AP50,scene_n6,E10 CTRL - ViT-S,AP50,6,-0.08075,-0.12216,-0.0327,0.0012,0.0625,0.0072,True
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,IR_val600_vs_ViTS_recall,image_n600,E4a WBF SAT - ViT-S,recall,600,0.01833,0.00667,0.03,0.0012,,0.006,True
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,IR_val600_vs_ViTS_fp_per_img,image_n600,E4a WBF SAT - ViT-S,fp_per_img,600,-0.01833,-0.03,-0.00667,0.0012,,0.0048,True
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,IR_SAT_vs_Web_Ctrl_recall,image_n600,E4a-E4b WBF SAT-Web,recall,600,0.015,0.00333,0.02667,0.010398,,0.031194,True
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,IR_SAT_vs_Web_Ctrl_fp_per_img,image_n600,E4a-E4b WBF SAT-Web,fp_per_img,600,-0.015,-0.02667,-0.00333,0.010398,,0.031194,True
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_vs_ViTS_scene_R25,scene_n6,E8b Prob50 SAT - ViT-S,R25,6,-0.02257,-0.03939,-0.00667,0.031994,0.25,0.223958,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_vs_ViTS_scene_FP25,scene_n6,E8b Prob50 SAT - ViT-S,FP25,6,0.1,-0.06667,0.26667,0.24755,0.5,1.0,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_vs_ViTS_scene_AP50,scene_n6,E8b Prob50 SAT - ViT-S,AP50,6,0.01108,-0.01364,0.0333,0.362328,0.4375,1.0,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_vs_ViTS_scene_R25,scene_n6,E8d PV-WBF SAT - ViT-S,R25,6,-0.00667,-0.02,0.0,0.685063,1.0,1.0,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_vs_ViTS_scene_FP25,scene_n6,E8d PV-WBF SAT - ViT-S,FP25,6,0.0,0.0,0.0,1.0,1.0,1.0,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_vs_ViTS_scene_AP50,scene_n6,E8d PV-WBF SAT - ViT-S,AP50,6,0.00262,-0.02136,0.02708,0.838632,0.6875,1.0,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_SAT_vs_Web_Ctrl_scene_R25,scene_n6,E8b SAT-Web Prob50,R25,6,0.02333,0.0,0.05667,0.175965,0.5,0.879825,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_SAT_vs_Web_Ctrl_scene_FP25,scene_n6,E8b SAT-Web Prob50,FP25,6,-0.03333,-0.1,0.0,0.643071,1.0,1.0,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_SAT_vs_Web_Ctrl_scene_AP50,scene_n6,E8b SAT-Web Prob50,AP50,6,0.12534,0.10683,0.14184,0.0004,0.03125,0.002,True
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_SAT_vs_Web_Ctrl_scene_R25,scene_n6,E8d SAT-Web PV-WBF,R25,6,0.00333,0.0,0.01,0.685063,1.0,1.0,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_SAT_vs_Web_Ctrl_scene_FP25,scene_n6,E8d SAT-Web PV-WBF,FP25,6,-0.1,-0.4,0.1,0.689462,1.0,1.0,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_SAT_vs_Web_Ctrl_scene_AP50,scene_n6,E8d SAT-Web PV-WBF,AP50,6,0.12221,0.07189,0.16809,0.0004,0.03125,0.002,True
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_order_scene_R25,scene_n6,E8d PV-WBF - E9c MV-WBF,R25,6,-0.00576,-0.04667,0.02515,0.810238,1.0,0.810238,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_order_scene_FP25,scene_n6,E8d PV-WBF - E9c MV-WBF,FP25,6,-0.13333,-0.33333,0.0,0.157968,0.5,0.157968,False
+11.12C,stage_11_12c/paired_bootstrap_holm_ci.csv,AOS_order_scene_AP50,scene_n6,E8d PV-WBF - E9c MV-WBF,AP50,6,0.00187,-0.01876,0.02525,0.894221,0.8125,0.894221,False
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,IR_vs_Arm0_recall,image_n600,Arm3 - Arm0,recall,600,0.015,0.005,0.02667,0.0024,,0.008,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,IR_vs_Arm0_fp_per_img,image_n600,Arm3 - Arm0,fp_per_img,600,0.04167,0.00833,0.075,0.018396,,0.036792,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,IR_SAT_vs_Refs_recall,image_n600,Arm3 - Arm1,recall,600,0.03833,0.02333,0.055,0.0004,,0.0016,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,IR_SAT_vs_Refs_fp_per_img,image_n600,Arm3 - Arm1,fp_per_img,600,0.11667,0.06833,0.16667,0.0004,,0.0016,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,IR_SAT_vs_Refs_recall,image_n600,Arm3 - Arm6 (Web),recall,600,-0.00333,-0.01167,0.005,0.545091,,0.545091,False
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,IR_SAT_vs_Refs_fp_per_img,image_n600,Arm3 - Arm6 (Web),fp_per_img,600,-0.11833,-0.15833,-0.08,0.0004,,0.0016,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,IR_SAT_vs_Refs_recall,image_n600,Arm3(FG) - Arm3u(Unif),recall,600,0.02,0.01,0.03167,0.0004,,0.0016,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,IR_SAT_vs_Refs_fp_per_img,image_n600,Arm3(FG) - Arm3u(Unif),fp_per_img,600,0.055,0.01667,0.09337,0.003599,,0.003599,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,IR_fragmentation,image_n600,Arm3(FG) - Arm3u(Unif),frag_plus_dup,600,0.00167,-0.00833,0.01167,0.905419,,1.0,False
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,IR_fragmentation,image_n600,Arm3 - Arm1,frag_plus_dup,600,-0.01333,-0.02837,0.00167,0.112777,,0.338331,False
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Arm0_scene_R25,scene_n6,Arm3 - Arm0,R25,6,-0.05015,-0.09258,-0.01515,0.002799,0.125,0.008397,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Arm0_scene_FP25,scene_n6,Arm3 - Arm0,FP25,6,0.06667,-0.06667,0.23333,0.557089,0.75,1.0,False
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Arm0_scene_AP50,scene_n6,Arm3 - Arm0,AP50,6,0.38734,0.2196,0.56076,0.0004,0.03125,0.0012,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Refs_scene_R25,scene_n6,Arm3 - Arm1,R25,6,-0.02318,-0.08833,0.04727,0.5023,0.625,1.0,False
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Refs_scene_FP25,scene_n6,Arm3 - Arm1,FP25,6,-0.1,-0.36667,0.13333,0.538292,0.75,1.0,False
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Refs_scene_AP50,scene_n6,Arm3 - Arm1,AP50,6,0.50514,0.37435,0.65573,0.0004,0.03125,0.0016,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Refs_scene_R25,scene_n6,Arm3 - Arm6 (Web),R25,6,0.07833,-0.04005,0.275,0.521496,0.875,1.0,False
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Refs_scene_FP25,scene_n6,Arm3 - Arm6 (Web),FP25,6,0.06667,-0.06667,0.23333,0.296741,0.75,1.0,False
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Refs_scene_AP50,scene_n6,Arm3 - Arm6 (Web),AP50,6,0.32633,0.17665,0.4964,0.0004,0.03125,0.0016,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Refs_scene_R25,scene_n6,Arm3 - 16C.7,R25,6,-0.04773,-0.07954,-0.01591,0.002799,0.125,0.011196,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Refs_scene_FP25,scene_n6,Arm3 - 16C.7,FP25,6,0.0,-0.1,0.1,1.0,1.0,1.0,False
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,AOS_OOF_vs_Refs_scene_AP50,scene_n6,Arm3 - 16C.7,AP50,6,0.29445,0.13614,0.44919,0.0004,0.03125,0.0016,True
+11.12D,stage_11_12d/paired_bootstrap_holm_ci.csv,Tier2_vis_BIoU,syn_n15,Arm3 - Arm0,vis_biou,15,-0.05132,-0.07052,-0.03398,0.0004,,0.0016,True

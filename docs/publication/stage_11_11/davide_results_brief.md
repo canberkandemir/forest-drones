@@ -64,3 +64,16 @@
 | Thermal→AOS KD (`Arm 0/1/2` + layer-up) | `pending_gpu_check` | `Arm 0/1/2` verified; custom layer-up code unreceived (`stage_11_12` gate ready) |
 | Venue priority (`Plan B` first) | `verified` | **Primary:** EAAI (`6T+8F`, `10–14` pp) · **Secondary:** GRSL (`3T+4F`, `≤5` pp) |
 | `C13–C16`, `SAT-439M` literal, `WAN 2.2` | `dropped` | Downgraded claims, typo alias, and unscoped B200 stream excluded |
+
+## 6. Stage 11.12A–11.12E Combined Selection (`129`-sheet wb `920f11bb...`, W&B `pyj4xjr2`)
+
+| Profile | Winner (`≤0.425 FP`) | Key Metrics | Note |
+|---|---|---|---|
+| AOS Thermal MV | **`ViT-S 16C.7` [FROZEN]** | `R25m=0.9844, FROC25=0.9948, emp=0.0` | `E10a` `1.75×` faster (`89.5 ms`) |
+| AOS RGB–T MV | `MR-28 B P2b Rescue` | `R25m=0.9896, AP50=0.5558, FP=0.3333` | `11.12A E` NS (`p_holm=1.0`) |
+| Max Loc (0-cost) | `11.12D Arm 3 (SAT KD)` | `AP50=0.6111, R50=0.7187, emp=0.0` | `R25m=0.9375`; `P1a` FP=`0.467` |
+| IR Recall+FP | `11.12C E4a WBF SAT` | `R50=0.9733, FP50=0.2883, AP75=0.8223` | Beats `ViT-S` & `Web Ctrl` |
+| IR FP Reduction | `11.12B E6a/b Blend50` | `FP50=0.2200, AP75=0.8344, F1=0.8790` | POP ZS FP `2.90→1.51` |
+| Cross-Dataset | No universal winner | `POP ZS FP=0.61–4.57`, `AIResQ≤0.029` | CNX recal `FP=0.315` only |
+
+- **Status:** `C01–C26` (`11/11/4`) · `frozen_winner_changed=false` · optional promotions await approval · stopped before `11.13`.

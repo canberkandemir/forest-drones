@@ -1,0 +1,35 @@
+domain,system_id,display,obj_x,val_x,obj_y,val_y,aux_fp,latency_ms,pareto_optimal
+AOS_40vp_within_0425,vits16_pseudo_16c7,"ViT-S/16 Web + Dino U-Net (16C.7, a64)",AOS_R25_micro (max),0.9844,AOS_AP50 (max),0.3143,0.3333,33.64,False
+AOS_40vp_within_0425,U_th_single,Single-View ViT-S 16C.7 (No MR-25),AOS_R25_micro (max),0.8229,AOS_AP50 (max),0.3264,0.3667,25.77,False
+AOS_40vp_within_0425,B_lora_fcos_p2b_rescue,MR-28 B: LoRA FCOS + Th [P2b Rescue],AOS_R25_micro (max),0.9896,AOS_AP50 (max),0.5558,0.3333,N/A,False
+AOS_40vp_within_0425,B_lora_fcos_p2b_wbf,MR-28 B: LoRA FCOS + Th [P2b WBF],AOS_R25_micro (max),0.9896,AOS_AP50 (max),0.5847,0.4000,N/A,True
+AOS_40vp_within_0425,E_dinovtree_p2b_rescue_matched,11.12A E: DINOvTree-B QT [P2b Rescue],AOS_R25_micro (max),0.9896,AOS_AP50 (max),0.3492,0.3667,45.91+,False
+AOS_40vp_within_0425,E1_convnext_only,ConvNeXt-Tiny Web (11.5 Standalone),AOS_R25_micro (max),0.9688,AOS_AP50 (max),0.1141,0.3667,19.83,False
+AOS_40vp_within_0425,E6a_prob_weighted,11.12B E6a/b: ViT-S+CNX Prob Blend 50/50,AOS_R25_micro (max),0.9740,AOS_AP50 (max),0.2397,0.3667,53.46,False
+AOS_40vp_within_0425,E6d_prob_max,11.12B E6d: ViT-S+CNX Prob Max,AOS_R25_micro (max),0.9635,AOS_AP50 (max),0.2932,0.4000,53.46,False
+AOS_40vp_within_0425,E1_vitl_sat_only,"ViT-L SAT-493M (11.2 Standalone, a64)",AOS_R25_micro (max),0.9219,AOS_AP50 (max),0.3470,0.3000,122.73,False
+AOS_40vp_within_0425,E4a_wbf_vits_sat,11.12C E4a: WBF ViT-S+SAT (w=0.40),AOS_R25_micro (max),0.9740,AOS_AP50 (max),0.3217,0.3333,156.37,False
+AOS_40vp_within_0425,E7c_prob_max_sat,11.12C E7c/E8c: ProbMax ViT-S+SAT,AOS_R25_micro (max),0.9531,AOS_AP50 (max),0.5007,0.3667,156.37,False
+AOS_40vp_within_0425,E10a_sel_act_sat,11.12C E10a: SelAct ViT-S->SAT (45.5%),AOS_R25_micro (max),0.9844,AOS_AP50 (max),0.3002,0.4000,89.535,False
+AOS_40vp_within_0425,arm0_nodistill,11.12D Arm 0: No-KD ViT-S (11.6),AOS_R25_micro (max),0.9792,AOS_AP50 (max),0.2228,0.2667,33.64,False
+AOS_40vp_within_0425,arm2_ctr_kd,11.12D Arm 2: ViT-S->ViT-S Ctr KD,AOS_R25_micro (max),0.9531,AOS_AP50 (max),0.2581,0.4000,33.64,False
+AOS_40vp_within_0425,arm3_sat_feat_kd,11.12D Arm 3: SAT->ViT-S Feat+Sem (FG),AOS_R25_micro (max),0.9375,AOS_AP50 (max),0.6111,0.3333,33.64,True
+AOS_40vp_within_0425,arm5_sat_combined_kd,11.12D Arm 5: SAT->ViT-S Comb (FG),AOS_R25_micro (max),0.8802,AOS_AP50 (max),0.5760,0.3333,33.64,False
+AOS_40vp_within_0425,arm6_web_feat_ctrl,11.12D Arm 6: Web->ViT-S Ctrl (FG),AOS_R25_micro (max),0.9010,AOS_AP50 (max),0.2757,0.2667,33.64,False
+IR_val600_within_0425,vits16_pseudo_16c7,"ViT-S/16 Web + Dino U-Net (16C.7, a64)",IR_R50 (max),0.9550,IR_FP50 (min),0.3067,0.3067,33.64,False
+IR_val600_within_0425,U_th_single,Single-View ViT-S 16C.7 (No MR-25),IR_R50 (max),0.9550,IR_FP50 (min),0.3067,0.3067,25.77,False
+IR_val600_within_0425,E1_convnext_only,ConvNeXt-Tiny Web (11.5 Standalone),IR_R50 (max),0.9400,IR_FP50 (min),0.2800,0.2800,19.83,False
+IR_val600_within_0425,E6a_prob_weighted,11.12B E6a/b: ViT-S+CNX Prob Blend 50/50,IR_R50 (max),0.9567,IR_FP50 (min),0.2200,0.2200,53.46,False
+IR_val600_within_0425,E6d_prob_max,11.12B E6d: ViT-S+CNX Prob Max,IR_R50 (max),0.9633,IR_FP50 (min),0.3933,0.3933,53.46,False
+IR_val600_within_0425,E10_CTRL_agree_only,11.12B E10 CTRL: Same-Modality Agree,IR_R50 (max),0.9567,IR_FP50 (min),0.1550,0.1550,53.46,True
+IR_val600_within_0425,E1_vitl_sat_only,"ViT-L SAT-493M (11.2 Standalone, a64)",IR_R50 (max),0.9733,IR_FP50 (min),0.2900,0.2900,122.73,False
+IR_val600_within_0425,E1_vitl_web_only,"ViT-L Web Ctrl (11.3 Standalone, a64)",IR_R50 (max),0.9300,IR_FP50 (min),0.2400,0.2400,207.51,False
+IR_val600_within_0425,E4a_wbf_vits_sat,11.12C E4a: WBF ViT-S+SAT (w=0.40),IR_R50 (max),0.9733,IR_FP50 (min),0.2883,0.2883,156.37,True
+IR_val600_within_0425,E7c_prob_max_sat,11.12C E7c/E8c: ProbMax ViT-S+SAT,IR_R50 (max),0.9817,IR_FP50 (min),0.3767,0.3767,156.37,True
+IR_val600_within_0425,E10a_sel_act_sat,11.12C E10a: SelAct ViT-S->SAT (45.5%),IR_R50 (max),0.9550,IR_FP50 (min),0.3583,0.3583,89.535,False
+IR_val600_within_0425,arm0_nodistill,11.12D Arm 0: No-KD ViT-S (11.6),IR_R50 (max),0.9467,IR_FP50 (min),0.3383,0.3383,33.64,False
+IR_val600_within_0425,arm1_feat_kd,11.12D Arm 1: ViT-S->ViT-S Feat KD,IR_R50 (max),0.9233,IR_FP50 (min),0.2633,0.2633,33.64,False
+IR_val600_within_0425,arm2_ctr_kd,11.12D Arm 2: ViT-S->ViT-S Ctr KD,IR_R50 (max),0.9133,IR_FP50 (min),0.2650,0.2650,33.64,False
+IR_val600_within_0425,arm3_sat_feat_kd,11.12D Arm 3: SAT->ViT-S Feat+Sem (FG),IR_R50 (max),0.9617,IR_FP50 (min),0.3800,0.3800,33.64,False
+IR_val600_within_0425,arm4_sat_ctr_kd,11.12D Arm 4: SAT->ViT-S Ctr (FG),IR_R50 (max),0.9483,IR_FP50 (min),0.3450,0.3450,33.64,False
+IR_val600_within_0425,arm5_sat_combined_kd,11.12D Arm 5: SAT->ViT-S Comb (FG),IR_R50 (max),0.9433,IR_FP50 (min),0.2867,0.2867,33.64,False

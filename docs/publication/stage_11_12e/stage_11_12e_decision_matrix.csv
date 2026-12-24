@@ -1,0 +1,8 @@
+system_id,decision,frozen_winner_changed,requires_approval,rationale
+vits16_pseudo_16c7,RETAIN_FROZEN_PRIMARY_WINNER,False,False,"Highest thermal-only AOS recall (R25m=0.9844, FROC25=0.9948), FP25=0.3333 (<=0.425), empty_FP=0.0000, fast single-model inference (33.6 ms)."
+11_12d_arm3_sat_feat_kd,OPTIONAL_PROMOTION_CANDIDATE_LOCALIZATION,False,True,"Zero inference overhead (620k train-only bridge): doubles AOS AP50 (0.3143->0.6111, 6/6 p_exact=0.03125, p_holm=0.0012-0.0016), empty_FP=0.0, restores IR R50=0.9617/frag=8. Trades -4.69 pp AOS R25m vs 16C.7."
+11_12c_e4a_wbf_sat,OPTIONAL_IR_PRIMARY_CANDIDATE,False,True,"Beats both ViT-S and matched Web Ctrl on IR val600 (R50=0.9733, FP50=0.2883, AP50=0.9566, p_holm=0.0048-0.0312). Requires 2-model inference."
+11_12b_e6a_prob_blend50,OPTIONAL_IR_FP_REDUCTION_CANDIDATE,False,True,"Cuts IR FP50 0.3067->0.2200 (p_holm=0.0032), lifts IR AP75 0.7938->0.8344 & F1=0.8790, cuts POP ZS FP50 2.90->1.51. Requires 2-model inference."
+mr28_b_lora_fcos_p2b,OPTIONAL_MULTIMODAL_MAX_RECALL,False,True,"Best within-budget RGB-T AOS recall (R25m=0.9896, AP50=0.5558, FP25=0.3333, empty_FP=0.0) when calibrated RGB is available."
+11_12c_e10a_sel_act_sat,OPTIONAL_COMPUTE_SAVING_ENSEMBLE,False,True,"1.75x AOS speedup vs always-on ViT-S+SAT (89.5 vs 156.4 ms), R25m=0.9844, empty_FP=0.0, FP25=0.4000."
+11_12a_e_dinovtree_p2b,NOT_PROMOTED_KEEP_RGB_ONLY,False,False,NS vs thermal A (p_holm=1.0) & trails LoRA FCOS AP50 (p_holm=0.0008). Retain DINOvTree-B solely for standalone RGB FP reduction.
