@@ -1,0 +1,5 @@
+dataset,domain,present_locally,n_annotations,n_nonempty_masks,eligible_for_human_boundary_gt,notes
+ForestPersonsIR val600,aerial_thermal_person,True,600,0,False,Boxes + visibility metadata only; zero polygon/RLE human masks.
+ForestPersons RGB val,aerial_rgb_person,True,37395,0,False,Boxes + visibility metadata only; zero polygon/RLE human masks.
+"AOS Zenodo 4024677 (O1..O6, F8, F10)",aerial_thermal_rgb_aos,True,192,0,False,Verified reference-viewpoint bounding boxes only; zero pixel-level human silhouettes.
+ISIC 2016,medical_dermoscopy_non_person,True,0,0,False,Excluded: non-person medical skin-lesion domain cannot validate aerial human boundaries.
