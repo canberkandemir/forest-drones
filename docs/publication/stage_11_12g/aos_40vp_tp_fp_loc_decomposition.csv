@@ -1,0 +1,24 @@
+system_id,short_label,tp_rescued_vs_A,rgb_only_recovered_vs_A,th_only_preserved_vs_A,th_lost_vs_A,tp_rescue_rate,fp_baseline_A,fp_current,fp_net_delta,fp_suppressed_count,fp_added_count,fp_suppression_rate,loc_improved_gt_0p02,loc_degraded_gt_0p02,loc_unchanged,mean_iou_delta_vs_A
+E1_orig_vits,E1: Orig ViT-S MR-25,0,0,189,0,0.0,10,10,0,0,0,0.0,0,0,189,0.0
+E2_arm3_oof,E2: Arm 3 OOF MR-25,1,0,179,10,0.3333,10,10,0,2,2,0.0,126,13,40,0.0506
+E3_orig_lora_rescue,E3: Orig+LoRA [P2b Rescue],2,1,188,1,0.6667,10,10,0,0,0,0.0,115,4,69,0.083
+E4_orig_lora_wbf,E4: Orig+LoRA [P2b WBF],2,1,188,1,0.6667,10,12,2,0,2,-0.2,116,4,68,0.0887
+E5_arm3_lora_rescue,E5: Arm3+LoRA [P2b Rescue],1,0,178,11,0.3333,10,10,0,2,2,0.0,146,12,20,0.1091
+E6_arm3_lora_wbf,E6: Arm3+LoRA [P2b WBF],2,1,179,10,0.6667,10,10,0,2,2,0.0,148,12,19,0.1122
+E7a_arm3_lora_postmv_loc,E7a: Arm3+LoRA [P2b LocRef],1,0,175,14,0.3333,10,14,4,2,6,-0.4,109,40,26,0.0628
+E7b_arm3_lora_pre_mv_loc,E7b: Arm3+LoRA [P1 Pre-MV Loc],1,0,177,12,0.3333,10,15,5,1,6,-0.5,148,23,6,0.1574
+E7ref_orig_lora_pre_mv_loc,E7ref: Orig+LoRA [P1 Pre-MV],0,0,184,5,0.0,10,14,4,0,4,-0.4,152,17,15,0.1656
+E8a_arm3_frozen_rescue,E8a: Arm3+Frozen [P2b Rescue],1,0,178,11,0.3333,10,10,0,2,2,0.0,145,12,21,0.1146
+E8b_arm3_frozen_wbf,E8b: Arm3+Frozen [P2b WBF],2,1,179,10,0.6667,10,10,0,2,2,0.0,147,12,20,0.1165
+E8c_arm3_frozen_pre_mv_loc,E8c: Arm3+Frozen [P1 LocRef],2,0,179,10,0.6667,10,15,5,1,6,-0.5,144,22,13,0.1467
+E9a_p1_arm3_lora_rescue,E9a [P1 F→MV]: Arm3+LoRA R,2,0,180,9,0.6667,10,12,2,2,4,-0.2,163,7,10,0.1858
+E9b_p1_arm3_lora_wbf,E9b [P1 F→MV]: Arm3+LoRA WBF,3,1,33,156,1.0,10,18,8,3,11,-0.8,24,7,2,0.1644
+E9c_p1_orig_lora_rescue,E9c [P1 F→MV]: Orig+LoRA R,1,0,187,2,0.3333,10,13,3,0,3,-0.3,172,6,9,0.1655
+E10a_p2a_arm3_lora_rescue,E10a [P2a MV→F]: Arm3+LoRA R,1,0,177,12,0.3333,10,10,0,2,2,0.0,149,9,19,0.1109
+E10b_p2a_arm3_lora_wbf,E10b [P2a MV→F]: Arm3+LoRA WBF,0,0,177,12,0.0,10,10,0,2,2,0.0,150,8,19,0.1169
+E10c_p2a_orig_lora_rescue,E10c [P2a MV→F]: Orig+LoRA R,0,0,189,0,0.0,10,10,0,0,0,0.0,113,2,74,0.0732
+E11a_e12a_lora_rescue,E11a: E12a+LoRA [P2b Rescue],2,1,187,2,0.6667,10,11,1,0,1,-0.1,153,12,22,0.1119
+E11b_e12a_lora_wbf,E11b: E12a+LoRA [P2b WBF],2,1,186,3,0.6667,10,14,4,0,4,-0.4,154,12,20,0.1162
+E11c_e12a_lora_locref,E11c: E12a+LoRA [P2b LocRef],0,0,184,5,0.0,10,15,5,0,5,-0.5,111,42,31,0.0617
+E11d_e12a_frozen_rescue,E11d: E12a+Frozen [P2b R],2,1,187,2,0.6667,10,11,1,0,1,-0.1,151,12,24,0.1156
+CTRL_strict_and_arm3_lora,CTRL: Strict AND (Arm3∧LoRA),1,1,24,165,0.3333,10,18,8,6,14,-0.8,20,2,2,0.1648

@@ -1,0 +1,5 @@
+dataset,check,expected_count,verified_count,geometry_ref,residual_note,status
+Zenodo_4024677_Raw_MV,H_th_to_rgb_view_pairing,564,564,K_rect_512x512_shared_COLMAP_world,2-4 px cross-modal residual; center_tol=18.0 px / IoU>=0.15,VERIFIED
+Zenodo_4024677_Matched_Integrals,40vp_integral_pairing,40,40,N16_R5.5_virtual_camera_homography,"matched to thermal focal plane (d_opt, tx_opt, ty_opt)",VERIFIED
+Zenodo_4024677_Thermal_FP32,Orig_vs_Arm3OOF_exact_alignment,564,564,256x320,0.0 px offset; r=0.7898; fg_dice=0.7149,VERIFIED
+Zenodo_6382373_SliceA_Integral,RGB_thermal_YOLO_label_parity,432,432,512x512_integral_pair_nonTEST_O1_O6_F8_F10,median cross-modal edge displacement ~3.16 px (MR-27A); kept separate from 4024677,VERIFIED

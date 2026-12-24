@@ -1,0 +1,8 @@
+pipeline_profile,branches,total_params_approx,per_view_ms_mps,overhead_vs_E1_pct,latency_note
+E1 / E2: Single Thermal (16C.7 or Arm 3),1,24520825,22.39,0.0,Single ViT-S/16 + Dino U-Net (Stage 11.12F M4 MPS FP32)
+E12a (11.12F): Shared-BB Dual Thermal,2,27445106,31.45,40.48,1 frozen ViT-S backbone + 2 decoders (Orig + Arm 3)
+E3-E6 / E7a (P2b): Single Th + RGB LoRA (int40),2,48020825,24.57,9.77,RGB LoRA FCOS runs once per integral viewpoint (amortized /16 views)
+E8 (P2b): Single Th + RGB Frozen (int40),2,47820825,24.57,9.77,RGB Frozen FCOS amortized /16 views; pre-MV P1 runs per view
+E7b / E9 (P1 Pre-MV): Single Th + RGB LoRA (per-view),2,48020825,57.39,156.34,RGB LoRA FCOS executed on every source view
+E11a-c (Shared-BB): Dual Th + RGB LoRA (int40),3,50945106,33.64,50.25,Shared-BB thermal pair + amortized RGB LoRA integral branch
+E11a-c (Indep 3-Model): 2x Th + RGB LoRA (int40),3,72541650,47.05,110.18,Unshared dual thermal + amortized RGB LoRA integral branch
