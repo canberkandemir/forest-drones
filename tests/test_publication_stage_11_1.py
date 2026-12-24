@@ -95,9 +95,9 @@ def test_stage_11_1_roadmap_novelty_and_preservation() -> None:
     ]
     for idx in range(11):
         assert roadmap[idx]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    for idx in range(11, 19):
+    for idx in range(11, 20):
         assert roadmap[idx]["status"] == "COMPLETED_AWAITING_APPROVAL", roadmap[idx]["stage_id"]
-    for idx in range(19, 22):
+    for idx in range(20, 22):
         assert roadmap[idx]["status"] == "PLANNED", roadmap[idx]["stage_id"]
 
     assert len(_read_csv(PUB / "publication_novelty_matrix.csv")) == 6

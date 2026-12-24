@@ -1,0 +1,146 @@
+{
+  "stage": "11.12H",
+  "experiment_id": "publication_stage_11_12h_sat_convnext_fusion",
+  "status": "in_progress",
+  "frozen_winner": "vits16_pseudo_16c7 (DINOv3 ViT-S/16 Web + Dino U-Net, Phase 16C.7, min_area=64)",
+  "frozen_winner_changed": false,
+  "retraining_executed": false,
+  "protected_test_accessed": false,
+  "checkpoints": {
+    "vits16_backbone_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+    "vits16_backbone_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+    "vits16_orig_ckpt_rel": "outputs/phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+    "vits16_orig_ckpt_sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+    "arm3_oof_ckpts_rel": {
+      "O1": "outputs/stage11_12d_sat_cross_modal_distill/checkpoints/arm3_sat_feat_kd_fold_O1_s20261210.pt",
+      "O2": "outputs/stage11_12d_sat_cross_modal_distill/checkpoints/arm3_sat_feat_kd_fold_O2_s20261210.pt",
+      "O3": "outputs/stage11_12d_sat_cross_modal_distill/checkpoints/arm3_sat_feat_kd_fold_O3_s20261210.pt",
+      "O4": "outputs/stage11_12d_sat_cross_modal_distill/checkpoints/arm3_sat_feat_kd_fold_O4_s20261210.pt",
+      "O5": "outputs/stage11_12d_sat_cross_modal_distill/checkpoints/arm3_sat_feat_kd_fold_O5_s20261210.pt",
+      "O6": "outputs/stage11_12d_sat_cross_modal_distill/checkpoints/arm3_sat_feat_kd_fold_O6_s20261210.pt"
+    },
+    "arm3_oof_ckpts_sha256": {
+      "O1": "fc9ed5f277730bbcbab40a30edc0ef2021a58e32692d6efd12400d9991927ce4",
+      "O2": "c8c380a68d262962aaa5e61b1ba1bf217abd0da258c8f3ca58e631d50f91cad2",
+      "O3": "278b267069621546f565672b451534afad5fea8b2a92161d1fc4363ceed25ea2",
+      "O4": "8d25c90066c9ab7eda33dd7c7e1c142425cc827704c47daf0da734fbad4b80ec",
+      "O5": "af7b4875d9fdcfcb554c23ad2a8a2730d1538c034183140de8e466ed4320355c",
+      "O6": "d47ad491a13254516260b0a1997232ebbd5286a783cfaf7f697c0356da9a93b8"
+    },
+    "representative_non_aos_fold": "O6",
+    "convnext_backbone_id": "facebook/dinov3-convnext-tiny-pretrain-lvd1689m",
+    "convnext_backbone_sha256": "bd30a9459d6149564ef53af6e8a1999980953b009b94cde836ac1bac4d339cb2",
+    "convnext_ckpt_rel": "outputs/stage11_5_vit_vs_convnext/checkpoints/convnext_tiny_lvd1689m_dino_unet_pseudo_e10.pt",
+    "convnext_ckpt_sha256": "8e5d72e203582350ff5fff1c6b63d509543bbf488ff406ebf30c63a1bf7b4897"
+  },
+  "prob_caches": {
+    "vits_ir_cal_rel": "outputs/phase16c7_dino_unet_calibration/prob_cache/dino_unet_pseudo_mask_calibration100_fp32.npz",
+    "vits_ir_val_rel": "outputs/phase16c7_dino_unet_calibration/prob_cache/dino_unet_pseudo_mask_val600_fp32.npz",
+    "vits_aos_rel": "outputs/stage11_3_vitl_web_comparison/aos_prob_cache/vits16_lvd1689m_aos_fp32.npz",
+    "vits_pop_cal_rel": "outputs/stage11_12b_convnext_vits_fusion/cache/vits_pop_cal200_fp32.npz",
+    "vits_pop_dev_rel": "outputs/stage11_12b_convnext_vits_fusion/cache/vits_pop_dev200_fp32.npz",
+    "arm3_ir_cal_rel": "outputs/stage11_12f_vits_sat_distill_fusion/cache/arm3_ir_cal100_fp32.npz",
+    "arm3_ir_val_rel": "outputs/stage11_12f_vits_sat_distill_fusion/cache/arm3_ir_val600_fp32.npz",
+    "arm3_aos_oof_rel": "outputs/stage11_12f_vits_sat_distill_fusion/cache/arm3_aos_oof_fp32.npz",
+    "arm3_pop_cal_rel": "outputs/stage11_12f_vits_sat_distill_fusion/cache/arm3_pop_cal200_fp32.npz",
+    "arm3_pop_dev_rel": "outputs/stage11_12f_vits_sat_distill_fusion/cache/arm3_pop_dev200_fp32.npz",
+    "cnx_ir_cal_rel": "outputs/stage11_5_vit_vs_convnext/prob_cache/cal100_probs.npz",
+    "cnx_ir_val_rel": "outputs/stage11_5_vit_vs_convnext/prob_cache/val600_probs.npz",
+    "cnx_aos_rel": "outputs/stage11_5_vit_vs_convnext/aos_prob_cache/convnext_tiny_lvd1689m_aos_fp32.npz",
+    "cnx_pop_cal_rel": "outputs/stage11_12b_convnext_vits_fusion/cache/cnx_pop_cal200_fp32.npz",
+    "cnx_pop_dev_rel": "outputs/stage11_12b_convnext_vits_fusion/cache/cnx_pop_dev200_fp32.npz"
+  },
+  "preset_a64": {
+    "mask_threshold": 0.30,
+    "min_area": 64,
+    "score_agg": "p90",
+    "source_thr": 0.99,
+    "conf_floor": 0.50,
+    "rescue_thr": 0.995
+  },
+  "fusion_grids": {
+    "fp_budget": 0.425,
+    "prob_weights_arm3": [0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80],
+    "loc_weights_arm3": [0.40, 0.50, 0.60, 0.70],
+    "rescue_floors": [0.95, 0.97, 0.99, 0.995],
+    "protect_thrs": [0.985, 0.992, 0.995],
+    "sel_act_protect_ir_pop": 0.992,
+    "sel_act_protect_aos": 0.995
+  },
+  "expected_baselines": {
+    "ir_orig_R50": 0.9550,
+    "ir_orig_AP75": 0.7938,
+    "ir_arm3_R50": 0.9617,
+    "ir_arm3_AP75": 0.8488,
+    "ir_arm3_FP50": 0.3800,
+    "ir_cnx_R50": 0.9400,
+    "ir_cnx_AP75": 0.8265,
+    "ir_cnx_FP50": 0.2800,
+    "ir_e2_orig_cnx_R50": 0.9567,
+    "ir_e2_orig_cnx_AP75": 0.8344,
+    "ir_e2_orig_cnx_FP50": 0.2200,
+    "ir_e2_orig_cnx_F1": 0.8790,
+    "aos_orig_R25_micro": 0.9844,
+    "aos_orig_R25_macro": 0.9750,
+    "aos_orig_FROC25": 0.9948,
+    "aos_orig_AP50": 0.3143,
+    "aos_orig_FP25": 0.3333,
+    "aos_arm3_R25_micro": 0.9375,
+    "aos_arm3_R50": 0.7187,
+    "aos_arm3_AP50": 0.6111,
+    "aos_arm3_FP25": 0.3333,
+    "aos_cnx_R25_micro": 0.9688,
+    "aos_cnx_AP50": 0.1141
+  },
+  "datasets": {
+    "ir_dataset_rel": "data/forestpersons_ir/pilot_400_100_600_20261110",
+    "aos_dataset_rel": "data/aos",
+    "pop_dataset_rel": "data/pop_song_2024/extracted/POP/val",
+    "pop_manifests_rel": "data/pop_song_2024/phase16a5_adaptation_20261126_v2/manifests",
+    "pop_cal_split": "calibration200",
+    "pop_dev_split": "development200",
+    "protected_splits_locked": [
+      "ForestPersons test.json",
+      "ForestPersonsIR test1376",
+      "AOS F0-F7/F9/F11",
+      "POP protected_test900.json",
+      "AIResQ_Benchmark.zip"
+    ]
+  },
+  "statistics": {
+    "bootstrap_resamples": 5000,
+    "seed": 20261210,
+    "alpha": 0.05
+  },
+  "workbook_in_rel": "outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_12G.xlsx",
+  "workbook_out_rel": "outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_12H.xlsx",
+  "preserved_workbooks_sha256": {
+    "116-sheet": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+    "Stage 11.2": "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991",
+    "Stage 11.3": "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16",
+    "Stage 11.4": "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c",
+    "Stage 11.5": "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81",
+    "Stage 11.6": "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24",
+    "Stage 11.7": "8616a8e1a278f4d66a9a9037953b84bb2b64d12dd153b32c1f0f0aab21e1d512",
+    "Stage 11.8": "f76dd23a59b450b028841852795aefe1aa682945f4d0df2d4e8ceeca6b7a5f8a",
+    "Stage 11.9": "26872f5ce3f538ecf0a45ff6eacd68d3550be41bd430b90fc26864fdd3ef74e6",
+    "Stage 11.10": "ea3357df7c428ef1eccb3419f67129a5b6398ddcd18631d285a98dcdbfb519e8",
+    "Stage 11.12A": "3ed56a26e935154806087d9b063faef16fed7c63cf90b1c6ed39b7d47d5ea3cc",
+    "Stage 11.12B": "30a19c412cb31c0d74085275e8fc348888173d09ea064402ee1ca1701847d5cc",
+    "Stage 11.12C": "9d710e164f5225e2d4b554570894a6f752ff41760aa3cdf544522946289f93c8",
+    "Stage 11.12D": "4db208f0d722caa6c1d7a34bc4325ea1e78bbbb5098866ac9964263a57f65993",
+    "Stage 11.12E": "920f11bb01806b434a00e47cc2690c533c9e25e191db0bc2fbbb4a5077c4b317",
+    "Stage 11.12F": "a4c66a231c7e29b4e6e870cb9c006828e81d639de1a866c7c9e3d4411d256513",
+    "Stage 11.12G": "7a999369e49eff8a287a9c7dfd1348c1551a8b1045479f83ab75a206cb4bbb67"
+  },
+  "bibliography_counts": {
+    "internship": 225,
+    "publication": 237
+  },
+  "runtime": {
+    "device": "auto",
+    "wandb_mode": "online",
+    "wandb_project": "logxy",
+    "wandb_group": "publication_stage_11_12h_sat_convnext_fusion"
+  }
+}

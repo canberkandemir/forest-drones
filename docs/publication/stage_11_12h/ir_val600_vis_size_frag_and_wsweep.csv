@@ -1,0 +1,55 @@
+dataset,exp_id,short_label,pair_type,total_gt,R50_small,n_gt_small,missed_small_50,R50_medium,missed_medium_50,R50_large,missed_large_50,R25_small,missed_small_25,R20,R40,R70,R100,missed_R20,missed_R40,missed_R70,missed_R100,fragmented_gt,duplicate_frag,clutter_fp,loc_fp
+ForestPersonsIR_val600,E1a_orig_vits,E1a: Orig ViT-S (16C.7),single_orig,600,1.0,84,0,0.94892,26,0.85714,1,1.0,0,0.97183,0.9703,0.85714,0.85714,6,9,5,7,8,3,151,30
+ForestPersonsIR_val600,E1b_arm3_dist,E1b: SAT-Dist Arm 3 (O6),single_arm3,600,1.0,84,0,0.95874,21,0.71429,2,1.0,0,0.98122,0.9703,0.88571,0.87755,4,9,4,6,8,3,198,27
+ForestPersonsIR_val600,E1c_convnext,E1c: ConvNeXt-Tiny (11.5),single_cnx,600,0.9881,84,1,0.9391,31,0.42857,4,1.0,0,0.96714,0.9604,0.82857,0.77551,7,12,6,11,8,1,126,41
+ForestPersonsIR_val600,E2_ref_orig_cnx_prob50,E2 Ref: Orig+CNX Prob 50/50,orig_cnx_ref,600,1.0,84,0,0.95285,24,0.71429,2,1.0,0,0.97653,0.9769,0.85714,0.81633,5,7,5,9,5,2,103,27
+ForestPersonsIR_val600,E2b_ref_orig_cnx_agree,E2b Ref: Orig+CNX Agree CTRL,orig_cnx_ref,600,0.9881,84,1,0.95481,23,0.42857,4,1.0,0,0.97653,0.9703,0.82857,0.83673,5,9,6,8,4,0,67,28
+ForestPersonsIR_val600,E2c_ref_orig_cnx_prob_max,E2c Ref: Orig+CNX Prob Max,orig_cnx_ref,600,1.0,84,0,0.95874,21,0.85714,1,1.0,0,0.98122,0.9802,0.85714,0.85714,4,6,5,7,5,3,211,22
+ForestPersonsIR_val600,E2d_ref_orig_cnx_wbf,E2d Ref: Orig+CNX WBF (w=0.70),orig_cnx_ref,600,0.9881,84,1,0.95678,22,0.85714,1,1.0,0,0.97653,0.9802,0.82857,0.85714,5,6,6,7,8,5,151,25
+ForestPersonsIR_val600,E3_arm3_cnx_prob50,E3: Arm3+CNX Prob 50/50,arm3_cnx,600,0.9881,84,1,0.95678,22,0.71429,2,1.0,0,0.98122,0.9703,0.85714,0.85714,4,9,5,7,8,3,138,29
+ForestPersonsIR_val600,E4_arm3_cnx_prob_w,E4: Arm3+CNX Prob W (0.80),arm3_cnx,600,1.0,84,0,0.95874,21,0.71429,2,1.0,0,0.98122,0.9703,0.88571,0.87755,4,9,4,6,8,3,155,27
+ForestPersonsIR_val600,E4b_arm3_cnx_prob_geom,E4b: Arm3+CNX Prob GeomMean,arm3_cnx,600,0.9881,84,1,0.94499,28,0.42857,4,1.0,0,0.97183,0.9571,0.85714,0.81633,6,13,5,9,9,1,106,41
+ForestPersonsIR_val600,E5_arm3_cnx_prob_max,E5: Arm3+CNX Prob Max,arm3_cnx,600,1.0,84,0,0.95874,21,0.71429,2,1.0,0,0.98122,0.9703,0.88571,0.87755,4,9,4,6,8,3,236,27
+ForestPersonsIR_val600,E6_arm3_cnx_wbf,E6: Arm3+CNX WBF (w=0.70),arm3_cnx,600,1.0,84,0,0.95678,22,0.71429,2,1.0,0,0.98122,0.9736,0.88571,0.83673,4,8,4,8,8,3,198,28
+ForestPersonsIR_val600,E7_arm3_primary_cnx_rescue,E7: Arm3 Primary + CNX Rescue,arm3_cnx,600,0.9881,84,1,0.95481,23,0.42857,4,1.0,0,0.97653,0.967,0.85714,0.83673,5,10,5,8,9,2,243,35
+ForestPersonsIR_val600,E8_arm3_cnx_loc_refine,E8: Arm3+CNX LocRef (0.70),arm3_cnx,600,1.0,84,0,0.95678,22,0.71429,2,1.0,0,0.98122,0.9736,0.88571,0.83673,4,8,4,8,8,3,198,28
+ForestPersonsIR_val600,E9_CTRL_agree_arm3_cnx,E9 CTRL: Arm3∧CNX Agree,arm3_cnx,600,0.9881,84,1,0.95285,24,0.42857,4,1.0,0,0.97653,0.967,0.82857,0.83673,5,10,6,8,7,1,83,32
+ForestPersonsIR_val600,E10a_sel_act_prob_arm3_cnx,E10a: SelAct Prob Arm3→CNX (26.5%),arm3_cnx,600,0.9881,84,1,0.95678,22,0.71429,2,1.0,0,0.98122,0.9703,0.85714,0.85714,4,9,5,7,8,3,193,29
+ForestPersonsIR_val600,E10b_sel_act_det_arm3_cnx,E10b: SelAct Det Arm3→CNX (26.5%),arm3_cnx,600,1.0,84,0,0.95874,21,0.71429,2,1.0,0,0.98122,0.9703,0.88571,0.87755,4,9,4,6,8,3,237,27
+ForestPersonsIR_val600,E10c_ref_sel_act_orig_cnx,E10c Ref: SelAct Prob Orig→CNX (73.7%),orig_cnx_ref,600,1.0,84,0,0.95088,25,0.71429,2,1.0,0,0.97653,0.9736,0.85714,0.81633,5,8,5,9,6,2,129,29
+POP_dev200_ZS_a64,E1a_orig_vits,E1a: Orig ViT-S (16C.7),single_orig,542,0.0,75,75,0.18221,377,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_ZS_a64,E1b_arm3_dist,E1b: SAT-Dist Arm 3 (O6),single_arm3,542,0.01333,75,74,0.22343,358,0.33333,4,0.02667,73,,,,,,,,,,,,
+POP_dev200_ZS_a64,E1c_convnext,E1c: ConvNeXt-Tiny (11.5),single_cnx,542,0.0,75,75,0.2256,357,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_ZS_a64,E2_ref_orig_cnx_prob50,E2 Ref: Orig+CNX Prob 50/50,orig_cnx_ref,542,0.0,75,75,0.2039,367,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_ZS_a64,E2b_ref_orig_cnx_agree,E2b Ref: Orig+CNX Agree CTRL,orig_cnx_ref,542,0.0,75,75,0.17787,379,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_ZS_a64,E2c_ref_orig_cnx_prob_max,E2c Ref: Orig+CNX Prob Max,orig_cnx_ref,542,0.0,75,75,0.2256,357,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_ZS_a64,E2d_ref_orig_cnx_wbf,E2d Ref: Orig+CNX WBF (w=0.50),orig_cnx_ref,542,0.0,75,75,0.18438,376,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_ZS_a64,E3_arm3_cnx_prob50,E3: Arm3+CNX Prob 50/50,arm3_cnx,542,0.01333,75,74,0.2321,354,0.33333,4,0.01333,74,,,,,,,,,,,,
+POP_dev200_ZS_a64,E4_arm3_cnx_prob_w,E4: Arm3+CNX Prob W (0.40),arm3_cnx,542,0.0,75,75,0.2321,354,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_ZS_a64,E4b_arm3_cnx_prob_geom,E4b: Arm3+CNX Prob GeomMean,arm3_cnx,542,0.0,75,75,0.21475,362,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_ZS_a64,E5_arm3_cnx_prob_max,E5: Arm3+CNX Prob Max,arm3_cnx,542,0.01333,75,74,0.24946,346,0.33333,4,0.02667,73,,,,,,,,,,,,
+POP_dev200_ZS_a64,E6_arm3_cnx_wbf,E6: Arm3+CNX WBF (w=0.20),arm3_cnx,542,0.01333,75,74,0.2321,354,0.33333,4,0.02667,73,,,,,,,,,,,,
+POP_dev200_ZS_a64,E7_arm3_primary_cnx_rescue,E7: Arm3 Primary + CNX Rescue,arm3_cnx,542,0.01333,75,74,0.24946,346,0.33333,4,0.02667,73,,,,,,,,,,,,
+POP_dev200_ZS_a64,E8_arm3_cnx_loc_refine,E8: Arm3+CNX LocRef (0.40),arm3_cnx,542,0.01333,75,74,0.23427,353,0.33333,4,0.02667,73,,,,,,,,,,,,
+POP_dev200_ZS_a64,E9_CTRL_agree_arm3_cnx,E9 CTRL: Arm3∧CNX Agree,arm3_cnx,542,0.0,75,75,0.20824,365,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_ZS_a64,E10a_sel_act_prob_arm3_cnx,E10a: SelAct Prob Arm3→CNX (73.0%),arm3_cnx,542,0.01333,75,74,0.2321,354,0.33333,4,0.02667,73,,,,,,,,,,,,
+POP_dev200_ZS_a64,E10b_sel_act_det_arm3_cnx,E10b: SelAct Det Arm3→CNX (73.0%),arm3_cnx,542,0.01333,75,74,0.22993,355,0.33333,4,0.02667,73,,,,,,,,,,,,
+POP_dev200_ZS_a64,E10c_ref_sel_act_orig_cnx,E10c Ref: SelAct Prob Orig→CNX (88.5%),orig_cnx_ref,542,0.0,75,75,0.2039,367,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E1a_orig_vits,E1a: Orig ViT-S (16C.7),single_orig,542,0.0,75,75,0.15184,391,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E1b_arm3_dist,E1b: SAT-Dist Arm 3 (O6),single_arm3,542,0.0,75,75,0.20824,365,0.33333,4,0.01333,74,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E1c_convnext,E1c: ConvNeXt-Tiny (11.5),single_cnx,542,0.0,75,75,0.2039,367,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E2_ref_orig_cnx_prob50,E2 Ref: Orig+CNX Prob 50/50,orig_cnx_ref,542,0.0,75,75,0.18438,376,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E2b_ref_orig_cnx_agree,E2b Ref: Orig+CNX Agree CTRL,orig_cnx_ref,542,0.0,75,75,0.1692,383,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E2c_ref_orig_cnx_prob_max,E2c Ref: Orig+CNX Prob Max,orig_cnx_ref,542,0.0,75,75,0.21692,361,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E2d_ref_orig_cnx_wbf,E2d Ref: Orig+CNX WBF (w=0.50),orig_cnx_ref,542,0.0,75,75,0.16703,384,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E3_arm3_cnx_prob50,E3: Arm3+CNX Prob 50/50,arm3_cnx,542,0.0,75,75,0.2256,357,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E4_arm3_cnx_prob_w,E4: Arm3+CNX Prob W (0.40),arm3_cnx,542,0.0,75,75,0.22777,356,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E4b_arm3_cnx_prob_geom,E4b: Arm3+CNX Prob GeomMean,arm3_cnx,542,0.0,75,75,0.20607,366,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E5_arm3_cnx_prob_max,E5: Arm3+CNX Prob Max,arm3_cnx,542,0.0,75,75,0.24078,350,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E6_arm3_cnx_wbf,E6: Arm3+CNX WBF (w=0.20),arm3_cnx,542,0.0,75,75,0.21909,360,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E7_arm3_primary_cnx_rescue,E7: Arm3 Primary + CNX Rescue,arm3_cnx,542,0.0,75,75,0.22126,359,0.33333,4,0.01333,74,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E8_arm3_cnx_loc_refine,E8: Arm3+CNX LocRef (0.40),arm3_cnx,542,0.0,75,75,0.21909,360,0.33333,4,0.01333,74,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E9_CTRL_agree_arm3_cnx,E9 CTRL: Arm3∧CNX Agree,arm3_cnx,542,0.0,75,75,0.20607,366,0.33333,4,0.0,75,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E10a_sel_act_prob_arm3_cnx,E10a: SelAct Prob Arm3→CNX (73.0%),arm3_cnx,542,0.01333,75,74,0.22993,355,0.33333,4,0.02667,73,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E10b_sel_act_det_arm3_cnx,E10b: SelAct Det Arm3→CNX (73.0%),arm3_cnx,542,0.0,75,75,0.20824,365,0.33333,4,0.01333,74,,,,,,,,,,,,
+POP_dev200_Recal_cal200,E10c_ref_sel_act_orig_cnx,E10c Ref: SelAct Prob Orig→CNX (88.5%),orig_cnx_ref,542,0.0,75,75,0.17787,379,0.33333,4,0.0,75,,,,,,,,,,,,

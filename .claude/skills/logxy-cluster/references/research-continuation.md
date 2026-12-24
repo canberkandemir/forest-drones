@@ -57,8 +57,7 @@ See [`final_scientific_limitations.csv`](../../../../docs/benchmarks/final_selec
 Authoritative roadmap: [`docs/publication/PUBLICATION_RESEARCH_ROADMAP.md`](../../../../docs/publication/PUBLICATION_RESEARCH_ROADMAP.md) & [`publication_experiment_plan.csv`](../../../../docs/publication/publication_experiment_plan.csv).
 
 - **Gates (never start any stage automatically — stop after each authorized stage for approval):**
-  - `11.12A–11.12G` — Completed, awaiting approval (`frozen_winner_changed=false`; latest: `11.12G` W&B `nvznbekn`, `147`-sheet workbook `7a999369...`).
-  - `11.12H` — SAT-Distilled ViT-S + ConvNeXt-Tiny Fusion: **`PLANNED`** (awaiting individual approval).
+  - `11.12A–11.12H` — Completed, awaiting approval (`frozen_winner_changed=false`; latest: `11.12H` W&B `5a8skocq`, `156`-sheet workbook `8e758bff...`).
   - `11.12I` — Final Benchmark and Architecture Update: **`PLANNED`** (awaiting individual approval).
   - `11.13` — Submission and Peer Review: **`PLANNED`** (submission pending final review).
 - **Mandatory completion requirements for every `11.12A–11.12I` run:** Live online W&B tracking (aggregate only), fixed SHA-256 verified checkpoints/caches, exact FP32 thermal probability maps, scene-disjoint calibration/evaluation, full metrics (`AP, AP25, AP50, AP75, Recall25, Recall50, Precision, F1, FROC25, FROC50, FP/image, empty FP`, scene/visibility breakdowns), common `0.425 FP/image` reference budget with actual operating-point FP reported separately, paired Holm–Bonferroni comparisons, honest negative/inconclusive preservation, zero fabricated metrics, strict protected `TEST` locks (`test1376`, `AOS F0–F7/F9/F11`, `POP protected_test900.json`, `AIResQ_Benchmark.zip`), and frozen winner preservation (`DINOv3 ViT-S/16 Web + Dino U-Net, 16C.7, min_area=64`).
