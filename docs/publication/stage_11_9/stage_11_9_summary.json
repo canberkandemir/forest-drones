@@ -1,0 +1,81 @@
+{
+  "stage": "11.9",
+  "experiment_id": "publication_stage_11_9_validation_ablation",
+  "status": "completed_awaiting_approval",
+  "device": "mps",
+  "elapsed_seconds": 4742.6,
+  "bootstrap_resamples": 5000,
+  "calibration_bootstrap_resamples": 200,
+  "protected_test_accessed": false,
+  "airesq_zip_reopened": false,
+  "stage_11_10_started": false,
+  "manuscript_writing_started": false,
+  "multiseed_new_checkpoints": 8,
+  "workbook_sheets": 81,
+  "workbook_out_sha256": "26872f5ce3f538ecf0a45ff6eacd68d3550be41bd430b90fc26864fdd3ef74e6",
+  "preserved_workbooks_sha256": {
+    "116-sheet": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+    "Stage 11.2": "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991",
+    "Stage 11.3": "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16",
+    "Stage 11.4": "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c",
+    "Stage 11.5": "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81",
+    "Stage 11.6": "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24",
+    "Stage 11.7": "8616a8e1a278f4d66a9a9037953b84bb2b64d12dd153b32c1f0f0aab21e1d512",
+    "Stage 11.8": "f76dd23a59b450b028841852795aefe1aa682945f4d0df2d4e8ceeca6b7a5f8a"
+  },
+  "figures": [
+    "fig1_paired_forest_plot_holm.png",
+    "fig2_four_factor_ablation_waterfall.png",
+    "fig3_multiseed_stability.png",
+    "fig4_calibration_bootstrap_sensitivity.png",
+    "fig5_pop_cross_dataset_transfer.png",
+    "fig6_ir_sequence_and_aos_scene_variance.png",
+    "fig7_publication_pareto_landscape.png"
+  ],
+  "pop_dataset_stats": {
+    "cal200_images": 200,
+    "cal200_persons": 653,
+    "cal200_median_max_side_px": 51.0,
+    "dev200_images": 200,
+    "dev200_persons": 542,
+    "dev200_median_max_side_px": 54.0
+  },
+  "holm_significant_counts": {
+    "ir_val600_matched_a64": {
+      "total": 24,
+      "sig_raw_05": 10,
+      "sig_holm_05": 7
+    },
+    "aos_mr25_viewpoint_matched_a64": {
+      "total": 16,
+      "sig_raw_05": 5,
+      "sig_holm_05": 3
+    },
+    "aos_mr25_scene_matched_a64": {
+      "total": 8,
+      "sig_raw_05": 3,
+      "sig_holm_05": 1
+    },
+    "aos_mr25_distillation_cal_vs_a64": {
+      "total": 0,
+      "sig_raw_05": 0,
+      "sig_holm_05": 0
+    },
+    "pop_dev200_zeroshot_a64": {
+      "total": 8,
+      "sig_raw_05": 5,
+      "sig_holm_05": 4
+    },
+    "pop_dev200_recal0425": {
+      "total": 8,
+      "sig_raw_05": 8,
+      "sig_holm_05": 8
+    },
+    "synthetic_boundary_tier2": {
+      "total": 7,
+      "sig_raw_05": 3,
+      "sig_holm_05": 3
+    }
+  },
+  "wandb_run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/qn84fsjt"
+}

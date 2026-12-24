@@ -1,0 +1,11 @@
+model_id,display,point_min_area,point_score_agg,point_score_thr,point_mask_thr,point_feasible,feasible_frac,p_area_lt_64,p_area_eq_64,p_area_gt_64,mean_selected_area,sd_selected_area,modal_cfg,modal_freq,unique_cfgs_selected,cfg_entropy_bits
+vits16_pseudo_16c7,ViT-S Pseudo,64,p90,0.99,0.4,True,1.0,0.0,0.945,0.055,65.76,7.31,m0.40_a64_p90_t0.99,0.415,6,1.8032
+vits16_box_16c7,ViT-S Box,48,p90,0.9,0.4,True,1.0,0.6,0.0,0.4,67.2,23.57,m0.40_a48_p90_t0.90,0.6,5,1.5458
+vitl16_web_11_3,ViT-L Web,64,p90,0.99,0.3,True,1.0,0.14,0.85,0.01,59.84,11.7,m0.30_a64_p90_t0.99,0.675,6,1.4104
+vitl16_sat_11_2,ViT-L SAT,48,p90,0.99,0.3,True,1.0,0.66,0.305,0.035,54.56,10.78,m0.40_a64_p90_t0.99,0.295,7,2.3053
+convnext_tiny_11_5,ConvNeXt-T,48,p90,0.99,0.3,True,1.0,0.68,0.31,0.01,49.92,14.57,m0.30_a48_p90_t0.99,0.545,7,1.6555
+vitb16_web_11_4,ViT-B Web,64,p90,0.99,0.3,True,1.0,0.0,0.995,0.005,64.16,2.26,m0.30_a64_p90_t0.99,0.6,4,1.1239
+dinovtree_qt_11_4,DINOvTree-B,64,p90,0.99,0.3,True,1.0,0.0,0.945,0.055,65.76,7.31,m0.30_a64_p90_t0.99,0.89,5,0.6888
+arm0_nodistill_11_6,Arm 0 (NoKD),24,mean,0.7,0.3,True,1.0,0.59,0.405,0.005,40.56,20.04,m0.30_a64_p90_t0.99,0.325,8,2.1972
+arm1_feat_kd_11_6,Arm 1 (Feat),64,mean,0.85,0.3,True,1.0,0.0,0.995,0.005,64.16,2.26,m0.30_a64_mean_t0.85,0.79,5,1.0383
+arm2_ctr_kd_11_7,Arm 2 (Ctr),96,p90,0.99,0.3,True,1.0,0.005,0.345,0.65,84.72,15.45,m0.30_a96_p90_t0.99,0.59,8,1.8803

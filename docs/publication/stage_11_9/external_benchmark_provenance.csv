@@ -1,0 +1,5 @@
+benchmark,modality,split_status,n_images,n_persons,best_model_or_ref,key_metric,source
+ForestPersonsIR val600,LWIR thermal (aerial forest),non-TEST validation,600,600,ViT-L SAT / DINOvTree-B / ConvNeXt-T,R50=0.973 / F1=0.889,Stage 11.9 live (matched a64)
+Real AOS Zenodo 4024677,LWIR integral/MV (O1-O6 + F8/F10),non-TEST LOSO (F0-F7/F9/F11 locked),40,192,ViT-S Pseudo / Arm 0 / ConvNeXt-T,R25=0.984 / FP=0.333,Stage 11.9 live (MR-25 a64)
+POP Song 2024 (F15/F16),LWIR grayscale (1024x1280),non-TEST dev200 (protected_test900 locked),200,542,Zero-shot a64 vs F13/F14 recal,ZS R50 max=0.225 / RC R50 max=0.273,Stage 11.9 live
+AIResQ (Zenodo 17405074),LWIR thermal (640x512 & 1280x1024),historical locked negative transfer (ZIP NOT reopened),1988,2643,YOLO11s / Frozen MVR / LoRA MVR,R50=0.0288 / 0.0076 / 0.0076 (FP=1.91/1.36/1.49),docs/reports/phase16c2_airesq_locked_transfer_2026-12-10.md

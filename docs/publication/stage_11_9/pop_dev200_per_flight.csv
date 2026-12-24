@@ -1,0 +1,41 @@
+model_id,display,protocol,flight,n_images,n_gt,R25,R50,FP50_img,AP50
+vits16_pseudo_16c7,ViT-S Pseudo,zeroshot_matched_a64,F15,100,333,0.2492,0.2402,0.99,0.2105
+vits16_pseudo_16c7,ViT-S Pseudo,pop_cal200_recal0425,F15,100,333,0.0811,0.0811,0.11,0.1796
+vits16_pseudo_16c7,ViT-S Pseudo,zeroshot_matched_a64,F16,100,209,0.067,0.0287,4.81,0.0025
+vits16_pseudo_16c7,ViT-S Pseudo,pop_cal200_recal0425,F16,100,209,0.0335,0.0239,0.6,0.0073
+vits16_box_16c7,ViT-S Box,zeroshot_matched_a64,F15,100,333,0.3754,0.2853,1.72,0.2631
+vits16_box_16c7,ViT-S Box,pop_cal200_recal0425,F15,100,333,0.2192,0.2042,0.43,0.2009
+vits16_box_16c7,ViT-S Box,zeroshot_matched_a64,F16,100,209,0.2201,0.1292,3.33,0.0495
+vits16_box_16c7,ViT-S Box,pop_cal200_recal0425,F16,100,209,0.0144,0.0144,0.7,0.0053
+vitl16_web_11_3,ViT-L Web,zeroshot_matched_a64,F15,100,333,0.2342,0.2132,0.36,0.2036
+vitl16_web_11_3,ViT-L Web,pop_cal200_recal0425,F15,100,333,0.2342,0.2132,0.36,0.2036
+vitl16_web_11_3,ViT-L Web,zeroshot_matched_a64,F16,100,209,0.0191,0.0144,1.66,0.0023
+vitl16_web_11_3,ViT-L Web,pop_cal200_recal0425,F16,100,209,0.0191,0.0144,1.66,0.0023
+vitl16_sat_11_2,ViT-L SAT,zeroshot_matched_a64,F15,100,333,0.2703,0.2372,1.02,0.21
+vitl16_sat_11_2,ViT-L SAT,pop_cal200_recal0425,F15,100,333,0.3724,0.2853,1.08,0.2189
+vitl16_sat_11_2,ViT-L SAT,zeroshot_matched_a64,F16,100,209,0.067,0.0287,4.86,0.0008
+vitl16_sat_11_2,ViT-L SAT,pop_cal200_recal0425,F16,100,209,0.1435,0.0718,4.67,0.0037
+convnext_tiny_11_5,ConvNeXt-T,zeroshot_matched_a64,F15,100,333,0.3033,0.2943,0.39,0.2919
+convnext_tiny_11_5,ConvNeXt-T,pop_cal200_recal0425,F15,100,333,0.3784,0.3093,0.44,0.3384
+convnext_tiny_11_5,ConvNeXt-T,zeroshot_matched_a64,F16,100,209,0.0766,0.0383,4.01,0.0297
+convnext_tiny_11_5,ConvNeXt-T,pop_cal200_recal0425,F16,100,209,0.1292,0.0909,1.5,0.0155
+vitb16_web_11_4,ViT-B Web,zeroshot_matched_a64,F15,100,333,0.3213,0.2943,0.68,0.2785
+vitb16_web_11_4,ViT-B Web,pop_cal200_recal0425,F15,100,333,0.5045,0.3934,0.97,0.3605
+vitb16_web_11_4,ViT-B Web,zeroshot_matched_a64,F16,100,209,0.0622,0.0383,1.13,0.016
+vitb16_web_11_4,ViT-B Web,pop_cal200_recal0425,F16,100,209,0.177,0.0813,1.44,0.0445
+dinovtree_qt_11_4,DINOvTree-B,zeroshot_matched_a64,F15,100,333,0.2943,0.2793,0.18,0.2698
+dinovtree_qt_11_4,DINOvTree-B,pop_cal200_recal0425,F15,100,333,0.3904,0.3213,0.36,0.3364
+dinovtree_qt_11_4,DINOvTree-B,zeroshot_matched_a64,F16,100,209,0.0526,0.0383,1.11,0.012
+dinovtree_qt_11_4,DINOvTree-B,pop_cal200_recal0425,F16,100,209,0.1722,0.0813,1.61,0.0136
+arm0_nodistill_11_6,Arm 0 (NoKD),zeroshot_matched_a64,F15,100,333,0.3423,0.3243,0.97,0.3015
+arm0_nodistill_11_6,Arm 0 (NoKD),pop_cal200_recal0425,F15,100,333,0.3664,0.3093,0.71,0.3322
+arm0_nodistill_11_6,Arm 0 (NoKD),zeroshot_matched_a64,F16,100,209,0.0718,0.0335,3.21,0.0225
+arm0_nodistill_11_6,Arm 0 (NoKD),pop_cal200_recal0425,F16,100,209,0.1531,0.1005,1.52,0.0224
+arm1_feat_kd_11_6,Arm 1 (Feat),zeroshot_matched_a64,F15,100,333,0.2222,0.1862,0.65,0.1706
+arm1_feat_kd_11_6,Arm 1 (Feat),pop_cal200_recal0425,F15,100,333,0.2943,0.2042,0.84,0.1822
+arm1_feat_kd_11_6,Arm 1 (Feat),zeroshot_matched_a64,F16,100,209,0.0431,0.0191,1.32,0.0018
+arm1_feat_kd_11_6,Arm 1 (Feat),pop_cal200_recal0425,F16,100,209,0.1292,0.0718,1.59,0.0275
+arm2_ctr_kd_11_7,Arm 2 (Ctr),zeroshot_matched_a64,F15,100,333,0.2192,0.1982,0.74,0.1722
+arm2_ctr_kd_11_7,Arm 2 (Ctr),pop_cal200_recal0425,F15,100,333,0.1532,0.1351,0.41,0.1369
+arm2_ctr_kd_11_7,Arm 2 (Ctr),zeroshot_matched_a64,F16,100,209,0.0335,0.0144,1.82,0.0102
+arm2_ctr_kd_11_7,Arm 2 (Ctr),pop_cal200_recal0425,F16,100,209,0.067,0.0431,0.77,0.0099

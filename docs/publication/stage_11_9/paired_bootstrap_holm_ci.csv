@@ -1,0 +1,72 @@
+family,comparison,metric,source,unit,n_units,val_a,val_b,diff,ci_low,ci_high,sd_diff,cohens_dz,wins_a,ties,wins_b,p_raw,p_exact_signflip,small_sample_note,p_holm,family_size,sig_raw_05,sig_holm_05
+ir_val600_matched_a64,Pseudo−Box,R50,stage_11_9_live_B5000,image,600,0.955,0.96167,-0.00667,-0.02667,0.01333,0.24506,-0.0272,16,564,20,0.56069,,,1.0,24,False,False
+ir_val600_matched_a64,Pseudo−Box,FP50_img,stage_11_9_live_B5000,image,600,0.30667,0.54,-0.23333,-0.30333,-0.16333,0.86224,-0.27061,51,401,148,0.0004,,,0.009598,24,True,True
+ir_val600_matched_a64,Pseudo−Box,F1_50,stage_11_9_live_B5000,image,600,0.88672,0.8372,0.04952,0.02697,0.07128,0.27514,0.18,141,398,61,0.0004,,,0.009598,24,True,True
+aos_mr25_viewpoint_matched_a64,Pseudo−Box,R25,stage_11_9_live_B5000,viewpoint,30,0.95333,0.38463,0.5687,0.46167,0.67945,0.30922,1.83916,29,1,0,0.0004,,,0.006399,16,True,True
+aos_mr25_viewpoint_matched_a64,Pseudo−Box,FP25_img,stage_11_9_live_B5000,viewpoint,30,0.33333,0.63333,-0.3,-0.66667,0.03333,0.98786,-0.30369,7,11,12,0.09798,,,0.941412,16,False,False
+aos_mr25_scene_matched_a64,Pseudo−Box,R25,stage_11_9_live_B5000,scene,6,0.975,0.39984,0.57516,0.372,0.78159,0.28014,2.05309,6,0,0,0.0004,0.03125,n=6 exact min 2-sided sign-flip p=0.03125,0.003199,8,True,True
+pop_dev200_zeroshot_a64,Pseudo−Box,R50,stage_11_9_live_B5000,image,200,0.12342,0.18842,-0.065,-0.09583,-0.03417,0.22058,-0.29467,13,147,40,0.0004,,,0.003199,8,True,True
+pop_dev200_recal0425,Pseudo−Box,R50,stage_11_9_live_B5000,image,200,0.04742,0.102,-0.05458,-0.08125,-0.02917,0.18636,-0.2929,7,157,36,0.0004,,,0.003199,8,True,True
+ir_val600_matched_a64,ViT-L SAT−Web,R50,stage_11_9_live_B5000,image,600,0.97333,0.93,0.04333,0.025,0.06333,0.24811,0.17465,32,562,6,0.0004,,,0.009598,24,True,True
+ir_val600_matched_a64,ViT-L SAT−Web,FP50_img,stage_11_9_live_B5000,image,600,0.29,0.24,0.05,-0.00667,0.10667,0.71064,0.07036,63,485,52,0.08598,,,1.0,24,False,False
+ir_val600_matched_a64,ViT-L SAT−Web,F1_50,stage_11_9_live_B5000,image,600,0.90828,0.88778,0.0205,-0.00073,0.04239,0.27414,0.07478,50,489,61,0.05919,,,0.828634,24,False,False
+aos_mr25_viewpoint_matched_a64,ViT-L SAT−Web,R25,stage_11_9_live_B5000,viewpoint,30,0.88667,0.91056,-0.02389,-0.06722,0.01446,0.11758,-0.20317,3,21,6,0.23075,,,1.0,16,False,False
+aos_mr25_viewpoint_matched_a64,ViT-L SAT−Web,FP25_img,stage_11_9_live_B5000,viewpoint,30,0.3,0.63333,-0.33333,-0.8,0.0,1.21296,-0.27481,2,22,6,0.08678,,,0.941412,16,False,False
+aos_mr25_scene_matched_a64,ViT-L SAT−Web,R25,stage_11_9_live_B5000,scene,6,0.90227,0.92971,-0.02743,-0.12027,0.03605,0.11393,-0.24079,3,1,2,0.56629,0.875,n=6 exact min 2-sided sign-flip p=0.03125,1.0,8,False,False
+pop_dev200_zeroshot_a64,ViT-L SAT−Web,R50,stage_11_9_live_B5000,image,200,0.12325,0.10425,0.019,8e-05,0.03842,0.13896,0.13673,19,171,10,0.04879,,,0.195161,8,True,False
+pop_dev200_recal0425,ViT-L SAT−Web,R50,stage_11_9_live_B5000,image,200,0.16492,0.10425,0.06067,0.03508,0.08708,0.18864,0.32159,43,147,10,0.0004,,,0.003199,8,True,True
+ir_val600_matched_a64,ViT-L SAT−ViT-S,R50,stage_11_9_live_B5000,image,600,0.97333,0.955,0.01833,0.00333,0.03337,0.19509,0.09397,17,577,6,0.02999,,,0.479904,24,True,False
+ir_val600_matched_a64,ViT-L SAT−ViT-S,FP50_img,stage_11_9_live_B5000,image,600,0.29,0.30667,-0.01667,-0.05833,0.025,0.51978,-0.03206,45,496,59,0.45391,,,1.0,24,False,False
+ir_val600_matched_a64,ViT-L SAT−ViT-S,F1_50,stage_11_9_live_B5000,image,600,0.90828,0.88672,0.02156,0.00428,0.03917,0.21671,0.09947,57,501,42,0.0144,,,0.244751,24,True,False
+aos_mr25_viewpoint_matched_a64,ViT-L SAT−ViT-S,R25,stage_11_9_live_B5000,viewpoint,30,0.88667,0.95333,-0.06667,-0.1,-0.03667,0.09129,-0.7303,0,18,12,0.0004,,,0.006399,16,True,True
+aos_mr25_viewpoint_matched_a64,ViT-L SAT−ViT-S,FP25_img,stage_11_9_live_B5000,viewpoint,30,0.3,0.33333,-0.03333,-0.16667,0.1,0.41384,-0.08055,2,25,3,0.83383,,,1.0,16,False,False
+aos_mr25_scene_matched_a64,ViT-L SAT−ViT-S,R25,stage_11_9_live_B5000,scene,6,0.90227,0.975,-0.07273,-0.13485,-0.01667,0.08586,-0.84705,0,3,3,0.03199,0.25,n=6 exact min 2-sided sign-flip p=0.03125,0.223955,8,True,False
+pop_dev200_zeroshot_a64,ViT-L SAT−ViT-S,R50,stage_11_9_live_B5000,image,200,0.12325,0.12342,-0.00017,-0.01375,0.01292,0.09594,-0.00174,11,178,11,0.97301,,,0.973005,8,False,False
+pop_dev200_recal0425,ViT-L SAT−ViT-S,R50,stage_11_9_live_B5000,image,200,0.16492,0.04742,0.1175,0.0875,0.14917,0.2198,0.53459,59,137,4,0.0004,,,0.003199,8,True,True
+ir_val600_matched_a64,ConvNeXt−ViT-S,R50,stage_11_9_live_B5000,image,600,0.94,0.955,-0.015,-0.03,-0.00167,0.17747,-0.08452,5,581,14,0.04279,,,0.641872,24,True,False
+ir_val600_matched_a64,ConvNeXt−ViT-S,FP50_img,stage_11_9_live_B5000,image,600,0.28,0.30667,-0.02667,-0.07667,0.02333,0.62978,-0.04234,55,477,68,0.31034,,,1.0,24,False,False
+ir_val600_matched_a64,ConvNeXt−ViT-S,F1_50,stage_11_9_live_B5000,image,600,0.89278,0.88672,0.00606,-0.01083,0.0225,0.20649,0.02933,67,496,37,0.45071,,,1.0,24,False,False
+aos_mr25_viewpoint_matched_a64,ConvNeXt−ViT-S,R25,stage_11_9_live_B5000,viewpoint,30,0.93667,0.95333,-0.01667,-0.03667,0.0,0.05307,-0.31407,0,27,3,0.08558,,,0.941412,16,False,False
+aos_mr25_viewpoint_matched_a64,ConvNeXt−ViT-S,FP25_img,stage_11_9_live_B5000,viewpoint,30,0.36667,0.33333,0.03333,-0.1,0.16667,0.41384,0.08055,3,25,2,0.81624,,,1.0,16,False,False
+aos_mr25_scene_matched_a64,ConvNeXt−ViT-S,R25,stage_11_9_live_B5000,scene,6,0.955,0.975,-0.02,-0.05333,0.0,0.04,-0.5,0,4,2,0.17596,0.5,n=6 exact min 2-sided sign-flip p=0.03125,0.781844,8,False,False
+pop_dev200_zeroshot_a64,ConvNeXt−ViT-S,R50,stage_11_9_live_B5000,image,200,0.15467,0.12342,0.03125,0.01667,0.04708,0.10842,0.28822,21,177,2,0.0004,,,0.003199,8,True,True
+pop_dev200_recal0425,ConvNeXt−ViT-S,R50,stage_11_9_live_B5000,image,200,0.18383,0.04742,0.13642,0.10558,0.16875,0.22763,0.59929,64,135,1,0.0004,,,0.003199,8,True,True
+ir_val600_matched_a64,DINOvTree−ViT-B,R50,stage_11_9_live_B5000,image,600,0.94667,0.94667,0.0,-0.01,0.01,0.12921,0.0,5,590,5,1.0,,,1.0,24,False,False
+ir_val600_matched_a64,DINOvTree−ViT-B,FP50_img,stage_11_9_live_B5000,image,600,0.18333,0.19,-0.00667,-0.03167,0.01667,0.30569,-0.02181,20,556,24,0.63867,,,1.0,24,False,False
+ir_val600_matched_a64,DINOvTree−ViT-B,F1_50,stage_11_9_live_B5000,image,600,0.91011,0.90528,0.00483,-0.00628,0.01611,0.14347,0.03369,24,559,17,0.40512,,,1.0,24,False,False
+aos_mr25_viewpoint_matched_a64,DINOvTree−ViT-B,R25,stage_11_9_live_B5000,viewpoint,30,0.90889,0.915,-0.00611,-0.04722,0.03167,0.11025,-0.05543,4,22,4,0.78184,,,1.0,16,False,False
+aos_mr25_viewpoint_matched_a64,DINOvTree−ViT-B,FP25_img,stage_11_9_live_B5000,viewpoint,30,0.5,0.43333,0.06667,-0.16667,0.3,0.63968,0.10422,4,24,2,0.64227,,,1.0,16,False,False
+aos_mr25_scene_matched_a64,DINOvTree−ViT-B,R25,stage_11_9_live_B5000,scene,6,0.93545,0.9347,0.00076,-0.02273,0.025,0.03021,0.02508,1,4,1,0.86743,1.0,n=6 exact min 2-sided sign-flip p=0.03125,1.0,8,False,False
+pop_dev200_zeroshot_a64,DINOvTree−ViT-B,R50,stage_11_9_live_B5000,image,200,0.14633,0.15425,-0.00792,-0.02083,0.005,0.09174,-0.08629,6,183,11,0.22356,,,0.670666,8,False,False
+pop_dev200_recal0425,DINOvTree−ViT-B,R50,stage_11_9_live_B5000,image,200,0.18717,0.22092,-0.03375,-0.0575,-0.01082,0.16856,-0.20022,12,156,32,0.0044,,,0.004399,8,True,True
+ir_val600_matched_a64,Arm1−Arm0,R50,stage_11_9_live_B5000,image,600,0.92333,0.94667,-0.02333,-0.03667,-0.01,0.17177,-0.13584,2,582,16,0.0008,,,0.015197,24,True,True
+ir_val600_matched_a64,Arm1−Arm0,FP50_img,stage_11_9_live_B5000,image,600,0.26333,0.33833,-0.075,-0.11333,-0.03667,0.48967,-0.15317,18,520,62,0.0004,,,0.009598,24,True,True
+ir_val600_matched_a64,Arm1−Arm0,F1_50,stage_11_9_live_B5000,image,600,0.88033,0.87328,0.00706,-0.00772,0.02183,0.18636,0.03786,56,525,19,0.33593,,,1.0,24,False,False
+aos_mr25_viewpoint_matched_a64,Arm1−Arm0,R25,stage_11_9_live_B5000,viewpoint,30,0.91722,0.94889,-0.03167,-0.06167,-0.005,0.08355,-0.37903,1,24,5,0.02639,,,0.316737,16,True,False
+aos_mr25_viewpoint_matched_a64,Arm1−Arm0,FP25_img,stage_11_9_live_B5000,viewpoint,30,0.3,0.26667,0.03333,-0.06667,0.13333,0.31984,0.10422,2,27,1,0.77025,,,1.0,16,False,False
+aos_mr25_scene_matched_a64,Arm1−Arm0,R25,stage_11_9_live_B5000,scene,6,0.94136,0.97742,-0.03606,-0.08485,0.00667,0.0651,-0.55389,1,3,2,0.15637,0.5,n=6 exact min 2-sided sign-flip p=0.03125,0.781844,8,False,False
+pop_dev200_zeroshot_a64,Arm1−Arm0,R50,stage_11_9_live_B5000,image,200,0.09383,0.16633,-0.0725,-0.09792,-0.04917,0.17168,-0.42229,2,158,40,0.0004,,,0.003199,8,True,True
+pop_dev200_recal0425,Arm1−Arm0,R50,stage_11_9_live_B5000,image,200,0.12467,0.19008,-0.06542,-0.09,-0.0425,0.16831,-0.38867,5,154,41,0.0004,,,0.003199,8,True,True
+ir_val600_matched_a64,Arm2−Arm0,R50,stage_11_9_live_B5000,image,600,0.91333,0.94667,-0.03333,-0.04833,-0.02,0.17966,-0.18554,0,580,20,0.0004,,,0.009598,24,True,True
+ir_val600_matched_a64,Arm2−Arm0,FP50_img,stage_11_9_live_B5000,image,600,0.265,0.33833,-0.07333,-0.11833,-0.03,0.54936,-0.13349,28,509,63,0.002,,,0.035993,24,True,True
+ir_val600_matched_a64,Arm2−Arm0,F1_50,stage_11_9_live_B5000,image,600,0.87039,0.87328,-0.00289,-0.01861,0.01172,0.19632,-0.01472,55,514,31,0.72106,,,1.0,24,False,False
+aos_mr25_viewpoint_matched_a64,Arm2−Arm0,R25,stage_11_9_live_B5000,viewpoint,30,0.88222,0.94889,-0.06667,-0.11167,-0.02833,0.12058,-0.55287,0,21,9,0.0004,,,0.006399,16,True,True
+aos_mr25_viewpoint_matched_a64,Arm2−Arm0,FP25_img,stage_11_9_live_B5000,viewpoint,30,0.3,0.26667,0.03333,-0.2,0.36667,0.80872,0.04122,1,26,3,0.9814,,,1.0,16,False,False
+aos_mr25_scene_matched_a64,Arm2−Arm0,R25,stage_11_9_live_B5000,scene,6,0.90227,0.97742,-0.07515,-0.17,-0.01,0.1166,-0.64452,0,3,3,0.03199,0.25,n=6 exact min 2-sided sign-flip p=0.03125,0.223955,8,True,False
+pop_dev200_zeroshot_a64,Arm2−Arm0,R50,stage_11_9_live_B5000,image,200,0.09842,0.16633,-0.06792,-0.09,-0.04707,0.15676,-0.43326,0,164,36,0.0004,,,0.003199,8,True,True
+pop_dev200_recal0425,Arm2−Arm0,R50,stage_11_9_live_B5000,image,200,0.08342,0.19008,-0.10667,-0.13583,-0.07957,0.19983,-0.53378,1,145,54,0.0004,,,0.003199,8,True,True
+ir_val600_matched_a64,Arm2−Arm1,R50,stage_11_9_live_B5000,image,600,0.91333,0.92333,-0.01,-0.025,0.005,0.19138,-0.05225,8,578,14,0.23355,,,1.0,24,False,False
+ir_val600_matched_a64,Arm2−Arm1,FP50_img,stage_11_9_live_B5000,image,600,0.265,0.26333,0.00167,-0.035,0.03833,0.44195,0.00377,33,536,31,0.94701,,,1.0,24,False,False
+ir_val600_matched_a64,Arm2−Arm1,F1_50,stage_11_9_live_B5000,image,600,0.87039,0.88033,-0.00994,-0.02489,0.00456,0.18508,-0.05373,28,541,31,0.18116,,,1.0,24,False,False
+aos_mr25_viewpoint_matched_a64,Arm2−Arm1,R25,stage_11_9_live_B5000,viewpoint,30,0.88222,0.91722,-0.035,-0.06667,-0.00667,0.08823,-0.39669,1,21,8,0.0188,,,0.244351,16,True,False
+aos_mr25_viewpoint_matched_a64,Arm2−Arm1,FP25_img,stage_11_9_live_B5000,viewpoint,30,0.3,0.3,0.0,-0.2,0.26667,0.64327,0.0,1,26,3,1.0,,,1.0,16,False,False
+aos_mr25_scene_matched_a64,Arm2−Arm1,R25,stage_11_9_live_B5000,scene,6,0.90227,0.94136,-0.03909,-0.11333,0.01515,0.08865,-0.44094,1,3,2,0.27315,0.5,n=6 exact min 2-sided sign-flip p=0.03125,0.819436,8,False,False
+pop_dev200_zeroshot_a64,Arm2−Arm1,R50,stage_11_9_live_B5000,image,200,0.09842,0.09383,0.00458,-0.00708,0.01708,0.0869,0.05274,9,185,6,0.4851,,,0.970206,8,False,False
+pop_dev200_recal0425,Arm2−Arm1,R50,stage_11_9_live_B5000,image,200,0.08342,0.12467,-0.04125,-0.06292,-0.02083,0.15153,-0.27222,7,161,32,0.0004,,,0.003199,8,True,True
+synthetic_boundary_tier2,Pseudo_minus_Box_16C7,vis_BIoU,stage_11_8_preserved_B2000,target,48,0.15659,0.00398,0.15261,0.11659,0.18848,,,,,,0.0005,,"preserved Stage 11.8 B=2,000 exact target draw",0.003498,7,True,True
+synthetic_boundary_tier2,ViTL_SAT_minus_ViTS,vis_BIoU,stage_11_8_preserved_B2000,target,48,0.16303,0.15659,0.00644,-0.01303,0.02222,,,,,,0.481,,"preserved Stage 11.8 B=2,000 exact target draw",0.96,7,False,False
+synthetic_boundary_tier2,ConvNeXt_minus_ViTS,vis_BIoU,stage_11_8_preserved_B2000,target,48,0.14832,0.15659,-0.00827,-0.02511,0.00425,,,,,,0.24,,"preserved Stage 11.8 B=2,000 exact target draw",0.96,7,False,False
+synthetic_boundary_tier2,DINOvTree_minus_ViTB_Web,vis_BIoU,stage_11_8_preserved_B2000,target,48,0.16874,0.17618,-0.00744,-0.01971,0.00699,,,,,,0.268,,"preserved Stage 11.8 B=2,000 exact target draw",0.96,7,False,False
+synthetic_boundary_tier2,Arm1_minus_Arm0,vis_BIoU,stage_11_8_preserved_B2000,target,48,0.20327,0.16211,0.04116,0.02425,0.06056,,,,,,0.0005,,"preserved Stage 11.8 B=2,000 exact target draw",0.003498,7,True,True
+synthetic_boundary_tier2,Arm2_minus_Arm0,vis_BIoU,stage_11_8_preserved_B2000,target,48,0.19331,0.16211,0.03119,0.01991,0.04259,,,,,,0.0005,,"preserved Stage 11.8 B=2,000 exact target draw",0.003498,7,True,True
+synthetic_boundary_tier2,Arm2_minus_Arm1,vis_BIoU,stage_11_8_preserved_B2000,target,48,0.19331,0.20327,-0.00996,-0.02816,0.00794,,,,,,0.279,,"preserved Stage 11.8 B=2,000 exact target draw",0.96,7,False,False

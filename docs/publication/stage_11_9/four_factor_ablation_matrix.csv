@@ -1,0 +1,34 @@
+factor,contrast,delta_metric,delta_value
+Supervision,Pseudo − Box (ViT-S 16C.7),ir_R50,-0.0067
+Supervision,Pseudo − Box (ViT-S 16C.7),aos_R25,0.6146
+Supervision,Pseudo − Box (ViT-S 16C.7),pop_zs_R50,-0.0664
+Calibration,cal_hpo − a64 (Arm 0),ir_R50,0.0
+Calibration,cal_hpo − a64 (Arm 0),aos_R25,-0.1042
+Calibration,cal_hpo − a64 (Arm 1),ir_R50,0.0
+Calibration,cal_hpo − a64 (Arm 1),aos_R25,0.0052
+Calibration,cal_hpo − a64 (Arm 2),ir_R50,-0.0383
+Calibration,cal_hpo − a64 (Arm 2),aos_R25,-0.1927
+Backbone/Pretrain,ViT-L Web − ViT-S Web,ir_R50,-0.025
+Backbone/Pretrain,ViT-L Web − ViT-S Web,aos_R25,-0.0417
+Backbone/Pretrain,ViT-L Web − ViT-S Web,pop_zs_R50,-0.0222
+Backbone/Pretrain,ViT-L SAT − ViT-L Web,ir_R50,0.0433
+Backbone/Pretrain,ViT-L SAT − ViT-L Web,aos_R25,-0.0208
+Backbone/Pretrain,ViT-L SAT − ViT-L Web,pop_zs_R50,0.0203
+Backbone/Pretrain,ViT-L SAT − ViT-S Web,ir_R50,0.0183
+Backbone/Pretrain,ViT-L SAT − ViT-S Web,aos_R25,-0.0625
+Backbone/Pretrain,ViT-L SAT − ViT-S Web,pop_zs_R50,-0.0019
+Backbone/Pretrain,ConvNeXt-T − ViT-S Web,ir_R50,-0.015
+Backbone/Pretrain,ConvNeXt-T − ViT-S Web,aos_R25,-0.0156
+Backbone/Pretrain,ConvNeXt-T − ViT-S Web,pop_zs_R50,0.0369
+Backbone/Pretrain,DINOvTree-B − ViT-B Web,ir_R50,0.0
+Backbone/Pretrain,DINOvTree-B − ViT-B Web,aos_R25,0.0
+Backbone/Pretrain,DINOvTree-B − ViT-B Web,pop_zs_R50,-0.0093
+Distillation,Arm 1 (Feat) − Arm 0 (a64),ir_R50,-0.0234
+Distillation,Arm 1 (Feat) − Arm 0 (a64),aos_R25,-0.0209
+Distillation,Arm 1 (Feat) − Arm 0 (a64),pop_zs_R50,-0.0904
+Distillation,Arm 2 (Ctr) − Arm 0 (a64),ir_R50,-0.0334
+Distillation,Arm 2 (Ctr) − Arm 0 (a64),aos_R25,-0.0573
+Distillation,Arm 2 (Ctr) − Arm 0 (a64),pop_zs_R50,-0.0849
+Distillation,Arm 2 (Ctr) − Arm 1 (a64),ir_R50,-0.01
+Distillation,Arm 2 (Ctr) − Arm 1 (a64),aos_R25,-0.0364
+Distillation,Arm 2 (Ctr) − Arm 1 (a64),pop_zs_R50,0.0055

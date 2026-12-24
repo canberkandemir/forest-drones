@@ -1,0 +1,61 @@
+model_id,display,scene,R25,FP25,AP50
+vits16_pseudo_16c7,ViT-S Pseudo,O1,1.0,0.2,0.2235
+vits16_pseudo_16c7,ViT-S Pseudo,O2,1.0,0.0,0.3388
+vits16_pseudo_16c7,ViT-S Pseudo,O3,1.0,0.4,0.7414
+vits16_pseudo_16c7,ViT-S Pseudo,O4,1.0,0.0,0.3412
+vits16_pseudo_16c7,ViT-S Pseudo,O5,0.85,0.4,0.3044
+vits16_pseudo_16c7,ViT-S Pseudo,O6,1.0,1.0,0.251
+vits16_box_16c7,ViT-S Box,O1,0.3878,1.6,0.3509
+vits16_box_16c7,ViT-S Box,O2,0.1,0.0,0.1426
+vits16_box_16c7,ViT-S Box,O3,0.1364,1.4,0.0967
+vits16_box_16c7,ViT-S Box,O4,0.7931,0.2,0.2795
+vits16_box_16c7,ViT-S Box,O5,0.3,0.6,0.2662
+vits16_box_16c7,ViT-S Box,O6,0.6818,0.0,0.3757
+vitl16_web_11_3,ViT-L Web,O1,1.0,1.6,0.029
+vitl16_web_11_3,ViT-L Web,O2,0.94,0.0,0.0388
+vitl16_web_11_3,ViT-L Web,O3,0.9545,0.4,0.3756
+vitl16_web_11_3,ViT-L Web,O4,0.9655,0.0,0.167
+vitl16_web_11_3,ViT-L Web,O5,0.9,0.6,0.0322
+vitl16_web_11_3,ViT-L Web,O6,0.8182,1.2,0.056
+vitl16_sat_11_2,ViT-L SAT,O1,1.0,0.2,0.3489
+vitl16_sat_11_2,ViT-L SAT,O2,0.9,0.0,0.3756
+vitl16_sat_11_2,ViT-L SAT,O3,1.0,0.6,0.754
+vitl16_sat_11_2,ViT-L SAT,O4,1.0,0.0,0.3631
+vitl16_sat_11_2,ViT-L SAT,O5,0.65,0.2,0.321
+vitl16_sat_11_2,ViT-L SAT,O6,0.8636,0.8,0.1536
+convnext_tiny_11_5,ConvNeXt-T,O1,1.0,0.2,0.0133
+convnext_tiny_11_5,ConvNeXt-T,O2,0.98,0.0,0.1683
+convnext_tiny_11_5,ConvNeXt-T,O3,1.0,0.4,0.6223
+convnext_tiny_11_5,ConvNeXt-T,O4,1.0,0.0,0.236
+convnext_tiny_11_5,ConvNeXt-T,O5,0.75,0.6,0.0366
+convnext_tiny_11_5,ConvNeXt-T,O6,1.0,1.0,0.0821
+vitb16_web_11_4,ViT-B Web,O1,1.0,1.0,0.0286
+vitb16_web_11_4,ViT-B Web,O2,0.94,0.0,0.168
+vitb16_web_11_4,ViT-B Web,O3,1.0,0.2,0.4217
+vitb16_web_11_4,ViT-B Web,O4,1.0,0.0,0.1532
+vitb16_web_11_4,ViT-B Web,O5,0.85,0.2,0.0438
+vitb16_web_11_4,ViT-B Web,O6,0.8182,1.2,0.057
+dinovtree_qt_11_4,DINOvTree-B,O1,1.0,1.0,0.1734
+dinovtree_qt_11_4,DINOvTree-B,O2,0.94,0.0,0.1497
+dinovtree_qt_11_4,DINOvTree-B,O3,1.0,0.4,0.5466
+dinovtree_qt_11_4,DINOvTree-B,O4,1.0,0.0,0.2079
+dinovtree_qt_11_4,DINOvTree-B,O5,0.9,0.6,0.0176
+dinovtree_qt_11_4,DINOvTree-B,O6,0.7727,1.0,0.0569
+arm0_nodistill_11_6,Arm 0 (NoKD),O1,1.0,0.0,0.1849
+arm0_nodistill_11_6,Arm 0 (NoKD),O2,0.96,0.0,0.2219
+arm0_nodistill_11_6,Arm 0 (NoKD),O3,1.0,0.2,0.6485
+arm0_nodistill_11_6,Arm 0 (NoKD),O4,1.0,0.0,0.2756
+arm0_nodistill_11_6,Arm 0 (NoKD),O5,0.95,0.4,0.1728
+arm0_nodistill_11_6,Arm 0 (NoKD),O6,0.9545,1.0,0.1392
+arm1_feat_kd_11_6,Arm 1 (Feat),O1,1.0,0.2,0.0188
+arm1_feat_kd_11_6,Arm 1 (Feat),O2,0.98,0.0,0.1243
+arm1_feat_kd_11_6,Arm 1 (Feat),O3,1.0,0.0,0.2932
+arm1_feat_kd_11_6,Arm 1 (Feat),O4,1.0,0.0,0.3611
+arm1_feat_kd_11_6,Arm 1 (Feat),O5,0.85,0.6,0.0639
+arm1_feat_kd_11_6,Arm 1 (Feat),O6,0.8182,1.0,0.0748
+arm2_ctr_kd_11_7,Arm 2 (Ctr),O1,1.0,0.8,0.192
+arm2_ctr_kd_11_7,Arm 2 (Ctr),O2,0.9,0.0,0.1933
+arm2_ctr_kd_11_7,Arm 2 (Ctr),O3,1.0,0.0,0.742
+arm2_ctr_kd_11_7,Arm 2 (Ctr),O4,1.0,0.0,0.3836
+arm2_ctr_kd_11_7,Arm 2 (Ctr),O5,0.65,0.0,0.274
+arm2_ctr_kd_11_7,Arm 2 (Ctr),O6,0.8636,1.0,0.1834
