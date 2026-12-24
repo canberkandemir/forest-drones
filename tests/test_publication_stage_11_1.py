@@ -87,22 +87,23 @@ def test_stage_11_1_roadmap_novelty_and_preservation() -> None:
         "11.12C",
         "11.12D",
         "11.12E",
+        "11.12F",
+        "11.12G",
+        "11.12H",
+        "11.12I",
         "11.13",
     ]
     for idx in range(11):
         assert roadmap[idx]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[11]["status"] == "COMPLETED_AWAITING_APPROVAL"
-    assert roadmap[12]["status"] == "COMPLETED_AWAITING_APPROVAL"
-    assert roadmap[13]["status"] == "COMPLETED_AWAITING_APPROVAL"
-    assert roadmap[14]["status"] == "COMPLETED_AWAITING_APPROVAL"
-    assert roadmap[15]["status"] == "COMPLETED_AWAITING_APPROVAL"
-    assert roadmap[16]["status"] == "COMPLETED_AWAITING_APPROVAL"
-    assert roadmap[17]["status"] == "PLANNED", roadmap[17]["stage_id"]
+    for idx in range(11, 18):
+        assert roadmap[idx]["status"] == "COMPLETED_AWAITING_APPROVAL", roadmap[idx]["stage_id"]
+    for idx in range(18, 22):
+        assert roadmap[idx]["status"] == "PLANNED", roadmap[idx]["stage_id"]
 
     assert len(_read_csv(PUB / "publication_novelty_matrix.csv")) == 6
     assert len(_read_csv(PUB / "closest_publication_comparison.csv")) >= 15
     assert len(_read_csv(PUB / "supervisor_recommendations.csv")) >= 10
-    assert len(_read_csv(PUB / "publication_experiment_plan.csv")) == 11
+    assert len(_read_csv(PUB / "publication_experiment_plan.csv")) == 15
     assert len(_read_csv(PUB / "literature_search_log.csv")) >= 8
 
 

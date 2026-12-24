@@ -1,0 +1,25 @@
+dataset,exp_id,short_label,R20,R40,R70,R100,R50_small,R50_medium,R50_large,fragmented_gt,duplicate_frag
+ForestPersonsIR_val600,E1_orig_vits,E1: Orig ViT-S (16C.7),0.97183,0.9703,0.85714,0.85714,1.0,0.9489,0.8571,8,3
+ForestPersonsIR_val600,E2_sat_dist_arm3,E2: SAT-Dist Arm 3 (O6),0.98122,0.9703,0.88571,0.87755,1.0,0.9587,0.7143,8,3
+ForestPersonsIR_val600,E3_nms_union,E3: NMS Union (IoU=0.50),0.97653,0.9802,0.88571,0.87755,1.0,0.9607,0.8571,14,18
+ForestPersonsIR_val600,E4_wbf,E4: WBF (w=0.20),0.98122,0.9769,0.85714,0.87755,1.0,0.9607,0.7143,8,5
+ForestPersonsIR_val600,E5_orig_primary_rescue,E5: Orig + Dist Rescue,0.98122,0.9769,0.88571,0.89796,1.0,0.9646,0.7143,11,8
+ForestPersonsIR_val600,E6_loc_refine,E6: Orig + Dist LocRef (0.40),0.98122,0.9769,0.85714,0.89796,1.0,0.9627,0.7143,8,5
+ForestPersonsIR_val600,E7a_prob_mean,E7a: FP32 Prob Mean (50/50),0.98122,0.9769,0.88571,0.87755,1.0,0.9607,0.8571,6,3
+ForestPersonsIR_val600,E7b_prob_max,E7b: FP32 Prob Max,0.98122,0.9802,0.88571,0.91837,1.0,0.9666,0.8571,5,3
+ForestPersonsIR_val600,E7c_prob_weighted,E7c: FP32 Prob Weighted (0.20),0.98122,0.9703,0.88571,0.89796,1.0,0.9607,0.7143,7,2
+ForestPersonsIR_val600,E8_selective_fusion,E8: Selective (<0.985),0.97183,0.9703,0.88571,0.85714,1.0,0.9509,0.8571,11,6
+ForestPersonsIR_val600,E11_CTRL_agree_only,E11 CTRL: Agree Only (IoU≥0.30),0.98122,0.9769,0.85714,0.91837,1.0,0.9646,0.7143,5,2
+ForestPersonsIR_val600,E12_recall_pres_locref,E12: Recall-Pres LocRef (w=0.00),0.97653,0.9703,0.85714,0.87755,1.0,0.9548,0.7143,8,4
+POP_dev200_ZS_a64,E1_orig_vits,E1: Orig ViT-S (16C.7),,,,,0.0,0.1822,0.3333,,
+POP_dev200_ZS_a64,E2_sat_dist_arm3,E2: SAT-Dist Arm 3 (O6),,,,,0.0133,0.2234,0.3333,,
+POP_dev200_ZS_a64,E3_nms_union,E3: NMS Union (IoU=0.50),,,,,0.0133,0.2364,0.3333,,
+POP_dev200_ZS_a64,E4_wbf,E4: WBF (w=0.30),,,,,0.0,0.1822,0.3333,,
+POP_dev200_ZS_a64,E5_orig_primary_rescue,E5: Orig + Dist Rescue,,,,,0.0,0.2256,0.3333,,
+POP_dev200_ZS_a64,E6_loc_refine,E6: Orig + Dist LocRef (0.40),,,,,0.0,0.1844,0.3333,,
+POP_dev200_ZS_a64,E7a_prob_mean,E7a: FP32 Prob Mean (50/50),,,,,0.0,0.1931,0.3333,,
+POP_dev200_ZS_a64,E7b_prob_max,E7b: FP32 Prob Max,,,,,0.0133,0.2126,0.3333,,
+POP_dev200_ZS_a64,E7c_prob_weighted,E7c: FP32 Prob Weighted (0.60),,,,,0.0,0.1909,0.3333,,
+POP_dev200_ZS_a64,E8_selective_fusion,E8: Selective (<0.985),,,,,0.0,0.2234,0.3333,,
+POP_dev200_ZS_a64,E11_CTRL_agree_only,E11 CTRL: Agree Only (IoU≥0.30),,,,,0.0,0.1822,0.3333,,
+POP_dev200_ZS_a64,E12_recall_pres_locref,E12: Recall-Pres LocRef (w=0.35),,,,,0.0,0.1844,0.3333,,

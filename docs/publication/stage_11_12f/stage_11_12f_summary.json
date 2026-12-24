@@ -1,0 +1,128 @@
+{
+  "stage": "11.12F",
+  "experiment_id": "publication_stage_11_12f_vits_sat_distill_fusion",
+  "status": "completed_awaiting_approval",
+  "elapsed_seconds": 108.36,
+  "retraining_executed": false,
+  "frozen_winner": "vits16_pseudo_16c7 (DINOv3 ViT-S/16 Web + Dino U-Net, Phase 16C.7, min_area=64)",
+  "frozen_winner_changed": false,
+  "protected_test_accessed": false,
+  "oof_assignment_verified": true,
+  "oof_assignment": {
+    "O1": "O1",
+    "O2": "O2",
+    "O3": "O3",
+    "O4": "O4",
+    "O5": "O5",
+    "O6": "O6"
+  },
+  "checkpoints_sha256": {
+    "vits16_orig_16c7": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+    "arm3_oof": {
+      "O1": "fc9ed5f277730bbcbab40a30edc0ef2021a58e32692d6efd12400d9991927ce4",
+      "O2": "c8c380a68d262962aaa5e61b1ba1bf217abd0da258c8f3ca58e631d50f91cad2",
+      "O3": "278b267069621546f565672b451534afad5fea8b2a92161d1fc4363ceed25ea2",
+      "O4": "8d25c90066c9ab7eda33dd7c7e1c142425cc827704c47daf0da734fbad4b80ec",
+      "O5": "af7b4875d9fdcfcb554c23ad2a8a2730d1538c034183140de8e466ed4320355c",
+      "O6": "d47ad491a13254516260b0a1997232ebbd5286a783cfaf7f697c0356da9a93b8"
+    }
+  },
+  "empty_scene_6fold_check": [
+    {
+      "fold": "O1",
+      "empty_vps": 10,
+      "raw_fp_at_099": 7,
+      "empty_FP_rate": 0.7
+    },
+    {
+      "fold": "O2",
+      "empty_vps": 10,
+      "raw_fp_at_099": 9,
+      "empty_FP_rate": 0.9
+    },
+    {
+      "fold": "O3",
+      "empty_vps": 10,
+      "raw_fp_at_099": 7,
+      "empty_FP_rate": 0.7
+    },
+    {
+      "fold": "O4",
+      "empty_vps": 10,
+      "raw_fp_at_099": 8,
+      "empty_FP_rate": 0.8
+    },
+    {
+      "fold": "O5",
+      "empty_vps": 10,
+      "raw_fp_at_099": 9,
+      "empty_FP_rate": 0.9
+    },
+    {
+      "fold": "O6",
+      "empty_vps": 10,
+      "raw_fp_at_099": 8,
+      "empty_FP_rate": 0.8
+    }
+  ],
+  "compute_overhead": {
+    "device": "mps",
+    "input_shape": "1x3x256x320",
+    "backbone_params": 21596544,
+    "orig_decoder_params": 2924281,
+    "dist_decoder_params": 2924281,
+    "independent_total_params": 49041650,
+    "shared_backbone_total_params": 27445106,
+    "single_orig_ms": 22.387,
+    "single_dist_ms": 22.39,
+    "independent_two_model_ms": 44.865,
+    "shared_backbone_dual_decoder_ms": 31.449,
+    "independent_overhead_pct": 100.41,
+    "shared_overhead_pct": 40.48,
+    "shared_speedup_vs_independent": 1.427
+  },
+  "workbook_out_name": "LogXY_Publication_Benchmark_Stage11_12F.xlsx",
+  "workbook_out_sheets": 138,
+  "workbook_out_sha256": "a4c66a231c7e29b4e6e870cb9c006828e81d639de1a866c7c9e3d4411d256513",
+  "preserved_workbooks_sha256": {
+    "116-sheet": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+    "Stage 11.2": "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991",
+    "Stage 11.3": "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16",
+    "Stage 11.4": "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c",
+    "Stage 11.5": "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81",
+    "Stage 11.6": "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24",
+    "Stage 11.7": "8616a8e1a278f4d66a9a9037953b84bb2b64d12dd153b32c1f0f0aab21e1d512",
+    "Stage 11.8": "f76dd23a59b450b028841852795aefe1aa682945f4d0df2d4e8ceeca6b7a5f8a",
+    "Stage 11.9": "26872f5ce3f538ecf0a45ff6eacd68d3550be41bd430b90fc26864fdd3ef74e6",
+    "Stage 11.10": "ea3357df7c428ef1eccb3419f67129a5b6398ddcd18631d285a98dcdbfb519e8",
+    "Stage 11.12A": "3ed56a26e935154806087d9b063faef16fed7c63cf90b1c6ed39b7d47d5ea3cc",
+    "Stage 11.12B": "30a19c412cb31c0d74085275e8fc348888173d09ea064402ee1ca1701847d5cc",
+    "Stage 11.12C": "9d710e164f5225e2d4b554570894a6f752ff41760aa3cdf544522946289f93c8",
+    "Stage 11.12D": "4db208f0d722caa6c1d7a34bc4325ea1e78bbbb5098866ac9964263a57f65993",
+    "Stage 11.12E": "920f11bb01806b434a00e47cc2690c533c9e25e191db0bc2fbbb4a5077c4b317"
+  },
+  "bibliography_counts": {
+    "internship": 225,
+    "publication": 237
+  },
+  "n_holm_tests": 106,
+  "n_holm_sig": 29,
+  "figures": [
+    "01_architecture_diagram_stage11_12f.png",
+    "02_aos_40vp_recall_loc_pareto_frontier.png",
+    "03_aos_40vp_e1_to_e12_comparison.png",
+    "04_e12_recall_preserving_refinement_analysis.png",
+    "05_ir_val600_and_pop_dev200_comparison.png",
+    "06_compute_overhead_and_probmap_alignment.png",
+    "07_aos_e12_qualitative_box_refinement_gallery.png",
+    "08_ir_val600_qualitative_fusion_gallery.png"
+  ],
+  "wandb": {
+    "run_id": "m1prrpjx",
+    "url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/m1prrpjx",
+    "project": "logxy",
+    "group": "publication_stage_11_12f_vits_sat_distill_fusion",
+    "status": "online_ok"
+  },
+  "next_stages_started": false
+}

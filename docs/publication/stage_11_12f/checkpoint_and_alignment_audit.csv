@@ -1,0 +1,6 @@
+split,pair,n_images,map_shape,dtype,exact_key_parity,warp_offset_px,pixel_pearson_r,mean_abs_prob_diff,fg_thr,fg_iou,fg_dice,fg_disagree_frac,model_a_only_fg_px,model_b_only_fg_px
+IR_cal100,Orig_vs_Arm3O6,100,256x320,float32,True,0.0,0.97458,0.00078,0.3,0.90401,0.94959,0.000692,2404,3263
+IR_val600,Orig_vs_Arm3O6,600,256x320,float32,True,0.0,0.66229,0.00994,0.3,0.31031,0.47365,0.012004,562224,27786
+AOS_1594_src,Orig_vs_Arm3OOF,564,256x320,float32,True,0.0,0.7898,0.01258,0.3,0.5563,0.7149,0.013486,304116,318966
+POP_cal200,Orig_vs_Arm3O6,200,256x320,float32,True,0.0,0.60821,0.02736,0.3,0.31398,0.47791,0.02879,456387,15303
+POP_dev200,Orig_vs_Arm3O6,200,256x320,float32,True,0.0,0.68406,0.01797,0.3,0.41713,0.5887,0.019925,238411,88041

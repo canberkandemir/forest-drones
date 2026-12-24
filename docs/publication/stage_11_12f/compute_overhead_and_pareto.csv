@@ -1,0 +1,19 @@
+exp_id,short_label,order,LOSO_R25_micro,LOSO_R50,AP50,LOSO_FP25,fp_budget_ok,empty_FP,pareto_R25_vs_AP50,latency_shared_bb_ms,latency_indep_2m_ms,overhead_shared_pct
+E1_orig_vits,E1: Orig ViT-S MR-25,E1_baseline,0.98438,0.55134,0.31429,0.33333,True,0.0,False,22.387,22.387,0.0
+E2_sat_dist_arm3,E2: Arm 3 OOF MR-25,E2_baseline,0.9375,0.71873,0.61112,0.33333,True,0.0,False,22.387,22.387,0.0
+E10a_mv_nms,E10a [MV→F]: NMS Union,Order2_MV_then_Fuse,0.98958,0.67407,0.47936,0.4,True,0.0,True,31.449,44.865,40.48
+E10b_mv_wbf,E10b [MV→F]: WBF (0.50),Order2_MV_then_Fuse,0.98438,0.63901,0.42812,0.46667,False,0.15,False,31.449,44.865,40.48
+E10c_mv_rescue,E10c [MV→F]: Orig+Rescue,Order2_MV_then_Fuse,0.98438,0.68132,0.47282,0.33333,True,0.0,False,31.449,44.865,40.48
+E10d_mv_locref,E10d [MV→F]: LocRef (0.40),Order2_MV_then_Fuse,0.98438,0.68132,0.47294,0.33333,True,0.0,False,31.449,44.865,40.48
+E10e_mv_selective,E10e [MV→F]: Selective,Order2_MV_then_Fuse,0.98438,0.55134,0.31429,0.33333,True,0.0,False,31.449,44.865,40.48
+E11_CTRL_agree_only,E11 CTRL: Agree Only,E11_CTRL,0.95312,0.61386,0.41256,0.46667,False,0.13333,False,31.449,44.865,40.48
+E9a_pv_prob_mean,E9a [F→MV]: Prob Mean (50/50),Order1_Fuse_then_MV,0.95833,0.68377,0.47627,0.36667,True,0.0,False,31.449,44.865,40.48
+E9b_pv_prob_max,E9b [F→MV]: Prob Max,Order1_Fuse_then_MV,0.95312,0.78404,0.65967,0.4,True,0.0,True,31.449,44.865,40.48
+E9f_pv_prob_sel,E9f [F→MV]: Prob Selective,Order1_Fuse_then_MV,0.96354,0.59558,0.36304,0.36667,True,0.0,False,31.449,44.865,40.48
+E9c_pv_prob_nested,E9c [F→MV]: Prob W (Nested),Order1_Fuse_then_MV,0.95833,0.61547,0.42814,0.4,True,0.0,False,31.449,44.865,40.48
+E9d_pv_wbf,E9d [F→MV]: Per-View WBF,Order1_Fuse_then_MV,0.96875,0.63122,0.42431,0.4,True,0.0,False,31.449,44.865,40.48
+E9e_pv_rescue,E9e [F→MV]: Per-View Rescue,Order1_Fuse_then_MV,0.96354,0.68044,0.45674,0.43333,False,0.0,False,31.449,44.865,40.48
+E12a_postmv_nested,E12a [MV→Ref]: Rec-Pres (Nested),E12_principal,0.98438,0.75222,0.5773,0.33333,True,0.0,True,31.449,44.865,40.48
+E12a_postmv_w000,E12a [MV→Ref]: Rec-Pres (w=0.0),E12_principal,0.98438,0.75222,0.5773,0.33333,True,0.0,True,31.449,44.865,40.48
+E12b_perview_nested,E12b [PV→MR25]: Rec-Pres (Nested),E12_principal,0.95833,0.68142,0.51411,0.3,True,0.0,False,31.449,44.865,40.48
+E12b_perview_w000,E12b [PV→MR25]: Rec-Pres (w=0.0),E12_principal,0.95833,0.72631,0.56064,0.3,True,0.0,False,31.449,44.865,40.48
