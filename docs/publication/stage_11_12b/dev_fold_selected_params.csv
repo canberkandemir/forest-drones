@@ -1,0 +1,11 @@
+dataset,exp_id,thr,w_vits,rescue_floor,loc_w_vits,protect_thr
+ForestPersonsIR_val600,E3_wbf,0.29999692440032966,0.7,,,
+ForestPersonsIR_val600,E4_vits_primary_cnx_rescue,0.9949897992610931,,0.95,0.55,
+ForestPersonsIR_val600,E5_cnx_loc_refine,0.99,,,0.7,
+ForestPersonsIR_val600,E6a_prob_weighted,0.9993287324905396,0.5,,,
+ForestPersonsIR_val600,E7_selective_low_conf,0.9949897992610931,,0.99,0.55,0.985
+POP_dev200_Recal_cal200,E3_wbf,0.9979699552059174,0.5,,,
+POP_dev200_Recal_cal200,E4_vits_primary_cnx_rescue,0.9983095025483465,,0.95,0.55,
+POP_dev200_Recal_cal200,E5_cnx_loc_refine,0.9984062910079956,,,0.4,
+POP_dev200_Recal_cal200,E6a_prob_weighted,0.9964292645454407,0.5,,,
+POP_dev200_Recal_cal200,E7_selective_low_conf,0.9984062910079956,,0.99,0.55,0.985

@@ -1,0 +1,53 @@
+exp_id,short_label,breakdown_type,R20,R40,R70,R100,R_seq,FP_img,n_img,n_gt
+E1_vits_only,E1: ViT-S 16C.7 (Frozen),visibility,0.97183,0.9703,0.85714,0.85714,,,,
+E1_vits_only,E1: ViT-S 16C.7 (Frozen),seq_052_FPV_Person_summer_forest,,,,,0.98,0.695,200,200
+E1_vits_only,E1: ViT-S 16C.7 (Frozen),seq_073_FPV_Person_summer_forest,,,,,0.885,0.22,200,200
+E1_vits_only,E1: ViT-S 16C.7 (Frozen),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E1_convnext_only,E1: ConvNeXt-Tiny (11.5),visibility,0.96714,0.9604,0.82857,0.77551,,,,
+E1_convnext_only,E1: ConvNeXt-Tiny (11.5),seq_052_FPV_Person_summer_forest,,,,,0.975,0.435,200,200
+E1_convnext_only,E1: ConvNeXt-Tiny (11.5),seq_073_FPV_Person_summer_forest,,,,,0.845,0.405,200,200
+E1_convnext_only,E1: ConvNeXt-Tiny (11.5),seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
+E2_det_nms_union,E2: Det NMS Union (IoU=0.50),visibility,0.97653,0.9769,0.85714,0.85714,,,,
+E2_det_nms_union,E2: Det NMS Union (IoU=0.50),seq_052_FPV_Person_summer_forest,,,,,0.98,0.83,200,200
+E2_det_nms_union,E2: Det NMS Union (IoU=0.50),seq_073_FPV_Person_summer_forest,,,,,0.9,0.47,200,200
+E2_det_nms_union,E2: Det NMS Union (IoU=0.50),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E3_wbf,E3: WBF (w=0.70),visibility,0.97653,0.9802,0.82857,0.85714,,,,
+E3_wbf,E3: WBF (w=0.70),seq_052_FPV_Person_summer_forest,,,,,0.98,0.695,200,200
+E3_wbf,E3: WBF (w=0.70),seq_073_FPV_Person_summer_forest,,,,,0.9,0.205,200,200
+E3_wbf,E3: WBF (w=0.70),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E4_vits_primary_cnx_rescue,E4: ViT-S Primary + CNX Rescue,visibility,0.97653,0.9736,0.82857,0.85714,,,,
+E4_vits_primary_cnx_rescue,E4: ViT-S Primary + CNX Rescue,seq_052_FPV_Person_summer_forest,,,,,0.98,0.795,200,200
+E4_vits_primary_cnx_rescue,E4: ViT-S Primary + CNX Rescue,seq_073_FPV_Person_summer_forest,,,,,0.89,0.255,200,200
+E4_vits_primary_cnx_rescue,E4: ViT-S Primary + CNX Rescue,seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E5_cnx_loc_refine,E5: CNX Loc-Refine (w=0.70),visibility,0.97653,0.9802,0.82857,0.85714,,,,
+E5_cnx_loc_refine,E5: CNX Loc-Refine (w=0.70),seq_052_FPV_Person_summer_forest,,,,,0.98,0.695,200,200
+E5_cnx_loc_refine,E5: CNX Loc-Refine (w=0.70),seq_073_FPV_Person_summer_forest,,,,,0.9,0.205,200,200
+E5_cnx_loc_refine,E5: CNX Loc-Refine (w=0.70),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E6a_prob_weighted,E6a: FP32 Prob Blend (w=0.50),visibility,0.97653,0.9769,0.85714,0.81633,,,,
+E6a_prob_weighted,E6a: FP32 Prob Blend (w=0.50),seq_052_FPV_Person_summer_forest,,,,,0.985,0.505,200,200
+E6a_prob_weighted,E6a: FP32 Prob Blend (w=0.50),seq_073_FPV_Person_summer_forest,,,,,0.885,0.155,200,200
+E6a_prob_weighted,E6a: FP32 Prob Blend (w=0.50),seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
+E6b_prob_equal50,E6b: FP32 Prob Equal (50/50),visibility,0.97653,0.9769,0.85714,0.81633,,,,
+E6b_prob_equal50,E6b: FP32 Prob Equal (50/50),seq_052_FPV_Person_summer_forest,,,,,0.985,0.505,200,200
+E6b_prob_equal50,E6b: FP32 Prob Equal (50/50),seq_073_FPV_Person_summer_forest,,,,,0.885,0.155,200,200
+E6b_prob_equal50,E6b: FP32 Prob Equal (50/50),seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
+E6c_prob_geom_mean,E6c: FP32 Prob Geom-Mean,visibility,0.96244,0.967,0.82857,0.81633,,,,
+E6c_prob_geom_mean,E6c: FP32 Prob Geom-Mean,seq_052_FPV_Person_summer_forest,,,,,0.98,0.435,200,200
+E6c_prob_geom_mean,E6c: FP32 Prob Geom-Mean,seq_073_FPV_Person_summer_forest,,,,,0.855,0.195,200,200
+E6c_prob_geom_mean,E6c: FP32 Prob Geom-Mean,seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
+E6d_prob_max,E6d: FP32 Prob Max,visibility,0.98122,0.9802,0.85714,0.85714,,,,
+E6d_prob_max,E6d: FP32 Prob Max,seq_052_FPV_Person_summer_forest,,,,,0.985,0.805,200,200
+E6d_prob_max,E6d: FP32 Prob Max,seq_073_FPV_Person_summer_forest,,,,,0.905,0.37,200,200
+E6d_prob_max,E6d: FP32 Prob Max,seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E7_selective_low_conf,E7: Selective Low-Conf (<0.985),visibility,0.97183,0.9703,0.85714,0.85714,,,,
+E7_selective_low_conf,E7: Selective Low-Conf (<0.985),seq_052_FPV_Person_summer_forest,,,,,0.98,0.795,200,200
+E7_selective_low_conf,E7: Selective Low-Conf (<0.985),seq_073_FPV_Person_summer_forest,,,,,0.885,0.26,200,200
+E7_selective_low_conf,E7: Selective Low-Conf (<0.985),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E7b_selective_probmap,E7b: Selective ProbMap (0.05..0.70),visibility,0.96714,0.9802,0.85714,0.81633,,,,
+E7b_selective_probmap,E7b: Selective ProbMap (0.05..0.70),seq_052_FPV_Person_summer_forest,,,,,0.985,0.68,200,200
+E7b_selective_probmap,E7b: Selective ProbMap (0.05..0.70),seq_073_FPV_Person_summer_forest,,,,,0.88,0.255,200,200
+E7b_selective_probmap,E7b: Selective ProbMap (0.05..0.70),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E10_CTRL_agree_only,E10 CTRL: Agree Only (IoU≥0.30),visibility,0.97653,0.9769,0.82857,0.83673,,,,
+E10_CTRL_agree_only,E10 CTRL: Agree Only (IoU≥0.30),seq_052_FPV_Person_summer_forest,,,,,0.98,0.335,200,200
+E10_CTRL_agree_only,E10 CTRL: Agree Only (IoU≥0.30),seq_073_FPV_Person_summer_forest,,,,,0.89,0.13,200,200
+E10_CTRL_agree_only,E10 CTRL: Agree Only (IoU≥0.30),seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
