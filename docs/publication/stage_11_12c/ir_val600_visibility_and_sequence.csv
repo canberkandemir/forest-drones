@@ -1,0 +1,73 @@
+exp_id,short_label,breakdown_type,R20,R40,R70,R100,R_seq,FP_img,n_img,n_gt
+E1_vits_only,"E1: ViT-S Web (Frozen, a64)",visibility,0.97183,0.9703,0.85714,0.85714,,,,
+E1_vits_only,"E1: ViT-S Web (Frozen, a64)",seq_052_FPV_Person_summer_forest,,,,,0.98,0.695,200,200
+E1_vits_only,"E1: ViT-S Web (Frozen, a64)",seq_073_FPV_Person_summer_forest,,,,,0.885,0.22,200,200
+E1_vits_only,"E1: ViT-S Web (Frozen, a64)",seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E1_vitl_sat_only,E1: ViT-L SAT-493M (a64),visibility,1.0,0.967,0.88571,0.95918,,,,
+E1_vitl_sat_only,E1: ViT-L SAT-493M (a64),seq_052_FPV_Person_summer_forest,,,,,0.98,0.715,200,200
+E1_vitl_sat_only,E1: ViT-L SAT-493M (a64),seq_073_FPV_Person_summer_forest,,,,,0.94,0.155,200,200
+E1_vitl_sat_only,E1: ViT-L SAT-493M (a64),seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
+E1_vitl_web_only,E1: ViT-L Web Ctrl (a64),visibility,0.93897,0.9637,0.85714,0.73469,,,,
+E1_vitl_web_only,E1: ViT-L Web Ctrl (a64),seq_052_FPV_Person_summer_forest,,,,,0.985,0.335,200,200
+E1_vitl_web_only,E1: ViT-L Web Ctrl (a64),seq_073_FPV_Person_summer_forest,,,,,0.805,0.385,200,200
+E1_vitl_web_only,E1: ViT-L Web Ctrl (a64),seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
+E2_union_vits_sat,E2: Union ViT-S + SAT,visibility,0.99061,0.9769,0.88571,0.91837,,,,
+E2_union_vits_sat,E2: Union ViT-S + SAT,seq_052_FPV_Person_summer_forest,,,,,0.985,1.0,200,200
+E2_union_vits_sat,E2: Union ViT-S + SAT,seq_073_FPV_Person_summer_forest,,,,,0.93,0.32,200,200
+E2_union_vits_sat,E2: Union ViT-S + SAT,seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E3_union_vits_web,E3: Union ViT-S + Web (Ctrl),visibility,0.97183,0.9802,0.88571,0.85714,,,,
+E3_union_vits_web,E3: Union ViT-S + Web (Ctrl),seq_052_FPV_Person_summer_forest,,,,,0.99,0.795,200,200
+E3_union_vits_web,E3: Union ViT-S + Web (Ctrl),seq_073_FPV_Person_summer_forest,,,,,0.895,0.51,200,200
+E3_union_vits_web,E3: Union ViT-S + Web (Ctrl),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E4a_wbf_vits_sat,E4a: WBF ViT-S + SAT (w=0.40),visibility,0.98122,0.9802,0.88571,0.95918,,,,
+E4a_wbf_vits_sat,E4a: WBF ViT-S + SAT (w=0.40),seq_052_FPV_Person_summer_forest,,,,,0.985,0.69,200,200
+E4a_wbf_vits_sat,E4a: WBF ViT-S + SAT (w=0.40),seq_073_FPV_Person_summer_forest,,,,,0.935,0.17,200,200
+E4a_wbf_vits_sat,E4a: WBF ViT-S + SAT (w=0.40),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E4b_wbf_vits_web,E4b: WBF ViT-S + Web (Ctrl) (w=0.70),visibility,0.97183,0.9802,0.85714,0.83673,,,,
+E4b_wbf_vits_web,E4b: WBF ViT-S + Web (Ctrl) (w=0.70),seq_052_FPV_Person_summer_forest,,,,,0.985,0.69,200,200
+E4b_wbf_vits_web,E4b: WBF ViT-S + Web (Ctrl) (w=0.70),seq_073_FPV_Person_summer_forest,,,,,0.89,0.215,200,200
+E4b_wbf_vits_web,E4b: WBF ViT-S + Web (Ctrl) (w=0.70),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E5a_rescue_sat,E5a: Rescue ViT-S + SAT,visibility,1.0,0.9769,0.88571,0.95918,,,,
+E5a_rescue_sat,E5a: Rescue ViT-S + SAT,seq_052_FPV_Person_summer_forest,,,,,0.985,0.94,200,200
+E5a_rescue_sat,E5a: Rescue ViT-S + SAT,seq_073_FPV_Person_summer_forest,,,,,0.95,0.22,200,200
+E5a_rescue_sat,E5a: Rescue ViT-S + SAT,seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E5b_rescue_web,E5b: Rescue ViT-S + Web (Ctrl),visibility,0.96244,0.9802,0.91429,0.79592,,,,
+E5b_rescue_web,E5b: Rescue ViT-S + Web (Ctrl),seq_052_FPV_Person_summer_forest,,,,,0.99,0.745,200,200
+E5b_rescue_web,E5b: Rescue ViT-S + Web (Ctrl),seq_073_FPV_Person_summer_forest,,,,,0.875,0.265,200,200
+E5b_rescue_web,E5b: Rescue ViT-S + Web (Ctrl),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E6a_loc_refine_sat,E6a: LocRef ViT-S + SAT (w=0.40),visibility,0.98122,0.9802,0.88571,0.95918,,,,
+E6a_loc_refine_sat,E6a: LocRef ViT-S + SAT (w=0.40),seq_052_FPV_Person_summer_forest,,,,,0.985,0.69,200,200
+E6a_loc_refine_sat,E6a: LocRef ViT-S + SAT (w=0.40),seq_073_FPV_Person_summer_forest,,,,,0.935,0.17,200,200
+E6a_loc_refine_sat,E6a: LocRef ViT-S + SAT (w=0.40),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E6b_loc_refine_web,E6b: LocRef ViT-S + Web (Ctrl) (w=0.60),visibility,0.97183,0.9802,0.85714,0.79592,,,,
+E6b_loc_refine_web,E6b: LocRef ViT-S + Web (Ctrl) (w=0.60),seq_052_FPV_Person_summer_forest,,,,,0.985,0.69,200,200
+E6b_loc_refine_web,E6b: LocRef ViT-S + Web (Ctrl) (w=0.60),seq_073_FPV_Person_summer_forest,,,,,0.88,0.225,200,200
+E6b_loc_refine_web,E6b: LocRef ViT-S + Web (Ctrl) (w=0.60),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E7a_prob_weighted_sat,E7a: Prob SAT (w=0.80),visibility,0.98122,0.9703,0.85714,0.85714,,,,
+E7a_prob_weighted_sat,E7a: Prob SAT (w=0.80),seq_052_FPV_Person_summer_forest,,,,,0.985,0.605,200,200
+E7a_prob_weighted_sat,E7a: Prob SAT (w=0.80),seq_073_FPV_Person_summer_forest,,,,,0.89,0.16,200,200
+E7a_prob_weighted_sat,E7a: Prob SAT (w=0.80),seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
+E7b_prob_equal50_sat,E7b: Prob SAT (50/50),visibility,0.99061,0.9703,0.85714,0.95918,,,,
+E7b_prob_equal50_sat,E7b: Prob SAT (50/50),seq_052_FPV_Person_summer_forest,,,,,0.98,0.695,200,200
+E7b_prob_equal50_sat,E7b: Prob SAT (50/50),seq_073_FPV_Person_summer_forest,,,,,0.93,0.13,200,200
+E7b_prob_equal50_sat,E7b: Prob SAT (50/50),seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
+E7c_prob_max_sat,E7c: Prob SAT (Max),visibility,1.0,0.9835,0.88571,0.95918,,,,
+E7c_prob_max_sat,E7c: Prob SAT (Max),seq_052_FPV_Person_summer_forest,,,,,0.985,0.975,200,200
+E7c_prob_max_sat,E7c: Prob SAT (Max),seq_073_FPV_Person_summer_forest,,,,,0.96,0.15,200,200
+E7c_prob_max_sat,E7c: Prob SAT (Max),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E7d_prob_equal50_web,E7d: Prob Web Ctrl (50/50),visibility,0.96244,0.9703,0.88571,0.79592,,,,
+E7d_prob_equal50_web,E7d: Prob Web Ctrl (50/50),seq_052_FPV_Person_summer_forest,,,,,0.985,0.475,200,200
+E7d_prob_equal50_web,E7d: Prob Web Ctrl (50/50),seq_073_FPV_Person_summer_forest,,,,,0.86,0.175,200,200
+E7d_prob_equal50_web,E7d: Prob Web Ctrl (50/50),seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
+E7e_prob_weighted_web,E7e: Prob Web Ctrl (w=0.80),visibility,0.97183,0.9736,0.85714,0.81633,,,,
+E7e_prob_weighted_web,E7e: Prob Web Ctrl (w=0.80),seq_052_FPV_Person_summer_forest,,,,,0.985,0.49,200,200
+E7e_prob_weighted_web,E7e: Prob Web Ctrl (w=0.80),seq_073_FPV_Person_summer_forest,,,,,0.875,0.175,200,200
+E7e_prob_weighted_web,E7e: Prob Web Ctrl (w=0.80),seq_077_FPV_Person_summer_forest,,,,,1.0,0.0,200,200
+E10a_sel_act_sat,E10a: SelAct ViT-S -> SAT (73.7%),visibility,0.97183,0.9703,0.85714,0.85714,,,,
+E10a_sel_act_sat,E10a: SelAct ViT-S -> SAT (73.7%),seq_052_FPV_Person_summer_forest,,,,,0.98,0.815,200,200
+E10a_sel_act_sat,E10a: SelAct ViT-S -> SAT (73.7%),seq_073_FPV_Person_summer_forest,,,,,0.885,0.255,200,200
+E10a_sel_act_sat,E10a: SelAct ViT-S -> SAT (73.7%),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200
+E10b_sel_act_web,E10b: SelAct ViT-S -> Web (Ctrl) (73.7%),visibility,0.97183,0.9703,0.85714,0.85714,,,,
+E10b_sel_act_web,E10b: SelAct ViT-S -> Web (Ctrl) (73.7%),seq_052_FPV_Person_summer_forest,,,,,0.98,0.74,200,200
+E10b_sel_act_web,E10b: SelAct ViT-S -> Web (Ctrl) (73.7%),seq_073_FPV_Person_summer_forest,,,,,0.885,0.24,200,200
+E10b_sel_act_web,E10b: SelAct ViT-S -> Web (Ctrl) (73.7%),seq_077_FPV_Person_summer_forest,,,,,1.0,0.005,200,200

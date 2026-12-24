@@ -1,0 +1,58 @@
+dataset,exp_id,short_label,pair_type,tp_rescued_vs_vits,vits_preserved,vits_lost,fp_baseline_vits,fp_current,fp_net_delta,fp_suppressed_count,fp_added_count,loc_improved_gt_0p02,loc_degraded_gt_0p02,loc_unchanged,mean_iou_delta_vs_vits,system_id,tp_rescued_vs_A,rgb_only_recovered_vs_A,th_only_preserved_vs_A,th_lost_vs_A,tp_rescue_rate,fp_baseline_A,fp_suppression_rate,mean_iou_delta_vs_A
+ForestPersonsIR_val600,E1_vits_only,"E1: ViT-S Web (Frozen, a64)",single_vits,0,573,0,184,184,0,0,0,0,0,573,0.0,,,,,,,,,
+ForestPersonsIR_val600,E1_vitl_sat_only,E1: ViT-L SAT-493M (a64),single_sat,17,567,6,184,174,-10,66,56,126,141,300,0.0019,,,,,,,,,
+ForestPersonsIR_val600,E1_vitl_web_only,E1: ViT-L Web Ctrl (a64),single_web_ctrl,5,553,20,184,144,-40,100,60,97,187,269,-0.0114,,,,,,,,,
+ForestPersonsIR_val600,E2_union_vits_sat,E2: Union ViT-S + SAT,vits_sat,11,572,1,184,265,81,0,81,98,120,354,-0.0019,,,,,,,,,
+ForestPersonsIR_val600,E3_union_vits_web,E3: Union ViT-S + Web (Ctrl),vits_web_ctrl,4,573,0,184,262,78,0,78,53,90,430,-0.0041,,,,,,,,,
+ForestPersonsIR_val600,E4a_wbf_vits_sat,E4a: WBF ViT-S + SAT (w=0.40),vits_sat,12,572,1,184,173,-11,12,1,155,96,321,0.0053,,,,,,,,,
+ForestPersonsIR_val600,E4b_wbf_vits_web,E4b: WBF ViT-S + Web (Ctrl) (w=0.70),vits_web_ctrl,3,572,1,184,182,-2,3,1,50,55,467,-0.001,,,,,,,,,
+ForestPersonsIR_val600,E5a_rescue_sat,E5a: Rescue ViT-S + SAT,vits_sat,15,572,1,184,233,49,11,60,143,70,359,0.0055,,,,,,,,,
+ForestPersonsIR_val600,E5b_rescue_web,E5b: Rescue ViT-S + Web (Ctrl),vits_web_ctrl,5,568,5,184,203,19,4,23,107,116,345,-0.0022,,,,,,,,,
+ForestPersonsIR_val600,E6a_loc_refine_sat,E6a: LocRef ViT-S + SAT (w=0.40),vits_sat,12,572,1,184,173,-11,12,1,156,97,319,0.0049,,,,,,,,,
+ForestPersonsIR_val600,E6b_loc_refine_web,E6b: LocRef ViT-S + Web (Ctrl) (w=0.60),vits_web_ctrl,3,570,3,184,184,0,3,3,88,100,382,-0.0021,,,,,,,,,
+ForestPersonsIR_val600,E7a_prob_weighted_sat,E7a: Prob SAT (w=0.80),vits_sat,3,572,1,184,153,-31,42,11,34,24,514,0.0015,,,,,,,,,
+ForestPersonsIR_val600,E7b_prob_equal50_sat,E7b: Prob SAT (50/50),vits_sat,11,571,2,184,165,-19,53,34,90,56,425,0.008,,,,,,,,,
+ForestPersonsIR_val600,E7c_prob_max_sat,E7c: Prob SAT (Max),vits_sat,17,572,1,184,226,42,22,64,102,49,421,0.0109,,,,,,,,,
+ForestPersonsIR_val600,E7d_prob_equal50_web,E7d: Prob Web Ctrl (50/50),vits_web_ctrl,4,565,8,184,130,-54,74,20,55,74,436,-0.0012,,,,,,,,,
+ForestPersonsIR_val600,E7e_prob_weighted_web,E7e: Prob Web Ctrl (w=0.80),vits_web_ctrl,2,570,3,184,133,-51,59,8,17,29,524,-0.0006,,,,,,,,,
+ForestPersonsIR_val600,E10a_sel_act_sat,E10a: SelAct ViT-S -> SAT (73.7%),vits_sat,0,573,0,184,215,31,0,31,0,0,573,0.0,,,,,,,,,
+ForestPersonsIR_val600,E10b_sel_act_web,E10b: SelAct ViT-S -> Web (Ctrl) (73.7%),vits_web_ctrl,0,573,0,184,197,13,0,13,0,0,573,0.0,,,,,,,,,
+,,E1: ViT-S MR-25 (Frozen),single_vits,,,,,10,0,0,0,0,0,189,,E1_vits_only,0,0,189,0,0.0,10,0.0,0.0
+,,E1: ViT-L SAT MR-25 (a64),single_sat,,,,,9,-1,3,2,74,26,77,,E1_vitl_sat_only,0,0,177,12,0.0,10,0.1,0.0183
+,,E1: ViT-L Web MR-25 Ctrl,single_web_ctrl,,,,,19,9,2,11,2,164,13,,E1_vitl_web_only,2,0,179,10,0.6667,10,-0.9,-0.0694
+,,E8a [F→MV]: Prob SAT (0.65/0.35),vits_sat,,,,,13,3,1,4,39,10,135,,E8a_pv_prob_w_sat_mv,1,0,184,5,0.3333,10,-0.3,0.0082
+,,E8aC [F→MV]: Prob Web (0.65/0.35),vits_web_ctrl,,,,,14,4,1,5,6,25,148,,E8a_ctrl_pv_prob_w_web_mv,0,0,179,10,0.0,10,-0.4,-0.0093
+,,E8b [F→MV]: Prob SAT (50/50),vits_sat,,,,,13,3,1,4,67,14,104,,E8b_pv_prob50_sat_mv,0,0,185,4,0.0,10,-0.3,0.0142
+,,E8bC [F→MV]: Prob Web (50/50),vits_web_ctrl,,,,,14,4,1,5,7,59,115,,E8b_ctrl_pv_prob50_web_mv,0,0,181,8,0.0,10,-0.4,-0.0171
+,,E8c [F→MV]: Prob SAT (Max),vits_sat,,,,,11,1,2,3,124,11,48,,E8c_pv_prob_max_sat_mv,0,0,183,6,0.0,10,-0.1,0.0378
+,,E8d [F→MV]: PV-WBF SAT,vits_sat,,,,,10,0,0,0,37,6,143,,E8d_pv_wbf_sat_mv,1,0,186,3,0.3333,10,0.0,0.0078
+,,E8dC [F→MV]: PV-WBF Web,vits_web_ctrl,,,,,13,3,1,4,0,132,53,,E8d_ctrl_pv_wbf_web_mv,1,0,185,4,0.3333,10,-0.3,-0.0279
+,,E8e [F→MV]: PV-Rescue SAT,vits_sat,,,,,13,3,0,3,40,13,135,,E8e_pv_rescue_sat_mv,0,0,188,1,0.0,10,-0.3,0.0079
+,,E8f [F→MV]: PV-LocRef SAT,vits_sat,,,,,14,4,0,4,43,7,138,,E8f_pv_loc_refine_sat_mv,0,0,188,1,0.0,10,-0.4,0.01
+,,E9a [MV→F]: Union SAT,vits_sat,,,,,12,2,1,3,61,23,103,,E9a_mv_union_sat,0,0,187,2,0.0,10,-0.2,0.0138
+,,E9b [MV→F]: Union Web (Ctrl),vits_web_ctrl,,,,,13,3,0,3,0,3,186,,E9b_mv_union_web,0,0,189,0,0.0,10,-0.3,-0.001
+,,E9c [MV→F]: WBF SAT (0.60),vits_sat,,,,,14,4,1,5,41,9,135,,E9c_mv_wbf_sat,2,0,185,4,0.6667,10,-0.4,0.0088
+,,E9cC [MV→F]: WBF Web (0.60),vits_web_ctrl,,,,,15,5,0,5,0,123,61,,E9c_ctrl_mv_wbf_web,2,0,184,5,0.6667,10,-0.5,-0.0267
+,,E9d [MV→F]: Rescue SAT,vits_sat,,,,,10,0,0,0,48,11,130,,E9d_mv_rescue_sat,0,0,189,0,0.0,10,0.0,0.0098
+,,E9dC [MV→F]: Rescue Web,vits_web_ctrl,,,,,10,0,0,0,0,140,49,,E9d_ctrl_mv_rescue_web,0,0,189,0,0.0,10,0.0,-0.0299
+,,E9e [MV→F]: LocRef SAT,vits_sat,,,,,10,0,0,0,48,11,130,,E9e_mv_loc_refine_sat,0,0,189,0,0.0,10,0.0,0.0098
+,,E10a: SelAct SAT→MV (46%),vits_sat,,,,,12,2,0,2,3,5,181,,E10a_aos_sel_act_sat,0,0,189,0,0.0,10,-0.2,-0.0
+,,E10b: SelAct Web→MV (Ctrl) (46%),vits_web_ctrl,,,,,11,1,0,1,0,3,186,,E10b_aos_sel_act_web,0,0,189,0,0.0,10,-0.1,-0.0007
+POP_dev200_ZS_a64,E1_vits_only,"E1: ViT-S Web (Frozen, a64)",single_vits,0,86,0,580,580,0,0,0,0,0,86,0.0,,,,,,,,,
+POP_dev200_ZS_a64,E1_vitl_sat_only,E1: ViT-L SAT-493M (a64),single_sat,15,70,16,580,588,8,126,134,43,14,13,0.0289,,,,,,,,,
+POP_dev200_ZS_a64,E1_vitl_web_only,E1: ViT-L Web Ctrl (a64),single_web_ctrl,5,69,17,580,202,-378,390,12,12,35,22,-0.0294,,,,,,,,,
+POP_dev200_ZS_a64,E2_union_vits_sat,E2: Union ViT-S + SAT,vits_sat,15,86,0,580,914,334,1,335,40,13,33,0.0214,,,,,,,,,
+POP_dev200_ZS_a64,E3_union_vits_web,E3: Union ViT-S + Web (Ctrl),vits_web_ctrl,5,86,0,580,690,110,0,110,6,10,70,-0.0079,,,,,,,,,
+POP_dev200_ZS_a64,E4a_wbf_vits_sat,E4a: WBF ViT-S + SAT (w=0.40),vits_sat,2,86,0,580,580,0,23,23,43,12,31,0.0128,,,,,,,,,
+POP_dev200_ZS_a64,E4b_wbf_vits_web,E4b: WBF ViT-S + Web (Ctrl) (w=0.70),vits_web_ctrl,0,85,1,580,561,-19,20,1,12,16,57,-0.001,,,,,,,,,
+POP_dev200_ZS_a64,E5a_rescue_sat,E5a: Rescue ViT-S + SAT,vits_sat,11,86,0,580,726,146,2,148,37,12,37,0.0078,,,,,,,,,
+POP_dev200_ZS_a64,E5b_rescue_web,E5b: Rescue ViT-S + Web (Ctrl),vits_web_ctrl,4,85,1,580,625,45,0,45,14,27,44,-0.0056,,,,,,,,,
+POP_dev200_ZS_a64,E6a_loc_refine_sat,E6a: LocRef ViT-S + SAT (w=0.40),vits_sat,3,85,1,580,578,-2,3,1,43,13,29,0.0109,,,,,,,,,
+POP_dev200_ZS_a64,E6b_loc_refine_web,E6b: LocRef ViT-S + Web (Ctrl) (w=0.50),vits_web_ctrl,0,85,1,580,581,1,0,1,15,31,39,-0.0072,,,,,,,,,
+POP_dev200_ZS_a64,E7a_prob_weighted_sat,E7a: Prob SAT (w=0.50),vits_sat,11,74,12,580,347,-233,246,13,41,10,23,0.0187,,,,,,,,,
+POP_dev200_ZS_a64,E7b_prob_equal50_sat,E7b: Prob SAT (50/50),vits_sat,11,74,12,580,347,-233,246,13,41,10,23,0.0187,,,,,,,,,
+POP_dev200_ZS_a64,E7c_prob_max_sat,E7c: Prob SAT (Max),vits_sat,13,74,12,580,802,222,10,232,43,11,20,0.0287,,,,,,,,,
+POP_dev200_ZS_a64,E7d_prob_equal50_web,E7d: Prob Web Ctrl (50/50),vits_web_ctrl,2,75,11,580,122,-458,461,3,18,18,39,0.0001,,,,,,,,,
+POP_dev200_ZS_a64,E7e_prob_weighted_web,E7e: Prob Web Ctrl (w=0.50),vits_web_ctrl,2,75,11,580,122,-458,461,3,18,18,39,0.0001,,,,,,,,,
+POP_dev200_ZS_a64,E10a_sel_act_sat,E10a: SelAct ViT-S -> SAT (88.5%),vits_sat,9,86,0,580,714,134,0,134,0,0,86,0.0,,,,,,,,,
+POP_dev200_ZS_a64,E10b_sel_act_web,E10b: SelAct ViT-S -> Web (Ctrl) (88.5%),vits_web_ctrl,3,86,0,580,622,42,0,42,1,0,85,0.0004,,,,,,,,,

@@ -1,0 +1,7 @@
+dataset,exp_id,pair_type,protect_thr,n_total_frames,n_activated,activation_pct,skip_high_conf,act_borderline,act_empty_sig,act_empty_nosig,ms_vits,ms_vitl,activation_rate,always_on_ms,effective_ms,speedup_vs_always_on,overhead_vs_vits_pct,R50,FP50_img,AP75
+ForestPersonsIR_val600,E10a_sel_act_sat,vits_sat,0.992,600,442,73.67,158,442,0,0,23.64,108.6,0.73667,132.24,103.642,1.276,338.42,0.955,0.35833,0.79377
+ForestPersonsIR_val600,E10b_sel_act_web,vits_web_ctrl,0.992,600,442,73.67,158,442,0,0,23.64,109.0,0.73667,132.64,103.937,1.276,339.66,0.955,0.32833,0.79377
+POP_dev200_ZS_a64,E10a_sel_act_sat,vits_sat,0.992,200,177,88.5,23,175,2,0,23.088,121.952,0.885,145.04,131.016,1.107,467.47,0.17528,3.57,0.02395
+POP_dev200_ZS_a64,E10b_sel_act_web,vits_web_ctrl,0.992,200,177,88.5,23,175,2,0,23.088,129.313,0.885,152.401,137.53,1.108,495.68,0.16421,3.11,0.02401
+AOS_40vp_src_views,E10a_aos_sel_act_sat,vits_sat,0.995,1594,726,45.55,868,686,39,1,33.635,122.733,0.45546,156.368,89.535,1.746,166.19,0.98438,0.4,0.30018
+AOS_40vp_src_views,E10b_aos_sel_act_web,vits_web_ctrl,0.995,1594,726,45.55,868,686,39,1,33.635,207.508,0.45546,241.143,128.146,1.882,280.99,0.98438,0.36667,0.30992

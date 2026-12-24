@@ -1,0 +1,117 @@
+family,level,contrast,sys_a,sys_b,metric,n_units,val_a,val_b,diff,ci_low,ci_high,cohens_dz,wins_a,ties,wins_b,p_raw,p_exact_signflip,p_holm,family_size,sig_raw_05,sig_holm_05
+IR_val600_vs_ViTS_recall,image_n600,SAT - ViT-S,E1_vitl_sat_only,E1_vits_only,recall,600,0.97333,0.955,0.01833,0.00333,0.03337,0.094,17,577,6,0.029994,,0.059988,7,True,False
+IR_val600_vs_ViTS_fp_per_img,image_n600,SAT - ViT-S,E1_vitl_sat_only,E1_vits_only,fp_per_img,600,0.29,0.30667,-0.01667,-0.05833,0.025,-0.0321,45,496,59,0.453909,,0.453909,7,False,False
+IR_val600_vs_ViTS_recall,image_n600,Web - ViT-S,E1_vitl_web_only,E1_vits_only,recall,600,0.93,0.955,-0.025,-0.04167,-0.01,-0.1233,5,575,20,0.003599,,0.014396,7,True,True
+IR_val600_vs_ViTS_fp_per_img,image_n600,Web - ViT-S,E1_vitl_web_only,E1_vits_only,fp_per_img,600,0.24,0.30667,-0.06667,-0.12167,-0.015,-0.1021,47,482,71,0.013197,,0.039591,7,True,True
+IR_val600_vs_ViTS_recall,image_n600,E4a WBF SAT - ViT-S,E4a_wbf_vits_sat,E1_vits_only,recall,600,0.97333,0.955,0.01833,0.00667,0.03,0.1254,12,587,1,0.0012,,0.006,7,True,True
+IR_val600_vs_ViTS_fp_per_img,image_n600,E4a WBF SAT - ViT-S,E4a_wbf_vits_sat,E1_vits_only,fp_per_img,600,0.28833,0.30667,-0.01833,-0.03,-0.00667,-0.1254,1,587,12,0.0012,,0.0048,7,True,True
+IR_val600_vs_ViTS_recall,image_n600,E5a Rescue SAT - ViT-S,E5a_rescue_sat,E1_vits_only,recall,600,0.97833,0.955,0.02333,0.01167,0.03667,0.1442,15,584,1,0.0004,,0.0028,7,True,True
+IR_val600_vs_ViTS_fp_per_img,image_n600,E5a Rescue SAT - ViT-S,E5a_rescue_sat,E1_vits_only,fp_per_img,600,0.38833,0.30667,0.08167,0.05167,0.11167,0.2168,52,537,11,0.0004,,0.0028,7,True,True
+IR_val600_vs_ViTS_recall,image_n600,E7b Prob50 SAT - ViT-S,E7b_prob_equal50_sat,E1_vits_only,recall,600,0.97,0.955,0.015,0.00333,0.02667,0.1024,11,587,2,0.013997,,0.041991,7,True,True
+IR_val600_vs_ViTS_fp_per_img,image_n600,E7b Prob50 SAT - ViT-S,E7b_prob_equal50_sat,E1_vits_only,fp_per_img,600,0.275,0.30667,-0.03167,-0.065,0.00167,-0.0759,30,522,48,0.063987,,0.127974,7,False,False
+IR_val600_vs_ViTS_recall,image_n600,E7c ProbMax SAT - ViT-S,E7c_prob_max_sat,E1_vits_only,recall,600,0.98167,0.955,0.02667,0.01333,0.04167,0.1557,17,582,1,0.0004,,0.0028,7,True,True
+IR_val600_vs_ViTS_fp_per_img,image_n600,E7c ProbMax SAT - ViT-S,E7c_prob_max_sat,E1_vits_only,fp_per_img,600,0.37667,0.30667,0.07,0.03667,0.105,0.1611,53,528,19,0.0004,,0.0028,7,True,True
+IR_val600_vs_ViTS_recall,image_n600,E10a SelAct SAT - ViT-S,E10a_sel_act_sat,E1_vits_only,recall,600,0.955,0.955,0.0,0.0,0.0,0.0,0,600,0,1.0,,1.0,7,False,False
+IR_val600_vs_ViTS_fp_per_img,image_n600,E10a SelAct SAT - ViT-S,E10a_sel_act_sat,E1_vits_only,fp_per_img,600,0.35833,0.30667,0.05167,0.035,0.07167,0.2188,29,571,0,0.0004,,0.0028,7,True,True
+IR_SAT_vs_Web_Ctrl_recall,image_n600,E1 SAT - Web,E1_vitl_sat_only,E1_vitl_web_only,recall,600,0.97333,0.93,0.04333,0.025,0.06333,0.1747,32,562,6,0.0004,,0.0024,6,True,True
+IR_SAT_vs_Web_Ctrl_fp_per_img,image_n600,E1 SAT - Web,E1_vitl_sat_only,E1_vitl_web_only,fp_per_img,600,0.29,0.24,0.05,-0.00667,0.10667,0.0704,63,485,52,0.085983,,0.171966,6,False,False
+IR_SAT_vs_Web_Ctrl_recall,image_n600,E2-E3 Union SAT-Web,E2_union_vits_sat,E3_union_vits_web,recall,600,0.97167,0.96167,0.01,-0.00167,0.02167,0.0708,9,588,3,0.106779,,0.213558,6,False,False
+IR_SAT_vs_Web_Ctrl_fp_per_img,image_n600,E2-E3 Union SAT-Web,E2_union_vits_sat,E3_union_vits_web,fp_per_img,600,0.44167,0.43667,0.005,-0.03667,0.04667,0.0094,48,502,50,0.867826,,0.867826,6,False,False
+IR_SAT_vs_Web_Ctrl_recall,image_n600,E4a-E4b WBF SAT-Web,E4a_wbf_vits_sat,E4b_wbf_vits_web,recall,600,0.97333,0.95833,0.015,0.00333,0.02667,0.1024,11,587,2,0.010398,,0.031194,6,True,True
+IR_SAT_vs_Web_Ctrl_fp_per_img,image_n600,E4a-E4b WBF SAT-Web,E4a_wbf_vits_sat,E4b_wbf_vits_web,fp_per_img,600,0.28833,0.30333,-0.015,-0.02667,-0.00333,-0.1024,2,587,11,0.010398,,0.031194,6,True,True
+IR_SAT_vs_Web_Ctrl_recall,image_n600,E5a-E5b Rescue SAT-Web,E5a_rescue_sat,E5b_rescue_web,recall,600,0.97833,0.955,0.02333,0.00833,0.04,0.1227,18,578,4,0.003599,,0.014396,6,True,True
+IR_SAT_vs_Web_Ctrl_fp_per_img,image_n600,E5a-E5b Rescue SAT-Web,E5a_rescue_sat,E5b_rescue_web,fp_per_img,600,0.38833,0.33833,0.05,0.02,0.08,0.1316,45,535,20,0.0016,,0.008,6,True,True
+IR_SAT_vs_Web_Ctrl_recall,image_n600,E7b-E7d Prob50 SAT-Web,E7b_prob_equal50_sat,E7d_prob_equal50_web,recall,600,0.97,0.94833,0.02167,0.00833,0.03667,0.1226,16,581,3,0.0016,,0.008,6,True,True
+IR_SAT_vs_Web_Ctrl_fp_per_img,image_n600,E7b-E7d Prob50 SAT-Web,E7b_prob_equal50_sat,E7d_prob_equal50_web,fp_per_img,600,0.275,0.21667,0.05833,0.02333,0.095,0.1309,47,531,22,0.0016,,0.008,6,True,True
+IR_SAT_vs_Web_Ctrl_recall,image_n600,E10a-E10b SelAct SAT-Web,E10a_sel_act_sat,E10b_sel_act_web,recall,600,0.955,0.955,0.0,0.0,0.0,0.0,0,600,0,1.0,,1.0,6,False,False
+IR_SAT_vs_Web_Ctrl_fp_per_img,image_n600,E10a-E10b SelAct SAT-Web,E10a_sel_act_sat,E10b_sel_act_web,fp_per_img,600,0.35833,0.32833,0.03,0.015,0.04667,0.1455,22,574,4,0.0008,,0.0048,6,True,True
+POP_ZS_vs_ViTS_recall,image_n200,SAT - ViT-S,E1_vitl_sat_only,E1_vits_only,recall,200,0.12325,0.12342,-0.00017,-0.01367,0.01333,-0.0017,11,178,11,0.982204,,1.0,4,False,False
+POP_ZS_vs_ViTS_fp_per_img,image_n200,SAT - ViT-S,E1_vitl_sat_only,E1_vits_only,fp_per_img,200,2.94,2.9,0.04,-0.285,0.34,0.0179,66,75,59,0.813837,,0.813837,4,False,False
+POP_ZS_vs_ViTS_recall,image_n200,Web - ViT-S,E1_vitl_web_only,E1_vits_only,recall,200,0.10425,0.12342,-0.01917,-0.03208,-0.0075,-0.2115,2,184,14,0.002,,0.008,4,True,True
+POP_ZS_vs_ViTS_fp_per_img,image_n200,Web - ViT-S,E1_vitl_web_only,E1_vits_only,fp_per_img,200,1.01,2.9,-1.89,-2.25,-1.56,-0.7597,10,59,131,0.0004,,0.0016,4,True,True
+POP_ZS_vs_ViTS_recall,image_n200,E7b Prob50 SAT - ViT-S,E7b_prob_equal50_sat,E1_vits_only,recall,200,0.12258,0.12342,-0.00083,-0.01167,0.01,-0.0108,7,185,8,0.89822,,1.0,4,False,False
+POP_ZS_vs_ViTS_fp_per_img,image_n200,E7b Prob50 SAT - ViT-S,E7b_prob_equal50_sat,E1_vits_only,fp_per_img,200,1.735,2.9,-1.165,-1.47,-0.9,-0.5727,13,86,101,0.0004,,0.0016,4,True,True
+POP_ZS_vs_ViTS_recall,image_n200,E7d Prob50 Web - ViT-S,E7d_prob_equal50_web,E1_vits_only,recall,200,0.10592,0.12342,-0.0175,-0.03083,-0.00583,-0.1924,2,187,11,0.002799,,0.008397,4,True,True
+POP_ZS_vs_ViTS_fp_per_img,image_n200,E7d Prob50 Web - ViT-S,E7d_prob_equal50_web,E1_vits_only,fp_per_img,200,0.61,2.9,-2.29,-2.67,-1.94,-0.8674,3,53,144,0.0004,,0.0016,4,True,True
+POP_SAT_vs_Web_Ctrl_recall,image_n200,E7b-E7d Prob50 SAT-Web,E7b_prob_equal50_sat,E7d_prob_equal50_web,recall,200,0.12258,0.10592,0.01667,0.0025,0.03125,0.1563,15,178,7,0.019596,,0.039192,2,True,True
+POP_SAT_vs_Web_Ctrl_fp_per_img,image_n200,E7b-E7d Prob50 SAT-Web,E7b_prob_equal50_sat,E7d_prob_equal50_web,fp_per_img,200,1.735,0.61,1.125,0.935,1.32,0.7917,122,70,8,0.0004,,0.0008,2,True,True
+POP_SAT_vs_Web_Ctrl_recall,image_n200,E4a-E4b WBF SAT-Web,E4a_wbf_vits_sat,E4b_wbf_vits_web,recall,200,0.12592,0.12217,0.00375,0.0,0.00875,0.1231,3,197,0,0.089182,,0.089182,2,False,False
+POP_SAT_vs_Web_Ctrl_fp_per_img,image_n200,E4a-E4b WBF SAT-Web,E4a_wbf_vits_sat,E4b_wbf_vits_web,fp_per_img,200,2.9,2.805,0.095,0.01,0.185,0.1525,35,145,20,0.034393,,0.034393,2,True,True
+AOS_vs_ViTS_scene_R25,scene_n6,SAT - ViT-S,E1_vitl_sat_only,E1_vits_only,R25,6,0.90227,0.975,-0.07273,-0.13485,-0.01667,-0.847,0,3,3,0.031994,0.25,0.223958,7,True,False
+AOS_vs_ViTS_scene_FP25,scene_n6,SAT - ViT-S,E1_vitl_sat_only,E1_vits_only,FP25,6,0.3,0.33333,-0.03333,-0.13333,0.06667,-0.2214,1,3,2,0.515097,1.0,1.0,7,False,False
+AOS_vs_ViTS_scene_AP50,scene_n6,SAT - ViT-S,E1_vitl_sat_only,E1_vits_only,AP50,6,0.38604,0.36672,0.01932,-0.03682,0.07124,0.2718,5,0,1,0.471106,0.53125,1.0,7,False,False
+AOS_vs_ViTS_vp_R25,viewpoint_n30,SAT - ViT-S,E1_vitl_sat_only,E1_vits_only,R25,30,0.88667,0.95333,-0.06667,-0.1,-0.03667,-0.7303,0,18,12,0.0004,,0.0028,7,True,True
+AOS_vs_ViTS_vp_FP25,viewpoint_n30,SAT - ViT-S,E1_vitl_sat_only,E1_vits_only,FP25,30,0.3,0.33333,-0.03333,-0.16667,0.1,-0.0805,2,25,3,0.833833,,1.0,7,False,False
+AOS_vs_ViTS_vp_F1_25,viewpoint_n30,SAT - ViT-S,E1_vitl_sat_only,E1_vits_only,F1_25,30,0.8891,0.92746,-0.03836,-0.05918,-0.01892,-0.6621,1,15,14,0.0008,,0.0056,7,True,True
+AOS_vs_ViTS_scene_R25,scene_n6,Web - ViT-S,E1_vitl_web_only,E1_vits_only,R25,6,0.92971,0.975,-0.04529,-0.10666,0.00595,-0.5837,1,1,4,0.096381,0.25,0.481905,7,False,False
+AOS_vs_ViTS_scene_FP25,scene_n6,Web - ViT-S,E1_vitl_web_only,E1_vits_only,FP25,6,0.63333,0.33333,0.3,0.03333,0.76667,0.5477,3,3,0,0.031994,0.25,0.223958,7,True,False
+AOS_vs_ViTS_scene_AP50,scene_n6,Web - ViT-S,E1_vitl_web_only,E1_vits_only,AP50,6,0.11644,0.36672,-0.25028,-0.3073,-0.20076,-3.3294,0,0,6,0.0004,0.03125,0.0028,7,True,True
+AOS_vs_ViTS_vp_R25,viewpoint_n30,Web - ViT-S,E1_vitl_web_only,E1_vits_only,R25,30,0.91056,0.95333,-0.04278,-0.07557,-0.01,-0.4578,1,20,9,0.012797,,0.076782,7,True,False
+AOS_vs_ViTS_vp_FP25,viewpoint_n30,Web - ViT-S,E1_vitl_web_only,E1_vits_only,FP25,30,0.63333,0.33333,0.3,-0.03333,0.76667,0.2484,5,23,2,0.132374,,0.926618,7,False,False
+AOS_vs_ViTS_vp_F1_25,viewpoint_n30,Web - ViT-S,E1_vitl_web_only,E1_vits_only,F1_25,30,0.88727,0.92746,-0.04019,-0.06697,-0.01582,-0.551,3,15,12,0.0008,,0.0056,7,True,True
+AOS_vs_ViTS_scene_R25,scene_n6,E8b Prob50 SAT - ViT-S,E8b_pv_prob50_sat_mv,E1_vits_only,R25,6,0.95242,0.975,-0.02257,-0.03939,-0.00667,-0.9055,0,3,3,0.031994,0.25,0.223958,7,True,False
+AOS_vs_ViTS_scene_FP25,scene_n6,E8b Prob50 SAT - ViT-S,E8b_pv_prob50_sat_mv,E1_vits_only,FP25,6,0.43333,0.33333,0.1,-0.06667,0.26667,0.4082,2,3,1,0.24755,0.5,1.0,7,False,False
+AOS_vs_ViTS_scene_AP50,scene_n6,E8b Prob50 SAT - ViT-S,E8b_pv_prob50_sat_mv,E1_vits_only,AP50,6,0.3778,0.36672,0.01108,-0.01364,0.0333,0.339,4,0,2,0.362328,0.4375,1.0,7,False,False
+AOS_vs_ViTS_vp_R25,viewpoint_n30,E8b Prob50 SAT - ViT-S,E8b_pv_prob50_sat_mv,E1_vits_only,R25,30,0.93333,0.95333,-0.02,-0.04,-0.00333,-0.3631,0,26,4,0.032394,,0.16197,7,True,False
+AOS_vs_ViTS_vp_FP25,viewpoint_n30,E8b Prob50 SAT - ViT-S,E8b_pv_prob50_sat_mv,E1_vits_only,FP25,30,0.43333,0.33333,0.1,-0.03333,0.26667,0.208,3,26,1,0.311138,,1.0,7,False,False
+AOS_vs_ViTS_vp_F1_25,viewpoint_n30,E8b Prob50 SAT - ViT-S,E8b_pv_prob50_sat_mv,E1_vits_only,F1_25,30,0.90671,0.92746,-0.02074,-0.04047,-0.00212,-0.3821,1,22,7,0.029194,,0.14597,7,True,False
+AOS_vs_ViTS_scene_R25,scene_n6,E8d PV-WBF SAT - ViT-S,E8d_pv_wbf_sat_mv,E1_vits_only,R25,6,0.96833,0.975,-0.00667,-0.02,0.0,-0.4082,0,5,1,0.685063,1.0,1.0,7,False,False
+AOS_vs_ViTS_scene_FP25,scene_n6,E8d PV-WBF SAT - ViT-S,E8d_pv_wbf_sat_mv,E1_vits_only,FP25,6,0.33333,0.33333,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,7,False,False
+AOS_vs_ViTS_scene_AP50,scene_n6,E8d PV-WBF SAT - ViT-S,E8d_pv_wbf_sat_mv,E1_vits_only,AP50,6,0.36934,0.36672,0.00262,-0.02136,0.02708,0.0795,3,0,3,0.838632,0.6875,1.0,7,False,False
+AOS_vs_ViTS_vp_R25,viewpoint_n30,E8d PV-WBF SAT - ViT-S,E8d_pv_wbf_sat_mv,E1_vits_only,R25,30,0.94667,0.95333,-0.00667,-0.02667,0.01333,-0.1143,1,26,3,0.529494,,1.0,7,False,False
+AOS_vs_ViTS_vp_FP25,viewpoint_n30,E8d PV-WBF SAT - ViT-S,E8d_pv_wbf_sat_mv,E1_vits_only,FP25,30,0.33333,0.33333,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,7,False,False
+AOS_vs_ViTS_vp_F1_25,viewpoint_n30,E8d PV-WBF SAT - ViT-S,E8d_pv_wbf_sat_mv,E1_vits_only,F1_25,30,0.92321,0.92746,-0.00425,-0.01758,0.0076,-0.1221,1,26,3,0.529094,,1.0,7,False,False
+AOS_vs_ViTS_scene_R25,scene_n6,E9c MV-WBF SAT - ViT-S,E9c_mv_wbf_sat,E1_vits_only,R25,6,0.97409,0.975,-0.00091,-0.03758,0.04242,-0.0162,1,3,2,0.907419,1.0,1.0,7,False,False
+AOS_vs_ViTS_scene_FP25,scene_n6,E9c MV-WBF SAT - ViT-S,E9c_mv_wbf_sat,E1_vits_only,FP25,6,0.46667,0.33333,0.13333,0.0,0.33333,0.5505,2,4,0,0.157968,0.5,0.947808,7,False,False
+AOS_vs_ViTS_scene_AP50,scene_n6,E9c MV-WBF SAT - ViT-S,E9c_mv_wbf_sat,E1_vits_only,AP50,6,0.36747,0.36672,0.00075,-0.0255,0.027,0.0199,3,0,3,0.978204,0.96875,1.0,7,False,False
+AOS_vs_ViTS_vp_R25,viewpoint_n30,E9c MV-WBF SAT - ViT-S,E9c_mv_wbf_sat,E1_vits_only,R25,30,0.95,0.95333,-0.00333,-0.02667,0.02333,-0.0464,2,24,4,0.884623,,1.0,7,False,False
+AOS_vs_ViTS_vp_FP25,viewpoint_n30,E9c MV-WBF SAT - ViT-S,E9c_mv_wbf_sat,E1_vits_only,FP25,30,0.46667,0.33333,0.13333,-0.03333,0.4,0.212,3,26,1,0.287542,,1.0,7,False,False
+AOS_vs_ViTS_vp_F1_25,viewpoint_n30,E9c MV-WBF SAT - ViT-S,E9c_mv_wbf_sat,E1_vits_only,F1_25,30,0.9163,0.92746,-0.01115,-0.0297,0.00668,-0.2157,3,21,6,0.221556,,0.886224,7,False,False
+AOS_vs_ViTS_scene_R25,scene_n6,E9d MV-Rescue SAT - ViT-S,E9d_mv_rescue_sat,E1_vits_only,R25,6,0.975,0.975,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,7,False,False
+AOS_vs_ViTS_scene_FP25,scene_n6,E9d MV-Rescue SAT - ViT-S,E9d_mv_rescue_sat,E1_vits_only,FP25,6,0.33333,0.33333,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,7,False,False
+AOS_vs_ViTS_scene_AP50,scene_n6,E9d MV-Rescue SAT - ViT-S,E9d_mv_rescue_sat,E1_vits_only,AP50,6,0.36616,0.36672,-0.00056,-0.01826,0.02124,-0.0208,1,2,3,0.892621,1.0,1.0,7,False,False
+AOS_vs_ViTS_vp_R25,viewpoint_n30,E9d MV-Rescue SAT - ViT-S,E9d_mv_rescue_sat,E1_vits_only,R25,30,0.95333,0.95333,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,7,False,False
+AOS_vs_ViTS_vp_FP25,viewpoint_n30,E9d MV-Rescue SAT - ViT-S,E9d_mv_rescue_sat,E1_vits_only,FP25,30,0.33333,0.33333,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,7,False,False
+AOS_vs_ViTS_vp_F1_25,viewpoint_n30,E9d MV-Rescue SAT - ViT-S,E9d_mv_rescue_sat,E1_vits_only,F1_25,30,0.92746,0.92746,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,7,False,False
+AOS_vs_ViTS_scene_R25,scene_n6,E10a SelAct SAT - ViT-S,E10a_aos_sel_act_sat,E1_vits_only,R25,6,0.975,0.975,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,7,False,False
+AOS_vs_ViTS_scene_FP25,scene_n6,E10a SelAct SAT - ViT-S,E10a_aos_sel_act_sat,E1_vits_only,FP25,6,0.4,0.33333,0.06667,0.0,0.2,0.4082,1,5,0,0.676265,1.0,1.0,7,False,False
+AOS_vs_ViTS_scene_AP50,scene_n6,E10a SelAct SAT - ViT-S,E10a_aos_sel_act_sat,E1_vits_only,AP50,6,0.35556,0.36672,-0.01116,-0.02588,0.0,-0.6011,0,4,2,0.171166,0.5,1.0,7,False,False
+AOS_vs_ViTS_vp_R25,viewpoint_n30,E10a SelAct SAT - ViT-S,E10a_aos_sel_act_sat,E1_vits_only,R25,30,0.95333,0.95333,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,7,False,False
+AOS_vs_ViTS_vp_FP25,viewpoint_n30,E10a SelAct SAT - ViT-S,E10a_aos_sel_act_sat,E1_vits_only,FP25,30,0.4,0.33333,0.06667,0.0,0.16667,0.2628,2,28,0,0.261948,,1.0,7,False,False
+AOS_vs_ViTS_vp_F1_25,viewpoint_n30,E10a SelAct SAT - ViT-S,E10a_aos_sel_act_sat,E1_vits_only,F1_25,30,0.91793,0.92746,-0.00952,-0.02381,0.0,-0.2628,0,28,2,0.261948,,0.886224,7,False,False
+AOS_SAT_vs_Web_Ctrl_scene_R25,scene_n6,E8b SAT-Web Prob50,E8b_pv_prob50_sat_mv,E8b_ctrl_pv_prob50_web_mv,R25,6,0.95242,0.92909,0.02333,0.0,0.05667,0.5715,2,4,0,0.175965,0.5,0.879825,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_FP25,scene_n6,E8b SAT-Web Prob50,E8b_pv_prob50_sat_mv,E8b_ctrl_pv_prob50_web_mv,FP25,6,0.43333,0.46667,-0.03333,-0.1,0.0,-0.4082,0,5,1,0.643071,1.0,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_AP50,scene_n6,E8b SAT-Web Prob50,E8b_pv_prob50_sat_mv,E8b_ctrl_pv_prob50_web_mv,AP50,6,0.3778,0.25246,0.12534,0.10683,0.14184,5.183,6,0,0,0.0004,0.03125,0.002,5,True,True
+AOS_SAT_vs_Web_Ctrl_vp_R25,viewpoint_n30,E8b SAT-Web Prob50,E8b_pv_prob50_sat_mv,E8b_ctrl_pv_prob50_web_mv,R25,30,0.93333,0.91167,0.02167,0.00333,0.04504,0.3544,4,26,0,0.023595,,0.117975,5,True,False
+AOS_SAT_vs_Web_Ctrl_vp_FP25,viewpoint_n30,E8b SAT-Web Prob50,E8b_pv_prob50_sat_mv,E8b_ctrl_pv_prob50_web_mv,FP25,30,0.43333,0.46667,-0.03333,-0.13333,0.06667,-0.1042,1,27,2,0.785843,,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_F1_25,viewpoint_n30,E8b SAT-Web Prob50,E8b_pv_prob50_sat_mv,E8b_ctrl_pv_prob50_web_mv,F1_25,30,0.90671,0.89027,0.01645,0.00319,0.03288,0.3826,6,23,1,0.013197,,0.065985,5,True,False
+AOS_SAT_vs_Web_Ctrl_scene_R25,scene_n6,E8d SAT-Web PV-WBF,E8d_pv_wbf_sat_mv,E8d_ctrl_pv_wbf_web_mv,R25,6,0.96833,0.965,0.00333,0.0,0.01,0.4082,1,5,0,0.685063,1.0,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_FP25,scene_n6,E8d SAT-Web PV-WBF,E8d_pv_wbf_sat_mv,E8d_ctrl_pv_wbf_web_mv,FP25,6,0.33333,0.43333,-0.1,-0.4,0.1,-0.284,1,4,1,0.689462,1.0,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_AP50,scene_n6,E8d SAT-Web PV-WBF,E8d_pv_wbf_sat_mv,E8d_ctrl_pv_wbf_web_mv,AP50,6,0.36934,0.24713,0.12221,0.07189,0.16809,1.8184,6,0,0,0.0004,0.03125,0.002,5,True,True
+AOS_SAT_vs_Web_Ctrl_vp_R25,viewpoint_n30,E8d SAT-Web PV-WBF,E8d_pv_wbf_sat_mv,E8d_ctrl_pv_wbf_web_mv,R25,30,0.94667,0.94167,0.005,-0.01667,0.02833,0.0805,2,27,1,0.729454,,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_FP25,viewpoint_n30,E8d SAT-Web PV-WBF,E8d_pv_wbf_sat_mv,E8d_ctrl_pv_wbf_web_mv,FP25,30,0.33333,0.43333,-0.1,-0.4,0.1,-0.1318,1,28,1,0.725455,,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_F1_25,viewpoint_n30,E8d SAT-Web PV-WBF,E8d_pv_wbf_sat_mv,E8d_ctrl_pv_wbf_web_mv,F1_25,30,0.92321,0.91804,0.00517,-0.01576,0.02552,0.086,3,26,1,0.610678,,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_R25,scene_n6,E9a-E9b SAT-Web Union,E9a_mv_union_sat,E9b_mv_union_web,R25,6,0.95833,0.975,-0.01667,-0.05,0.0,-0.4082,0,5,1,0.637073,1.0,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_FP25,scene_n6,E9a-E9b SAT-Web Union,E9a_mv_union_sat,E9b_mv_union_web,FP25,6,0.4,0.43333,-0.03333,-0.16667,0.1,-0.1695,2,1,3,0.692262,1.0,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_AP50,scene_n6,E9a-E9b SAT-Web Union,E9a_mv_union_sat,E9b_mv_union_web,AP50,6,0.3903,0.36494,0.02536,-0.00905,0.06219,0.5041,4,0,2,0.178364,0.28125,0.356728,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_R25,viewpoint_n30,E9a-E9b SAT-Web Union,E9a_mv_union_sat,E9b_mv_union_web,R25,30,0.94,0.95333,-0.01333,-0.03333,0.0,-0.2628,0,28,2,0.252749,,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_FP25,viewpoint_n30,E9a-E9b SAT-Web Union,E9a_mv_union_sat,E9b_mv_union_web,FP25,30,0.4,0.43333,-0.03333,-0.16667,0.1,-0.0805,2,25,3,0.822635,,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_F1_25,viewpoint_n30,E9a-E9b SAT-Web Union,E9a_mv_union_sat,E9b_mv_union_web,F1_25,30,0.90911,0.91952,-0.01041,-0.02571,0.00238,-0.2527,2,24,4,0.136373,,0.545492,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_R25,scene_n6,E9c SAT-Web MV-WBF,E9c_mv_wbf_sat,E9c_ctrl_mv_wbf_web,R25,6,0.97409,0.95379,0.0203,-0.03,0.09091,0.2455,1,4,1,0.64947,1.0,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_FP25,scene_n6,E9c SAT-Web MV-WBF,E9c_mv_wbf_sat,E9c_ctrl_mv_wbf_web,FP25,6,0.46667,0.5,-0.03333,-0.1,0.0,-0.4082,0,5,1,0.687862,1.0,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_AP50,scene_n6,E9c SAT-Web MV-WBF,E9c_mv_wbf_sat,E9c_ctrl_mv_wbf_web,AP50,6,0.36747,0.21963,0.14784,0.1094,0.18053,2.941,6,0,0,0.0004,0.03125,0.002,5,True,True
+AOS_SAT_vs_Web_Ctrl_vp_R25,viewpoint_n30,E9c SAT-Web MV-WBF,E9c_mv_wbf_sat,E9c_ctrl_mv_wbf_web,R25,30,0.95,0.92278,0.02722,-0.01333,0.08167,0.1968,3,24,3,0.286743,,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_FP25,viewpoint_n30,E9c SAT-Web MV-WBF,E9c_mv_wbf_sat,E9c_ctrl_mv_wbf_web,FP25,30,0.46667,0.5,-0.03333,-0.13333,0.06667,-0.1042,1,27,2,0.765047,,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_F1_25,viewpoint_n30,E9c SAT-Web MV-WBF,E9c_mv_wbf_sat,E9c_ctrl_mv_wbf_web,F1_25,30,0.9163,0.89856,0.01774,-0.01031,0.05634,0.1842,5,21,4,0.30034,,0.90102,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_R25,scene_n6,E10a-E10b SelAct SAT-Web,E10a_aos_sel_act_sat,E10b_aos_sel_act_web,R25,6,0.975,0.975,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_FP25,scene_n6,E10a-E10b SelAct SAT-Web,E10a_aos_sel_act_sat,E10b_aos_sel_act_web,FP25,6,0.4,0.36667,0.03333,0.0,0.1,0.4082,1,5,0,0.676265,1.0,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_scene_AP50,scene_n6,E10a-E10b SelAct SAT-Web,E10a_aos_sel_act_sat,E10b_aos_sel_act_web,AP50,6,0.35556,0.35936,-0.0038,-0.01139,0.0,-0.4082,0,5,1,0.685063,1.0,0.685063,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_R25,viewpoint_n30,E10a-E10b SelAct SAT-Web,E10a_aos_sel_act_sat,E10b_aos_sel_act_web,R25,30,0.95333,0.95333,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_FP25,viewpoint_n30,E10a-E10b SelAct SAT-Web,E10a_aos_sel_act_sat,E10b_aos_sel_act_web,FP25,30,0.4,0.36667,0.03333,0.0,0.1,0.1826,1,29,0,0.717457,,1.0,5,False,False
+AOS_SAT_vs_Web_Ctrl_vp_F1_25,viewpoint_n30,E10a-E10b SelAct SAT-Web,E10a_aos_sel_act_sat,E10b_aos_sel_act_web,F1_25,30,0.91793,0.92269,-0.00476,-0.01429,0.0,-0.1826,0,29,1,0.717457,,1.0,5,False,False
+AOS_order_scene_R25,scene_n6,E8d PV-WBF - E9c MV-WBF,E8d_pv_wbf_sat_mv,E9c_mv_wbf_sat,R25,6,0.96833,0.97409,-0.00576,-0.04667,0.02515,-0.1163,2,3,1,0.810238,1.0,0.810238,1,False,False
+AOS_order_scene_FP25,scene_n6,E8d PV-WBF - E9c MV-WBF,E8d_pv_wbf_sat_mv,E9c_mv_wbf_sat,FP25,6,0.33333,0.46667,-0.13333,-0.33333,0.0,-0.5505,0,4,2,0.157968,0.5,0.157968,1,False,False
+AOS_order_scene_AP50,scene_n6,E8d PV-WBF - E9c MV-WBF,E8d_pv_wbf_sat_mv,E9c_mv_wbf_sat,AP50,6,0.36934,0.36747,0.00187,-0.01876,0.02525,0.0614,2,0,4,0.894221,0.8125,0.894221,1,False,False
+AOS_order_vp_R25,viewpoint_n30,E8d PV-WBF - E9c MV-WBF,E8d_pv_wbf_sat_mv,E9c_mv_wbf_sat,R25,30,0.94667,0.95,-0.00333,-0.03667,0.02333,-0.0375,3,25,2,0.889822,,0.889822,1,False,False
+AOS_order_vp_FP25,viewpoint_n30,E8d PV-WBF - E9c MV-WBF,E8d_pv_wbf_sat_mv,E9c_mv_wbf_sat,FP25,30,0.33333,0.46667,-0.13333,-0.4,0.03333,-0.212,1,26,3,0.287542,,0.287542,1,False,False
+AOS_order_vp_F1_25,viewpoint_n30,E8d PV-WBF - E9c MV-WBF,E8d_pv_wbf_sat_mv,E9c_mv_wbf_sat,F1_25,30,0.92321,0.9163,0.0069,-0.01808,0.02983,0.1013,6,21,3,0.532294,,0.532294,1,False,False
