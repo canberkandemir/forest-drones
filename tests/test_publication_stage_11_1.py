@@ -81,20 +81,12 @@ def test_stage_11_1_roadmap_novelty_and_preservation() -> None:
         assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == summary[key], rel
 
     roadmap = _read_csv(PUB / "publication_research_roadmap.csv")
-    assert [r["stage_id"] for r in roadmap] == [f"11.{i}" for i in range(1, 14)]
-    assert roadmap[0]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[1]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[2]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[3]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[4]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[5]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[6]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[7]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[8]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[9]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
-    assert roadmap[10]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
+    assert [r["stage_id"] for r in roadmap] == [f"11.{i}" for i in range(1, 13)] + ["11.12A", "11.13"]
+    for idx in range(11):
+        assert roadmap[idx]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
     assert roadmap[11]["status"] == "COMPLETED_AWAITING_APPROVAL"
-    assert all(r["status"] == "PLANNED" for r in roadmap[12:])
+    assert roadmap[12]["status"] == "COMPLETED_AWAITING_APPROVAL"
+    assert roadmap[13]["status"] == "PLANNED"
 
     assert len(_read_csv(PUB / "publication_novelty_matrix.csv")) == 6
     assert len(_read_csv(PUB / "closest_publication_comparison.csv")) >= 15

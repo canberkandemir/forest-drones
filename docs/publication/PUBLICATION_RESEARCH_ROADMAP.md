@@ -2,7 +2,7 @@
 
 Post-internship publication extension initiated on December 23, 2026 following the conversation between Canberk Kandemir and Dr. Davide Baroli. This roadmap is **strictly separate** from the completed and preserved internship handover (`Stages 1–10.12`, anchored at `main @ 8cb3bec` and [`MASTER_RESEARCH_ROADMAP_2026-12-10.md`](../planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md)).
 
-> **Stage 11.12 Status:** `COMPLETED_AWAITING_APPROVAL` ([closure ledger](stage_11_12/stage_11_12_closure_summary.json) · [updated brief](stage_11_11/davide_results_brief.md)). Stages `11.1`–`11.11` are `COMPLETED`. Zero lock breach; Plan B (Elsevier EAAI) set primary, Plan A (IEEE GRSL) retained secondary. Pending external-only items (`ViT-7B SAT-493M`, optional 5-seed RTX ConvNeXt, Davide's custom `"layer up"` arch) clearly isolated as `pending_gpu_check`.
+> **Stage 11.12 & 11.12A Status:** `COMPLETED_AWAITING_APPROVAL` ([11.12 closure](stage_11_12/stage_11_12_closure_summary.json) · [11.12A report](stage_11_12a_dinovtree_multiview_fusion_report.md) · [updated brief](stage_11_11/davide_results_brief.md)). Stages `11.1`–`11.11` are `COMPLETED`. Zero lock breach; frozen winner (`vits16_pseudo_16c7, a64`) unchanged. Plan B (Elsevier EAAI) primary, Plan A (IEEE GRSL) secondary. Pending external-only items (`ViT-7B SAT-493M`, optional 5-seed RTX ConvNeXt, Davide's custom `"layer up"` arch) isolated as `pending_gpu_check`.
 
 > [!IMPORTANT]
 > **Independent Execution & Ownership Policy (Updated Dec 23, 2026):** All publication research stages (`11.2–11.10`), including **Cross-Modal Teacher–Student Self-Distillation (`11.6`)** and **Contrastive Distillation Loss (`11.7`)**, are designed, implemented, calibrated, and executed **independently** on local Apple M4 MPS hardware or portable Linux/CUDA scripts. Any architecture code, specification review, or GPU access offered by Dr. Davide Baroli is treated as **optional support/acceleration**, never as a blocking dependency.
@@ -45,6 +45,7 @@ To avoid conflating explicit supervisor requests with internal scientific contro
 | **11.10** | Final Publication Benchmark and Model Selection | Publication assembly | Canberk & Davide | **COMPLETED** |
 | **11.11** | IEEE GRSL and Elsevier EAAI Publication Preparation | Publication workflow | Canberk & Davide | **COMPLETED** |
 | **11.12** | Manuscript Writing and Supervisor Review | Publication workflow | Canberk & Davide | **COMPLETED · AWAITING APPROVAL** |
+| **11.12A** | DINOvTree-Assisted RGB–Thermal Multi-View Fusion | Scientific extension (isolated) | Canberk (review: Davide) | **COMPLETED · AWAITING APPROVAL** |
 | **11.13** | Submission and Peer Review | Publication workflow | Canberk & Davide | PLANNED |
 
 Full machine-readable metadata and Go/No-Go gates reside in [`publication_research_roadmap.csv`](publication_research_roadmap.csv) and [`publication_experiment_plan.csv`](publication_experiment_plan.csv).
