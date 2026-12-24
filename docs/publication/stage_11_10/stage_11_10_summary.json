@@ -1,0 +1,47 @@
+{
+  "stage": "11.10",
+  "experiment_id": "publication_stage_11_10_model_selection_freeze",
+  "status": "completed_awaiting_approval",
+  "elapsed_seconds": 192.89,
+  "new_training_executed": false,
+  "new_inference_executed": false,
+  "protected_test_accessed": false,
+  "airesq_zip_reopened": false,
+  "manuscript_writing_started": false,
+  "primary_winner": "vits16_pseudo_16c7",
+  "n_systems_in_matrix": 15,
+  "n_claims_audited": 16,
+  "claim_verdict_counts": {
+    "CONFIRMED_CORE": 7,
+    "COMPLEMENTARY_SPECIALIZED": 5,
+    "DOWNGRADED_UNSUPPORTED": 4
+  },
+  "grsl_budget": {
+    "tables": 3,
+    "figures": 4,
+    "visual_pages_budgeted": 2.1,
+    "total_target_pages": 5.0
+  },
+  "eaai_budget": {
+    "tables": 6,
+    "figures": 8
+  },
+  "workbook_sheets": 87,
+  "workbook_out_sha256": "ea3357df7c428ef1eccb3419f67129a5b6398ddcd18631d285a98dcdbfb519e8",
+  "preserved_workbooks_sha256": {
+    "116-sheet": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+    "Stage 11.2": "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991",
+    "Stage 11.3": "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16",
+    "Stage 11.4": "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c",
+    "Stage 11.5": "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81",
+    "Stage 11.6": "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24",
+    "Stage 11.7": "8616a8e1a278f4d66a9a9037953b84bb2b64d12dd153b32c1f0f0aab21e1d512",
+    "Stage 11.8": "f76dd23a59b450b028841852795aefe1aa682945f4d0df2d4e8ceeca6b7a5f8a",
+    "Stage 11.9": "26872f5ce3f538ecf0a45ff6eacd68d3550be41bd430b90fc26864fdd3ef74e6"
+  },
+  "figures": [
+    "fig1_frozen_model_selection_matrix.png",
+    "fig2_claim_evidence_verdict_map.png"
+  ],
+  "wandb_run_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/jf1sryv3"
+}

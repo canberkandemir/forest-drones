@@ -1,0 +1,22 @@
+venue,item_type,item_id,title,source_artifact,page_allocation,pages_budgeted
+Plan A (IEEE GRSL),Table,Table I,Frozen Model Selection & Real AOS/IR Core Matrix,docs/publication/stage_11_10/final_benchmark_matrix.csv,p.3,0.35
+Plan A (IEEE GRSL),Table,Table II,Holm-Bonferroni Paired Tests & Multi-Seed Stability,docs/publication/stage_11_9/paired_bootstrap_holm_ci.csv + multiseed_summary.csv,p.4,0.30
+Plan A (IEEE GRSL),Table,Table III,POP Cross-Dataset & Historical AIResQ Limits,docs/publication/stage_11_9/external_benchmark_provenance.csv,p.4,0.20
+Plan A (IEEE GRSL),Figure,Fig. 1,DINOv3 + Dino U-Net + MR-25 Pipeline & Supervision Contrast,docs/publication/stage_11_8/02_noncircular_boundary_metrics_box_vs_pseudo.png (adapted vector),p.2,0.35
+Plan A (IEEE GRSL),Figure,Fig. 2,Paired Forest Plot (Raw vs. Holm-Bonferroni CIs),outputs/stage11_9_validation_ablation/figures/fig1_paired_forest_plot_holm.png,p.3,0.35
+Plan A (IEEE GRSL),Figure,Fig. 3,cal100 HPO Stability & 3-Seed Variance (min_area=64 Fix),outputs/stage11_9_validation_ablation/figures/fig4_calibration_bootstrap_sensitivity.png,p.4,0.30
+Plan A (IEEE GRSL),Figure,Fig. 4,Cross-Benchmark Pareto Landscape & POP Domain Shift,outputs/stage11_9_validation_ablation/figures/fig7_publication_pareto_landscape.png,p.5,0.25
+Plan B (Elsevier EAAI),Table,Table 1,Complete 15-System Benchmark Matrix (Stages 11.2-11.9 + MR-28),docs/publication/stage_11_10/final_benchmark_matrix.csv,Sec. 4.1,0.60
+Plan B (Elsevier EAAI),Table,Table 2,"Backbone Factorial & Efficiency (ViT-S, ViT-L Web/SAT, ConvNeXt-T)",docs/publication/stage_11_3/ + stage_11_5/,Sec. 4.2,0.45
+Plan B (Elsevier EAAI),Table,Table 3,DINOvTree-B RGB Transfer vs. IR/AOS Null Control,docs/publication/stage_11_4/rgb_4arm_results.csv + ir_4arm_results.csv,Sec. 4.3,0.40
+Plan B (Elsevier EAAI),Table,Table 4,"Distillation 5-Arm Ablation (Arm 0, 1, 1b, 2, 2b) + O6 Guard",docs/publication/stage_11_6/ + stage_11_7/,Sec. 4.4,0.50
+Plan B (Elsevier EAAI),Table,Table 5,"3-Tier Boundary, Occlusion & IR Fragmentation Diagnostics",docs/publication/stage_11_8/synthetic_boundary_summary.csv + ir_val600_proxy_diagnostics.csv,Sec. 4.5,0.50
+Plan B (Elsevier EAAI),Table,Table 6,"Claim-Evidence Audit, Holm-Bonferroni & External Domain Shift",docs/publication/stage_11_10/claim_evidence_audit.csv,Sec. 5,0.60
+Plan B (Elsevier EAAI),Figure,Fig. 1,Architecture Matrix: ViT-S / ViT-L / ConvNeXt-T / KD / MR-25,stage_11_5/01_architecture_vit_vs_convnext.png + stage_11_7/01_contrastive_kd_architecture_and_fn_guard.png,Sec. 3,0.50
+Plan B (Elsevier EAAI),Figure,Fig. 2,4-Factor Marginal Ablation Decomposition Waterfall,outputs/stage11_9_validation_ablation/figures/fig2_four_factor_ablation_waterfall.png,Sec. 4.1,0.45
+Plan B (Elsevier EAAI),Figure,Fig. 3,Paired Bootstrap Forest Plot (Raw vs. Holm-Bonferroni CIs),outputs/stage11_9_validation_ablation/figures/fig1_paired_forest_plot_holm.png,Sec. 4.2,0.50
+Plan B (Elsevier EAAI),Figure,Fig. 4,3-Seed Stability & cal100 Bootstrap HPO Sensitivity,outputs/stage11_9_validation_ablation/figures/fig3_multiseed_stability.png + fig4_calibration_bootstrap_sensitivity.png,Sec. 4.4,0.50
+Plan B (Elsevier EAAI),Figure,Fig. 5,Tier 2 Synthetic Occlusion Sweep & Blind-Spot Separation,outputs/stage11_8_boundary_occlusion/figures/01_synthetic_occlusion_curves_9models.png + 03_blocked_ray_vs_thermal_contrast_separation.png,Sec. 4.5,0.50
+Plan B (Elsevier EAAI),Figure,Fig. 6,Tier 3A/3B IR Fragmentation & Empty-Forest Hotspot Clutter,outputs/stage11_8_boundary_occlusion/figures/05_ir_val600_fp_taxonomy_and_fragmentation.png + 06_aos_min_area_48_vs_64_and_empty_sources.png,Sec. 4.5,0.50
+Plan B (Elsevier EAAI),Figure,Fig. 7,POP dev200 Zero-Shot vs. Flight-Disjoint Recalibration & Sequence Variance,outputs/stage11_9_validation_ablation/figures/fig5_pop_cross_dataset_transfer.png + fig6_ir_sequence_and_aos_scene_variance.png,Sec. 4.6,0.50
+Plan B (Elsevier EAAI),Figure,Fig. 8,Frozen Model Selection Matrix & Claim-Evidence Verdict Map,outputs/stage11_10_model_selection_freeze/figures/fig1_frozen_model_selection_matrix.png + fig2_claim_evidence_verdict_map.png,Sec. 5,0.50

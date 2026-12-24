@@ -2,7 +2,7 @@
 
 Post-internship publication extension initiated on December 23, 2026 following the conversation between Canberk Kandemir and Dr. Davide Baroli. This roadmap is **strictly separate** from the completed and preserved internship handover (`Stages 1–10.12`, anchored at `main @ 8cb3bec` and [`MASTER_RESEARCH_ROADMAP_2026-12-10.md`](../planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md)).
 
-> **Stage 11.9 Status:** `COMPLETED_AWAITING_APPROVAL` ([report](stage_11_9_validation_ablation_report.md)). Stages `11.1`–`11.8` are `COMPLETED`. Zero protected `TEST` splits accessed; zero Stage 11.10 final freeze or manuscript writing started. Explicit researcher approval is required before starting **Stage 11.10 — Final Publication Benchmark and Model Selection**.
+> **Stage 11.10 Status:** `COMPLETED_AWAITING_APPROVAL` ([freeze memo](stage_11_10_model_selection_freeze.md)). Stages `11.1`–`11.9` are `COMPLETED`. Zero new training, zero protected `TEST` splits accessed, zero LaTeX manuscript writing started. Explicit researcher approval is required before starting **Stage 11.11 — IEEE GRSL and Elsevier EAAI Publication Preparation**.
 
 > [!IMPORTANT]
 > **Independent Execution & Ownership Policy (Updated Dec 23, 2026):** All publication research stages (`11.2–11.10`), including **Cross-Modal Teacher–Student Self-Distillation (`11.6`)** and **Contrastive Distillation Loss (`11.7`)**, are designed, implemented, calibrated, and executed **independently** on local Apple M4 MPS hardware or portable Linux/CUDA scripts. Any architecture code, specification review, or GPU access offered by Dr. Davide Baroli is treated as **optional support/acceleration**, never as a blocking dependency.
@@ -41,8 +41,8 @@ To avoid conflating explicit supervisor requests with internal scientific contro
 | **11.6** | Cross-Modal Teacher–Student Self-Distillation | **Principal supervisor request (Test 2)** | Canberk (optional code/GPU: Davide) | **COMPLETED** |
 | **11.7** | Contrastive Distillation Loss | **Principal supervisor request (Test 2)** | Canberk (optional code/GPU: Davide) | **COMPLETED** |
 | **11.8** | Boundary Detection and Occlusion Analysis | Scientific control | Canberk | **COMPLETED** |
-| **11.9** | Independent Validation and Statistical Ablation | Scientific control | Canberk (optional review: Davide) | **COMPLETED · AWAITING APPROVAL** |
-| **11.10** | Final Publication Benchmark and Model Selection | Publication assembly | Canberk & Davide | PLANNED |
+| **11.9** | Independent Validation and Statistical Ablation | Scientific control | Canberk (optional review: Davide) | **COMPLETED** |
+| **11.10** | Final Publication Benchmark and Model Selection | Publication assembly | Canberk & Davide | **COMPLETED · AWAITING APPROVAL** |
 | **11.11** | IEEE GRSL and Elsevier EAAI Publication Preparation | Publication workflow | Canberk & Davide | PLANNED |
 | **11.12** | Manuscript Writing and Supervisor Review | Publication workflow | Canberk & Davide | PLANNED |
 | **11.13** | Submission and Peer Review | Publication workflow | Canberk & Davide | PLANNED |
