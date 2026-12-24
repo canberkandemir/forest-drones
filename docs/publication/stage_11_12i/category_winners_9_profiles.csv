@@ -1,0 +1,10 @@
+category,primary_winner,primary_metric,budget_ok,runner_up,status_note
+Standalone RGB,YOLO11s train5000 (holdout1200),"R50=0.9062, AP50=0.9027, FP50=0.3367",True,"DINOvTree-B QT (eval200: FP50=0.2250, AP50=0.6369)",Separate splits; exposed folders; weak aerial transfer
+Standalone Thermal,11.12C E4a WBF ViT-S+SAT (a64),"R50=0.9733, AP50=0.9566, FP50=0.2883",True,"LoRA FCOS train3000 (R50=0.9983, FP=0.365) | Arm 3",Different train sizes (400 vs 3000) kept separate
+AOS Thermal Multi-View,ViT-S 16C.7 + MR-25 [FROZEN],"R25m=0.9844, FROC25=0.9948, emp=0.0",True,11.12F E12a (0.9844/0.5773) | E10a (0.9896/0.4794),Frozen unchanged; E12a/Arm 3 optional promo
+AOS RGB-Thermal Multi-View,11.12G E11a [E12a+LoRA P2b R],"R25m=0.9844, AP50=0.7126, FP25=0.3667",True,MR-28 E4 (0.9896/0.5847) | 11.12G E9a (0.9479/0.8630),3-pt Pareto; Slice A emp=0.64-0.83 on 1-shot
+Maximum Recall,MR-28 E3/E4 & 11.12F E10a (AOS),AOS R25m=0.9896 | IR E7c R50=0.9817,True,16C.7 & 11.12F E12a & 11.12G E11a (0.9844),Thermal-only E10a matches RGB-T recall
+Maximum Localization,11.12G E9a [P1 F→MV] (AOS),"AP50=0.8630, AP75=0.1427, FP25=0.4000",True,11.12F E9b (0.6597) | IR 11.12C E7c AP75=0.8556,MR-28 P1a (0.9080) FAILS budget (FP=0.4667)
+False-Positive Reduction,11.12B E6a/b 50/50 (IR) | 16C.7 (AOS),IR FP50=0.2200 | AOS emp_FP=0.0000,True,11.12B E10 CTRL (0.1550) | 11.12H E3 (0.2833),Cross-modal AND collapses AOS R25 (0.13-0.16)
+Cross-Dataset Generalization,No universal winner (shift unsolved),POP ZS FP=0.61-4.57 | AIResQ R50≤0.029,False,"11.12H E3 (best ZS F1=0.2434, FP=1.26) | CNX recal","Only CNX recal meets 0.425 (FP=0.315, R50=0.177)"
+Computational Efficiency,"ViT-S 16C.7 / Arm 3 (0-cost, 22.4 ms)",CNX 20.1 ms | E12a 31.5 ms | E11a 33.6 ms,True,SelAct: 11.12C 1.75x | 11.12H 1.52x IR / 1.28x AOS,Shared-BB saves vs indep; CNX has no sharing

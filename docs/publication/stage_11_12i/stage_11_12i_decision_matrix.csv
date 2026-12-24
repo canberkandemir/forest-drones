@@ -1,0 +1,9 @@
+candidate,stage,decision,frozen_winner_changed,rationale
+"DINOv3 ViT-S/16 Web + Dino U-Net (16C.7, a64) + MR-25",16C.7 / 11.10,RETAIN_FROZEN_PRIMARY_WINNER,False,"Unreplaced unimodal AOS thermal SAR Pareto winner (R25m=0.9844, FROC25=0.9948, FP=0.3333, emp=0.0, 22.39 ms)."
+11.12F E12a: Orig+Arm 3 [MV→Ref] Nested LOSO,11.12F,OPTIONAL_PROMOTION_AWAITING_APPROVAL,False,"Exact R25m=0.9844 (0/0 TPs), +20.09 pp R50, +0.2630 AP50 (p_holm=0.0044), +40.5% shared-BB latency."
+11.12G E11a: E12a+RGB LoRA [Tri-Branch Rescue],11.12G,OPTIONAL_PROMOTION_AWAITING_APPROVAL,False,"Best balanced multimodal pipeline: R25m=0.9844, R50=0.8554, AP50=0.7126, FP=0.3667, emp=0.0 (33.64 ms)."
+11.12G E9a: Arm 3+RGB LoRA [P1 F→MV],11.12G,OPTIONAL_SPECIALIST_MAX_LOC,False,"Budget-compliant loc record: AP50=0.8630, AP75=0.1427, R50=0.8734, FP=0.4000, R25m=0.9479 (57.39 ms)."
+11.12D Arm 3: SAT-493M→ViT-S KD (0-overhead),11.12D,OPTIONAL_SPECIALIST_0_OVERHEAD,False,"Zero extra inference cost; AOS AP50=0.6111 (6/6), emp=0.0, IR R50=0.9617; trades R25m=0.9375."
+11.12C E4a: WBF ViT-S+ViT-L SAT (IR),11.12C,OPTIONAL_SPECIALIST_IR_RECALL,False,"IR R50=0.9733, AP50=0.9566, FP50=0.2883; beats ViT-S & Web Ctrl (p_holm=0.0048-0.0312)."
+11.12B E6a/b: ViT-S+ConvNeXt 50/50 (IR),11.12B,OPTIONAL_SPECIALIST_IR_FP_CUT,False,"Lowest non-CTRL IR FP50=0.2200 (p_holm=0.0032), AP75=0.8344, F1=0.8790."
+11.12H E3: Arm 3+ConvNeXt 50/50 (IR/POP ZS),11.12H,OPTIONAL_SPECIALIST_POP_ZS,False,"Cuts Arm 3 IR FP50 0.380→0.283 & beats 11.12B E2 on POP ZS (+2.54 pp/-0.250 FP, p_holm=0.0012)."

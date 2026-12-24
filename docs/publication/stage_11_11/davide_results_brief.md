@@ -65,15 +65,15 @@
 | Venue priority (`Plan B` first) | `verified` | **Primary:** EAAI (`6T+8F`, `10–14` pp) · **Secondary:** GRSL (`3T+4F`, `≤5` pp) |
 | `C13–C16`, `SAT-439M` literal, `WAN 2.2` | `dropped` | Downgraded claims, typo alias, and unscoped B200 stream excluded |
 
-## 6. Stage 11.12A–11.12E Combined Selection (`129`-sheet wb `920f11bb...`, W&B `pyj4xjr2`)
+## 6. Stage 11.12A–11.12I Final Closure (`165`-sheet wb `14ea8284...`, W&B `orju0shv`)
 
 | Profile | Winner (`≤0.425 FP`) | Key Metrics | Note |
 |---|---|---|---|
-| AOS Thermal MV | **`ViT-S 16C.7` [FROZEN]** | `R25m=0.9844, FROC25=0.9948, emp=0.0` | `E10a` `1.75×` faster (`89.5 ms`) |
-| AOS RGB–T MV | `MR-28 B P2b Rescue` | `R25m=0.9896, AP50=0.5558, FP=0.3333` | `11.12A E` NS (`p_holm=1.0`) |
-| Max Loc (0-cost) | `11.12D Arm 3 (SAT KD)` | `AP50=0.6111, R50=0.7187, emp=0.0` | `R25m=0.9375`; `P1a` FP=`0.467` |
-| IR Recall+FP | `11.12C E4a WBF SAT` | `R50=0.9733, FP50=0.2883, AP75=0.8223` | Beats `ViT-S` & `Web Ctrl` |
-| IR FP Reduction | `11.12B E6a/b Blend50` | `FP50=0.2200, AP75=0.8344, F1=0.8790` | POP ZS FP `2.90→1.51` |
-| Cross-Dataset | No universal winner | `POP ZS FP=0.61–4.57`, `AIResQ≤0.029` | CNX recal `FP=0.315` only |
+| Standalone RGB | `YOLO11s train5000` | `R50=0.9062, AP50=0.9027, FP=0.3367` | Separate splits |
+| Standalone IR | `11.12C E4a WBF SAT` | `R50=0.9733, AP50=0.9566, FP=0.2883` | `400` vs `3000` sep |
+| AOS Thermal MV | **`ViT-S 16C.7` [FROZEN]** | `R25m=0.9844, FROC25=0.9948, emp=0.0` | `E12a`: `AP50=0.5773` |
+| AOS RGB–T MV | `11.12G E11a Tri-Branch` | `R25m=0.9844, AP50=0.7126, FP=0.3667` | `E9a`: `AP50=0.8630` |
+| IR FP / POP ZS | `11.12B E6a` / `11.12H E3` | `IR FP=0.220` \| `E3 -0.250 POP FP` | `POP ZS` unsolved |
+| Compute Eff. | `16C.7 / Arm 3 (22.4 ms)` | `E12a 31.5` \| `E11a 33.6` \| `CNX 20.1` | `SelAct 1.28-1.75×` |
 
-- **Status:** `C01–C26` (`11/11/4`) · `frozen_winner_changed=false` · optional promotions await approval · stopped before `11.13`.
+- **Status:** `C01–C34` (`15/15/4`) · `NEG-01..NEG-14` · `frozen_winner_changed=false` · stopped before `11.13`.

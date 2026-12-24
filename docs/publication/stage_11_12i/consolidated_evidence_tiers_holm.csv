@@ -1,0 +1,17 @@
+stage,contrast,metric,n_units,diff,ci_low,ci_high,p_raw,p_exact_signflip,p_holm,sig_holm_05,evidence_tier
+11.9,Pseudo−Box,R25,6,0.57516,0.372,0.78159,0.0004,0.03125,0.003199,True,statistically_supported_exploratory_dev
+11.9,ViT-L SAT−Web,R50,600,0.04333,0.025,0.06333,0.0004,,0.009598,True,statistically_supported_exploratory_dev
+11.12A,CTRL_strict_and - A_thermal,R25,6,-0.76689,-0.89462,-0.628,0.0004,0.03125,0.0028,True,statistically_supported_exploratory_dev
+11.12B,E6a ProbW - ViT-S,fp_per_img,600,-0.08667,-0.12333,-0.05333,0.0004,,0.0032,True,statistically_supported_exploratory_dev
+11.12C,E4a WBF SAT - ViT-S,recall,600,0.01833,0.00667,0.03,0.0012,,0.006,True,statistically_supported_exploratory_dev
+11.12C,E8b Prob50 SAT - ViT-S,AP50,6,0.01108,-0.01364,0.0333,0.362328,0.4375,1.0,False,non_significant_or_negative
+11.12D,Arm3 - Arm0,AP50,6,0.38734,0.2196,0.56076,0.0004,0.03125,0.0012,True,statistically_supported_exploratory_dev
+11.12D,Arm3 - Arm6 (Web),fp_per_img,600,-0.11833,-0.15833,-0.08,0.0004,,0.0016,True,statistically_supported_exploratory_dev
+11.12F,E12a Nested - E1,AP50,6,0.26882,0.105,0.44423,0.0004,0.0625,0.0044,True,descriptive_bootstrap_only_exact_ns
+11.12F,E12a Nested - E2 Arm3,R25,30,0.04944,0.02,0.08222,0.0004,,0.0012,True,statistically_supported_exploratory_dev
+11.12G,E11a E12a+LoRA R - E3 MR28,AP50,6,0.16614,0.06673,0.26917,0.0004,0.0625,0.0016,True,descriptive_bootstrap_only_exact_ns
+11.12G,E5 Arm3+LoRA R - E3 MR28,AP50,6,0.18098,0.08962,0.27424,0.0004,0.03125,0.0016,True,statistically_supported_exploratory_dev
+11.12H,E3 Prob50 - E1b Arm3,fp_per_img,600,-0.09667,-0.12667,-0.06833,0.0004,,0.0028,True,statistically_supported_exploratory_dev
+11.12H,E3 Arm3+CNX50 - E2 Orig+CNX50,fp_per_img,600,0.06333,0.03667,0.09167,0.0004,,0.0016,True,statistically_supported_exploratory_dev
+11.12H,E11a PV50 - E1b Arm3,AP50,6,-0.16029,-0.20634,-0.11268,0.0004,0.03125,0.0024,True,statistically_supported_exploratory_dev
+11.12H,E9 CTRL Agree - E1b Arm3,recall,600,-0.01,-0.02,-0.00167,0.031594,,0.221158,False,non_significant_or_negative

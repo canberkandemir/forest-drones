@@ -1,0 +1,11 @@
+frontier,system_id,display,source_stage,AOS_R25_micro,AOS_AP50,is_pareto,IR_R50,IR_FP50
+AOS_Thermal_R25_vs_AP50,11_12f_e10a_nms,11.12F E10a: Orig+Arm3 NMS [MV→F],11.12F,0.9896,0.4794,True,,
+AOS_Thermal_R25_vs_AP50,11_12f_e12a_recpres,11.12F E12a: Orig+Arm3 [MV→Ref],11.12F,0.9844,0.5773,True,,
+AOS_Thermal_R25_vs_AP50,11_12f_e9b_max,11.12F E9b: Orig+Arm3 Prob Max→MV,11.12F,0.9531,0.6597,True,,
+AOS_Multimodal_R25_vs_AP50,mr28_e4_wbf,MR-28 B: LoRA FCOS + Th [P2b WBF],MR-28 / 11.12A,0.9896,0.5847,True,,
+AOS_Multimodal_R25_vs_AP50,11_12g_e11a_tri,11.12G E11a: E12a+LoRA [Tri-Branch],11.12G,0.9844,0.7126,True,,
+AOS_Multimodal_R25_vs_AP50,11_12g_e9a_p1,11.12G E9a: Arm3+LoRA [P1 F→MV],11.12G,0.9479,0.8630,True,,
+IR_val600_R50_vs_FP50,11_12b_e10_ctrl,11.12B E10 CTRL: Same-Modality Agree,11.12B,,,True,0.9567,0.1550
+IR_val600_R50_vs_FP50,11_12c_e4a_wbf,11.12C E4a: WBF ViT-S+SAT (w=0.40),11.12C,,,True,0.9733,0.2883
+IR_val600_R50_vs_FP50,11_12c_e7c_max,11.12C E7c/E8c: ProbMax ViT-S+SAT,11.12C,,,True,0.9817,0.3767
+IR_val600_R50_vs_FP50,11_12h_e3_prob50,11.12H E3: Arm3+CNX 50/50,11.12H,,,True,0.9583,0.2833
