@@ -1,0 +1,104 @@
+{
+  "stage": "11.8",
+  "experiment_id": "publication_stage_11_8_boundary_occlusion",
+  "status": "completed_awaiting_approval",
+  "retraining_executed": false,
+  "otsu_used_as_boundary_gt": false,
+  "protected_splits_locked": ["ForestPersonsIR test1376", "AOS F0-F7/F9/F11"],
+  "boundary_metrics": {
+    "boundary_width_px": 2,
+    "bf1_tolerance_px": 2.0,
+    "glare_quantile": 0.90,
+    "prob_mask_threshold": 0.30,
+    "ir_eval_config": {"mask_threshold": 0.30, "min_area": 64, "score_aggregation": "p90", "score_threshold": 0.99},
+    "aos_eval_min_areas": [48, 64]
+  },
+  "synthetic_mr29_sweep": {
+    "occ_levels": [0.0, 0.2, 0.4, 0.6, 0.75, 0.85, 0.95],
+    "seeds_per_level": 4,
+    "num_views": 16,
+    "num_persons": 3,
+    "base_seed": 20261224,
+    "low_contrast_occ00_scenes": 4,
+    "hot310k_occ00_scenes": 4,
+    "altitude_m": 35.0,
+    "fov_deg": 50.0,
+    "aperture_radius_m": 5.5,
+    "img_size": [512, 512]
+  },
+  "models": [
+    {
+      "model_id": "vits16_pseudo_16c7",
+      "display": "ViT-S Web Pseudo (16C.7)",
+      "family": "vits16",
+      "ckpt_rel": "outputs/phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+      "mode": "single"
+    },
+    {
+      "model_id": "vits16_box_16c7",
+      "display": "ViT-S Web Box-Mask (16C.7)",
+      "family": "vits16",
+      "ckpt_rel": "outputs/phase16c6_dino_unet_thermal/dino_unet_box_mask/dino_unet_trainable.pt",
+      "mode": "single"
+    },
+    {
+      "model_id": "vitl16_sat_11_2",
+      "display": "ViT-L SAT-493M (11.2)",
+      "family": "vitl16_sat",
+      "ckpt_rel": "outputs/stage11_2_vitl_sat493m_dino_unet/checkpoints/vitl16_sat493m_dino_unet_pseudo_e10.pt",
+      "mode": "single"
+    },
+    {
+      "model_id": "convnext_tiny_11_5",
+      "display": "ConvNeXt-Tiny Web (11.5)",
+      "family": "convnext_tiny",
+      "ckpt_rel": "outputs/stage11_5_vit_vs_convnext/checkpoints/convnext_tiny_lvd1689m_dino_unet_pseudo_e10.pt",
+      "mode": "single"
+    },
+    {
+      "model_id": "vitb16_web_11_4",
+      "display": "ViT-B Web Base (11.4)",
+      "family": "vitb16_web",
+      "ckpt_rel": "outputs/stage11_4_dinovtree_investigation/checkpoints/ir_vitb_web_base.pt",
+      "mode": "single"
+    },
+    {
+      "model_id": "dinovtree_qt_11_4",
+      "display": "DINOvTree-B QT Base (11.4)",
+      "family": "dinovtree_qt",
+      "ckpt_rel": "outputs/stage11_4_dinovtree_investigation/checkpoints/ir_dinovtree_qt_base.pt",
+      "mode": "single"
+    },
+    {
+      "model_id": "arm0_nodistill_11_6",
+      "display": "Arm 0: No-Distill (11.6)",
+      "family": "vits16",
+      "ckpt_rel": "outputs/stage11_6_self_distillation/checkpoints/arm0_nodistill_fold_all.pt",
+      "mode": "single"
+    },
+    {
+      "model_id": "arm1_feat_kd_11_6",
+      "display": "Arm 1: Feat KD (11.6)",
+      "family": "vits16",
+      "ckpt_rel": "outputs/stage11_6_self_distillation/checkpoints/arm1_feat_kd_fold_{fold}.pt",
+      "mode": "loso_o6"
+    },
+    {
+      "model_id": "arm2_ctr_kd_11_7",
+      "display": "Arm 2: Contrastive KD (11.7)",
+      "family": "vits16",
+      "ckpt_rel": "outputs/stage11_7_contrastive_distillation/checkpoints/arm2_contrastive_kd_fold_{fold}.pt",
+      "mode": "loso_o6"
+    }
+  ],
+  "datasets": {
+    "ir_dataset_rel": "data/forestpersons_ir/pilot_400_100_600_20261110",
+    "aos_dataset_rel": "data/aos"
+  },
+  "runtime": {
+    "device": "auto",
+    "wandb_mode": "online",
+    "wandb_project": "logxy",
+    "wandb_group": "publication_stage_11_8_boundary_occlusion"
+  }
+}
