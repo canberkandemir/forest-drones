@@ -1,0 +1,15 @@
+baseline_id,short_label,modality,representation,LOSO_R25_micro,LOSO_R25_macro,LOSO_R50,LOSO_P25_micro,LOSO_F1_25,LOSO_FP25,empty_FP,FROC25_0425,FROC50_0425,AP,AP25,AP50,AP75,infeasible_folds
+U_th_single,Th: Single-View ViT-S 16C.7,Thermal,single_ref,0.82292,0.83516,0.48545,0.93491,0.87535,0.36667,0.48333,0.82292,0.11458,0.05708,0.86157,0.32643,8e-05,0
+A_thermal_only_mr25,Th: MR-25 ViT-S 16C.7 (A),Thermal,mv_consensus_N16,0.98438,0.975,0.55134,0.94975,0.96675,0.33333,0.0,0.99479,0.08854,0.04314,0.98367,0.31429,0.0,0
+U_rgb_lora_full_mvr_single,RGB: LoRA Full-MVR FCOS [1-view],RGB,single_ref,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.00047,0.02962,0.00227,8e-05,6
+U_rgb_lora_full_mvr_mv_geom,RGB: LoRA Full-MVR FCOS [MV-16],RGB,mv_geom_N16,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2e-05,0.03255,0.00013,0.0,6
+U_rgb_lora_full_mvr_int40,RGB: LoRA Full-MVR FCOS [Int-16],RGB,matched_integral_N16,0.03646,0.04361,0.01515,0.35,0.06604,0.43333,0.15,0.04688,0.01042,0.00313,0.12947,0.01387,0.00014,0
+U_rgb_frozen_full_mvr_single,RGB: Frozen Full-MVR FCOS [1-view],RGB,single_ref,0.0,0.0,0.0,0.0,0.0,0.46667,0.0,0.00521,0.0,0.00035,0.02985,0.00165,0.0,2
+U_rgb_frozen_full_mvr_mv_geom,RGB: Frozen Full-MVR FCOS [MV-16],RGB,mv_geom_N16,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.00521,0.0,4e-05,0.03155,0.00031,1e-05,1
+U_rgb_frozen_full_mvr_int40,RGB: Frozen Full-MVR FCOS [Int-16],RGB,matched_integral_N16,0.03125,0.03603,0.01515,0.35294,0.05742,0.36667,0.2,0.03646,0.01042,0.00274,0.10864,0.01265,0.00015,0
+U_vitb_web_single,RGB: ViT-B Web + U-Net (0.60) [1-view],RGB,single_ref,0.01042,0.01667,0.01667,0.14286,0.01942,0.4,0.13333,0.02083,0.01562,0.00212,0.03363,0.00537,0.00052,2
+U_vitb_web_mv_geom,RGB: ViT-B Web + U-Net (0.60) [MV-16],RGB,mv_geom_N16,0.05208,0.04574,0.02299,0.38462,0.09174,0.53333,0.0,0.05729,0.01562,0.00754,0.14705,0.0376,0.00033,0
+U_vitb_web_int40,RGB: ViT-B Web + U-Net (0.60) [Int-16],RGB,matched_integral_N16,0.04167,0.04536,0.02758,0.33333,0.07407,0.53333,0.0,0.04688,0.01562,0.00323,0.07324,0.01067,0.0,0
+U_dinovtree_qt_single,RGB: DINOvTree-B QT + U-Net (0.60) [1-view],RGB,single_ref,0.05208,0.06096,0.02007,0.35714,0.09091,0.6,0.0,0.05729,0.01042,0.00192,0.07485,0.00997,0.00014,0
+U_dinovtree_qt_mv_geom,RGB: DINOvTree-B QT + U-Net (0.60) [MV-16],RGB,mv_geom_N16,0.09375,0.09289,0.04015,0.52941,0.15929,0.53333,0.0,0.13542,0.00521,0.0044,0.27092,0.0282,5e-05,0
+U_dinovtree_qt_int40,RGB: DINOvTree-B QT + U-Net (0.60) [Int-16],RGB,matched_integral_N16,0.03646,0.04088,0.03075,0.28,0.06452,0.6,0.0,0.03646,0.01562,0.00288,0.07956,0.0138,0.0,0

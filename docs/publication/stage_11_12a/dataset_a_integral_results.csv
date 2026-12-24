@@ -1,0 +1,12 @@
+system_id,short_label,mode,n_images,LOSO_R25_micro,LOSO_R25_macro,LOSO_FP25,empty_FP,AP,AP25,AP50,AP75,FROC25_0425,FROC50_0425
+dsA_A_thermal_only,A: Thermal ViT-S 16C.7,thermal_only,432,0.60582,0.63066,0.25309,0.83179,0.05253,0.85345,0.2952,0.00138,0.64727,0.0679
+dsA_U_dinovtree_rgb_only,RGB Only: DINOvTree-B QT,rgb_only,432,0.01587,0.01955,0.57099,0.0,0.00526,0.10425,0.02397,0.00122,0.01499,0.00794
+dsA_U_vitb_web_rgb_only,RGB Only: ViT-B Web,rgb_only,432,0.00353,0.00494,0.59877,0.0,0.00107,0.03924,0.00428,8e-05,0.00309,0.00309
+dsA_B_lora_fcos_rescue,B: LoRA FCOS [F_rescue],F_th_primary_rgb_rescue,432,0.61861,0.64393,0.25309,0.83333,0.11702,0.86014,0.5213,0.02349,0.65432,0.20591
+dsA_C_frozen_fcos_rescue,C: Frozen FCOS [F_rescue],F_th_primary_rgb_rescue,432,0.61817,0.64424,0.25309,0.83333,0.11525,0.8549,0.52572,0.02095,0.65388,0.21958
+dsA_D_vitb_web_rescue,D: ViT-B Web [F_rescue],F_th_primary_rgb_rescue,432,0.5776,0.59928,0.2963,0.73457,0.05191,0.83624,0.28014,0.00252,0.6045,0.06922
+dsA_E_dinovtree_rescue,E: DINOvTree [F_rescue],F_th_primary_rgb_rescue,432,0.6142,0.64126,0.25926,0.82253,0.0535,0.8526,0.2889,0.00268,0.64815,0.07407
+dsA_G_dinovtree_wbf,G: DINOvTree [E_wbf],E_wbf_align_tol,432,0.37257,0.42541,0.61111,0.08488,0.05194,0.78975,0.25907,0.01167,0.33069,0.06834
+dsA_I1_dinovtree_confirm,I1: DINOvTree [Pos-Confirm],I1_pos_confirm_boost,432,0.61861,0.6465,0.25309,0.83179,0.05271,0.85458,0.29673,0.00137,0.65079,0.06658
+dsA_I2_dinovtree_suppress,I2: DINOvTree [Cond-Suppress],I2_cond_clutter_suppress,432,0.61861,0.6465,0.25309,0.83179,0.05271,0.85459,0.29673,0.00137,0.65079,0.06658
+dsA_CTRL_strict_and,CTRL: Strict AND (IoU≥0.25),C_agree_iou_strict,432,0.23457,0.25195,0.31481,0.01852,0.02139,0.20082,0.08661,0.01126,0.23501,0.09832

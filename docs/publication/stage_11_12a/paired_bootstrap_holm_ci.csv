@@ -1,0 +1,85 @@
+family,level,contrast,sys_a,sys_b,metric,n_units,val_a,val_b,diff,ci_low,ci_high,cohens_dz,wins_a,ties,wins_b,p_raw,p_exact_signflip,p_holm,family_size,sig_raw_05,sig_holm_05
+vs_A_scene_R25,scene_n6,E_dinovtree_p2b_rescue - A_thermal,E_dinovtree_p2b_rescue_matched,A_thermal_only_mr25,R25,6,0.98333,0.975,0.00833,0.0,0.025,0.4082,1,5,0,0.637073,1.0,1.0,7,False,False
+vs_A_scene_FP25,scene_n6,E_dinovtree_p2b_rescue - A_thermal,E_dinovtree_p2b_rescue_matched,A_thermal_only_mr25,FP25,6,0.36667,0.33333,0.03333,0.0,0.1,0.4082,1,5,0,0.637073,1.0,1.0,7,False,False
+vs_A_scene_AP50,scene_n6,E_dinovtree_p2b_rescue - A_thermal,E_dinovtree_p2b_rescue_matched,A_thermal_only_mr25,AP50,6,0.38404,0.36672,0.01732,-0.00985,0.04439,0.4543,3,0,3,0.238752,0.3125,0.716256,7,False,False
+vs_A_vp_R25,viewpoint_n30,E_dinovtree_p2b_rescue - A_thermal,E_dinovtree_p2b_rescue_matched,A_thermal_only_mr25,R25,30,0.96,0.95333,0.00667,0.0,0.02,0.1826,1,29,0,0.711058,,1.0,7,False,False
+vs_A_vp_FP25,viewpoint_n30,E_dinovtree_p2b_rescue - A_thermal,E_dinovtree_p2b_rescue_matched,A_thermal_only_mr25,FP25,30,0.36667,0.33333,0.03333,0.0,0.1,0.1826,1,29,0,0.711058,,1.0,7,False,False
+vs_A_vp_F1_25,viewpoint_n30,E_dinovtree_p2b_rescue - A_thermal,E_dinovtree_p2b_rescue_matched,A_thermal_only_mr25,F1_25,30,0.92813,0.92746,0.00067,0.0,0.00202,0.1826,1,29,0,0.711058,,1.0,7,False,False
+vs_A_scene_R25,scene_n6,F_dinovtree_p2b_devtuned - A_thermal,F_dinovtree_p2b_rescue_devtuned,A_thermal_only_mr25,R25,6,0.975,0.975,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,7,False,False
+vs_A_scene_FP25,scene_n6,F_dinovtree_p2b_devtuned - A_thermal,F_dinovtree_p2b_rescue_devtuned,A_thermal_only_mr25,FP25,6,0.36667,0.33333,0.03333,0.0,0.1,0.4082,1,5,0,0.687862,1.0,1.0,7,False,False
+vs_A_scene_AP50,scene_n6,F_dinovtree_p2b_devtuned - A_thermal,F_dinovtree_p2b_rescue_devtuned,A_thermal_only_mr25,AP50,6,0.36942,0.36672,0.0027,-0.00302,0.01041,0.2845,2,1,3,0.471106,0.6875,0.925414,7,False,False
+vs_A_vp_R25,viewpoint_n30,F_dinovtree_p2b_devtuned - A_thermal,F_dinovtree_p2b_rescue_devtuned,A_thermal_only_mr25,R25,30,0.95333,0.95333,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,7,False,False
+vs_A_vp_FP25,viewpoint_n30,F_dinovtree_p2b_devtuned - A_thermal,F_dinovtree_p2b_rescue_devtuned,A_thermal_only_mr25,FP25,30,0.36667,0.33333,0.03333,0.0,0.1,0.1826,1,29,0,0.710258,,1.0,7,False,False
+vs_A_vp_F1_25,viewpoint_n30,F_dinovtree_p2b_devtuned - A_thermal,F_dinovtree_p2b_rescue_devtuned,A_thermal_only_mr25,F1_25,30,0.9257,0.92746,-0.00175,-0.00526,0.0,-0.1826,0,29,1,0.710258,,1.0,7,False,False
+vs_A_scene_R25,scene_n6,G_dinovtree_p2b_wbf - A_thermal,G_dinovtree_p2b_wbf_matched,A_thermal_only_mr25,R25,6,0.98827,0.975,0.01326,-0.01021,0.05,0.3066,1,4,1,0.637073,1.0,1.0,7,False,False
+vs_A_scene_FP25,scene_n6,G_dinovtree_p2b_wbf - A_thermal,G_dinovtree_p2b_wbf_matched,A_thermal_only_mr25,FP25,6,0.4,0.33333,0.06667,0.0,0.13333,0.6455,2,4,0,0.157968,0.5,1.0,7,False,False
+vs_A_scene_AP50,scene_n6,G_dinovtree_p2b_wbf - A_thermal,G_dinovtree_p2b_wbf_matched,A_thermal_only_mr25,AP50,6,0.39378,0.36672,0.02706,-0.00592,0.06235,0.5686,3,0,3,0.114777,0.3125,0.573885,7,False,False
+vs_A_vp_R25,viewpoint_n30,G_dinovtree_p2b_wbf - A_thermal,G_dinovtree_p2b_wbf_matched,A_thermal_only_mr25,R25,30,0.96333,0.95333,0.01,-0.00667,0.03333,0.1826,2,27,1,0.40112,,1.0,7,False,False
+vs_A_vp_FP25,viewpoint_n30,G_dinovtree_p2b_wbf - A_thermal,G_dinovtree_p2b_wbf_matched,A_thermal_only_mr25,FP25,30,0.4,0.33333,0.06667,0.0,0.16667,0.2628,2,28,0,0.238752,,1.0,7,False,False
+vs_A_vp_F1_25,viewpoint_n30,G_dinovtree_p2b_wbf - A_thermal,G_dinovtree_p2b_wbf_matched,A_thermal_only_mr25,F1_25,30,0.92826,0.92746,0.0008,-0.00702,0.00996,0.0323,2,26,2,0.904619,,1.0,7,False,False
+vs_A_scene_R25,scene_n6,H_dinovtree_pre_mv_loc - A_thermal,H_dinovtree_pre_mv_loc_refine,A_thermal_only_mr25,R25,6,0.96833,0.975,-0.00667,-0.02,0.0,-0.4082,0,5,1,0.685063,1.0,1.0,7,False,False
+vs_A_scene_FP25,scene_n6,H_dinovtree_pre_mv_loc - A_thermal,H_dinovtree_pre_mv_loc_refine,A_thermal_only_mr25,FP25,6,0.46667,0.33333,0.13333,0.0,0.4,0.4082,1,5,0,0.687862,1.0,1.0,7,False,False
+vs_A_scene_AP50,scene_n6,H_dinovtree_pre_mv_loc - A_thermal,H_dinovtree_pre_mv_loc_refine,A_thermal_only_mr25,AP50,6,0.4909,0.36672,0.12418,0.04015,0.22874,0.9288,5,1,0,0.0004,0.0625,0.0028,7,True,True
+vs_A_vp_R25,viewpoint_n30,H_dinovtree_pre_mv_loc - A_thermal,H_dinovtree_pre_mv_loc_refine,A_thermal_only_mr25,R25,30,0.94667,0.95333,-0.00667,-0.01667,0.0,-0.2628,0,28,2,0.257548,,1.0,7,False,False
+vs_A_vp_FP25,viewpoint_n30,H_dinovtree_pre_mv_loc - A_thermal,H_dinovtree_pre_mv_loc_refine,A_thermal_only_mr25,FP25,30,0.46667,0.33333,0.13333,0.0,0.4,0.1826,1,29,0,0.710258,,1.0,7,False,False
+vs_A_vp_F1_25,viewpoint_n30,H_dinovtree_pre_mv_loc - A_thermal,H_dinovtree_pre_mv_loc_refine,A_thermal_only_mr25,F1_25,30,0.91789,0.92746,-0.00957,-0.02344,0.0,-0.2722,0,27,3,0.087183,,0.523098,7,False,False
+vs_A_scene_R25,scene_n6,I2_dinovtree_cond_suppress - A_thermal,I2_dinovtree_cond_suppress_p2b,A_thermal_only_mr25,R25,6,0.975,0.975,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,7,False,False
+vs_A_scene_FP25,scene_n6,I2_dinovtree_cond_suppress - A_thermal,I2_dinovtree_cond_suppress_p2b,A_thermal_only_mr25,FP25,6,0.33333,0.33333,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,7,False,False
+vs_A_scene_AP50,scene_n6,I2_dinovtree_cond_suppress - A_thermal,I2_dinovtree_cond_suppress_p2b,A_thermal_only_mr25,AP50,6,0.36963,0.36672,0.00291,-0.00254,0.01061,0.3119,2,1,3,0.462707,0.6875,0.925414,7,False,False
+vs_A_vp_R25,viewpoint_n30,I2_dinovtree_cond_suppress - A_thermal,I2_dinovtree_cond_suppress_p2b,A_thermal_only_mr25,R25,30,0.95333,0.95333,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,7,False,False
+vs_A_vp_FP25,viewpoint_n30,I2_dinovtree_cond_suppress - A_thermal,I2_dinovtree_cond_suppress_p2b,A_thermal_only_mr25,FP25,30,0.33333,0.33333,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,7,False,False
+vs_A_vp_F1_25,viewpoint_n30,I2_dinovtree_cond_suppress - A_thermal,I2_dinovtree_cond_suppress_p2b,A_thermal_only_mr25,F1_25,30,0.92746,0.92746,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,7,False,False
+vs_A_scene_R25,scene_n6,I3_dinovtree_probmap - A_thermal,I3_dinovtree_probmap_p2b,A_thermal_only_mr25,R25,6,0.97993,0.975,0.00493,-0.01021,0.025,0.2095,1,4,1,0.683463,1.0,1.0,7,False,False
+vs_A_scene_FP25,scene_n6,I3_dinovtree_probmap - A_thermal,I3_dinovtree_probmap_p2b,A_thermal_only_mr25,FP25,6,0.33333,0.33333,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,7,False,False
+vs_A_scene_AP50,scene_n6,I3_dinovtree_probmap - A_thermal,I3_dinovtree_probmap_p2b,A_thermal_only_mr25,AP50,6,0.37089,0.36672,0.00417,-0.0013,0.00959,0.5569,4,1,1,0.130374,0.25,0.573885,7,False,False
+vs_A_vp_R25,viewpoint_n30,I3_dinovtree_probmap - A_thermal,I3_dinovtree_probmap_p2b,A_thermal_only_mr25,R25,30,0.95667,0.95333,0.00333,-0.01,0.02,0.0805,1,28,1,0.907419,,1.0,7,False,False
+vs_A_vp_FP25,viewpoint_n30,I3_dinovtree_probmap - A_thermal,I3_dinovtree_probmap_p2b,A_thermal_only_mr25,FP25,30,0.33333,0.33333,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,7,False,False
+vs_A_vp_F1_25,viewpoint_n30,I3_dinovtree_probmap - A_thermal,I3_dinovtree_probmap_p2b,A_thermal_only_mr25,F1_25,30,0.9294,0.92746,0.00195,-0.00526,0.01111,0.0857,1,28,1,0.769046,,1.0,7,False,False
+vs_A_scene_R25,scene_n6,CTRL_strict_and - A_thermal,CTRL_strict_and_agree_dinovtree,A_thermal_only_mr25,R25,6,0.2081,0.975,-0.76689,-0.89462,-0.628,-4.1293,0,0,6,0.0004,0.03125,0.0028,7,True,True
+vs_A_scene_FP25,scene_n6,CTRL_strict_and - A_thermal,CTRL_strict_and_agree_dinovtree,A_thermal_only_mr25,FP25,6,0.43333,0.33333,0.1,-0.2,0.43333,0.2306,2,2,2,0.559888,0.75,1.0,7,False,False
+vs_A_scene_AP50,scene_n6,CTRL_strict_and - A_thermal,CTRL_strict_and_agree_dinovtree,A_thermal_only_mr25,AP50,6,0.10413,0.36672,-0.26259,-0.43011,-0.12781,-1.2721,0,0,6,0.0004,0.03125,0.0028,7,True,True
+vs_A_vp_R25,viewpoint_n30,CTRL_strict_and - A_thermal,CTRL_strict_and_agree_dinovtree,A_thermal_only_mr25,R25,30,0.20222,0.95333,-0.75111,-0.83333,-0.65889,-3.0341,0,1,29,0.0004,,0.0028,7,True,True
+vs_A_vp_FP25,viewpoint_n30,CTRL_strict_and - A_thermal,CTRL_strict_and_agree_dinovtree,A_thermal_only_mr25,FP25,30,0.43333,0.33333,0.1,-0.13333,0.4,0.1318,4,24,2,0.522296,,1.0,7,False,False
+vs_A_vp_F1_25,viewpoint_n30,CTRL_strict_and - A_thermal,CTRL_strict_and_agree_dinovtree,A_thermal_only_mr25,F1_25,30,0.28091,0.92746,-0.64655,-0.74293,-0.54653,-2.3032,0,1,29,0.0004,,0.0028,7,True,True
+D_vs_E_scene_R25,scene_n6,E_dinovtree - D_vitb_web [P2b Rescue],E_dinovtree_p2b_rescue_matched,D_vitb_web_p2b_rescue_matched,R25,6,0.98333,0.98333,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,3,False,False
+D_vs_E_scene_FP25,scene_n6,E_dinovtree - D_vitb_web [P2b Rescue],E_dinovtree_p2b_rescue_matched,D_vitb_web_p2b_rescue_matched,FP25,6,0.36667,0.36667,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,3,False,False
+D_vs_E_scene_AP50,scene_n6,E_dinovtree - D_vitb_web [P2b Rescue],E_dinovtree_p2b_rescue_matched,D_vitb_web_p2b_rescue_matched,AP50,6,0.38404,0.41206,-0.02802,-0.05225,-0.00703,-0.888,0,2,4,0.002799,0.125,0.008397,3,True,True
+D_vs_E_vp_R25,viewpoint_n30,E_dinovtree - D_vitb_web [P2b Rescue],E_dinovtree_p2b_rescue_matched,D_vitb_web_p2b_rescue_matched,R25,30,0.96,0.96,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,3,False,False
+D_vs_E_vp_FP25,viewpoint_n30,E_dinovtree - D_vitb_web [P2b Rescue],E_dinovtree_p2b_rescue_matched,D_vitb_web_p2b_rescue_matched,FP25,30,0.36667,0.36667,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,3,False,False
+D_vs_E_vp_F1_25,viewpoint_n30,E_dinovtree - D_vitb_web [P2b Rescue],E_dinovtree_p2b_rescue_matched,D_vitb_web_p2b_rescue_matched,F1_25,30,0.92813,0.92813,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,3,False,False
+D_vs_E_scene_R25,scene_n6,G_dinovtree - D_vitb_web [P2b WBF],G_dinovtree_p2b_wbf_matched,D_vitb_web_p2b_wbf_matched,R25,6,0.98827,0.98333,0.00493,-0.01021,0.025,0.2095,1,4,1,0.683463,1.0,1.0,3,False,False
+D_vs_E_scene_FP25,scene_n6,G_dinovtree - D_vitb_web [P2b WBF],G_dinovtree_p2b_wbf_matched,D_vitb_web_p2b_wbf_matched,FP25,6,0.4,0.36667,0.03333,0.0,0.1,0.4082,1,5,0,0.687862,1.0,1.0,3,False,False
+D_vs_E_scene_AP50,scene_n6,G_dinovtree - D_vitb_web [P2b WBF],G_dinovtree_p2b_wbf_matched,D_vitb_web_p2b_wbf_matched,AP50,6,0.39378,0.41621,-0.02243,-0.04849,0.00371,-0.5985,1,0,5,0.140372,0.25,0.140372,3,False,False
+D_vs_E_vp_R25,viewpoint_n30,G_dinovtree - D_vitb_web [P2b WBF],G_dinovtree_p2b_wbf_matched,D_vitb_web_p2b_wbf_matched,R25,30,0.96333,0.96,0.00333,-0.01,0.02,0.0805,1,28,1,0.911818,,1.0,3,False,False
+D_vs_E_vp_FP25,viewpoint_n30,G_dinovtree - D_vitb_web [P2b WBF],G_dinovtree_p2b_wbf_matched,D_vitb_web_p2b_wbf_matched,FP25,30,0.4,0.36667,0.03333,0.0,0.1,0.1826,1,29,0,0.710258,,1.0,3,False,False
+D_vs_E_vp_F1_25,viewpoint_n30,G_dinovtree - D_vitb_web [P2b WBF],G_dinovtree_p2b_wbf_matched,D_vitb_web_p2b_wbf_matched,F1_25,30,0.92826,0.92813,0.00013,-0.00702,0.00915,0.0052,1,27,2,0.985403,,1.0,3,False,False
+D_vs_E_scene_R25,scene_n6,H_dinovtree - D_vitb_web [P1 Pre-MV],H_dinovtree_pre_mv_loc_refine,D_vitb_web_pre_mv_loc_refine,R25,6,0.96833,0.96742,0.00091,-0.02,0.02272,0.0336,1,4,1,0.866627,1.0,1.0,3,False,False
+D_vs_E_scene_FP25,scene_n6,H_dinovtree - D_vitb_web [P1 Pre-MV],H_dinovtree_pre_mv_loc_refine,D_vitb_web_pre_mv_loc_refine,FP25,6,0.46667,0.36667,0.1,-0.1,0.4,0.284,1,4,1,0.688662,1.0,1.0,3,False,False
+D_vs_E_scene_AP50,scene_n6,H_dinovtree - D_vitb_web [P1 Pre-MV],H_dinovtree_pre_mv_loc_refine,D_vitb_web_pre_mv_loc_refine,AP50,6,0.4909,0.44067,0.05023,0.00872,0.09865,0.8088,4,0,2,0.012797,0.125,0.025594,3,True,True
+D_vs_E_vp_R25,viewpoint_n30,H_dinovtree - D_vitb_web [P1 Pre-MV],H_dinovtree_pre_mv_loc_refine,D_vitb_web_pre_mv_loc_refine,R25,30,0.94667,0.94222,0.00444,-0.01333,0.03111,0.0662,1,27,2,0.820636,,1.0,3,False,False
+D_vs_E_vp_FP25,viewpoint_n30,H_dinovtree - D_vitb_web [P1 Pre-MV],H_dinovtree_pre_mv_loc_refine,D_vitb_web_pre_mv_loc_refine,FP25,30,0.46667,0.36667,0.1,-0.1,0.4,0.1318,1,28,1,0.723455,,1.0,3,False,False
+D_vs_E_vp_F1_25,viewpoint_n30,H_dinovtree - D_vitb_web [P1 Pre-MV],H_dinovtree_pre_mv_loc_refine,D_vitb_web_pre_mv_loc_refine,F1_25,30,0.91789,0.91634,0.00154,-0.01738,0.02206,0.0269,2,25,3,0.89782,,1.0,3,False,False
+vs_FCOS_scene_R25,scene_n6,E_dinovtree - B_lora_fcos [P2b Rescue],E_dinovtree_p2b_rescue_matched,B_lora_fcos_p2b_rescue,R25,6,0.98333,0.98827,-0.00493,-0.025,0.01021,-0.2095,1,4,1,0.683463,1.0,1.0,2,False,False
+vs_FCOS_scene_FP25,scene_n6,E_dinovtree - B_lora_fcos [P2b Rescue],E_dinovtree_p2b_rescue_matched,B_lora_fcos_p2b_rescue,FP25,6,0.36667,0.33333,0.03333,0.0,0.1,0.4082,1,5,0,0.637073,1.0,1.0,2,False,False
+vs_FCOS_scene_AP50,scene_n6,E_dinovtree - B_lora_fcos [P2b Rescue],E_dinovtree_p2b_rescue_matched,B_lora_fcos_p2b_rescue,AP50,6,0.38404,0.58738,-0.20334,-0.32019,-0.11127,-1.39,0,0,6,0.0004,0.03125,0.0008,2,True,True
+vs_FCOS_vp_R25,viewpoint_n30,E_dinovtree - B_lora_fcos [P2b Rescue],E_dinovtree_p2b_rescue_matched,B_lora_fcos_p2b_rescue,R25,30,0.96,0.96333,-0.00333,-0.02,0.01,-0.0805,1,28,1,0.911818,,1.0,2,False,False
+vs_FCOS_vp_FP25,viewpoint_n30,E_dinovtree - B_lora_fcos [P2b Rescue],E_dinovtree_p2b_rescue_matched,B_lora_fcos_p2b_rescue,FP25,30,0.36667,0.33333,0.03333,0.0,0.1,0.1826,1,29,0,0.711058,,1.0,2,False,False
+vs_FCOS_vp_F1_25,viewpoint_n30,E_dinovtree - B_lora_fcos [P2b Rescue],E_dinovtree_p2b_rescue_matched,B_lora_fcos_p2b_rescue,F1_25,30,0.92813,0.93304,-0.00491,-0.01576,0.00351,-0.1775,1,27,2,0.35233,,0.70466,2,False,False
+vs_FCOS_scene_R25,scene_n6,G_dinovtree - B_lora_fcos [P2b WBF],G_dinovtree_p2b_wbf_matched,B_lora_fcos_p2b_wbf,R25,6,0.98827,0.98827,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,2,False,False
+vs_FCOS_scene_FP25,scene_n6,G_dinovtree - B_lora_fcos [P2b WBF],G_dinovtree_p2b_wbf_matched,B_lora_fcos_p2b_wbf,FP25,6,0.4,0.4,0.0,0.0,0.0,0.0,0,6,0,1.0,1.0,1.0,2,False,False
+vs_FCOS_scene_AP50,scene_n6,G_dinovtree - B_lora_fcos [P2b WBF],G_dinovtree_p2b_wbf_matched,B_lora_fcos_p2b_wbf,AP50,6,0.39378,0.61013,-0.21635,-0.31233,-0.13344,-1.751,0,0,6,0.0004,0.03125,0.0008,2,True,True
+vs_FCOS_vp_R25,viewpoint_n30,G_dinovtree - B_lora_fcos [P2b WBF],G_dinovtree_p2b_wbf_matched,B_lora_fcos_p2b_wbf,R25,30,0.96333,0.96333,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,2,False,False
+vs_FCOS_vp_FP25,viewpoint_n30,G_dinovtree - B_lora_fcos [P2b WBF],G_dinovtree_p2b_wbf_matched,B_lora_fcos_p2b_wbf,FP25,30,0.4,0.4,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,2,False,False
+vs_FCOS_vp_F1_25,viewpoint_n30,G_dinovtree - B_lora_fcos [P2b WBF],G_dinovtree_p2b_wbf_matched,B_lora_fcos_p2b_wbf,F1_25,30,0.92826,0.92826,0.0,0.0,0.0,0.0,0,30,0,1.0,,1.0,2,False,False
+order_scene_R25,scene_n6,H_pre_mv - H_rev_p2b [Loc-Ref Order],H_dinovtree_pre_mv_loc_refine,H_rev_dinovtree_p2b_loc_refine,R25,6,0.96833,0.975,-0.00667,-0.02,0.0,-0.4082,0,5,1,0.685063,1.0,0.685063,2,False,False
+order_scene_FP25,scene_n6,H_pre_mv - H_rev_p2b [Loc-Ref Order],H_dinovtree_pre_mv_loc_refine,H_rev_dinovtree_p2b_loc_refine,FP25,6,0.46667,0.33333,0.13333,0.0,0.4,0.4082,1,5,0,0.687862,1.0,0.687862,2,False,False
+order_scene_AP50,scene_n6,H_pre_mv - H_rev_p2b [Loc-Ref Order],H_dinovtree_pre_mv_loc_refine,H_rev_dinovtree_p2b_loc_refine,AP50,6,0.4909,0.37628,0.11462,0.02271,0.21502,0.8481,5,0,1,0.007598,0.09375,0.007598,2,True,True
+order_vp_R25,viewpoint_n30,H_pre_mv - H_rev_p2b [Loc-Ref Order],H_dinovtree_pre_mv_loc_refine,H_rev_dinovtree_p2b_loc_refine,R25,30,0.94667,0.95333,-0.00667,-0.01667,0.0,-0.2628,0,28,2,0.257548,,0.257548,2,False,False
+order_vp_FP25,viewpoint_n30,H_pre_mv - H_rev_p2b [Loc-Ref Order],H_dinovtree_pre_mv_loc_refine,H_rev_dinovtree_p2b_loc_refine,FP25,30,0.46667,0.33333,0.13333,0.0,0.4,0.1826,1,29,0,0.710258,,0.710258,2,False,False
+order_vp_F1_25,viewpoint_n30,H_pre_mv - H_rev_p2b [Loc-Ref Order],H_dinovtree_pre_mv_loc_refine,H_rev_dinovtree_p2b_loc_refine,F1_25,30,0.91789,0.92746,-0.00957,-0.02344,0.0,-0.2722,0,27,3,0.087183,,0.087183,2,False,False
+order_scene_R25,scene_n6,F_p1_pre_mv - E_p2b [Rescue Order],F_dinovtree_p1_pre_mv_rescue,E_dinovtree_p2b_rescue_matched,R25,6,0.96833,0.98333,-0.015,-0.03167,0.0,-0.6396,0,4,2,0.175965,0.5,0.35193,2,False,False
+order_scene_FP25,scene_n6,F_p1_pre_mv - E_p2b [Rescue Order],F_dinovtree_p1_pre_mv_rescue,E_dinovtree_p2b_rescue_matched,FP25,6,0.53333,0.36667,0.16667,-0.06667,0.4,0.4838,2,3,1,0.196761,0.5,0.393522,2,False,False
+order_scene_AP50,scene_n6,F_p1_pre_mv - E_p2b [Rescue Order],F_dinovtree_p1_pre_mv_rescue,E_dinovtree_p2b_rescue_matched,AP50,6,0.48883,0.38404,0.10479,0.03678,0.18794,0.961,6,0,0,0.0004,0.03125,0.0008,2,True,True
+order_vp_R25,viewpoint_n30,F_p1_pre_mv - E_p2b [Rescue Order],F_dinovtree_p1_pre_mv_rescue,E_dinovtree_p2b_rescue_matched,R25,30,0.94667,0.96,-0.01333,-0.03,0.0,-0.3071,0,27,3,0.091582,,0.183164,2,False,False
+order_vp_FP25,viewpoint_n30,F_p1_pre_mv - E_p2b [Rescue Order],F_dinovtree_p1_pre_mv_rescue,E_dinovtree_p2b_rescue_matched,FP25,30,0.53333,0.36667,0.16667,0.0,0.33333,0.3614,6,23,1,0.059588,,0.119176,2,False,False
+order_vp_F1_25,viewpoint_n30,F_p1_pre_mv - E_p2b [Rescue Order],F_dinovtree_p1_pre_mv_rescue,E_dinovtree_p2b_rescue_matched,F1_25,30,0.90693,0.92813,-0.0212,-0.03666,-0.00827,-0.5294,0,21,9,0.0004,,0.0008,2,True,True

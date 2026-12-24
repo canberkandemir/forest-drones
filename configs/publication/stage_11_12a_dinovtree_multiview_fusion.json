@@ -1,0 +1,106 @@
+{
+  "stage": "11.12A",
+  "experiment_id": "publication_stage_11_12a_dinovtree_multiview_fusion",
+  "status": "in_progress",
+  "frozen_winner": "vits16_pseudo_16c7 (DINOv3 ViT-S/16 Web + Dino U-Net, Phase 16C.7, min_area=64)",
+  "frozen_winner_changed": false,
+  "expected_canonical_mr25": {
+    "FROC25_0425": 0.9948,
+    "LOSO_R25_micro_a64": 0.9844,
+    "LOSO_R25_macro_ref": 0.9750,
+    "LOSO_FP25": 0.3333,
+    "empty_FP": 0.0000
+  },
+  "checkpoints": {
+    "thermal_winner_rel": "outputs/phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+    "thermal_winner_sha256_prefix": "2fede9b939e6",
+    "dinovtree_qt_rel": "checkpoints/dinovtree/dinovtreeb_quebectrees.pth",
+    "dinovtree_qt_sha256": "3ca1cae2bd42dfedb30e4319a7a7e9bf0b3a820b4435c7e8b2f4e195ad9be921",
+    "rgb_vitb_web_decoder_rel": "outputs/stage11_4_dinovtree_investigation/checkpoints/rgb_vitb_web_base.pt",
+    "rgb_vitb_web_decoder_sha256_prefix": "4a199d181337cbf1",
+    "rgb_dinovtree_qt_decoder_rel": "outputs/stage11_4_dinovtree_investigation/checkpoints/rgb_dinovtree_qt_base.pt",
+    "rgb_dinovtree_qt_decoder_sha256_prefix": "c06871c71b0f8516"
+  },
+  "rgb_postproc_rules": {
+    "matched_canonical": {"mask_threshold": 0.60, "min_area": 64, "score_agg": "mean"},
+    "vitb_web_native_s11_4": {"mask_threshold": 0.70, "min_area": 64, "score_agg": "p90"},
+    "dinovtree_qt_native_s11_4": {"mask_threshold": 0.60, "min_area": 64, "score_agg": "mean"},
+    "low_thr_sensitivity": {"mask_threshold": 0.30, "min_area": 64, "score_agg": "mean"}
+  },
+  "fusion_grids": {
+    "fp_budget": 0.425,
+    "iou_match": 0.15,
+    "center_tol_px": 18.0,
+    "loc_w_th_fixed": 0.55,
+    "loc_w_th_pre_mv": 0.60,
+    "rescue_grid": [
+      {"alpha": 0.15, "rgb_rescue_floor": 0.40, "rgb_rescue_scale": 0.70},
+      {"alpha": 0.15, "rgb_rescue_floor": 0.55, "rgb_rescue_scale": 0.70},
+      {"alpha": 0.15, "rgb_rescue_floor": 0.70, "rgb_rescue_scale": 0.70},
+      {"alpha": 0.25, "rgb_rescue_floor": 0.85, "rgb_rescue_scale": 0.70},
+      {"alpha": 0.20, "rgb_rescue_floor": 0.90, "rgb_rescue_scale": 0.70}
+    ],
+    "i1_confirm_grid": [
+      {"alpha": 0.10, "beta": 0.0, "protect_thr": 1.01},
+      {"alpha": 0.20, "beta": 0.0, "protect_thr": 1.01},
+      {"alpha": 0.35, "beta": 0.0, "protect_thr": 1.01},
+      {"alpha": 0.50, "beta": 0.0, "protect_thr": 1.01}
+    ],
+    "i2_cond_suppress_grid": [
+      {"alpha": 0.15, "beta": 0.05, "protect_thr": 0.985},
+      {"alpha": 0.20, "beta": 0.10, "protect_thr": 0.985},
+      {"alpha": 0.20, "beta": 0.15, "protect_thr": 0.985},
+      {"alpha": 0.20, "beta": 0.10, "protect_thr": 0.992},
+      {"alpha": 0.25, "beta": 0.20, "protect_thr": 0.980},
+      {"alpha": 0.20, "beta": 0.25, "protect_thr": 0.975}
+    ],
+    "i3_probmap_grid": [
+      {"alpha": 0.15, "beta": 0.05, "protect_thr": 0.985, "prob_confirm_floor": 0.15},
+      {"alpha": 0.20, "beta": 0.10, "protect_thr": 0.985, "prob_confirm_floor": 0.20},
+      {"alpha": 0.25, "beta": 0.15, "protect_thr": 0.985, "prob_confirm_floor": 0.25},
+      {"alpha": 0.20, "beta": 0.10, "protect_thr": 0.992, "prob_confirm_floor": 0.15},
+      {"alpha": 0.25, "beta": 0.20, "protect_thr": 0.980, "prob_confirm_floor": 0.25}
+    ]
+  },
+  "statistics": {
+    "bootstrap_resamples": 5000,
+    "seed": 20261210,
+    "alpha": 0.05
+  },
+  "datasets": {
+    "aos_raw_rel": "data/aos/raw_lowres/RAW_lowresRGB",
+    "aos_integral_rel": "data/aos/integral_images/Integral Images/data",
+    "rgb_eval_manifest_rel": "outputs/phase16a15_scene_disjoint_20261207/protocol_v8/locked_evaluation200.json",
+    "rgb_annotations_rel": "data/annotations/train.json",
+    "ir_dataset_rel": "data/forestpersons_ir/pilot_400_100_600_20261110",
+    "protected_splits_locked": [
+      "ForestPersonsIR test1376",
+      "ForestPersons test.json",
+      "AOS F0-F7/F9/F11",
+      "POP protected_test900.json",
+      "AIResQ_Benchmark.zip"
+    ]
+  },
+  "preserved_workbooks_sha256": {
+    "116-sheet": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+    "Stage 11.2": "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991",
+    "Stage 11.3": "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16",
+    "Stage 11.4": "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c",
+    "Stage 11.5": "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81",
+    "Stage 11.6": "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24",
+    "Stage 11.7": "8616a8e1a278f4d66a9a9037953b84bb2b64d12dd153b32c1f0f0aab21e1d512",
+    "Stage 11.8": "f76dd23a59b450b028841852795aefe1aa682945f4d0df2d4e8ceeca6b7a5f8a",
+    "Stage 11.9": "26872f5ce3f538ecf0a45ff6eacd68d3550be41bd430b90fc26864fdd3ef74e6",
+    "Stage 11.10": "ea3357df7c428ef1eccb3419f67129a5b6398ddcd18631d285a98dcdbfb519e8"
+  },
+  "bibliography_counts": {
+    "internship": 225,
+    "publication": 237
+  },
+  "runtime": {
+    "device": "auto",
+    "wandb_mode": "online",
+    "wandb_project": "logxy",
+    "wandb_group": "publication_stage_11_12a_dinovtree_multiview_fusion"
+  }
+}

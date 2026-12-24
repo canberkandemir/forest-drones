@@ -1,0 +1,175 @@
+system_id,short_label,scene,n_vp,n_gt,tp25,fp25,R25,R50,R75,P25,F1_25,FP25,AP25,AP50,AP75,cal_thr
+A_thermal_only_mr25,A: Thermal ViT-S MR-25 (Frozen),O1,5,49,49,1,1.0,0.40816,0.0,0.98,0.9899,0.2,0.99822,0.22352,0.0,0.999908
+A_thermal_only_mr25,A: Thermal ViT-S MR-25 (Frozen),O2,5,50,50,0,1.0,0.58,0.0,1.0,1.0,0.0,1.0,0.33881,0.0,0.999908
+A_thermal_only_mr25,A: Thermal ViT-S MR-25 (Frozen),O3,5,22,22,2,1.0,0.81818,0.0,0.91667,0.95652,0.4,0.99182,0.74142,0.0,0.999908
+A_thermal_only_mr25,A: Thermal ViT-S MR-25 (Frozen),O4,5,29,29,0,1.0,0.55172,0.0,1.0,1.0,0.0,1.0,0.3412,0.0,0.999908
+A_thermal_only_mr25,A: Thermal ViT-S MR-25 (Frozen),O5,5,20,17,2,0.85,0.45,0.0,0.89474,0.87179,0.4,0.94547,0.30437,0.0,0.999929
+A_thermal_only_mr25,A: Thermal ViT-S MR-25 (Frozen),O6,5,22,22,5,1.0,0.5,0.0,0.81481,0.89796,1.0,0.87349,0.25101,0.0,0.999908
+B_lora_fcos_p2b_rescue,B: LoRA FCOS + Th [P2b Rescue],O1,5,49,48,1,0.97959,0.57143,0.02041,0.97959,0.97959,0.2,0.99822,0.40049,0.00093,0.7707
+B_lora_fcos_p2b_rescue,B: LoRA FCOS + Th [P2b Rescue],O2,5,50,50,0,1.0,0.76,0.16,1.0,1.0,0.0,1.0,0.59129,0.03731,0.770479
+B_lora_fcos_p2b_rescue,B: LoRA FCOS + Th [P2b Rescue],O3,5,22,22,2,1.0,0.90909,0.27273,0.91667,0.95652,0.4,0.99182,0.84255,0.08119,0.770479
+B_lora_fcos_p2b_rescue,B: LoRA FCOS + Th [P2b Rescue],O4,5,29,29,0,1.0,0.89655,0.17241,1.0,1.0,0.0,1.0,0.85061,0.06587,0.770479
+B_lora_fcos_p2b_rescue,B: LoRA FCOS + Th [P2b Rescue],O5,5,20,19,2,0.95,0.65,0.05,0.90476,0.92683,0.4,0.94733,0.51955,0.01485,0.770479
+B_lora_fcos_p2b_rescue,B: LoRA FCOS + Th [P2b Rescue],O6,5,22,22,5,1.0,0.59091,0.0,0.81481,0.89796,1.0,0.87349,0.31981,0.0,0.770479
+B_lora_fcos_p2b_wbf,B: LoRA FCOS + Th [P2b WBF],O1,5,49,48,2,0.97959,0.59184,0.10204,0.96,0.9697,0.4,0.99762,0.48729,0.06011,0.61656
+B_lora_fcos_p2b_wbf,B: LoRA FCOS + Th [P2b WBF],O2,5,50,50,0,1.0,0.76,0.2,1.0,1.0,0.0,1.0,0.61517,0.09205,0.616383
+B_lora_fcos_p2b_wbf,B: LoRA FCOS + Th [P2b WBF],O3,5,22,22,2,1.0,0.90909,0.27273,0.91667,0.95652,0.4,0.9647,0.85295,0.08882,0.616383
+B_lora_fcos_p2b_wbf,B: LoRA FCOS + Th [P2b WBF],O4,5,29,29,0,1.0,0.89655,0.17241,1.0,1.0,0.0,1.0,0.8693,0.06956,0.616383
+B_lora_fcos_p2b_wbf,B: LoRA FCOS + Th [P2b WBF],O5,5,20,19,3,0.95,0.65,0.1,0.86364,0.90476,0.6,0.92376,0.51593,0.06523,0.616383
+B_lora_fcos_p2b_wbf,B: LoRA FCOS + Th [P2b WBF],O6,5,22,22,5,1.0,0.59091,0.0,0.81481,0.89796,1.0,0.84069,0.32013,0.0,0.616383
+B_lora_fcos_pre_mv_loc,B: LoRA FCOS + Th [P1 Pre-MV Loc],O1,5,49,49,2,1.0,0.95918,0.2449,0.96078,0.98,0.4,0.99723,0.91543,0.0606,0.999908
+B_lora_fcos_pre_mv_loc,B: LoRA FCOS + Th [P1 Pre-MV Loc],O2,5,50,46,1,0.92,0.9,0.26,0.97872,0.94845,0.2,0.95844,0.9179,0.0882,0.999908
+B_lora_fcos_pre_mv_loc,B: LoRA FCOS + Th [P1 Pre-MV Loc],O3,5,22,22,4,1.0,0.95455,0.18182,0.84615,0.91667,0.8,0.96184,0.89567,0.07178,0.999908
+B_lora_fcos_pre_mv_loc,B: LoRA FCOS + Th [P1 Pre-MV Loc],O4,5,29,29,0,1.0,1.0,0.31034,1.0,1.0,0.0,1.0,1.0,0.11475,0.999925
+B_lora_fcos_pre_mv_loc,B: LoRA FCOS + Th [P1 Pre-MV Loc],O5,5,20,17,2,0.85,0.85,0.35,0.89474,0.87179,0.4,0.91649,0.91649,0.2434,0.999929
+B_lora_fcos_pre_mv_loc,B: LoRA FCOS + Th [P1 Pre-MV Loc],O6,5,22,21,5,0.95455,0.90909,0.18182,0.80769,0.875,1.0,0.85339,0.75704,0.0342,0.999908
+C_frozen_fcos_p2b_rescue,C: Frozen FCOS + Th [P2b Rescue],O1,5,49,48,1,0.97959,0.65306,0.10204,0.97959,0.97959,0.2,0.99822,0.50013,0.01433,0.7707
+C_frozen_fcos_p2b_rescue,C: Frozen FCOS + Th [P2b Rescue],O2,5,50,50,0,1.0,0.74,0.2,1.0,1.0,0.0,1.0,0.56257,0.05458,0.770479
+C_frozen_fcos_p2b_rescue,C: Frozen FCOS + Th [P2b Rescue],O3,5,22,22,2,1.0,0.90909,0.22727,0.91667,0.95652,0.4,0.99182,0.84255,0.06296,0.770479
+C_frozen_fcos_p2b_rescue,C: Frozen FCOS + Th [P2b Rescue],O4,5,29,29,0,1.0,0.75862,0.13793,1.0,1.0,0.0,1.0,0.63038,0.05545,0.770479
+C_frozen_fcos_p2b_rescue,C: Frozen FCOS + Th [P2b Rescue],O5,5,20,19,2,0.95,0.6,0.1,0.90476,0.92683,0.4,0.94733,0.50204,0.06648,0.770479
+C_frozen_fcos_p2b_rescue,C: Frozen FCOS + Th [P2b Rescue],O6,5,22,22,5,1.0,0.59091,0.0,0.81481,0.89796,1.0,0.87349,0.31981,0.0,0.770479
+C_frozen_fcos_pre_mv_loc,C: Frozen FCOS + Th [P1 Pre-MV Loc],O1,5,49,49,2,1.0,0.93878,0.22449,0.96078,0.98,0.4,0.99762,0.86714,0.05153,0.999908
+C_frozen_fcos_pre_mv_loc,C: Frozen FCOS + Th [P1 Pre-MV Loc],O2,5,50,46,1,0.92,0.86,0.24,0.97872,0.94845,0.2,0.95959,0.86046,0.06457,0.999908
+C_frozen_fcos_pre_mv_loc,C: Frozen FCOS + Th [P1 Pre-MV Loc],O3,5,22,22,4,1.0,0.90909,0.09091,0.84615,0.91667,0.8,0.95756,0.84001,0.03135,0.999908
+C_frozen_fcos_pre_mv_loc,C: Frozen FCOS + Th [P1 Pre-MV Loc],O4,5,29,29,0,1.0,0.93103,0.24138,1.0,1.0,0.0,1.0,0.90497,0.09165,0.999925
+C_frozen_fcos_pre_mv_loc,C: Frozen FCOS + Th [P1 Pre-MV Loc],O5,5,20,17,2,0.85,0.85,0.3,0.89474,0.87179,0.4,0.91649,0.91649,0.16902,0.999929
+C_frozen_fcos_pre_mv_loc,C: Frozen FCOS + Th [P1 Pre-MV Loc],O6,5,22,21,5,0.95455,0.72727,0.13636,0.80769,0.875,1.0,0.86615,0.54092,0.0198,0.999908
+D_vitb_web_p2b_rescue_matched,"D: ViT-B Web [P2b Rescue, 0.60]",O1,5,49,49,1,1.0,0.5102,0.0,0.98,0.9899,0.2,0.99822,0.33385,0.0,0.743734
+D_vitb_web_p2b_rescue_matched,"D: ViT-B Web [P2b Rescue, 0.60]",O2,5,50,50,0,1.0,0.62,0.0,1.0,1.0,0.0,1.0,0.38673,0.0,0.743734
+D_vitb_web_p2b_rescue_matched,"D: ViT-B Web [P2b Rescue, 0.60]",O3,5,22,22,2,1.0,0.81818,0.04545,0.91667,0.95652,0.4,0.99182,0.73648,0.01238,0.743734
+D_vitb_web_p2b_rescue_matched,"D: ViT-B Web [P2b Rescue, 0.60]",O4,5,29,29,0,1.0,0.65517,0.0,1.0,1.0,0.0,1.0,0.4584,0.0,0.743734
+D_vitb_web_p2b_rescue_matched,"D: ViT-B Web [P2b Rescue, 0.60]",O5,5,20,18,3,0.9,0.45,0.0,0.85714,0.87805,0.6,0.94056,0.30437,0.0,0.770479
+D_vitb_web_p2b_rescue_matched,"D: ViT-B Web [P2b Rescue, 0.60]",O6,5,22,22,5,1.0,0.5,0.0,0.81481,0.89796,1.0,0.87349,0.25256,0.0,0.743734
+D_vitb_web_p2b_rescue_native,"D: ViT-B Web [P2b Rescue, nat0.70]",O1,5,49,49,1,1.0,0.4898,0.0,0.98,0.9899,0.2,0.99822,0.31681,0.0,0.743734
+D_vitb_web_p2b_rescue_native,"D: ViT-B Web [P2b Rescue, nat0.70]",O2,5,50,50,0,1.0,0.62,0.0,1.0,1.0,0.0,1.0,0.38673,0.0,0.743734
+D_vitb_web_p2b_rescue_native,"D: ViT-B Web [P2b Rescue, nat0.70]",O3,5,22,22,2,1.0,0.81818,0.04545,0.91667,0.95652,0.4,0.99182,0.73648,0.01238,0.743734
+D_vitb_web_p2b_rescue_native,"D: ViT-B Web [P2b Rescue, nat0.70]",O4,5,29,29,0,1.0,0.62069,0.0,1.0,1.0,0.0,1.0,0.41873,0.0,0.743734
+D_vitb_web_p2b_rescue_native,"D: ViT-B Web [P2b Rescue, nat0.70]",O5,5,20,18,3,0.9,0.45,0.0,0.85714,0.87805,0.6,0.94056,0.30437,0.0,0.770479
+D_vitb_web_p2b_rescue_native,"D: ViT-B Web [P2b Rescue, nat0.70]",O6,5,22,22,5,1.0,0.5,0.0,0.81481,0.89796,1.0,0.87349,0.25256,0.0,0.743734
+D_vitb_web_p2b_wbf_matched,"D: ViT-B Web [P2b WBF, 0.60]",O1,5,49,49,1,1.0,0.4898,0.02041,0.98,0.9899,0.2,0.99822,0.31829,0.00594,0.594987
+D_vitb_web_p2b_wbf_matched,"D: ViT-B Web [P2b WBF, 0.60]",O2,5,50,50,0,1.0,0.62,0.0,1.0,1.0,0.0,1.0,0.42861,0.0,0.594987
+D_vitb_web_p2b_wbf_matched,"D: ViT-B Web [P2b WBF, 0.60]",O3,5,22,22,2,1.0,0.81818,0.04545,0.91667,0.95652,0.4,0.99182,0.6881,0.0495,0.594987
+D_vitb_web_p2b_wbf_matched,"D: ViT-B Web [P2b WBF, 0.60]",O4,5,29,29,0,1.0,0.65517,0.0,1.0,1.0,0.0,1.0,0.49991,0.0,0.594987
+D_vitb_web_p2b_wbf_matched,"D: ViT-B Web [P2b WBF, 0.60]",O5,5,20,18,3,0.9,0.45,0.0,0.85714,0.87805,0.6,0.86686,0.31367,0.0,0.616383
+D_vitb_web_p2b_wbf_matched,"D: ViT-B Web [P2b WBF, 0.60]",O6,5,22,22,5,1.0,0.5,0.0,0.81481,0.89796,1.0,0.81481,0.24867,0.0,0.594987
+D_vitb_web_p2b_loc_refine,"D: ViT-B Web [P2b Loc-Ref, 0.60]",O1,5,49,49,1,1.0,0.5102,0.0,0.98,0.9899,0.2,0.99822,0.35133,0.0,0.999908
+D_vitb_web_p2b_loc_refine,"D: ViT-B Web [P2b Loc-Ref, 0.60]",O2,5,50,50,0,1.0,0.6,0.02,1.0,1.0,0.0,1.0,0.36238,0.0008,0.999908
+D_vitb_web_p2b_loc_refine,"D: ViT-B Web [P2b Loc-Ref, 0.60]",O3,5,22,22,2,1.0,0.81818,0.04545,0.91667,0.95652,0.4,0.99182,0.74142,0.0099,0.999908
+D_vitb_web_p2b_loc_refine,"D: ViT-B Web [P2b Loc-Ref, 0.60]",O4,5,29,29,0,1.0,0.58621,0.0,1.0,1.0,0.0,1.0,0.34598,0.0,0.999908
+D_vitb_web_p2b_loc_refine,"D: ViT-B Web [P2b Loc-Ref, 0.60]",O5,5,20,17,2,0.85,0.45,0.05,0.89474,0.87179,0.4,0.94547,0.30437,0.0099,0.999929
+D_vitb_web_p2b_loc_refine,"D: ViT-B Web [P2b Loc-Ref, 0.60]",O6,5,22,22,5,1.0,0.5,0.0,0.81481,0.89796,1.0,0.87349,0.25101,0.0,0.999908
+D_vitb_web_p2a_rescue_matched,D: ViT-B Web [P2a MV-RGB Rescue],O1,5,49,49,1,1.0,0.63265,0.12245,0.98,0.9899,0.2,0.99822,0.45845,0.01976,0.743734
+D_vitb_web_p2a_rescue_matched,D: ViT-B Web [P2a MV-RGB Rescue],O2,5,50,50,0,1.0,0.78,0.08,1.0,1.0,0.0,1.0,0.61663,0.00743,0.743734
+D_vitb_web_p2a_rescue_matched,D: ViT-B Web [P2a MV-RGB Rescue],O3,5,22,22,2,1.0,0.86364,0.0,0.91667,0.95652,0.4,0.99182,0.78952,0.0,0.743734
+D_vitb_web_p2a_rescue_matched,D: ViT-B Web [P2a MV-RGB Rescue],O4,5,29,29,0,1.0,0.58621,0.0,1.0,1.0,0.0,1.0,0.39566,0.0,0.743734
+D_vitb_web_p2a_rescue_matched,D: ViT-B Web [P2a MV-RGB Rescue],O5,5,20,18,3,0.9,0.55,0.0,0.85714,0.87805,0.6,0.93772,0.42583,0.0,0.770479
+D_vitb_web_p2a_rescue_matched,D: ViT-B Web [P2a MV-RGB Rescue],O6,5,22,22,5,1.0,0.54545,0.0,0.81481,0.89796,1.0,0.87349,0.28849,0.0,0.743734
+D_vitb_web_pre_mv_loc_refine,D: ViT-B Web [P1 Pre-MV Loc],O1,5,49,49,1,1.0,0.65306,0.10204,0.98,0.9899,0.2,0.99822,0.42139,0.01238,0.999908
+D_vitb_web_pre_mv_loc_refine,D: ViT-B Web [P1 Pre-MV Loc],O2,5,50,50,0,1.0,0.74,0.1,1.0,1.0,0.0,1.0,0.5495,0.0137,0.999908
+D_vitb_web_pre_mv_loc_refine,D: ViT-B Web [P1 Pre-MV Loc],O3,5,22,22,3,1.0,0.86364,0.04545,0.88,0.93617,0.6,0.97047,0.77502,0.0099,0.999908
+D_vitb_web_pre_mv_loc_refine,D: ViT-B Web [P1 Pre-MV Loc],O4,5,29,29,0,1.0,0.55172,0.03448,1.0,1.0,0.0,1.0,0.3412,0.00208,0.999908
+D_vitb_web_pre_mv_loc_refine,D: ViT-B Web [P1 Pre-MV Loc],O5,5,20,17,2,0.85,0.45,0.0,0.89474,0.87179,0.4,0.94696,0.30437,0.0,0.999929
+D_vitb_web_pre_mv_loc_refine,D: ViT-B Web [P1 Pre-MV Loc],O6,5,22,21,5,0.95455,0.5,0.04545,0.80769,0.875,1.0,0.87349,0.25256,0.00206,0.999908
+D_vitb_web_p3_joint,D: ViT-B Web [P3 Joint MV+MM],O1,5,49,25,2,0.5102,0.34694,0.02041,0.92593,0.65789,0.4,0.85805,0.39182,0.00711,0.99999
+D_vitb_web_p3_joint,D: ViT-B Web [P3 Joint MV+MM],O2,5,50,46,9,0.92,0.72,0.12,0.83636,0.87619,1.8,0.87192,0.58186,0.03209,0.999985
+D_vitb_web_p3_joint,D: ViT-B Web [P3 Joint MV+MM],O3,5,22,21,5,0.95455,0.81818,0.09091,0.80769,0.875,1.0,0.9456,0.6821,0.01759,0.999987
+D_vitb_web_p3_joint,D: ViT-B Web [P3 Joint MV+MM],O4,5,29,26,0,0.89655,0.58621,0.0,1.0,0.94545,0.0,1.0,0.38195,0.0,0.999989
+D_vitb_web_p3_joint,D: ViT-B Web [P3 Joint MV+MM],O5,5,20,7,0,0.35,0.2,0.0,1.0,0.51852,0.0,0.86221,0.31821,0.0,0.999989
+D_vitb_web_p3_joint,D: ViT-B Web [P3 Joint MV+MM],O6,5,22,7,0,0.31818,0.22727,0.0,1.0,0.48276,0.0,0.87349,0.37596,0.0,0.999989
+E_dinovtree_p2b_rescue_matched,"E: DINOvTree [P2b Rescue, 0.60]",O1,5,49,49,1,1.0,0.4898,0.04082,0.98,0.9899,0.2,0.99743,0.28438,0.00248,0.758792
+E_dinovtree_p2b_rescue_matched,"E: DINOvTree [P2b Rescue, 0.60]",O2,5,50,50,0,1.0,0.62,0.02,1.0,1.0,0.0,1.0,0.38673,0.00062,0.758792
+E_dinovtree_p2b_rescue_matched,"E: DINOvTree [P2b Rescue, 0.60]",O3,5,22,22,2,1.0,0.81818,0.0,0.91667,0.95652,0.4,0.99182,0.73648,0.0,0.758792
+E_dinovtree_p2b_rescue_matched,"E: DINOvTree [P2b Rescue, 0.60]",O4,5,29,29,0,1.0,0.58621,0.0,1.0,1.0,0.0,1.0,0.38195,0.0,0.758792
+E_dinovtree_p2b_rescue_matched,"E: DINOvTree [P2b Rescue, 0.60]",O5,5,20,18,3,0.9,0.4,0.05,0.85714,0.87805,0.6,0.94056,0.26733,0.0099,0.770479
+E_dinovtree_p2b_rescue_matched,"E: DINOvTree [P2b Rescue, 0.60]",O6,5,22,22,5,1.0,0.5,0.04545,0.81481,0.89796,1.0,0.87349,0.24739,0.00215,0.758792
+E_dinovtree_p2b_rescue_low030,"E: DINOvTree [P2b Rescue, 0.30]",O1,5,49,49,1,1.0,0.5102,0.04082,0.98,0.9899,0.2,0.99822,0.30266,0.00248,0.758913
+E_dinovtree_p2b_rescue_low030,"E: DINOvTree [P2b Rescue, 0.30]",O2,5,50,50,0,1.0,0.6,0.02,1.0,1.0,0.0,1.0,0.36238,0.00062,0.758913
+E_dinovtree_p2b_rescue_low030,"E: DINOvTree [P2b Rescue, 0.30]",O3,5,22,22,2,1.0,0.81818,0.0,0.91667,0.95652,0.4,0.99182,0.73648,0.0,0.758913
+E_dinovtree_p2b_rescue_low030,"E: DINOvTree [P2b Rescue, 0.30]",O4,5,29,29,0,1.0,0.58621,0.03448,1.0,1.0,0.0,1.0,0.38195,0.00233,0.758913
+E_dinovtree_p2b_rescue_low030,"E: DINOvTree [P2b Rescue, 0.30]",O5,5,20,18,3,0.9,0.4,0.0,0.85714,0.87805,0.6,0.94056,0.26733,0.0,0.770479
+E_dinovtree_p2b_rescue_low030,"E: DINOvTree [P2b Rescue, 0.30]",O6,5,22,22,5,1.0,0.5,0.04545,0.81481,0.89796,1.0,0.87349,0.24739,0.00215,0.758913
+E_dinovtree_p3_joint,E: DINOvTree [P3 Joint MV+MM],O1,5,49,27,0,0.55102,0.22449,0.02041,1.0,0.71053,0.0,0.97882,0.18765,0.00624,0.99999
+E_dinovtree_p3_joint,E: DINOvTree [P3 Joint MV+MM],O2,5,50,46,10,0.92,0.74,0.08,0.82143,0.86792,2.0,0.84571,0.60972,0.0216,0.999982
+E_dinovtree_p3_joint,E: DINOvTree [P3 Joint MV+MM],O3,5,22,21,5,0.95455,0.81818,0.04545,0.80769,0.875,1.0,0.94804,0.77733,0.00309,0.999987
+E_dinovtree_p3_joint,E: DINOvTree [P3 Joint MV+MM],O4,5,29,26,0,0.89655,0.58621,0.06897,1.0,0.94545,0.0,1.0,0.40849,0.0077,0.999989
+E_dinovtree_p3_joint,E: DINOvTree [P3 Joint MV+MM],O5,5,20,7,0,0.35,0.15,0.0,1.0,0.51852,0.0,0.86221,0.27993,0.0,0.999989
+E_dinovtree_p3_joint,E: DINOvTree [P3 Joint MV+MM],O6,5,22,7,2,0.31818,0.18182,0.0,0.77778,0.45161,0.4,0.87349,0.21306,0.0019,0.999989
+F_dinovtree_p2b_rescue_devtuned,"F: DINOvTree [P2b Rescue, dev]",O1,5,49,49,2,1.0,0.40816,0.0,0.96078,0.98,0.4,0.99624,0.21927,0.0,0.999925
+F_dinovtree_p2b_rescue_devtuned,"F: DINOvTree [P2b Rescue, dev]",O2,5,50,50,0,1.0,0.58,0.0,1.0,1.0,0.0,1.0,0.33881,0.0,0.999925
+F_dinovtree_p2b_rescue_devtuned,"F: DINOvTree [P2b Rescue, dev]",O3,5,22,22,2,1.0,0.81818,0.0,0.91667,0.95652,0.4,0.99182,0.73648,0.0,0.999925
+F_dinovtree_p2b_rescue_devtuned,"F: DINOvTree [P2b Rescue, dev]",O4,5,29,29,0,1.0,0.55172,0.0,1.0,1.0,0.0,1.0,0.34615,0.0,0.999925
+F_dinovtree_p2b_rescue_devtuned,"F: DINOvTree [P2b Rescue, dev]",O5,5,20,17,2,0.85,0.45,0.0,0.89474,0.87179,0.4,0.94056,0.32502,0.0,0.99993
+F_dinovtree_p2b_rescue_devtuned,"F: DINOvTree [P2b Rescue, dev]",O6,5,22,22,5,1.0,0.5,0.0,0.81481,0.89796,1.0,0.87349,0.25079,0.0,0.999925
+F_dinovtree_p2a_rescue_matched,F: DINOvTree [P2a MV-RGB Rescue],O1,5,49,49,1,1.0,0.57143,0.02041,0.98,0.9899,0.2,0.99743,0.39125,0.00248,0.743734
+F_dinovtree_p2a_rescue_matched,F: DINOvTree [P2a MV-RGB Rescue],O2,5,50,50,0,1.0,0.82,0.06,1.0,1.0,0.0,1.0,0.69809,0.00442,0.743734
+F_dinovtree_p2a_rescue_matched,F: DINOvTree [P2a MV-RGB Rescue],O3,5,22,22,2,1.0,0.90909,0.04545,0.91667,0.95652,0.4,0.99182,0.84721,0.0495,0.743734
+F_dinovtree_p2a_rescue_matched,F: DINOvTree [P2a MV-RGB Rescue],O4,5,29,29,0,1.0,0.58621,0.03448,1.0,1.0,0.0,1.0,0.38195,0.00233,0.743734
+F_dinovtree_p2a_rescue_matched,F: DINOvTree [P2a MV-RGB Rescue],O5,5,20,17,3,0.85,0.55,0.0,0.85,0.85,0.6,0.94474,0.48048,0.0018,0.779708
+F_dinovtree_p2a_rescue_matched,F: DINOvTree [P2a MV-RGB Rescue],O6,5,22,22,5,1.0,0.5,0.04545,0.81481,0.89796,1.0,0.87349,0.24759,0.00206,0.743734
+F_dinovtree_p1_pre_mv_rescue,F: DINOvTree [P1 Pre-MV Rescue],O1,5,49,49,4,1.0,0.63265,0.08163,0.92453,0.96078,0.8,0.98938,0.39758,0.00727,0.999908
+F_dinovtree_p1_pre_mv_rescue,F: DINOvTree [P1 Pre-MV Rescue],O2,5,50,48,0,0.96,0.78,0.12,1.0,0.97959,0.0,0.9802,0.68888,0.01913,0.999961
+F_dinovtree_p1_pre_mv_rescue,F: DINOvTree [P1 Pre-MV Rescue],O3,5,22,22,5,1.0,0.90909,0.09091,0.81481,0.89796,1.0,0.98452,0.84377,0.05658,0.999908
+F_dinovtree_p1_pre_mv_rescue,F: DINOvTree [P1 Pre-MV Rescue],O4,5,29,29,0,1.0,0.58621,0.03448,1.0,1.0,0.0,1.0,0.38906,0.00233,0.999961
+F_dinovtree_p1_pre_mv_rescue,F: DINOvTree [P1 Pre-MV Rescue],O5,5,20,17,2,0.85,0.5,0.0,0.89474,0.87179,0.4,0.95474,0.36559,0.0,0.999933
+F_dinovtree_p1_pre_mv_rescue,F: DINOvTree [P1 Pre-MV Rescue],O6,5,22,22,5,1.0,0.5,0.04545,0.81481,0.89796,1.0,0.87349,0.24809,0.00198,0.999908
+G_dinovtree_p2b_wbf_matched,"G: DINOvTree [P2b WBF, 0.60]",O1,5,49,48,2,0.97959,0.46939,0.04082,0.96,0.9697,0.4,0.9857,0.30006,0.01845,0.61656
+G_dinovtree_p2b_wbf_matched,"G: DINOvTree [P2b WBF, 0.60]",O2,5,50,50,0,1.0,0.6,0.02,1.0,1.0,0.0,1.0,0.36484,0.00594,0.616383
+G_dinovtree_p2b_wbf_matched,"G: DINOvTree [P2b WBF, 0.60]",O3,5,22,22,2,1.0,0.81818,0.0,0.91667,0.95652,0.4,0.99587,0.7213,0.0,0.616383
+G_dinovtree_p2b_wbf_matched,"G: DINOvTree [P2b WBF, 0.60]",O4,5,29,29,0,1.0,0.58621,0.0,1.0,1.0,0.0,1.0,0.43438,0.0,0.616383
+G_dinovtree_p2b_wbf_matched,"G: DINOvTree [P2b WBF, 0.60]",O5,5,20,19,3,0.95,0.4,0.05,0.86364,0.90476,0.6,0.87981,0.29911,0.01485,0.616383
+G_dinovtree_p2b_wbf_matched,"G: DINOvTree [P2b WBF, 0.60]",O6,5,22,22,5,1.0,0.5,0.04545,0.81481,0.89796,1.0,0.81481,0.24299,0.00275,0.616383
+G_dinovtree_p2a_wbf_matched,G: DINOvTree [P2a MV-RGB WBF],O1,5,49,49,2,1.0,0.57143,0.04082,0.96078,0.98,0.4,0.99267,0.42107,0.0038,0.594987
+G_dinovtree_p2a_wbf_matched,G: DINOvTree [P2a MV-RGB WBF],O2,5,50,50,0,1.0,0.86,0.06,1.0,1.0,0.0,1.0,0.81995,0.01155,0.594987
+G_dinovtree_p2a_wbf_matched,G: DINOvTree [P2a MV-RGB WBF],O3,5,22,22,2,1.0,0.90909,0.09091,0.91667,0.95652,0.4,0.95069,0.8192,0.0396,0.594987
+G_dinovtree_p2a_wbf_matched,G: DINOvTree [P2a MV-RGB WBF],O4,5,29,29,0,1.0,0.58621,0.03448,1.0,1.0,0.0,1.0,0.44436,0.0132,0.594987
+G_dinovtree_p2a_wbf_matched,G: DINOvTree [P2a MV-RGB WBF],O5,5,20,17,3,0.85,0.55,0.0,0.85,0.85,0.6,0.88138,0.47382,0.0017,0.656594
+G_dinovtree_p2a_wbf_matched,G: DINOvTree [P2a MV-RGB WBF],O6,5,22,22,5,1.0,0.45455,0.04545,0.81481,0.89796,1.0,0.81481,0.18949,0.00225,0.594987
+G_dinovtree_p1_pre_mv_wbf,G: DINOvTree [P1 Pre-MV WBF],O1,5,49,10,2,0.20408,0.12245,0.0,0.83333,0.32787,0.4,0.85704,0.31934,0.0,0.98921
+G_dinovtree_p1_pre_mv_wbf,G: DINOvTree [P1 Pre-MV WBF],O2,5,50,17,0,0.34,0.32,0.06,1.0,0.50746,0.0,0.98749,0.78602,0.02298,0.991876
+G_dinovtree_p1_pre_mv_wbf,G: DINOvTree [P1 Pre-MV WBF],O3,5,22,12,5,0.54545,0.5,0.13636,0.70588,0.61538,1.0,0.81075,0.6317,0.07102,0.980452
+G_dinovtree_p1_pre_mv_wbf,G: DINOvTree [P1 Pre-MV WBF],O4,5,29,10,1,0.34483,0.27586,0.03448,0.90909,0.5,0.2,0.90948,0.45067,0.0396,0.989564
+G_dinovtree_p1_pre_mv_wbf,G: DINOvTree [P1 Pre-MV WBF],O5,5,20,6,3,0.3,0.25,0.0,0.66667,0.41379,0.6,0.82271,0.278,0.0,0.986717
+G_dinovtree_p1_pre_mv_wbf,G: DINOvTree [P1 Pre-MV WBF],O6,5,22,12,5,0.54545,0.18182,0.04545,0.70588,0.61538,1.0,0.81481,0.18218,0.00291,0.980452
+H_dinovtree_pre_mv_loc_refine,H: DINOvTree [P1 Pre-MV Loc],O1,5,49,49,5,1.0,0.63265,0.10204,0.90741,0.95146,1.0,0.99822,0.4019,0.01159,0.997958
+H_dinovtree_pre_mv_loc_refine,H: DINOvTree [P1 Pre-MV Loc],O2,5,50,48,0,0.96,0.8,0.1,1.0,0.97959,0.0,0.9802,0.70537,0.01644,0.999908
+H_dinovtree_pre_mv_loc_refine,H: DINOvTree [P1 Pre-MV Loc],O3,5,22,22,2,1.0,0.90909,0.09091,0.91667,0.95652,0.4,0.99182,0.84721,0.05658,0.999908
+H_dinovtree_pre_mv_loc_refine,H: DINOvTree [P1 Pre-MV Loc],O4,5,29,29,0,1.0,0.58621,0.03448,1.0,1.0,0.0,1.0,0.38195,0.00233,0.999908
+H_dinovtree_pre_mv_loc_refine,H: DINOvTree [P1 Pre-MV Loc],O5,5,20,17,2,0.85,0.5,0.0,0.89474,0.87179,0.4,0.94619,0.35799,0.0,0.999929
+H_dinovtree_pre_mv_loc_refine,H: DINOvTree [P1 Pre-MV Loc],O6,5,22,22,5,1.0,0.5,0.04545,0.81481,0.89796,1.0,0.87349,0.25101,0.00198,0.997958
+H_rev_dinovtree_p2b_loc_refine,H-rev: DINOvTree [P2b Post-MV Loc],O1,5,49,49,1,1.0,0.4898,0.0,0.98,0.9899,0.2,0.99822,0.27081,0.0,0.999908
+H_rev_dinovtree_p2b_loc_refine,H-rev: DINOvTree [P2b Post-MV Loc],O2,5,50,50,0,1.0,0.6,0.02,1.0,1.0,0.0,1.0,0.36238,0.0009,0.999908
+H_rev_dinovtree_p2b_loc_refine,H-rev: DINOvTree [P2b Post-MV Loc],O3,5,22,22,2,1.0,0.77273,0.04545,0.91667,0.95652,0.4,0.99182,0.70673,0.00225,0.999908
+H_rev_dinovtree_p2b_loc_refine,H-rev: DINOvTree [P2b Post-MV Loc],O4,5,29,29,0,1.0,0.55172,0.0,1.0,1.0,0.0,1.0,0.36112,0.0,0.999908
+H_rev_dinovtree_p2b_loc_refine,H-rev: DINOvTree [P2b Post-MV Loc],O5,5,20,17,2,0.85,0.4,0.05,0.89474,0.87179,0.4,0.94547,0.24876,0.0099,0.999929
+H_rev_dinovtree_p2b_loc_refine,H-rev: DINOvTree [P2b Post-MV Loc],O6,5,22,22,5,1.0,0.59091,0.0,0.81481,0.89796,1.0,0.87349,0.3079,0.0,0.999908
+H_rev_dinovtree_p2a_loc_refine,H-rev: DINOvTree [P2a Post-MV Loc],O1,5,49,49,1,1.0,0.59184,0.02041,0.98,0.9899,0.2,0.99822,0.37074,0.0099,0.999908
+H_rev_dinovtree_p2a_loc_refine,H-rev: DINOvTree [P2a Post-MV Loc],O2,5,50,50,0,1.0,0.72,0.06,1.0,1.0,0.0,1.0,0.56251,0.00842,0.999908
+H_rev_dinovtree_p2a_loc_refine,H-rev: DINOvTree [P2a Post-MV Loc],O3,5,22,22,2,1.0,0.77273,0.04545,0.91667,0.95652,0.4,0.99182,0.62701,0.00381,0.999908
+H_rev_dinovtree_p2a_loc_refine,H-rev: DINOvTree [P2a Post-MV Loc],O4,5,29,29,0,1.0,0.62069,0.03448,1.0,1.0,0.0,1.0,0.45653,0.00233,0.999908
+H_rev_dinovtree_p2a_loc_refine,H-rev: DINOvTree [P2a Post-MV Loc],O5,5,20,17,2,0.85,0.5,0.0,0.89474,0.87179,0.4,0.94547,0.37128,0.0,0.999929
+H_rev_dinovtree_p2a_loc_refine,H-rev: DINOvTree [P2a Post-MV Loc],O6,5,22,22,5,1.0,0.45455,0.0,0.81481,0.89796,1.0,0.87349,0.21687,0.0,0.999908
+I1_dinovtree_pos_confirm_p2b,I1: DINOvTree Pos-Confirm [dev],O1,5,49,49,1,1.0,0.40816,0.0,0.98,0.9899,0.2,0.99624,0.22051,0.0,0.999925
+I1_dinovtree_pos_confirm_p2b,I1: DINOvTree Pos-Confirm [dev],O2,5,50,50,0,1.0,0.58,0.0,1.0,1.0,0.0,1.0,0.33881,0.0,0.999925
+I1_dinovtree_pos_confirm_p2b,I1: DINOvTree Pos-Confirm [dev],O3,5,22,22,2,1.0,0.81818,0.0,0.91667,0.95652,0.4,0.99182,0.73648,0.0,0.999925
+I1_dinovtree_pos_confirm_p2b,I1: DINOvTree Pos-Confirm [dev],O4,5,29,29,0,1.0,0.55172,0.0,1.0,1.0,0.0,1.0,0.34615,0.0,0.999925
+I1_dinovtree_pos_confirm_p2b,I1: DINOvTree Pos-Confirm [dev],O5,5,20,17,2,0.85,0.45,0.0,0.89474,0.87179,0.4,0.94547,0.32502,0.0,0.99993
+I1_dinovtree_pos_confirm_p2b,I1: DINOvTree Pos-Confirm [dev],O6,5,22,22,5,1.0,0.5,0.0,0.81481,0.89796,1.0,0.87349,0.25079,0.0,0.999925
+I2_dinovtree_cond_suppress_p2b,I2: DINOvTree Cond-Suppress [dev],O1,5,49,49,1,1.0,0.40816,0.0,0.98,0.9899,0.2,0.99624,0.22051,0.0,0.999925
+I2_dinovtree_cond_suppress_p2b,I2: DINOvTree Cond-Suppress [dev],O2,5,50,50,0,1.0,0.58,0.0,1.0,1.0,0.0,1.0,0.33881,0.0,0.999925
+I2_dinovtree_cond_suppress_p2b,I2: DINOvTree Cond-Suppress [dev],O3,5,22,22,2,1.0,0.81818,0.0,0.91667,0.95652,0.4,0.99182,0.73648,0.0,0.999925
+I2_dinovtree_cond_suppress_p2b,I2: DINOvTree Cond-Suppress [dev],O4,5,29,29,0,1.0,0.55172,0.0,1.0,1.0,0.0,1.0,0.34615,0.0,0.999925
+I2_dinovtree_cond_suppress_p2b,I2: DINOvTree Cond-Suppress [dev],O5,5,20,17,2,0.85,0.45,0.0,0.89474,0.87179,0.4,0.94056,0.32502,0.0,0.99993
+I2_dinovtree_cond_suppress_p2b,I2: DINOvTree Cond-Suppress [dev],O6,5,22,22,5,1.0,0.5,0.0,0.81481,0.89796,1.0,0.87349,0.25079,0.0,0.999925
+I3_dinovtree_probmap_p2b,I3: DINOvTree ProbMap-Aware [dev],O1,5,49,48,1,0.97959,0.38776,0.0,0.97959,0.97959,0.2,0.99782,0.21708,0.0,0.999931
+I3_dinovtree_probmap_p2b,I3: DINOvTree ProbMap-Aware [dev],O2,5,50,50,0,1.0,0.58,0.0,1.0,1.0,0.0,1.0,0.33881,0.0,0.99993
+I3_dinovtree_probmap_p2b,I3: DINOvTree ProbMap-Aware [dev],O3,5,22,22,2,1.0,0.81818,0.0,0.91667,0.95652,0.4,0.98777,0.75183,0.0,0.99993
+I3_dinovtree_probmap_p2b,I3: DINOvTree ProbMap-Aware [dev],O4,5,29,29,0,1.0,0.55172,0.0,1.0,1.0,0.0,1.0,0.34615,0.0,0.99993
+I3_dinovtree_probmap_p2b,I3: DINOvTree ProbMap-Aware [dev],O5,5,20,18,2,0.9,0.45,0.0,0.9,0.9,0.4,0.94127,0.31875,0.0,0.99993
+I3_dinovtree_probmap_p2b,I3: DINOvTree ProbMap-Aware [dev],O6,5,22,22,5,1.0,0.5,0.0,0.81481,0.89796,1.0,0.87349,0.25271,0.0,0.99993
+CTRL_strict_and_agree_dinovtree,CTRL: Strict AND Agree (IoU≥0.25),O1,5,49,2,5,0.04082,0.0,0.0,0.28571,0.07143,1.0,0.02277,0.0,0.0,0.883415
+CTRL_strict_and_agree_dinovtree,CTRL: Strict AND Agree (IoU≥0.25),O2,5,50,3,0,0.06,0.02,0.02,1.0,0.11321,0.0,0.06931,0.0297,0.0297,0.945006
+CTRL_strict_and_agree_dinovtree,CTRL: Strict AND Agree (IoU≥0.25),O3,5,22,4,0,0.18182,0.13636,0.04545,1.0,0.30769,0.0,0.18812,0.10396,0.0165,0.945006
+CTRL_strict_and_agree_dinovtree,CTRL: Strict AND Agree (IoU≥0.25),O4,5,29,6,0,0.2069,0.13793,0.0,1.0,0.34286,0.0,0.23564,0.11881,0.0,0.945006
+CTRL_strict_and_agree_dinovtree,CTRL: Strict AND Agree (IoU≥0.25),O5,5,20,7,4,0.35,0.2,0.0,0.63636,0.45161,0.8,0.2604,0.14686,0.0,0.883415
+CTRL_strict_and_agree_dinovtree,CTRL: Strict AND Agree (IoU≥0.25),O6,5,22,9,4,0.40909,0.36364,0.0,0.69231,0.51429,0.8,0.28104,0.22544,0.0,0.883415
