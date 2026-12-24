@@ -53,3 +53,14 @@
 - **DROP `C14`:** Real-world pixel-level human silhouettes (`0` real pixel masks locally; Tier 2 synthetic only).
 - **DROP `C15`:** `Arm 2 > Arm 1 / 16C.7` on `n=6` AOS scenes (`p_holm=0.819 / 0.224`; `p_exact min=0.03125`).
 - **DROP `C16`:** Generalized out-of-domain robustness on `POP dev200` (`ZS R50=0.12–0.23`, `9/10` violate `0.425` FP after recal; locked `AIResQ R50≤0.0288`).
+
+## 5. Stage 11.12 Closure Status
+
+| Action Item | Status | Resolution |
+|---|---|---|
+| Meta+ / `SAT-439M` → `SAT-493M` | `verified` | Typo resolved; `vitl16-sat493m` cached (`4e6356d9...`), tested Stages 11.2/11.3/11.9 |
+| `facebook/dinov3-vit7b16-pretrain-sat493m` | `pending_gpu_check` | Gated ~7B (~28 GB FP32); optional B200/2×RTX only, not required |
+| `RolnickLab/DINOvTree` + ViT vs ConvNeXt-T | `verified` | `dinovtreeb_quebectrees.pth` (`3ca1cae2...`, 211/211); 5-seed RTX `pending_gpu_check` |
+| Thermal→AOS KD (`Arm 0/1/2` + layer-up) | `pending_gpu_check` | `Arm 0/1/2` verified; custom layer-up code unreceived (`stage_11_12` gate ready) |
+| Venue priority (`Plan B` first) | `verified` | **Primary:** EAAI (`6T+8F`, `10–14` pp) · **Secondary:** GRSL (`3T+4F`, `≤5` pp) |
+| `C13–C16`, `SAT-439M` literal, `WAN 2.2` | `dropped` | Downgraded claims, typo alias, and unscoped B200 stream excluded |
