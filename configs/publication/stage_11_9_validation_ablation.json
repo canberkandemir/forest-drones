@@ -1,0 +1,173 @@
+{
+  "stage": "11.9",
+  "experiment_id": "publication_stage_11_9_validation_ablation",
+  "status": "spec_frozen",
+  "bootstrap_resamples": 5000,
+  "calibration_bootstrap_resamples": 200,
+  "bootstrap_seed": 20261210,
+  "multiseed": {
+    "seeds": [20261210, 20261211, 20261212],
+    "reused_seed": 20261210,
+    "new_seeds": [20261211, 20261212],
+    "arms": [
+      "arm0_nodistill",
+      "convnext_tiny_web",
+      "arm1_feat_kd_O6",
+      "arm2_contrastive_kd_O6"
+    ],
+    "epochs": 10,
+    "batch_size": 4,
+    "distill_batch_size": 4,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip_norm": 5.0,
+    "precision": "fp32",
+    "image_size": [256, 320],
+    "distill_defaults": {
+      "arm1_lambda_feat": 0.5,
+      "arm2_lambda_ctr": 0.1,
+      "temperature": 0.1,
+      "fn_cos_threshold": 0.85,
+      "neighbor_radius": 1,
+      "anchors_per_scale": [128, 128, 128, 80],
+      "salience_thr": 0.15
+    }
+  },
+  "calibration_grid": {
+    "mask_thresholds": [0.3, 0.4, 0.5],
+    "min_areas": [16, 24, 32, 48, 64, 96],
+    "score_aggregations": ["mean", "p90"],
+    "score_thresholds": [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.97, 0.99],
+    "fp_budget": 0.425
+  },
+  "matched_a64_preset": {
+    "mask_threshold": 0.3,
+    "min_area": 64,
+    "score_aggregation": "p90",
+    "score_threshold": 0.99
+  },
+  "pop_cross_dataset": {
+    "dataset_rel": "data/pop_song_2024/extracted/POP/val",
+    "manifests_rel": "data/pop_song_2024/phase16a5_adaptation_20261126_v2/manifests",
+    "cal_split": "calibration200",
+    "eval_split": "development200",
+    "cal_flights": ["F13", "F14"],
+    "eval_flights": ["F15", "F16"],
+    "fp_budget": 0.425
+  },
+  "forbidden_splits": [
+    "test1376",
+    "protected_test900",
+    "F0", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F9", "F11"
+  ],
+  "holm_families": [
+    "ir_val600_matched_a64",
+    "aos_mr25_viewpoint_matched_a64",
+    "aos_mr25_scene_matched_a64",
+    "aos_mr25_distillation_cal_vs_a64",
+    "pop_dev200_zeroshot_a64",
+    "pop_dev200_recal0425",
+    "synthetic_boundary_tier2"
+  ],
+  "preserved_workbooks": {
+    "116-sheet": ["outputs/final_selection/LogXY_Benchmark_20261213_selection.xlsx", "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b"],
+    "Stage 11.2": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_2.xlsx", "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991"],
+    "Stage 11.3": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_3.xlsx", "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16"],
+    "Stage 11.4": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_4.xlsx", "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c"],
+    "Stage 11.5": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_5.xlsx", "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81"],
+    "Stage 11.6": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_6.xlsx", "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24"],
+    "Stage 11.7": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_7.xlsx", "8616a8e1a278f4d66a9a9037953b84bb2b64d12dd153b32c1f0f0aab21e1d512"],
+    "Stage 11.8": ["outputs/publication_benchmarks/LogXY_Publication_Benchmark_Stage11_8.xlsx", "f76dd23a59b450b028841852795aefe1aa682945f4d0df2d4e8ceeca6b7a5f8a"]
+  },
+  "primary_models": [
+    {
+      "model_id": "vits16_pseudo_16c7",
+      "display": "ViT-S Web Pseudo (16C.7)",
+      "family": "vits16",
+      "ckpt_rel": "outputs/phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+      "expected_sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+      "mode": "single"
+    },
+    {
+      "model_id": "vits16_box_16c7",
+      "display": "ViT-S Web Box-Mask (16C.7)",
+      "family": "vits16",
+      "ckpt_rel": "outputs/phase16c6_dino_unet_thermal/dino_unet_box_mask/dino_unet_trainable.pt",
+      "expected_sha256": "4810e3633e019fa84ba8d9c1e01309258080520439a8d1ef6374d1d3ccc92b15",
+      "mode": "single"
+    },
+    {
+      "model_id": "vitl16_web_11_3",
+      "display": "ViT-L Web (11.3)",
+      "family": "vitl16_web",
+      "ckpt_rel": "outputs/stage11_3_vitl_web_comparison/checkpoints/vitl16_lvd1689m_dino_unet_pseudo_e10.pt",
+      "expected_sha256": "306ebcc7f4f2211704ba0f0c6f484052f147fe65cd3698ddb7c90ac3758d719e",
+      "mode": "single"
+    },
+    {
+      "model_id": "vitl16_sat_11_2",
+      "display": "ViT-L SAT-493M (11.2)",
+      "family": "vitl16_sat",
+      "ckpt_rel": "outputs/stage11_2_vitl_sat493m_dino_unet/checkpoints/vitl16_sat493m_dino_unet_pseudo_e10.pt",
+      "expected_sha256": "c64d14543bc3157b94c6ab572901ab7e433d4c4a676d531e536eda437035cd3e",
+      "mode": "single"
+    },
+    {
+      "model_id": "convnext_tiny_11_5",
+      "display": "ConvNeXt-Tiny Web (11.5)",
+      "family": "convnext_tiny",
+      "ckpt_rel": "outputs/stage11_5_vit_vs_convnext/checkpoints/convnext_tiny_lvd1689m_dino_unet_pseudo_e10.pt",
+      "expected_sha256": "8e5d72e203582350ff5fff1c6b63d509543bbf488ff406ebf30c63a1bf7b4897",
+      "mode": "single"
+    },
+    {
+      "model_id": "vitb16_web_11_4",
+      "display": "ViT-B Web Base (11.4)",
+      "family": "vitb16_web",
+      "ckpt_rel": "outputs/stage11_4_dinovtree_investigation/checkpoints/ir_vitb_web_base.pt",
+      "expected_sha256": "98ac45b8f93d24ea30ba982915acd000e23d2fad85cd50a153019b72cc5523e9",
+      "mode": "single"
+    },
+    {
+      "model_id": "dinovtree_qt_11_4",
+      "display": "DINOvTree-B QT Base (11.4)",
+      "family": "dinovtree_qt",
+      "ckpt_rel": "outputs/stage11_4_dinovtree_investigation/checkpoints/ir_dinovtree_qt_base.pt",
+      "expected_sha256": "7c7f7d255968c281041d31765c6685cf477aa434cea708b81bb39ecb41f13b67",
+      "mode": "single"
+    },
+    {
+      "model_id": "arm0_nodistill_11_6",
+      "display": "Arm 0: No-Distill (11.6)",
+      "family": "vits16",
+      "ckpt_rel": "outputs/stage11_6_self_distillation/checkpoints/arm0_nodistill_fold_all.pt",
+      "expected_sha256": "f54463e597929f4a3e10f79559a62f0b267bcfa200d9b459dd8d9d67784b9a16",
+      "mode": "single"
+    },
+    {
+      "model_id": "arm1_feat_kd_11_6",
+      "display": "Arm 1: Feat KD (11.6)",
+      "family": "vits16",
+      "ckpt_rel": "outputs/stage11_6_self_distillation/checkpoints/arm1_feat_kd_fold_{fold}.pt",
+      "mode": "loso_o6"
+    },
+    {
+      "model_id": "arm2_ctr_kd_11_7",
+      "display": "Arm 2: Contrastive KD (11.7)",
+      "family": "vits16",
+      "ckpt_rel": "outputs/stage11_7_contrastive_distillation/checkpoints/arm2_contrastive_kd_fold_{fold}.pt",
+      "mode": "loso_o6"
+    }
+  ],
+  "datasets": {
+    "ir_dataset_rel": "data/forestpersons_ir/pilot_400_100_600_20261110",
+    "aos_dataset_rel": "data/aos",
+    "mr18c_recon_rel": "outputs/mr18c_aos_pose_correction/reconstructed_images"
+  },
+  "runtime": {
+    "device": "auto",
+    "wandb_mode": "online",
+    "wandb_project": "logxy",
+    "wandb_group": "publication_stage_11_9_validation_ablation"
+  }
+}
