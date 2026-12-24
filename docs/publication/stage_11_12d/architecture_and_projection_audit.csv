@@ -1,0 +1,7 @@
+arm_id,teacher,student,n_folds,student_embed_dim,teacher_embed_dim,student_trainable_params,pyramid_proj_params,semantic_proj_params,total_bridge_params,inference_overhead_params,alpha_fg,lambda_feat,lambda_sem,lambda_ctr,lambda_sem_ctr,mean_fold_train_sec
+arm3_sat_feat_kd,vitl_sat,vits,6,384,1024,2924287,87520,532480,620000,0,4.0,0.5,0.2,0.0,0.0,224.95
+arm3u_sat_feat_uniform,vitl_sat,vits,1,384,1024,2924287,87520,532480,620000,0,0.0,0.5,0.2,0.0,0.0,216.23
+arm4_sat_ctr_kd,vitl_sat,vits,6,384,1024,2924287,87520,532480,620000,0,4.0,0.0,0.0,0.1,0.05,485.34
+arm5_sat_combined_kd,vitl_sat,vits,6,384,1024,2924287,87520,532480,620000,0,4.0,0.25,0.1,0.1,0.05,287.94
+arm6_web_feat_ctrl,vitl_web,vits,6,384,1024,2924287,87520,532480,620000,0,4.0,0.5,0.2,0.0,0.0,215.33
+arm7_sat_to_sat_o6,vitl_sat,vitl_sat,1,1024,1024,3251967,87520,0,87520,0,4.0,0.5,0.0,0.0,0.0,255.33

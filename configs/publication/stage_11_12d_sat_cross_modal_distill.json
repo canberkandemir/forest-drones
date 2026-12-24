@@ -1,0 +1,101 @@
+{
+  "stage": "11.12D",
+  "experiment_id": "publication_stage_11_12d_sat_cross_modal_distill",
+  "status": "in_progress",
+  "frozen_winner": "vits16_pseudo_16c7 (DINOv3 ViT-S/16 Web + Dino U-Net, Phase 16C.7, min_area=64)",
+  "frozen_winner_changed": false,
+  "teachers_and_refs": {
+    "vits16_backbone_spec": "vits16_lvd1689m",
+    "vits16_backbone_sha256": "4610ad75edef83e75afdebf162d148dc628045ea6cbb83d67d4708c709c4f91d",
+    "vits16_norm": "ImageNet ([0.485,0.456,0.406]/[0.229,0.224,0.225])",
+    "vits16_ckpt_rel": "outputs/phase16c6_dino_unet_thermal/dino_unet_pseudo_mask/dino_unet_trainable.pt",
+    "vits16_ckpt_sha256": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+    "vitl_sat_backbone_spec": "vitl16_sat493m",
+    "vitl_sat_backbone_sha256": "4e6356d992c1301b5e7c275f465e47296c5c4ad17052e262b29fc21e82ccc698",
+    "vitl_sat_norm": "SAT-493M ([0.43,0.411,0.296]/[0.213,0.156,0.143])",
+    "vitl_sat_ckpt_rel": "outputs/stage11_2_vitl_sat493m_dino_unet/checkpoints/vitl16_sat493m_dino_unet_pseudo_e10.pt",
+    "vitl_sat_ckpt_sha256": "c64d14543bc3157b94c6ab572901ab7e433d4c4a676d531e536eda437035cd3e",
+    "vitl_web_backbone_spec": "vitl16_lvd1689m",
+    "vitl_web_backbone_sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179",
+    "vitl_web_norm": "ImageNet ([0.485,0.456,0.406]/[0.229,0.224,0.225])",
+    "vitl_web_ckpt_rel": "outputs/stage11_3_vitl_web_comparison/checkpoints/vitl16_lvd1689m_dino_unet_pseudo_e10.pt",
+    "vitl_web_ckpt_sha256": "306ebcc7f4f2211704ba0f0c6f484052f147fe65cd3698ddb7c90ac3758d719e"
+  },
+  "reused_distill_refs": {
+    "arm0_rel": "outputs/stage11_6_self_distillation/checkpoints/arm0_nodistill_fold_all.pt",
+    "arm1_dir_rel": "outputs/stage11_6_self_distillation/checkpoints",
+    "arm2_dir_rel": "outputs/stage11_7_contrastive_distillation/checkpoints"
+  },
+  "datasets": {
+    "ir_dataset_rel": "data/forestpersons_ir/pilot_400_100_600_20261110",
+    "mr18c_recon_rel": "outputs/mr18c_aos_pose_correction/reconstructed_images",
+    "aos_dataset_rel": "data/aos",
+    "pop_dataset_rel": "data/pop_song_2024/extracted/POP/val",
+    "pop_manifests_rel": "data/pop_song_2024/phase16a5_adaptation_20261126_v2/manifests",
+    "pop_cal_split": "calibration200",
+    "pop_dev_split": "development200",
+    "protected_splits_locked": [
+      "ForestPersonsIR test1376",
+      "ForestPersons test.json",
+      "AOS F0-F7/F9/F11",
+      "POP protected_test900.json",
+      "AIResQ_Benchmark.zip"
+    ]
+  },
+  "training": {
+    "epochs": 10,
+    "batch_size": 4,
+    "distill_bs": 4,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip": 5.0,
+    "seed": 20261210,
+    "multiseed_seeds": [20261210, 20261211, 20261212],
+    "alpha_fg": 4.0,
+    "temperature": 0.10,
+    "fn_cos_threshold": 0.85,
+    "neighbor_radius": 1,
+    "salience_thr": 0.15,
+    "anchors_per_scale": [128, 128, 128, 80],
+    "sem_anchors_per_scale": [80, 80, 80, 80]
+  },
+  "arms": {
+    "arm3_sat_feat_kd": {"teacher": "vitl_sat", "student": "vits", "lambda_feat": 0.50, "lambda_sem": 0.20, "lambda_ctr": 0.0, "lambda_sem_ctr": 0.0, "alpha_fg": 4.0, "folds": ["O1", "O2", "O3", "O4", "O5", "O6"]},
+    "arm3u_sat_feat_uniform": {"teacher": "vitl_sat", "student": "vits", "lambda_feat": 0.50, "lambda_sem": 0.20, "lambda_ctr": 0.0, "lambda_sem_ctr": 0.0, "alpha_fg": 0.0, "folds": ["O6"]},
+    "arm4_sat_ctr_kd": {"teacher": "vitl_sat", "student": "vits", "lambda_feat": 0.0, "lambda_sem": 0.0, "lambda_ctr": 0.10, "lambda_sem_ctr": 0.05, "alpha_fg": 4.0, "folds": ["O1", "O2", "O3", "O4", "O5", "O6"]},
+    "arm5_sat_combined_kd": {"teacher": "vitl_sat", "student": "vits", "lambda_feat": 0.25, "lambda_sem": 0.10, "lambda_ctr": 0.10, "lambda_sem_ctr": 0.05, "alpha_fg": 4.0, "folds": ["O1", "O2", "O3", "O4", "O5", "O6"]},
+    "arm6_web_feat_ctrl": {"teacher": "vitl_web", "student": "vits", "lambda_feat": 0.50, "lambda_sem": 0.20, "lambda_ctr": 0.0, "lambda_sem_ctr": 0.0, "alpha_fg": 4.0, "folds": ["O1", "O2", "O3", "O4", "O5", "O6"]},
+    "arm7_sat_to_sat_o6": {"teacher": "vitl_sat", "student": "vitl_sat", "lambda_feat": 0.50, "lambda_sem": 0.0, "lambda_ctr": 0.0, "lambda_sem_ctr": 0.0, "alpha_fg": 4.0, "folds": ["O6"]}
+  },
+  "statistics": {
+    "bootstrap_resamples": 5000,
+    "seed": 20261210,
+    "alpha": 0.05,
+    "fp_budget": 0.425
+  },
+  "preserved_workbooks_sha256": {
+    "116-sheet": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+    "Stage 11.2": "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991",
+    "Stage 11.3": "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16",
+    "Stage 11.4": "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c",
+    "Stage 11.5": "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81",
+    "Stage 11.6": "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24",
+    "Stage 11.7": "8616a8e1a278f4d66a9a9037953b84bb2b64d12dd153b32c1f0f0aab21e1d512",
+    "Stage 11.8": "f76dd23a59b450b028841852795aefe1aa682945f4d0df2d4e8ceeca6b7a5f8a",
+    "Stage 11.9": "26872f5ce3f538ecf0a45ff6eacd68d3550be41bd430b90fc26864fdd3ef74e6",
+    "Stage 11.10": "ea3357df7c428ef1eccb3419f67129a5b6398ddcd18631d285a98dcdbfb519e8",
+    "Stage 11.12A": "3ed56a26e935154806087d9b063faef16fed7c63cf90b1c6ed39b7d47d5ea3cc",
+    "Stage 11.12B": "30a19c412cb31c0d74085275e8fc348888173d09ea064402ee1ca1701847d5cc",
+    "Stage 11.12C": "9d710e164f5225e2d4b554570894a6f752ff41760aa3cdf544522946289f93c8"
+  },
+  "bibliography_counts": {
+    "internship": 225,
+    "publication": 237
+  },
+  "runtime": {
+    "device": "auto",
+    "wandb_mode": "online",
+    "wandb_project": "logxy",
+    "wandb_group": "publication_stage_11_12d_sat_cross_modal_distill"
+  }
+}

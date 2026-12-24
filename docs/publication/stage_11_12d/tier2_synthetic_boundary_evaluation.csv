@@ -1,0 +1,11 @@
+arm_id,short_label,fold_rep,n_syn_scenes,vis_biou,vis_mask_iou,vis_dice,vis_bf1_2px,hd95_px,box_fill_ratio
+vits16_16c7_ref,Ref: ViT-S 16C.7 (Frozen),all,15,0.18879,0.45806,0.56799,0.61321,114.291,0.1357
+arm0_nodistill,Arm 0: No-KD ViT-S (11.6),all,15,0.19752,0.48908,0.60221,0.64929,71.614,0.2008
+arm1_feat_kd,Arm 1: ViT-S Feat KD (11.6),O6,15,0.23164,0.48859,0.58696,0.63764,73.806,0.1323
+arm2_ctr_kd,Arm 2: ViT-S Ctr KD (11.7),O6,15,0.24785,0.53711,0.65661,0.69759,76.36,0.2475
+arm3_sat_feat_kd,Arm 3: SAT→ViT-S Feat (FG),O6,15,0.1462,0.41435,0.5131,0.52644,127.671,0.0564
+arm3u_sat_feat_uniform,Arm 3u: SAT→ViT-S Unif (O6),O6,15,0.17153,0.43393,0.53529,0.56127,113.108,0.0542
+arm4_sat_ctr_kd,Arm 4: SAT→ViT-S Ctr (FG),O6,15,0.15952,0.39635,0.4986,0.52836,122.228,0.1101
+arm5_sat_combined_kd,Arm 5: SAT→ViT-S Comb (FG),O6,15,0.18375,0.43465,0.5265,0.56311,106.671,0.1255
+arm6_web_feat_ctrl,Arm 6: Web→ViT-S Ctrl (FG),O6,15,0.16992,0.47622,0.59497,0.64403,68.137,0.1812
+arm7_sat_to_sat_o6,Arm 7: SAT→SAT Pilot (O6),O6,15,0.17789,0.44346,0.55449,0.5735,79.483,0.1292

@@ -1,0 +1,61 @@
+{
+  "stage": "11.12D",
+  "experiment_id": "publication_stage_11_12d_sat_cross_modal_distill",
+  "status": "completed_awaiting_approval",
+  "device": "mps",
+  "frozen_winner": "vits16_pseudo_16c7 (DINOv3 ViT-S/16 Web + Dino U-Net, Phase 16C.7, min_area=64)",
+  "frozen_winner_changed": false,
+  "protected_test_accessed": false,
+  "airesq_zip_reopened": false,
+  "best_sat_arm_for_multiseed": "arm4_sat_ctr_kd",
+  "helper_parity_max_abs_diff": 0.0,
+  "checkpoints_sha256": {
+    "vits16_16c7": "2fede9b939e6fc2b52830b2750c18cf700e76d70061ee8a20bc2513236166161",
+    "vitl16_sat_11_2": "c64d14543bc3157b94c6ab572901ab7e433d4c4a676d531e536eda437035cd3e",
+    "vitl16_web_11_3": "306ebcc7f4f2211704ba0f0c6f484052f147fe65cd3698ddb7c90ac3758d719e"
+  },
+  "workbook_out_name": "LogXY_Publication_Benchmark_Stage11_12D.xlsx",
+  "workbook_out_sheets": 121,
+  "workbook_out_sha256": "4db208f0d722caa6c1d7a34bc4325ea1e78bbbb5098866ac9964263a57f65993",
+  "preserved_workbooks_sha256": {
+    "116-sheet": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+    "Stage 11.2": "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991",
+    "Stage 11.3": "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16",
+    "Stage 11.4": "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c",
+    "Stage 11.5": "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81",
+    "Stage 11.6": "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24",
+    "Stage 11.7": "8616a8e1a278f4d66a9a9037953b84bb2b64d12dd153b32c1f0f0aab21e1d512",
+    "Stage 11.8": "f76dd23a59b450b028841852795aefe1aa682945f4d0df2d4e8ceeca6b7a5f8a",
+    "Stage 11.9": "26872f5ce3f538ecf0a45ff6eacd68d3550be41bd430b90fc26864fdd3ef74e6",
+    "Stage 11.10": "ea3357df7c428ef1eccb3419f67129a5b6398ddcd18631d285a98dcdbfb519e8",
+    "Stage 11.12A": "3ed56a26e935154806087d9b063faef16fed7c63cf90b1c6ed39b7d47d5ea3cc",
+    "Stage 11.12B": "30a19c412cb31c0d74085275e8fc348888173d09ea064402ee1ca1701847d5cc",
+    "Stage 11.12C": "9d710e164f5225e2d4b554570894a6f752ff41760aa3cdf544522946289f93c8"
+  },
+  "bibliography_counts": {
+    "internship": 225,
+    "publication": 237
+  },
+  "figures": [
+    "01_architecture_diagram_stage11_12d.png",
+    "02_ir_val600_distillation_arms.png",
+    "03_ir_body_fragmentation_and_fp_taxonomy.png",
+    "04_aos_40vp_strict_oof_loso.png",
+    "05_pop_dev200_and_tier2_synthetic_boundary.png",
+    "06_teacher_student_feature_alignment.png",
+    "07_multiseed_stability_fold_o6.png",
+    "08_aos_oof_distillation_gallery.png"
+  ],
+  "wandb": {
+    "run_id": "1r8c83fa",
+    "training_curves_run_id": "fyb19zjq",
+    "url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/1r8c83fa",
+    "training_curves_url": "https://forge.coreweave.com/wandb/canberkandemir23-politecnico-di-torino/logxy/runs/fyb19zjq",
+    "project": "logxy",
+    "group": "publication_stage_11_12d_sat_cross_modal_distill",
+    "note": "Online training curves logged to fyb19zjq and run setup/eval synced to 1r8c83fa; final table/chart finish encountered transient CoreWeave HTTP 500 during API auth."
+  },
+  "n_stat_tests": 75,
+  "n_holm_sig_05": 36,
+  "next_stages_started": false
+}

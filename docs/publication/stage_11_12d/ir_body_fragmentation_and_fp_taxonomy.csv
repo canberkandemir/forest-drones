@@ -1,0 +1,11 @@
+arm_id,short_label,n_gt,tp,fn,fp,fragmented_gt,merged_comp,loc_error_iou10_50,duplicate_fragment,warm_glare_fp,cool_canopy_clutter_fp
+vits16_16c7_ref,Ref: ViT-S 16C.7 (Frozen),600,573,27,184,8,0,30,3,150,1
+arm0_nodistill,Arm 0: No-KD ViT-S (11.6),600,568,32,203,11,0,39,3,161,0
+arm1_feat_kd,Arm 1: ViT-S Feat KD (11.6),600,554,46,158,17,0,53,2,103,0
+arm2_ctr_kd,Arm 2: ViT-S Ctr KD (11.7),600,548,52,159,26,0,61,9,89,0
+arm3_sat_feat_kd,Arm 3: SAT→ViT-S Feat (FG),600,577,23,228,8,0,27,3,191,7
+arm3u_sat_feat_uniform,Arm 3u: SAT→ViT-S Unif (O6),600,565,35,195,8,0,35,2,154,4
+arm4_sat_ctr_kd,Arm 4: SAT→ViT-S Ctr (FG),600,569,31,207,11,0,39,2,164,2
+arm5_sat_combined_kd,Arm 5: SAT→ViT-S Comb (FG),600,566,34,172,10,0,37,3,130,2
+arm6_web_feat_ctrl,Arm 6: Web→ViT-S Ctrl (FG),600,579,21,299,7,0,24,3,262,10
+arm7_sat_to_sat_o6,Arm 7: SAT→SAT Pilot (O6),600,579,21,228,13,0,34,1,187,6

@@ -1,0 +1,11 @@
+arm_id,split,teacher_ref,F4_cos,F8_cos,F16_cos,F32_cos
+vits16_16c7_ref,P_glv_N32_R35_mm,vits_web,0.89379,0.97408,0.83627,0.95476
+arm0_nodistill,P_glv_N32_R35_mm,vits_web,0.68973,0.75025,0.59128,0.66392
+arm1_feat_kd,P_glv_N32_R35_mm,vits_web,0.88437,0.97413,0.81047,0.9527
+arm2_ctr_kd,P_glv_N32_R35_mm,vits_web,0.69612,0.57604,0.52354,0.49744
+arm3_sat_feat_kd,P_glv_N32_R35_mm,vitl_sat,0.8158,0.86503,0.76358,0.60159
+arm3u_sat_feat_uniform,P_glv_N32_R35_mm,vitl_sat,0.82261,0.86824,0.75946,0.61415
+arm4_sat_ctr_kd,P_glv_N32_R35_mm,vitl_sat,0.60586,0.566,0.33169,0.0825
+arm5_sat_combined_kd,P_glv_N32_R35_mm,vitl_sat,0.78343,0.79776,0.66602,0.57978
+arm6_web_feat_ctrl,P_glv_N32_R35_mm,vitl_web,0.79286,0.88483,0.68702,0.61743
+arm7_sat_to_sat_o6,P_glv_N32_R35_mm,vitl_sat,0.82857,0.88946,0.76725,0.60606
