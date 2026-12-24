@@ -1,0 +1,44 @@
+{
+  "stage": "11.12",
+  "status": "completed_awaiting_approval",
+  "primary_venue": "Plan B (Elsevier EAAI)",
+  "secondary_venue": "Plan A (IEEE GRSL, punumber=8859)",
+  "frozen_winner": "vits16_pseudo_16c7 (DINOv3 ViT-S/16 Web + Dino U-Net, min_area=64)",
+  "frozen_winner_changed": false,
+  "protected_test_accessed": false,
+  "airesq_zip_reopened": false,
+  "davide_custom_layer_up_code_received": false,
+  "davide_2x_rtx_access_available_locally": false,
+  "item_statuses": {
+    "SUP-01_private_website": "verified",
+    "SUP-02_wan22_b200": "dropped",
+    "SUP-03_boundary_hypothesis": "verified",
+    "SUP-04_grsl_plan_a_secondary": "verified",
+    "SUP-05_eaai_plan_b_primary": "verified",
+    "SUP-06_sat439m_typo_and_vitl_sat493m": "verified",
+    "SUP-06_vit7b16_sat493m_optional": "pending_gpu_check",
+    "SUP-07_kd_arm0_1_2_independent": "verified",
+    "SUP-07_davide_custom_layer_up_arch": "pending_gpu_check",
+    "SUP-09_dinovtree_repo_and_transfer": "verified",
+    "SUP-10_vit_vs_convnext_tiny_mps": "verified",
+    "SUP-10_convnext_5seed_rtx": "pending_gpu_check",
+    "SUP-11_2x_rtx_optional_accel": "pending_gpu_check",
+    "C13_C16_unsupported_claims": "dropped"
+  },
+  "preserved_workbooks_sha256": {
+    "116-sheet": "0d78e120d85d476e6bdfc00622d0a6f38f2763ab0bdbe074ba747318acb2dc1b",
+    "Stage 11.2": "8d1543c83a0ed57b9d3ecc851d80974bb4aa51d32d17bca9eb2cd5554d1d8991",
+    "Stage 11.3": "e1de0e686121360f379138b76e6d2f200afb0b1cd56bbe84ebb5e631d697bc16",
+    "Stage 11.4": "a23421c9b9ec400562a69e97158288938855b50695cfa1f8d4b9334bb3479a9c",
+    "Stage 11.5": "2bc6cadcb4d3166006d58b6d176846eb2b9ab1b55c04f2288c01f5ce3d7f5e81",
+    "Stage 11.6": "e161d9c8ddb6acdac56911e70ec967ff9bb55b809bb1261dac2407b0d83a9b24",
+    "Stage 11.7": "8616a8e1a278f4d66a9a9037953b84bb2b64d12dd153b32c1f0f0aab21e1d512",
+    "Stage 11.8": "f76dd23a59b450b028841852795aefe1aa682945f4d0df2d4e8ceeca6b7a5f8a",
+    "Stage 11.9": "26872f5ce3f538ecf0a45ff6eacd68d3550be41bd430b90fc26864fdd3ef74e6",
+    "Stage 11.10": "ea3357df7c428ef1eccb3419f67129a5b6398ddcd18631d285a98dcdbfb519e8"
+  },
+  "bibliography_counts": {
+    "internship": 225,
+    "publication": 237
+  }
+}

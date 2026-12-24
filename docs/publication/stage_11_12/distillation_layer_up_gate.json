@@ -1,0 +1,40 @@
+{
+  "stage": "11.12",
+  "gate_id": "davide_layer_up_distillation_promotion_gate",
+  "status": "pending_gpu_check",
+  "davide_custom_code_received": false,
+  "protected_test_accessed": false,
+  "allowed_splits": [
+    "ForestPersonsIR val600",
+    "AOS Zenodo 4024677 O1-O6 + F8/F10",
+    "POP development200 (F15/F16)",
+    "Tier 2 Synthetic MR-29"
+  ],
+  "forbidden_splits": [
+    "test1376",
+    "protected_test900",
+    "F0", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F9", "F11",
+    "AIResQ_Benchmark.zip"
+  ],
+  "reference_baselines": {
+    "frozen_winner_id": "vits16_pseudo_16c7",
+    "aos_froc25": 0.9948,
+    "aos_r25_a64": 0.9844,
+    "aos_fp25_a64": 0.3333,
+    "aos_empty_fp": 0.0,
+    "ir_r50_a64": 0.955,
+    "arm0_aos_r25_a64": 0.9792,
+    "arm1_aos_r25_a64": 0.9583,
+    "arm2_aos_r25_a64": 0.9219
+  },
+  "promotion_criteria": {
+    "max_aos_fp25": 0.425,
+    "max_aos_empty_fp": 0.05,
+    "min_aos_r25_gain_vs_winner": 0.0,
+    "require_holm_p_lt_05": true,
+    "bootstrap_resamples": 5000,
+    "multiplicity_correction": "Holm-Bonferroni",
+    "min_seeds": 3,
+    "require_ir_r50_non_inferiority_margin": -0.015
+  }
+}
