@@ -29,14 +29,8 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.patches as patches
-import matplotlib.pyplot as plt
 import numpy as np
 import torch
-from openpyxl import load_workbook
-from openpyxl.styles import Font, PatternFill
 from PIL import Image
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -87,7 +81,6 @@ from forestpersons.stage11_12a_dinovtree_fusion import (
     select_dev_fold_fusion_params,
     sha256_file,
 )
-from scripts.run_mr26b_reconciliation_and_sahi import _load_aos_40vp_context
 
 
 def _rss_mib() -> float:
@@ -553,6 +546,7 @@ def _compute_rgb_eval200_aux_breakdown(
 
 
 def _draw_boxes(ax: Any, boxes: Sequence[Sequence[float]], color: str, lw: float = 1.6, ls: str = "-") -> None:
+    import matplotlib.patches as patches
     for b in boxes:
         x1, y1, x2, y2 = b[:4]
         ax.add_patch(patches.Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False, edgecolor=color, linewidth=lw, linestyle=ls))
@@ -576,6 +570,10 @@ def _generate_8_figures(
     op_I2: Mapping[str, Sequence[dict[str, Any]]],
     dt_int_probs: Mapping[str, np.ndarray],
 ) -> list[str]:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.patches as patches
+    import matplotlib.pyplot as plt
     fig_dir.mkdir(parents=True, exist_ok=True)
     saved: list[str] = []
 
@@ -897,6 +895,7 @@ def _generate_8_figures(
 
 
 def _append_sheet(wb: Any, name: str, rows: Sequence[Mapping[str, Any]]) -> None:
+    from openpyxl.styles import Font, PatternFill
     safe = name[:31]
     ws = wb.create_sheet(title=safe)
     if not rows:
@@ -919,6 +918,7 @@ def _build_cumulative_workbook(
     wb_out: Path,
     sheets: list[tuple[str, Sequence[Mapping[str, Any]]]],
 ) -> tuple[int, str]:
+    from openpyxl import load_workbook
     wb_out.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(wb_in, wb_out)
     wb = load_workbook(wb_out)
@@ -992,6 +992,7 @@ def main() -> None:
     )
 
     try:
+        from scripts.run_mr26b_reconciliation_and_sahi import _load_aos_40vp_context
         # 1. Load 40-vp AOS raw context & verify exact canonical MR-25 thermal baseline
         print("[1/9] Loading AOS Zenodo 4024677 (40 non-TEST vps) & verifying exact MR-25 baseline...", flush=True)
         vp_list, th_frame_u8, K = _load_aos_40vp_context(art_root)
