@@ -81,17 +81,25 @@ def test_stage_11_1_roadmap_novelty_and_preservation() -> None:
         assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == summary[key], rel
 
     roadmap = _read_csv(PUB / "publication_research_roadmap.csv")
-    assert [r["stage_id"] for r in roadmap] == [f"11.{i}" for i in range(1, 13)] + ["11.12A", "11.13"]
+    assert [r["stage_id"] for r in roadmap] == [f"11.{i}" for i in range(1, 13)] + [
+        "11.12A",
+        "11.12B",
+        "11.12C",
+        "11.12D",
+        "11.12E",
+        "11.13",
+    ]
     for idx in range(11):
         assert roadmap[idx]["status"] in ("COMPLETED", "COMPLETED_AWAITING_APPROVAL")
     assert roadmap[11]["status"] == "COMPLETED_AWAITING_APPROVAL"
     assert roadmap[12]["status"] == "COMPLETED_AWAITING_APPROVAL"
-    assert roadmap[13]["status"] == "PLANNED"
+    for idx in range(13, 18):
+        assert roadmap[idx]["status"] == "PLANNED", roadmap[idx]["stage_id"]
 
     assert len(_read_csv(PUB / "publication_novelty_matrix.csv")) == 6
     assert len(_read_csv(PUB / "closest_publication_comparison.csv")) >= 15
     assert len(_read_csv(PUB / "supervisor_recommendations.csv")) >= 10
-    assert len(_read_csv(PUB / "publication_experiment_plan.csv")) == 6
+    assert len(_read_csv(PUB / "publication_experiment_plan.csv")) == 11
     assert len(_read_csv(PUB / "literature_search_log.csv")) >= 8
 
 

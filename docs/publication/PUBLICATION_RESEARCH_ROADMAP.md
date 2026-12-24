@@ -2,7 +2,7 @@
 
 Post-internship publication extension initiated on December 23, 2026 following the conversation between Canberk Kandemir and Dr. Davide Baroli. This roadmap is **strictly separate** from the completed and preserved internship handover (`Stages 1–10.12`, anchored at `main @ 8cb3bec` and [`MASTER_RESEARCH_ROADMAP_2026-12-10.md`](../planning/MASTER_RESEARCH_ROADMAP_2026-12-10.md)).
 
-> **Stage 11.12 & 11.12A Status:** `COMPLETED_AWAITING_APPROVAL` ([11.12 closure](stage_11_12/stage_11_12_closure_summary.json) · [11.12A report](stage_11_12a_dinovtree_multiview_fusion_report.md) · [updated brief](stage_11_11/davide_results_brief.md)). Stages `11.1`–`11.11` are `COMPLETED`. Zero lock breach; frozen winner (`vits16_pseudo_16c7, a64`) unchanged. Plan B (Elsevier EAAI) primary, Plan A (IEEE GRSL) secondary. Pending external-only items (`ViT-7B SAT-493M`, optional 5-seed RTX ConvNeXt, Davide's custom `"layer up"` arch) isolated as `pending_gpu_check`.
+> **Stage 11.12 & 11.12A–11.12E Status:** Stage `11.12` and current authorized investigation **`11.12A`** are `COMPLETED_AWAITING_APPROVAL` ([11.12 closure](stage_11_12/stage_11_12_closure_summary.json) · [11.12A report](stage_11_12a_dinovtree_multiview_fusion_report.md) · [updated brief](stage_11_11/davide_results_brief.md)). Stages **`11.12B–11.12E`** are **`PLANNED` (awaiting individual approval)**. Stage **`11.13`** remains **`PLANNED` (submission pending final review)**. Stages `11.1`–`11.11` are `COMPLETED`. Zero lock breach; frozen winner (`vits16_pseudo_16c7, a64`) unchanged. Plan B (Elsevier EAAI) primary, Plan A (IEEE GRSL) secondary. Pending external-only items (`ViT-7B SAT-493M`, optional 5-seed RTX ConvNeXt, Davide's custom `"layer up"` arch) isolated as `pending_gpu_check`.
 
 > [!IMPORTANT]
 > **Independent Execution & Ownership Policy (Updated Dec 23, 2026):** All publication research stages (`11.2–11.10`), including **Cross-Modal Teacher–Student Self-Distillation (`11.6`)** and **Contrastive Distillation Loss (`11.7`)**, are designed, implemented, calibrated, and executed **independently** on local Apple M4 MPS hardware or portable Linux/CUDA scripts. Any architecture code, specification review, or GPU access offered by Dr. Davide Baroli is treated as **optional support/acceleration**, never as a blocking dependency.
@@ -45,14 +45,36 @@ To avoid conflating explicit supervisor requests with internal scientific contro
 | **11.10** | Final Publication Benchmark and Model Selection | Publication assembly | Canberk & Davide | **COMPLETED** |
 | **11.11** | IEEE GRSL and Elsevier EAAI Publication Preparation | Publication workflow | Canberk & Davide | **COMPLETED** |
 | **11.12** | Manuscript Writing and Supervisor Review | Publication workflow | Canberk & Davide | **COMPLETED · AWAITING APPROVAL** |
-| **11.12A** | DINOvTree-Assisted RGB–Thermal Multi-View Fusion | Scientific extension (isolated) | Canberk (review: Davide) | **COMPLETED · AWAITING APPROVAL** |
-| **11.13** | Submission and Peer Review | Publication workflow | Canberk & Davide | PLANNED |
+| **11.12A** | DINOvTree-Assisted RGB–Thermal Geometric Fusion | Controlled architecture combination (authorized) | Canberk (review: Davide) | **COMPLETED · AWAITING APPROVAL** |
+| **11.12B** | ConvNeXt-Tiny + ViT-S Complementary Fusion | Controlled architecture combination | Canberk (review: Davide) | PLANNED · AWAITING APPROVAL |
+| **11.12C** | ViT-L SAT-493M + ViT-S Thermal Ensemble | Controlled architecture combination | Canberk (review: Davide) | PLANNED · AWAITING APPROVAL |
+| **11.12D** | ViT-L SAT-493M + Cross-Modal Distillation | Controlled architecture combination | Canberk (review: Davide) | PLANNED · AWAITING APPROVAL |
+| **11.12E** | Combined Architecture Benchmark and Final Selection | Controlled architecture combination | Canberk & Davide | PLANNED · AWAITING APPROVAL |
+| **11.13** | Submission and Peer Review | Publication workflow | Canberk & Davide | PLANNED (pending final review) |
 
 Full machine-readable metadata and Go/No-Go gates reside in [`publication_research_roadmap.csv`](publication_research_roadmap.csv) and [`publication_experiment_plan.csv`](publication_experiment_plan.csv).
 
 ---
 
-## 3. Preserved Baseline Evidence & Non-Negotiable Rules
+## 3. Controlled Architecture-Combination Track (`11.12A–11.12E`) & Mandatory Completion Protocol
+
+Controlled follow-on investigations testing whether complementary strengths of the supervisor-recommended architectures improve the frozen thermal winner (`DINOv3 ViT-S/16 Web + Dino U-Net, 16C.7, min_area=64`) without replacing it prior to review:
+
+- **11.12A — DINOvTree-Assisted RGB–Thermal Geometric Fusion (`COMPLETED · AWAITING APPROVAL`, current authorized investigation):** Evaluated `DINOvTree-B QT` as an RGB detector and FP-reduction module alongside frozen `ViT-S/16` MR-25 thermal consensus ([report](stage_11_12a_dinovtree_multiview_fusion_report.md), W&B `pjph63cd`, 94-sheet workbook; `frozen_winner_changed=false`).
+- **11.12B — ConvNeXt-Tiny + ViT-S Complementary Fusion (`PLANNED`, awaiting individual approval):** Test probability-map, score-level, and multi-view fusion of `ConvNeXt-Tiny Web` (`8e5d72e2...`; Stage 11.5 `IR AP75=0.8265`, `1.70×` faster, low CKA `0.19–0.38`) with frozen `ViT-S/16 Web` (`2fede9b9...`).
+- **11.12C — ViT-L SAT-493M + ViT-S Thermal Ensemble (`PLANNED`, awaiting individual approval):** Evaluate calibrated ensembling of `ViT-L/16 SAT-493M` (`c64d1454...`; `IR R50=0.9733`, `AOS AP50=0.3487`) and `ViT-S/16 Web` (`2fede9b9...`; `AOS FROC25=0.9948`, `empty_FP=0.0000`).
+- **11.12D — ViT-L SAT-493M + Cross-Modal Distillation (`PLANNED`, awaiting individual approval):** Test `Thermal → AOS` feature and collision-guarded contrastive distillation with `ViT-L SAT-493M` under strict zero-leakage 6-fold scene-disjoint LOSO against non-distilled `ViT-L SAT` and `ViT-S 16C.7`.
+- **11.12E — Combined Architecture Benchmark and Final Selection (`PLANNED`, awaiting individual approval):** Unified Holm–Bonferroni comparison of `11.12A–11.12D` against Stage 11.10 frozen baselines, speed/memory/FP Pareto analysis, and final model-selection freeze prior to **Stage 11.13 (`PLANNED`, submission pending final review)**.
+
+**Mandatory Research Completion Requirements (all `11.12A–11.12E` runs):**
+1. **Tracking & caching:** Live online W&B tracking (aggregate metrics, tables, native charts only); reuse existing fixed checkpoints and caches with SHA-256 verification; preserve exact FP32 thermal probability maps.
+2. **Protocol & metrics:** Scene-disjoint calibration and evaluation; report `AP, AP25, AP50, AP75, Recall25, Recall50, Precision, F1, FROC25, FROC50, FP/image, empty FP`, plus applicable scene/visibility breakdowns.
+3. **Budget & statistics:** Evaluate against the common `0.425 FP/image` reference budget while reporting actual operating-point FP rates separately; apply paired statistical comparisons (bootstrap + exact sign-flip for `n ≤ 12` + Holm–Bonferroni).
+4. **Integrity & deliverables:** Preserve unsuccessful/inconclusive results; never fabricate missing metrics; keep `test1376`, `ForestPersons test.json`, AOS `F0–F7/F9/F11`, `POP protected_test900.json`, and `AIResQ_Benchmark.zip` strictly locked; preserve frozen winner until explicit promotion approval; deliver technical report, structured CSV/JSON benchmarks, updated cumulative publication workbook, comparative figures/visualizations, architecture diagrams, limitations/negative results, regression tests, W&B links, updated `PROGRESS.md`/roadmap/registry/claim matrix, and verified green GitHub Actions CI. **Do not start any stage automatically — stop after each authorized stage for approval.**
+
+---
+
+## 4. Preserved Baseline Evidence & Non-Negotiable Rules
 
 1. **Completed Internship Handover Untouched:** All Stage 1–10.12 artifacts, the **116-sheet workbook** (`LogXY_Benchmark_20261213_selection.xlsx`, `SHA-256: 0d78e120...`), the frozen `225`-entry bibliography ([`docs/literature/references.bib`](../literature/references.bib)), and all `367` live W&B runs remain unmodified.
 2. **Verified Real AOS Reference Baselines** ([`mr28_unimodal_baselines.csv`](../benchmarks/mr28_multiview_multimodal_20261213/mr28_unimodal_baselines.csv)):
@@ -68,7 +90,7 @@ Full machine-readable metadata and Go/No-Go gates reside in [`publication_resear
 
 ---
 
-## 4. Stage 11.1 Deliverable Index
+## 5. Stage 11.1 Deliverable Index
 
 - [`PUBLICATION_RESEARCH_ROADMAP.md`](PUBLICATION_RESEARCH_ROADMAP.md) & [`publication_research_roadmap.csv`](publication_research_roadmap.csv)
 - [`publication_literature_audit.md`](publication_literature_audit.md) & [`literature_search_log.csv`](literature_search_log.csv)
