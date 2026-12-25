@@ -45,12 +45,13 @@ def test_final_summary_docs_hygiene_and_provenance() -> None:
 
     with (DOC_DIR / "figure_manifest.csv").open(encoding="utf-8", newline="") as f:
         fig_rows = list(csv.DictReader(f))
-    assert len(fig_rows) == 12
-    assert sum(1 for r in fig_rows if r["type"] == "Figure") == 6
-    assert sum(1 for r in fig_rows if r["type"] == "Table") == 6
+    assert len(fig_rows) == 9
+    assert sum(1 for r in fig_rows if r["type"] == "Figure") == 2
+    assert sum(1 for r in fig_rows if r["type"] == "Table") == 7
 
     val_txt = (DOC_DIR / "compilation_validation_report.md").read_text(encoding="utf-8")
-    assert "`7` A4 pages" in val_txt
+    assert "`4` A4 pages" in val_txt
+    assert "References / Citations | **`0`**" in val_txt
     assert "LaTeX Warnings / Overfull / Underfull | **`0`**" in val_txt
     assert "frozen_winner_changed = false" in val_txt
     assert "Stage `11.13` Started | `false`" in val_txt
@@ -92,5 +93,6 @@ def test_builder_cli_help_and_skip_compile_dry_run(tmp_path: Path) -> None:
         assert zf.testzip() is None
         names = set(zf.namelist())
     assert "Editable_LaTeX/main.tex" in names
-    assert "Editable_LaTeX/bibliography.tex" in names
+    assert "Editable_LaTeX/bibliography.tex" not in names
+    assert "Editable_LaTeX/references.bib" not in names
     assert not any(n.endswith((".pdf", ".log", ".aux")) for n in names)

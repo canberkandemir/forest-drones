@@ -1,13 +1,10 @@
 exhibit_id,type,tex_path,caption
-fig:orig-arch,Figure,diagrams/fig01_original_architectures.tex,Six original LogXY architectures and fusion modules (TikZ vector)
-fig:sup-arch,Figure,diagrams/fig02_supervisor_architectures.tex,Supervisor-requested backbones and Thermal->AOS distillation (TikZ vector)
-fig:fusion-orders,Figure,diagrams/fig03_fusion_orders_and_combinations.tex,Fusion orders and all 8 Stage 11.12A-H combinations (TikZ vector)
-fig:tribranch,Figure,diagrams/fig04_tribranch_architecture.tex,Detailed tri-branch thermal-RGB fusion architecture (TikZ vector)
-fig:maxloc,Figure,diagrams/fig05_max_localization_architecture.tex,Detailed maximum-localization pre-consensus architecture (TikZ vector)
-fig:charts,Figure,charts/fig06_scientific_charts.tex,Six-panel monochrome PGFPlots benchmark charts
-tab:sup-arch,Table,tables/tab01_supervisor_architectures.tex,Supervisor-requested architectures and distillation verdicts
-tab:rgb,Table,tables/tab02_rgb_benchmarks.tex,ForestPersons RGB benchmarks (Panels A and B)
-tab:ir,Table,tables/tab03_ir_benchmarks.tex,ForestPersonsIR val600 benchmarks (Panels A and B)
-tab:aos-th,Table,tables/tab04_aos_thermal_mv.tex,Real AOS Zenodo 4024677 thermal multi-view benchmarks
-tab:aos-mm,Table,tables/tab05_aos_multimodal_mv.tex,Real AOS Zenodo 4024677 RGB-thermal multi-view benchmarks
-tab:selected,Table,tables/tab06_selected_profiles.tex,Six anchor selected operational profiles
+fig:arch-single,Figure,diagrams/fig01_arch_single.tex,"Black-box architecture diagrams 1-6 (single models, backbones, distillation, consensus)"
+fig:arch-fusion,Figure,diagrams/fig02_arch_fusion.tex,"Black-box architecture diagrams 7-12 (ensembles, dual-decoder, RGB-thermal fusion, strict AND)"
+tab:rgb,Table,tables/tab01_rgb.tex,ForestPersons RGB single-frame benchmarks
+tab:ir-single,Table,tables/tab02_ir_single.tex,ForestPersonsIR val600 single models and distillation
+tab:aos-single,Table,tables/tab03_aos_single.tex,Real AOS thermal multi-view single models and distillation
+tab:ir-fusion,Table,tables/tab04_ir_fusion.tex,ForestPersonsIR val600 thermal ensembles and fusions
+tab:aos-th-fusion,Table,tables/tab05_aos_th_fusion.tex,Real AOS thermal multi-view ensembles and dual-decoder fusion
+tab:aos-mm-fusion,Table,tables/tab06_aos_mm_fusion.tex,Real AOS RGB-thermal multi-view fusion
+tab:selected,Table,tables/tab07_selected.tex,Six selected AOS operating profiles
