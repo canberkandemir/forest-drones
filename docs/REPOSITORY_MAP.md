@@ -16,6 +16,10 @@ No bulk relocation was performed.
 - `docs/showcase/`: model zoo, architecture routing, benchmark results,
   reproducibility guide, asset attribution, and selected references.
 - `docs/literature/`: canonical 225-entry BibTeX bibliography and audit record.
+- `docs/publication/`: Stage 11 publication roadmap, stage exports (`11.1–11.12I`),
+  237-entry publication bibliography, and `docs/publication/final_summary/`
+  (sanitized provenance, figure manifest, and validation record for the local
+  7-page monochrome LaTeX PDF summary).
 - `docs/report_preparation/`: Stage 10.2 frozen evidence mapping and
   report-ready metric tables.
 - `docs/reports/`, `docs/benchmarks/`, `docs/experiment_registry/`,
